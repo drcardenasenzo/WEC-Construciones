@@ -9,6 +9,16 @@ sys.path.insert(0,str(ROOT/'content'))
 from articles import ARTICLES
 from faq import FAQ
 from related import RELATIONS
+from search import SEARCH
+from decisions import DECISIONS
+assert set(SEARCH)==set(DECISIONS)=={a['slug'] for a in ARTICLES}
+assert len(set(a[0] for a in SEARCH.values()))==len(set(a[1] for a in SEARCH.values()))==50
+prices=json.loads((ROOT/'content/prices.json').read_text())
+districts=[name for area in prices['provincia'] for name in area['partidos']]
+assert len(districts)==len(set(districts)) and 'Bahía Blanca' not in districts
+assert all(isinstance(t,int) and t>=0 for t in [prices['capital']]+[a['traslado'] for a in prices['provincia']])
+phone=json.loads((ROOT/'site_config.json').read_text())['phone']
+gallery=json.loads((ROOT/'content/gallery.json').read_text())
 assert set(RELATIONS)==set(range(50))
 assert set(j for related in RELATIONS.values() for j in related)==set(range(50))
 for i, related in RELATIONS.items():
@@ -41,10 +51,15 @@ for f in files:
  rel=f.relative_to(ROOT).as_posix().removesuffix('index.html')
  if d.headings!=1:errors.append(f'{rel}: H1 count {d.headings}')
  if d.canonical!=[BASE+'/'+rel]:errors.append(f'{rel}: canonical {d.canonical}')
+ if not d.schema:errors.append(f'{rel}: schema')
+ if not {'consulta','consulta-form'}<=d.ids:errors.append(f'{rel}: form')
+ if not any('presupuesto' in link for link in d.links):errors.append(f'{rel}: calculator')
  if not d.wa:errors.append(f'{rel}: WhatsApp missing')
  if d.image_alts:errors.append(f'{rel}: alt missing')
  for link in d.links:
   u=urlparse(link)
+  if u.netloc=='wa.me' and u.path!='/'+phone:errors.append(f'{rel}: WhatsApp number')
+  if u.scheme=='tel' and u.path not in ('+'+phone,'911'):errors.append(f'{rel}: phone')
   if u.scheme or u.netloc:continue
   if not u.path:
    if u.fragment and unquote(u.fragment) not in d.ids:errors.append(f'{rel}: missing anchor {link}')
@@ -60,16 +75,24 @@ assert 'hero-stamp' not in home and 'brand-symbol' not in home
 assert '↗' not in (ROOT/'guias/pozo-ciego-desmoronado/index.html').read_text()
 article_files=list(ROOT.glob('guias/*/index.html'))
 assert len(article_files)==50
+assert {p.parent.name for p in article_files}==set(SEARCH)
+assert 'id="quote"' in home
+for price in [*prices['pozo'].values(),*prices['camara'].values(),*prices['metro'].values()]:
+ assert f'data-price="{price}"' in home
+for place in districts:assert f'value="{place}"' in home
+for p in gallery:assert (ROOT/'assets'/p['file']).exists()
 assert len({a['title'] for a in ARTICLES})==50
 for f in article_files:
  text=f.read_text()
+ assert all(('assets/'+p['file']) in text for p in gallery)
+ assert DECISIONS[f.parent.name][0] in text and SEARCH[f.parent.name][1] in text
  if 'class="button floating wa-link"' not in text:errors.append(f'{f.name}: floating WhatsApp missing')
- if 'Trabajos realizados.' not in text:errors.append(f'{f.name}: gallery missing')
- if text.count('class="gallery-link"')!=4:errors.append(f'{f.name}: photo count')
+ if '>Trabajos realizados</h2>' not in text:errors.append(f'{f.name}: gallery missing')
+ if text.count('class="gallery-link"')!=len(gallery):errors.append(f'{f.name}: photo count')
  if text.count('class="guide-card"')!=3:errors.append(f'{f.name}: related guides count')
 urls=ET.parse(ROOT/'sitemap.xml').getroot()
 assert len(urls)==len(files), (len(urls),len(files))
-words=[sum(len(t.split()) for t in [a['intro'],*[p for h,p in a['sections']],*a['check'],FAQ[a['slug']][1]]) for a in ARTICLES]
+words=[sum(len(t.split()) for t in [a['intro'],*[p for h,p in a['sections']],*a['check'],FAQ[a['slug']][1],DECISIONS[a['slug']][1]]) for a in ARTICLES]
 print(f'{len(files)} páginas; {len(article_files)} artículos; {min(words)}–{max(words)} palabras propias por artículo, sin navegación ni galería.')
 if errors:
  print('\n'.join(errors));sys.exit(1)

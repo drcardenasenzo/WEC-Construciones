@@ -1,0 +1,15 @@
+{
+  "prueba": true,
+  "pozo": {"4": 600000, "6": 1000000},
+  "camara": {"chica": 180000, "grande": 300000},
+  "metro": {"tierra": 40000, "cemento": 50000},
+  "capital": 65000,
+  "provincia": [
+    {"traslado": 0, "partidos": ["Moreno", "José C. Paz", "San Miguel"]},
+    {"traslado": 30000, "partidos": ["General Rodríguez", "Hurlingham", "Ituzaingó", "Malvinas Argentinas", "Merlo", "Morón", "Pilar"]},
+    {"traslado": 50000, "partidos": ["Escobar", "General San Martín", "La Matanza", "Luján", "Marcos Paz", "San Fernando", "San Isidro", "Tigre", "Tres de Febrero", "Vicente López"]},
+    {"traslado": 80000, "partidos": ["Almirante Brown", "Avellaneda", "Cañuelas", "Esteban Echeverría", "Ezeiza", "General Las Heras", "Lanús", "Lomas de Zamora", "Presidente Perón", "Quilmes"]},
+    {"traslado": 110000, "partidos": ["Berazategui", "Campana", "Exaltación de la Cruz", "Florencio Varela", "San Vicente", "Zárate"]},
+    {"traslado": 150000, "partidos": ["Berisso", "Ensenada", "La Plata"]}
+  ]
+}

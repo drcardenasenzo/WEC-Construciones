@@ -1,6 +1,6 @@
 # WEC Construcciones
 
-Sitio estático de pozos ciegos y biodigestores, conservando el diseño original. Publicación: GitHub Pages desde `main`, carpeta raíz.
+Sitio estático de pozos ciegos y biodigestores, con carrusel, fotos de trabajos y cotizador de mano de obra. Publicación: GitHub Pages desde `main`, carpeta raíz.
 
 ## Regenerar
 
@@ -11,12 +11,22 @@ python3 scripts/validate.py
 
 No necesita Node, dependencias web, base de datos ni un compilador CSS. Los HTML generados se versionan para GitHub Pages.
 
+Para probar los importes con Node sin instalar paquetes, ejecutar `node scripts/test-quote.js`.
+
+## Presupuestos y cobertura
+
+Editar `content/prices.json` y volver a generar y validar. Los importes son pesos argentinos en efectivo por mano de obra. La cámara chica mide 0,5 × 0,5 m y la grande 1 × 1 m. Las longitudes sobre tierra y sobre los otros pisos se suman en renglones separados. El traslado se aplica una sola vez por obra según el partido o el importe de Capital Federal. Se trata de zonas de prueba, sin geolocalización ni kilometraje automático. Las localidades fuera de los partidos configurados no se cotizan.
+
+El campo `prueba` controla el aviso de valores de prueba, tanto en la web como en el mensaje de presupuesto. Cambiar a `false` cuando las tarifas y la cobertura estén confirmadas. La estimación seguirá siendo provisoria. El ejemplo de la guía de precio y el listado de zonas se actualizan con la misma configuración.
+
 ## Contenido
 
 - `content/articles.py`: 50 artículos, cada uno con una intención principal, secciones propias y datos para iniciar una consulta.
 - `content/editorial-map.json`: mapa de URLs e intenciones generado; revisar antes de agregar artículos para evitar solapamientos.
 - `content/gallery.json`: galería compartida por inicio, servicios, artículos y trabajos. Agregar allí nuevas fotos y sus descripciones, poner el archivo optimizado en `assets/` y regenerar. No inventar localidad, fecha, cliente o solución de una obra.
-- `templates/home-original.txt`: portada original anterior a la reformulación. `scripts/restore_home.py` conserva su diseño y adapta únicamente contenido del rubro y acceso a artículos.
+- `content/search.py`, `content/decisions.py`, `content/faq.py` y `content/related.py` mantienen los títulos y descripciones de búsqueda, ejemplos prácticos, preguntas y relaciones editoriales de las guías.
+- `scripts/home.py` y `scripts/components.py` arman la portada, la calculadora y los elementos compartidos. `templates/home-original.txt` conserva la referencia histórica del diseño, el mapa y las cláusulas originales de garantía y jurisdicción.
+- `content/imagenes.md` documenta los recursos ilustrativos. Las fuentes locales se distribuyen con sus licencias en `assets/fonts`.
 - `assets/site.css` y `assets/site.js`: diseño, filtros, galería ampliable y consultas por WhatsApp.
 - `site_config.json`: teléfono, dominio canónico y etiquetas de medición.
 
@@ -35,7 +45,7 @@ No publicar simultáneamente dos versiones con canonicals distintos. El `robots.
 
 ## Medición
 
-Los botones emiten `whatsapp_click` con ubicación del botón y ruta de página; conservan el ID de Analytics y la acción de conversión de Ads del sitio anterior. No se envían campos del formulario a Analytics. El clic es una intención de contacto, no prueba de mensaje enviado, consulta calificada ni venta. GTM no se carga además de las etiquetas directas para evitar duplicación desconocida.
+Al continuar a WhatsApp, los formularios emiten `whatsapp_click` con ubicación del botón y ruta de página; conservan el ID de Analytics y la acción de conversión de Ads del sitio anterior. No se envían campos del formulario a Analytics. El clic es una intención de contacto, no prueba de mensaje enviado, consulta calificada ni venta. GTM no se carga además de las etiquetas directas para evitar duplicación desconocida.
 
 ## Criterio editorial
 
