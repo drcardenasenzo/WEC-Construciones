@@ -1,0 +1,252 @@
+{
+  "pozo-ciego-desmoronado": {
+    "alt": "Pozo ciego desmoronado en el jardín de una vivienda",
+    "keyword": "derrumbe de pozo ciego",
+    "cta": "Evaluar el derrumbe"
+  },
+  "pozo-ciego-se-llena-rapido": {
+    "alt": "Agua acumulada alrededor de la tapa de un pozo ciego",
+    "keyword": "pozo ciego se llena rápido",
+    "cta": "Revisar el llenado frecuente"
+  },
+  "pozo-se-llena-despues-del-desagote": {
+    "alt": "Camión atmosférico con una manguera de desagote frente a una casa",
+    "keyword": "pozo lleno después del desagote",
+    "cta": "Revisar qué pasó después del desagote"
+  },
+  "pozo-ciego-no-absorbe": {
+    "alt": "Suelo encharcado junto al cierre de un pozo absorbente",
+    "keyword": "pozo ciego no absorbe",
+    "cta": "Consultar por la falta de absorción"
+  },
+  "pozo-ciego-rebalsa-cuando-llueve": {
+    "alt": "Patio inundado alrededor de una tapa durante una tormenta",
+    "keyword": "pozo rebalsa cuando llueve",
+    "cta": "Consultar por el rebalse"
+  },
+  "olor-pozo-ciego-patio": {
+    "alt": "Vecina que percibe un olor desagradable en el patio",
+    "keyword": "olor a pozo ciego",
+    "cta": "Consultar por el olor"
+  },
+  "vuelve-agua-inodoro-pozo-ciego": {
+    "alt": "Agua alta en la taza del inodoro de una vivienda",
+    "keyword": "vuelve agua por el inodoro",
+    "cta": "Consultar por el retorno de agua"
+  },
+  "piso-hundido-cerca-pozo": {
+    "alt": "Baldosas hundidas y agrietadas alrededor de una tapa",
+    "keyword": "hundimiento junto al pozo",
+    "cta": "Evaluar el hundimiento"
+  },
+  "tapa-pozo-ciego-rota": {
+    "alt": "Tapa de hormigón partida en un jardín",
+    "keyword": "tapa de pozo rota",
+    "cta": "Consultar por la tapa rota"
+  },
+  "pozo-ciego-o-caneria-tapada": {
+    "alt": "Revisión de la cañería desde la rejilla de un baño",
+    "keyword": "pozo lleno o cañería tapada",
+    "cta": "Orientar la revisión"
+  },
+  "cuanto-cuesta-pozo-ciego": {
+    "alt": "Plano de vivienda, cinta métrica y calculadora sobre la mesa de obra",
+    "keyword": "cuánto sale hacer un pozo ciego",
+    "cta": "Pedir una cotización"
+  },
+  "comparar-presupuestos-pozo-ciego": {
+    "alt": "Comparación de dos presupuestos para una misma vivienda",
+    "keyword": "presupuesto de pozo ciego",
+    "cta": "Comparar el alcance de la obra"
+  },
+  "cuanto-tarda-hacer-pozo-ciego": {
+    "alt": "Reloj, casco y plano de una casa en construcción",
+    "keyword": "cuánto tarda hacer un pozo",
+    "cta": "Consultar los plazos"
+  },
+  "materiales-pozo-ciego": {
+    "alt": "Ladrillos, cemento y cañerías almacenados para una obra sanitaria",
+    "keyword": "materiales para pozo ciego",
+    "cta": "Consultar qué materiales prever"
+  },
+  "retiro-tierra-pozo-ciego": {
+    "alt": "Volquete con tierra y carretilla frente al terreno de una obra",
+    "keyword": "retiro de tierra y volquete",
+    "cta": "Coordinar el retiro de tierra"
+  },
+  "pozo-ciego-sin-acceso-maquina": {
+    "alt": "Carretilla en un pasillo angosto de acceso al fondo de una casa",
+    "keyword": "pozo ciego sin acceso de máquina",
+    "cta": "Consultar por el acceso"
+  },
+  "profundidad-pozo-ciego": {
+    "alt": "Cinta métrica y plano con un pozo revestido al fondo",
+    "keyword": "profundidad de pozo ciego",
+    "cta": "Consultar las medidas"
+  },
+  "ubicacion-pozo-ciego-terreno": {
+    "alt": "Relevamiento de un terreno para ubicar la instalación sanitaria",
+    "keyword": "ubicación del pozo ciego",
+    "cta": "Evaluar la ubicación"
+  },
+  "reparar-o-hacer-pozo-nuevo": {
+    "alt": "Tapa agrietada junto a materiales de obra nuevos",
+    "keyword": "reparar o reemplazar pozo ciego",
+    "cta": "Evaluar reparación o reemplazo"
+  },
+  "casa-sin-cloacas": {
+    "alt": "Casa en construcción con cañerías sanitarias en una calle de tierra",
+    "keyword": "casa sin cloacas",
+    "cta": "Evaluar el sistema para mi casa"
+  },
+  "camara-septica-y-pozo-diferencias": {
+    "alt": "Cámara rectangular y boca circular de pozo unidas por un caño",
+    "keyword": "cámara séptica y pozo ciego",
+    "cta": "Consultar por cámara y pozo"
+  },
+  "camara-inspeccion-camara-septica": {
+    "alt": "Interior de una cámara de inspección con cañería de desagüe",
+    "keyword": "cámara de inspección o séptica",
+    "cta": "Identificar el tipo de cámara"
+  },
+  "pozo-ciego-pozo-absorbente-pozo-negro": {
+    "alt": "Interior de un pozo revestido con ladrillos y entrada de cañería",
+    "keyword": "pozo absorbente o pozo negro",
+    "cta": "Consultar por el tipo de pozo"
+  },
+  "terreno-no-absorbe-efluentes": {
+    "alt": "Agua estancada en una muestra de suelo arcilloso",
+    "keyword": "terreno con poca absorción",
+    "cta": "Consultar por el suelo"
+  },
+  "napa-alta-pozo-biodigestor": {
+    "alt": "Agua acumulada en una excavación poco profunda del terreno",
+    "keyword": "napa alta y pozo ciego",
+    "cta": "Consultar por la napa"
+  },
+  "precio-instalacion-biodigestor": {
+    "alt": "Presupuesto de instalación con accesorios y biodigestor al fondo",
+    "keyword": "precio de instalación de biodigestor",
+    "cta": "Pedir una cotización"
+  },
+  "reemplazar-pozo-por-biodigestor": {
+    "alt": "Biodigestor nuevo junto al cierre de un pozo antiguo",
+    "keyword": "reemplazar pozo por biodigestor",
+    "cta": "Evaluar el reemplazo"
+  },
+  "biodigestor-o-camara-septica": {
+    "alt": "Biodigestor de plástico y cámara de hormigón en un jardín",
+    "keyword": "biodigestor o cámara séptica",
+    "cta": "Comparar los sistemas"
+  },
+  "capacidad-biodigestor-vivienda": {
+    "alt": "Dos biodigestores de distinta capacidad en un depósito",
+    "keyword": "capacidad de biodigestor familiar",
+    "cta": "Consultar la capacidad"
+  },
+  "como-funciona-biodigestor-domiciliario": {
+    "alt": "Detalle de la parte superior de un biodigestor domiciliario y sus conexiones",
+    "keyword": "cómo funciona un biodigestor",
+    "cta": "Consultar por la instalación"
+  },
+  "salida-efluente-biodigestor": {
+    "alt": "Tubería perforada sobre grava en un campo de infiltración",
+    "keyword": "salida de agua del biodigestor",
+    "cta": "Evaluar la salida del agua"
+  },
+  "mantenimiento-biodigestor": {
+    "alt": "Técnico con planilla junto a la tapa cerrada de un biodigestor",
+    "keyword": "mantenimiento del biodigestor",
+    "cta": "Consultar el mantenimiento"
+  },
+  "biodigestor-autolimpiable": {
+    "alt": "Válvula junto al tanque de un biodigestor autolimpiable",
+    "keyword": "biodigestor autolimpiable",
+    "cta": "Consultar por mi equipo"
+  },
+  "biodigestor-mal-olor": {
+    "alt": "Persona que percibe olor cerca de un biodigestor domiciliario",
+    "keyword": "biodigestor con mal olor",
+    "cta": "Consultar por el olor"
+  },
+  "biodigestor-rebalsa": {
+    "alt": "Agua en la superficie alrededor de la tapa de un biodigestor",
+    "keyword": "biodigestor rebalsado",
+    "cta": "Consultar por el rebalse"
+  },
+  "productos-limpieza-biodigestor": {
+    "alt": "Productos de limpieza y guantes en un lavadero",
+    "keyword": "productos de limpieza y biodigestor",
+    "cta": "Consultar por la instalación"
+  },
+  "lavarropas-biodigestor": {
+    "alt": "Lavarropas doméstico con manguera de descarga visible",
+    "keyword": "lavarropas y biodigestor",
+    "cta": "Evaluar la conexión"
+  },
+  "biodigestor-debajo-entrada-autos": {
+    "alt": "Acceso vehicular junto a una tapa de inspección en el jardín",
+    "keyword": "biodigestor bajo entrada de autos",
+    "cta": "Revisar la ubicación"
+  },
+  "comprar-biodigestor-antes-instalar": {
+    "alt": "Revisión del equipo con un instalador antes de comprarlo",
+    "keyword": "comprar un biodigestor",
+    "cta": "Consultar antes de comprar"
+  },
+  "puesta-en-marcha-biodigestor": {
+    "alt": "Entrega de la documentación de la instalación sanitaria en una vivienda",
+    "keyword": "puesta en marcha de biodigestor",
+    "cta": "Consultar por la entrega"
+  },
+  "anular-pozo-ciego": {
+    "alt": "Terminación de hormigón sobre el cierre de un pozo en desuso",
+    "keyword": "sellar o anular un pozo ciego",
+    "cta": "Consultar por el sellado"
+  },
+  "localizar-pozo-ciego": {
+    "alt": "Ubicación del pozo marcada en un plano sanitario de la casa",
+    "keyword": "localizar un pozo ciego",
+    "cta": "Consultar por un relevamiento"
+  },
+  "pozo-antiguo-durante-obra": {
+    "alt": "Pozo antiguo descubierto bajo el piso de un patio en obra",
+    "keyword": "pozo viejo debajo del piso",
+    "cta": "Evaluar el pozo encontrado"
+  },
+  "comprar-casa-pozo-ciego": {
+    "alt": "Llaves de una casa con jardín antes de la compra",
+    "keyword": "comprar una casa con pozo ciego",
+    "cta": "Consultar antes de comprar"
+  },
+  "construir-sobre-pozo-ciego": {
+    "alt": "Ampliación de una casa cerca de un pozo antiguo en el patio",
+    "keyword": "construir sobre un pozo ciego",
+    "cta": "Evaluar la ampliación"
+  },
+  "raices-canerias-pozo-ciego": {
+    "alt": "Raíces alrededor de un caño de desagüe fisurado",
+    "keyword": "raíces en cañerías",
+    "cta": "Consultar por la cañería"
+  },
+  "agregar-bano-pozo-ciego": {
+    "alt": "Conexión sanitaria de un baño en construcción",
+    "keyword": "agregar baño al pozo ciego",
+    "cta": "Evaluar un baño nuevo"
+  },
+  "casa-fin-semana-sistema-sanitario": {
+    "alt": "Casa de fin de semana con jardín y pileta",
+    "keyword": "saneamiento de casa de fin de semana",
+    "cta": "Consultar por mi quinta"
+  },
+  "separar-pluviales-pozo-ciego": {
+    "alt": "Bajada de lluvia de un techo junto a una rejilla del patio",
+    "keyword": "separar pluviales del pozo",
+    "cta": "Revisar los pluviales"
+  },
+  "llego-cloaca-que-hacer-pozo": {
+    "alt": "Tapa de la red de saneamiento en una calle residencial",
+    "keyword": "cegar pozo al conectar a cloacas",
+    "cta": "Consultar por la anulación"
+  }
+}

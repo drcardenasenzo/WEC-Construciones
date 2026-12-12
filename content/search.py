@@ -4,28 +4,28 @@ SEARCH = {
     # Problemas
     'pozo-ciego-desmoronado': (
         'Se me desmoronó el pozo ciego, ¿qué hago ahora?',
-        'Qué evitar si cedió el pozo ciego y qué se evalúa para repararlo, anularlo o hacer uno nuevo. Consultanos por tu caso en CABA o el conurbano.',
-        'derrumbe derrumbó cayó caído colapsó colapso hundió desmoronamiento desmorona rompió reconstruir peligro',
+        'Si se cayó la bóveda del pozo, mantenete lejos del borde. Qué hacer ante un derrumbe y cómo consultar por la reparación en CABA o el conurbano.',
+        'derrumbe derrumbó derrumbado desmoronado caído colapsó colapso hundió desmoronamiento desmorona rompió reconstruir paredes techo se vino abajo',
     ),
     'pozo-ciego-se-llena-rapido': (
         '¿Por qué se llena tan rápido el pozo ciego?',
-        '¿Cada vez llamás más seguido al atmosférico? Revisá qué cambió en tu casa antes de encargar otro pozo. Consultas en Capital y Gran Buenos Aires.',
-        'seguido enseguida cada semana días meses desagotar vaciar camión atmosférico atmosféricos dura poco pierde pérdida llena solo',
+        '¿Antes llamabas al atmosférico una vez al año y ahora cada mes? Qué revisar en tu casa de Capital o el conurbano antes de encargar otro pozo.',
+        'seguido enseguida cada semana semanas días pocos dos tres meses desagotar vaciar camión atmosféricos dura poco pierde pérdida solo llena siempre frecuencia',
     ),
     'pozo-se-llena-despues-del-desagote': (
         'Desagoté el pozo ciego y volvió a llenarse, ¿por qué?',
-        'Si el pozo se llenó otra vez después del desagote, el tiempo y el uso de agua dan pistas. Contanos qué pasó y en qué zona de CABA o GBA estás.',
-        'desagotaron desagotar vacié vaciaron camión atmosférico ayer día enseguida vaciado nuevamente sube solo agua vuelve',
+        '¿Pasó el camión atmosférico y a los pocos días el pozo ya estaba lleno? Qué anotar sobre el uso de agua y las lluvias para consultar en CABA o GBA.',
+        'desagotaron desagotar desagotarlo vacié vaciaron vino ayer día siguiente enseguida vaciado nuevamente sube solo agua vuelve otra vez horas llena igual rápido',
     ),
     'pozo-ciego-no-absorbe': (
         'Mi pozo ciego ya no absorbe, ¿se puede recuperar?',
-        'Qué puede impedir que baje el nivel y qué opciones evaluar antes de gastar en productos u otra excavación. Consultas en CABA y Gran Buenos Aires.',
-        'saturado saturación filtra drena chupa traga baja deja infiltra impermeabilizado reactivar recuperar líquido agua',
+        '¿El nivel del pozo no baja? Cómo evaluar si el problema está en el suelo o en los caños antes de pagar otra excavación en CABA o Gran Buenos Aires.',
+        'absorbente saturado saturación filtra drena chupa traga infiltra impermeabilizado reactivar recuperar líquido agua productos dejó funcionar colmatado',
     ),
     'pozo-ciego-rebalsa-cuando-llueve': (
         '¿Por qué rebalsa el pozo ciego cuando llueve?',
         '¿Se inunda el patio o vuelve agua por una rejilla con cada tormenta? Conocé qué datos ayudan a evaluar un rebalse en Capital o el conurbano.',
-        'rebalsó rebalse desborda desbordó desborde inundación llovió tormenta patio lluvia rejilla sale agua afuera',
+        'rebalsó rebalse rebosa desborda desbordó desborde inundación inundó llovió tormenta lluvia sale agua afuera brota llena cada vez',
     ),
     'olor-pozo-ciego-patio': (
         'Olor a pozo ciego en el patio, ¿de dónde viene?',
@@ -35,29 +35,29 @@ SEARCH = {
     'vuelve-agua-inodoro-pozo-ciego': (
         'Vuelve agua por el inodoro, ¿será el pozo ciego?',
         '¿El agua sube solo en el inodoro o también en la ducha? Qué indica cada señal y cómo pedir una evaluación para tu casa en CABA o el conurbano.',
-        'retorna sube devuelve rebalsa inunda baño rejilla descarga ducha desborda retrocede sale agua sucia tirar cadena',
+        'retorna sube devuelve rebalsa inunda baño rejilla descarga ducha desborda retrocede sale agua sucia servida negra tirar tiro cadena mochila borbotea',
     ),
     'piso-hundido-cerca-pozo': (
         'Se hundió el piso junto al pozo ciego, ¿qué hago?',
         'Por qué conviene aislar la zona si cedió el piso del patio y qué evaluar antes de arreglarlo. Consultanos por tu vivienda en Capital o GBA.',
-        'hunde hundimiento hundido rajó grieta hueco baldosas patio cedió vereda socavón tierra contrapiso alrededor',
+        'hunde hundimiento hundido rajó grieta hueco baldosas patio cedió vereda socavón socavó tierra contrapiso alrededor al lado agujero apareció',
     ),
     'tapa-pozo-ciego-rota': (
         'Tapa del pozo ciego rota, ¿alcanza con cambiarla?',
         'Si se quebró la tapa, también importa el estado del apoyo. Qué datos reunir sin acercarte al pozo para consultar en Capital o Gran Buenos Aires.',
-        'partió quebró rajó rota rompió cayó losa brocal cubierta rotura arreglar cambiar reemplazo cemento hormigón',
+        'partió quebró rajó rajada rota rompió cayó losa loza brocal cubierta rotura arreglar cambiar reemplazo cemento hormigón hundida',
     ),
     'pozo-ciego-o-caneria-tapada': (
-        '¿Pozo ciego lleno o cañería tapada? Cómo distinguirlos',
-        '¿El agua tarda en irse o rebalsan varias rejillas? Qué señales ayudan a distinguir las dos fallas en tu vivienda de CABA o el conurbano.',
-        'tapó tapado tapada caño caños atasco atascado obstrucción destapar lento lenta desagüe desagota baño rejilla burbujea saber',
+        '¿Cómo sé si el pozo está lleno o si se tapó un caño?',
+        '¿El inodoro descarga lento o también rebalsan las rejillas? Qué datos ayudan a distinguir un pozo ciego lleno de una obstrucción en CABA o GBA.',
+        'tapado tapada caños atasco atascado destapar destapé destape lenta desagüe desagota baño rejilla burbujea saber baja agua sopapa tapón',
     ),
 
     # Precios y obra
     'cuanto-cuesta-pozo-ciego': (
         '¿Cuánto sale hacer un pozo ciego en Buenos Aires?',
-        'Calculá la mano de obra de un pozo de 4 o 6 metros, la cámara y los caños. Materiales aparte. Pedí tu presupuesto en CABA o GBA.',
-        'precio precios cuesta vale valor costo gastos cotización cotizar cobran plata pesos presupuesto calculadora calcular mano de obra 4 6 metros',
+        'Estimá la mano de obra para un pozo ciego de 4 o 6 metros con cámara séptica y conexiones. Los materiales van aparte. Consultá en CABA o GBA.',
+        'precio precios cuesta vale valor costo cotización cotizar cobran pesos presupuesto cotizador calculadora calcular caños pocero poceros pozero pozeros construir excavación metro lineal 4m 6m mts zona oeste norte sur',
     ),
     'comparar-presupuestos-pozo-ciego': (
         'Cómo comparar dos presupuestos de pozo ciego',
@@ -65,8 +65,8 @@ SEARCH = {
         'cotizaciones ofertas comparar diferencia incluye incluido aparte garantía anticipo pagar pagos efectivo contratar precio final',
     ),
     'cuanto-tarda-hacer-pozo-ciego': (
-        '¿Cuántos días lleva hacer un pozo ciego?',
-        'Cuánto puede durar la obra y cuándo volver a usar el baño o el patio. Conocé qué influye en los plazos de un pozo ciego en Capital y el conurbano.',
+        '¿Cuánto se tarda en hacer un pozo ciego?',
+        'En CABA y el conurbano estimamos hasta cinco días hábiles para una obra típica. Qué puede cambiar el plazo y cómo acordar el uso del baño.',
         'tiempo demora duración tardan tarda tardaría días hábiles empezar terminar listo fecha plazo usar baño',
     ),
     'materiales-pozo-ciego': (
@@ -80,14 +80,14 @@ SEARCH = {
         'sobra sobrante tierra escombros volquete volquetes sacar llevan retiran traslado transporte acumular retirar excavación',
     ),
     'pozo-ciego-sin-acceso-maquina': (
-        'Pozo ciego en patio sin acceso para una máquina',
+        '¿Se puede hacer un pozo ciego si no entra una máquina?',
         '¿Al fondo de tu casa solo se llega por un pasillo angosto? Qué medidas y fotos enviar para evaluar la obra en CABA y Gran Buenos Aires.',
         'máquina retroexcavadora entra acceso mano manual pasillo angosto chico estrecho fondo puerta patio interno ph',
     ),
     'profundidad-pozo-ciego': (
         '¿De cuántos metros tiene que ser el pozo ciego?',
         'Antes de elegir la profundidad, conocé cómo influyen el tipo de suelo, la napa y el uso de tu casa. Consultá por tu terreno en CABA o GBA.',
-        'cuánto profundo hondo profundidad hondura medida tamaño altura metros 4 6 cuatro seis profundidad mínima ideal',
+        'cuánto profundo hondo hondura medida tamaño altura metros 4 6 cuatro seis mínima ideal 4m 6m mts diámetro',
     ),
     'ubicacion-pozo-ciego-terreno': (
         'Dónde conviene hacer un pozo ciego en el terreno',
@@ -100,16 +100,16 @@ SEARCH = {
         'arreglar arreglo reparar reparación rehacer reconstruir reconstrucción reemplazar cambiar otro nuevo viejo salvar recuperar sirve',
     ),
     'casa-sin-cloacas': (
-        'Casa sin red cloacal, ¿qué opciones tengo para la obra?',
-        'Si tu lote en el Gran Buenos Aires todavía no tiene cloacas, conocé qué verificar antes de definir el pozo, el tratamiento y las conexiones.',
-        'sin cloaca cloacas red cloacal aysa alternativa lote terreno vivienda nueva construcción planos proyectar saneamiento baño',
+        '¿Cómo resolver los desagües de una casa sin cloacas?',
+        'Si la red cloacal todavía no llega a tu barrio del Gran Buenos Aires, conocé qué prever para el baño, la cámara y el pozo antes de construir.',
+        'sin cloaca aysa alternativa lote terreno vivienda nueva construcción planos proyectar saneamiento baño aguas servidas agua sucia efluentes biodigestor',
     ),
 
     # Sistemas sanitarios
     'camara-septica-y-pozo-diferencias': (
         'Diferencia entre cámara séptica y pozo ciego',
-        '¿Para qué sirve la cámara antes del pozo? Entendé la función de cada parte y qué incluir al pedir un presupuesto en CABA y el conurbano.',
-        'cámara séptica fosa tanque pozo absorbente sirve función diferencia juntos hace falta necesita conectar antes tratamiento',
+        '¿Para qué sirve la cámara séptica si ya tengo pozo ciego? Conocé la función de cada uno y qué incluir en el presupuesto en CABA y el conurbano.',
+        'fosa tanque pozo absorbente cámara ceptica diferencias juntos hace falta necesita conectar antes tratamiento sin con van lleva',
     ),
     'camara-inspeccion-camara-septica': (
         '¿Cámara séptica o de inspección? En qué se diferencian',
@@ -119,7 +119,7 @@ SEARCH = {
     'pozo-ciego-pozo-absorbente-pozo-negro': (
         'Pozo negro, ciego o absorbente, ¿son lo mismo?',
         'Qué significa cada nombre y cómo explicar qué instalación tenés al pedir un presupuesto de obra sanitaria en CABA o el conurbano bonaerense.',
-        'nombre nombres llaman mismo significa diferencia absorbente absorción negro ciego séptico tipos significado',
+        'nombre nombres llaman mismo significa diferencia absorbente absorvente absorción negro ciego séptico tipos significado',
     ),
     'terreno-no-absorbe-efluentes': (
         'Qué hacer si el suelo del lote no absorbe agua',
@@ -127,16 +127,16 @@ SEARCH = {
         'suelo arcilloso arcilla impermeable duro saturado terreno tierra absorbe filtra drena infiltración drenaje encharca estancada',
     ),
     'napa-alta-pozo-biodigestor': (
-        '¿Pozo ciego o biodigestor si la napa está alta?',
-        '¿Hay agua a poca profundidad en tu lote del conurbano? Qué cambia para la obra y la salida del efluente si la napa está cerca de la superficie.',
+        'Napa alta en el terreno, ¿puedo hacer un pozo ciego?',
+        'Si en tu lote del conurbano aparece agua a poca profundidad, averiguá qué evaluar antes de excavar un pozo o instalar un biodigestor.',
         'napa napas freática freáticas alta altas subterránea sube inundable agua poca profundidad terreno húmedo',
     ),
 
     # Biodigestores
     'precio-instalacion-biodigestor': (
         '¿Cuánto cuesta instalar un biodigestor en Buenos Aires?',
-        'Distinguí el precio del equipo de la mano de obra, las conexiones y la salida del agua. Pedí una cotización según tu domicilio en CABA o GBA.',
-        'precio precios valor sale cuánto cobran costo presupuesto cotización cotizar instalación instalado mano de obra completo tanque',
+        '¿Ya tenés el precio del tanque? Qué sumar por excavación, montaje, caños y salida del agua al pedir el presupuesto de instalación en CABA o GBA.',
+        'precios valor sale cuánto cobran costo cotización cotizar instalado instalador colocación colocar mano de obra completo',
     ),
     'reemplazar-pozo-por-biodigestor': (
         '¿Puedo cambiar mi pozo ciego por un biodigestor?',
@@ -150,28 +150,28 @@ SEARCH = {
     ),
     'capacidad-biodigestor-vivienda': (
         '¿De cuántos litros debe ser el biodigestor de mi casa?',
-        'Cantidad de personas, uso de agua y modelo del equipo. Conocé qué datos reunir para elegir la capacidad en tu vivienda de CABA o el conurbano.',
-        'litros personas habitantes familia usuarios baños cuántos capacidad tamaño dimensión medida cálculo calcular alcanza 2 4 6',
+        '¿Alcanza el equipo para toda la familia? Cómo comparar los litros del tanque con el uso de agua previsto para tu casa en CABA o el conurbano.',
+        'litros personas habitantes familia usuarios baños cuántos capacidad tamaño dimensión medida cálculo calcular alcanza necesito tabla 1 2 3 4 5 6 dos tres cuatro cinco seis',
     ),
     'como-funciona-biodigestor-domiciliario': (
         'Cómo funciona un biodigestor domiciliario para el baño',
         'Qué recibe el equipo, qué pasa con las descargas y por qué necesita una salida. Guía para quienes planean instalarlo en Capital o Gran Buenos Aires.',
-        'qué es funcionamiento sirve sanitario cloacal doméstico casa baño tanque aguas negras biogás tratamiento residuos',
+        'qué es funcionamiento sirve sanitario cloacal doméstico casa baño tanque aguas negras grises servidas biogás tratamiento residuos líquidos sólidos',
     ),
     'salida-efluente-biodigestor': (
         '¿Adónde va el agua que sale del biodigestor?',
-        'Antes de comprar el tanque, averiguá cómo se resolverá la descarga según tu terreno. Consultá por la salida del efluente en CABA o GBA.',
-        'dónde descarga desagüe drenaje drena agua líquido salida efluentes infiltración zanja destino agua tratada pozo absorbente',
+        '¿El presupuesto incluye la salida del biodigestor? Qué preguntar sobre la descarga y el terreno antes de comprar el equipo en CABA o GBA.',
+        'dónde desagüe drenaje drena agua líquido efluentes campo infiltración zanja destino tratada pozo absorbente absorción reuso calle',
     ),
     'mantenimiento-biodigestor': (
-        'Mantenimiento del biodigestor en casa, ¿qué prever?',
-        'Qué buscar en el manual para planificar revisiones según el modelo y el uso. Organizá el mantenimiento del biodigestor de tu casa en CABA o GBA.',
-        'cada cuánto frecuencia tiempo limpiar limpieza vaciar desagotar purga lodos revisión mantenimiento manual controles',
+        '¿Cada cuánto hay que hacerle mantenimiento al biodigestor?',
+        'Qué consultar en el manual de tu modelo y cuándo pedir una revisión antes de la fecha prevista. Guía para viviendas en CABA y Gran Buenos Aires.',
+        'frecuencia tiempo limpiar limpieza vaciar desagotar purga lodos barro revisión controles pierde manual servicio',
     ),
     'biodigestor-autolimpiable': (
         '¿El biodigestor autolimpiable se limpia solo?',
         'Qué significa la etiqueta del equipo y qué tareas quedan a tu cargo. Preguntas para hacer antes de elegir un modelo en Capital o el conurbano.',
-        'autolimpiante autolimpiable autolimpieza limpia solo automático sin mantenimiento purgar residuos lodos',
+        'autolimpiante autolimpieza automático sin mantenimiento purgar purga extracción residuos lodos barros válvula registro',
     ),
     'biodigestor-mal-olor': (
         '¿Por qué sale mal olor del biodigestor?',
@@ -180,18 +180,18 @@ SEARCH = {
     ),
     'biodigestor-rebalsa': (
         'Mi biodigestor rebalsa, ¿qué puede estar pasando?',
-        'Qué diferencia hay entre una falla en la entrada, el tanque o la salida y cómo orientar la consulta sin exponerte al desborde. Atención en CABA y GBA.',
-        'rebalsó desborda desbordó desborde pierde sale agua lleno llena tapado tapó no drena tanque',
+        '¿Sale agua por la cámara o aparece en el patio? Antes de cambiar el tanque, contanos dónde empezó el desborde y en qué zona de CABA o GBA estás.',
+        'rebalsó desborda desbordó pierde agua lleno llena rápido tapado tapó no drena tanque no funciona inundó lluvia descarga bloqueada',
     ),
     'productos-limpieza-biodigestor': (
         '¿Qué productos de limpieza admite un biodigestor?',
         '¿Tenés dudas sobre la lavandina o el detergente? Qué verificar en las instrucciones del equipo que usás en tu vivienda de Capital o el conurbano.',
-        'lavandina cloro detergente jabón desinfectante desengrasante químicos productos limpiar baño inodoro tirar usar',
+        'lavandina cloro detergente jabón desinfectante desengrasante químicos productos limpiar baño inodoro tirar usar biodegradable bacterias',
     ),
     'lavarropas-biodigestor': (
         '¿Puedo conectar el lavarropas al biodigestor?',
-        'El caudal de cada lavado y el modelo del equipo influyen en la conexión. Consultá antes de cambiar el desagüe de tu lavadero en CABA o GBA.',
-        'lavarropas lavadora ropa jabón suavizante lavado lavadero conectar descarga aguas grises desagüe manguera',
+        '¿El agua del lavarropas puede ir al mismo tanque que la del baño? Qué revisar antes de cambiar el desagüe de tu lavadero en CABA o el conurbano.',
+        'lavarropas lavadora ropa jabón detergente suavizante lavado lavar conectar descarga aguas grises manguera',
     ),
     'biodigestor-debajo-entrada-autos': (
         '¿Puede ir un biodigestor debajo de la entrada del auto?',
@@ -211,9 +211,9 @@ SEARCH = {
 
     # Pozos existentes
     'anular-pozo-ciego': (
-        'Cómo anular un pozo ciego viejo en desuso',
-        'Tapar la boca puede dejar un vacío bajo el patio. Conocé qué se evalúa antes de sellar un pozo viejo y consultá por tu propiedad en CABA o GBA.',
-        'sellar sellado clausura clausurar anulación tapar tapado rellenar relleno cerrar cierre eliminar inutilizar abandonar abandonado',
+        'Cómo anular o cegar un pozo ciego en desuso',
+        '¿Querés sellar un pozo viejo en Capital o el conurbano? Qué conexiones verificar y por qué importa el uso que le vas a dar al patio.',
+        'sellado cegado cegar clausura clausurar anulación tapar tapado rellenar relleno cerrar cierre eliminar inutilizar abandonar abandonado inhabilitar',
     ),
     'localizar-pozo-ciego': (
         '¿Cómo saber dónde está el pozo ciego de mi casa?',
@@ -233,7 +233,7 @@ SEARCH = {
     'construir-sobre-pozo-ciego': (
         '¿Se puede construir sobre un pozo ciego anulado?',
         'Cerrar el pozo y definir si el suelo admite una ampliación son evaluaciones distintas. Qué consultar antes de construir en CABA o Gran Buenos Aires.',
-        'construir edificar arriba encima sobre anulado tapado relleno habitación pieza ampliación piso losa cimientos bases',
+        'construir edificar arriba encima sobre anulado cegado tapado relleno rellenado sellado habitación pieza ampliación piso losa cimientos bases',
     ),
     'raices-canerias-pozo-ciego': (
         'Raíces en los caños del pozo ciego, ¿qué revisar?',
@@ -257,7 +257,7 @@ SEARCH = {
     ),
     'llego-cloaca-que-hacer-pozo': (
         'Llegó la red cloacal, ¿qué hago con el pozo ciego?',
-        '¿Ya hay cloacas en tu cuadra del Gran Buenos Aires? Averiguá si podés conectarte y qué prever para el pozo que va a quedar en desuso.',
-        'llegó cloacas cloaca aysa conexión red cloacal conectaron conectar pasar cambiar servicio habilitación cuadra',
+        '¿Pasaron las cloacas por tu cuadra del Gran Buenos Aires? Qué preguntarle al prestador y cómo prever la conexión a la red y el cierre del pozo.',
+        'llegó cloacas cloaca aysa absa conexión red cloacal conectaron conectar conectarme pasar cambiar servicio habilitación cuadra cegar anular trámite',
     ),
 }

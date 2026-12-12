@@ -1,7 +1,8 @@
 [
   {
     "url": "guias/pozo-ciego-desmoronado/",
-    "intencion": "Se me desmoronó el pozo ciego: qué hacer",
+    "intencion": "Se me desmoronó el pozo ciego, ¿qué hago?",
+    "consulta": "derrumbe de pozo ciego",
     "grupo": "Problemas",
     "servicio": "evaluacion-de-pozos",
     "relacionados": [
@@ -12,7 +13,8 @@
   },
   {
     "url": "guias/pozo-ciego-se-llena-rapido/",
-    "intencion": "El pozo ciego se llena muy rápido: posibles causas",
+    "intencion": "¿Por qué se llena tan rápido el pozo ciego?",
+    "consulta": "pozo ciego se llena rápido",
     "grupo": "Problemas",
     "servicio": "evaluacion-de-pozos",
     "relacionados": [
@@ -23,7 +25,8 @@
   },
   {
     "url": "guias/pozo-se-llena-despues-del-desagote/",
-    "intencion": "Desagoté el pozo y se volvió a llenar: qué revisar",
+    "intencion": "Desagoté el pozo ciego y se volvió a llenar, ¿por qué?",
+    "consulta": "pozo lleno después del desagote",
     "grupo": "Problemas",
     "servicio": "evaluacion-de-pozos",
     "relacionados": [
@@ -34,7 +37,8 @@
   },
   {
     "url": "guias/pozo-ciego-no-absorbe/",
-    "intencion": "El pozo ciego dejó de absorber: ¿se puede recuperar?",
+    "intencion": "Mi pozo ciego dejó de absorber, ¿se puede recuperar?",
+    "consulta": "pozo ciego no absorbe",
     "grupo": "Problemas",
     "servicio": "evaluacion-de-pozos",
     "relacionados": [
@@ -45,7 +49,8 @@
   },
   {
     "url": "guias/pozo-ciego-rebalsa-cuando-llueve/",
-    "intencion": "El pozo ciego rebalsa cuando llueve: cómo encarar el problema",
+    "intencion": "¿Por qué rebalsa el pozo ciego cuando llueve?",
+    "consulta": "pozo rebalsa cuando llueve",
     "grupo": "Problemas",
     "servicio": "evaluacion-de-pozos",
     "relacionados": [
@@ -56,7 +61,8 @@
   },
   {
     "url": "guias/olor-pozo-ciego-patio/",
-    "intencion": "Olor a pozo ciego en el patio: qué puede estar pasando",
+    "intencion": "¿Por qué hay olor a pozo ciego en el patio?",
+    "consulta": "olor a pozo ciego",
     "grupo": "Problemas",
     "servicio": "evaluacion-de-pozos",
     "relacionados": [
@@ -67,7 +73,8 @@
   },
   {
     "url": "guias/vuelve-agua-inodoro-pozo-ciego/",
-    "intencion": "Vuelve agua por el inodoro: ¿el problema es el pozo?",
+    "intencion": "Vuelve agua por el inodoro, ¿será el pozo ciego?",
+    "consulta": "vuelve agua por el inodoro",
     "grupo": "Problemas",
     "servicio": "evaluacion-de-pozos",
     "relacionados": [
@@ -78,7 +85,8 @@
   },
   {
     "url": "guias/piso-hundido-cerca-pozo/",
-    "intencion": "Se hundió el piso cerca del pozo ciego: qué evaluar",
+    "intencion": "Se hundió el piso cerca del pozo ciego, ¿qué hago?",
+    "consulta": "hundimiento junto al pozo",
     "grupo": "Problemas",
     "servicio": "evaluacion-de-pozos",
     "relacionados": [
@@ -89,7 +97,8 @@
   },
   {
     "url": "guias/tapa-pozo-ciego-rota/",
-    "intencion": "Tapa de pozo ciego rota: qué revisar antes de reemplazarla",
+    "intencion": "Se rompió la tapa del pozo ciego, ¿alcanza con cambiarla?",
+    "consulta": "tapa de pozo rota",
     "grupo": "Problemas",
     "servicio": "evaluacion-de-pozos",
     "relacionados": [
@@ -100,7 +109,8 @@
   },
   {
     "url": "guias/pozo-ciego-o-caneria-tapada/",
-    "intencion": "Pozo lleno o cañería tapada: cómo orientar la consulta",
+    "intencion": "¿Cómo sé si el pozo ciego está lleno o hay un caño tapado?",
+    "consulta": "pozo lleno o cañería tapada",
     "grupo": "Problemas",
     "servicio": "evaluacion-de-pozos",
     "relacionados": [
@@ -111,7 +121,8 @@
   },
   {
     "url": "guias/cuanto-cuesta-pozo-ciego/",
-    "intencion": "¿Cuánto cuesta hacer un pozo ciego? Qué define el precio",
+    "intencion": "¿Cuánto sale hacer un pozo ciego en Buenos Aires?",
+    "consulta": "cuánto sale hacer un pozo ciego",
     "grupo": "Precios y obra",
     "servicio": "pozos-ciegos",
     "relacionados": [
@@ -122,7 +133,8 @@
   },
   {
     "url": "guias/comparar-presupuestos-pozo-ciego/",
-    "intencion": "Cómo comparar presupuestos de pozos ciegos",
+    "intencion": "Cómo comparar dos presupuestos para hacer un pozo ciego",
+    "consulta": "presupuesto de pozo ciego",
     "grupo": "Precios y obra",
     "servicio": "pozos-ciegos",
     "relacionados": [
@@ -133,7 +145,8 @@
   },
   {
     "url": "guias/cuanto-tarda-hacer-pozo-ciego/",
-    "intencion": "¿Cuánto tarda hacer un pozo ciego? Etapas y condiciones",
+    "intencion": "¿Cuánto se tarda en hacer un pozo ciego?",
+    "consulta": "cuánto tarda hacer un pozo",
     "grupo": "Precios y obra",
     "servicio": "pozos-ciegos",
     "relacionados": [
@@ -144,7 +157,8 @@
   },
   {
     "url": "guias/materiales-pozo-ciego/",
-    "intencion": "Materiales para un pozo ciego: cómo organizar la compra",
+    "intencion": "¿Qué materiales necesito para hacer un pozo ciego?",
+    "consulta": "materiales para pozo ciego",
     "grupo": "Precios y obra",
     "servicio": "pozos-ciegos",
     "relacionados": [
@@ -155,7 +169,8 @@
   },
   {
     "url": "guias/retiro-tierra-pozo-ciego/",
-    "intencion": "Retiro de tierra al hacer un pozo: qué coordinar",
+    "intencion": "¿Quién retira la tierra cuando se hace un pozo ciego?",
+    "consulta": "retiro de tierra y volquete",
     "grupo": "Precios y obra",
     "servicio": "pozos-ciegos",
     "relacionados": [
@@ -166,7 +181,8 @@
   },
   {
     "url": "guias/pozo-ciego-sin-acceso-maquina/",
-    "intencion": "¿Se puede hacer un pozo sin acceso para una máquina?",
+    "intencion": "¿Se puede hacer un pozo ciego si no entra una máquina?",
+    "consulta": "pozo ciego sin acceso de máquina",
     "grupo": "Precios y obra",
     "servicio": "pozos-ciegos",
     "relacionados": [
@@ -177,7 +193,8 @@
   },
   {
     "url": "guias/profundidad-pozo-ciego/",
-    "intencion": "¿Qué profundidad debe tener un pozo ciego?",
+    "intencion": "¿Cuántos metros de profundidad necesita un pozo ciego?",
+    "consulta": "profundidad de pozo ciego",
     "grupo": "Precios y obra",
     "servicio": "pozos-ciegos",
     "relacionados": [
@@ -188,7 +205,8 @@
   },
   {
     "url": "guias/ubicacion-pozo-ciego-terreno/",
-    "intencion": "Dónde ubicar un pozo ciego: qué se evalúa en el terreno",
+    "intencion": "¿Dónde conviene hacer el pozo ciego en el terreno?",
+    "consulta": "ubicación del pozo ciego",
     "grupo": "Precios y obra",
     "servicio": "pozos-ciegos",
     "relacionados": [
@@ -199,7 +217,8 @@
   },
   {
     "url": "guias/reparar-o-hacer-pozo-nuevo/",
-    "intencion": "¿Reparar el pozo ciego o hacer uno nuevo?",
+    "intencion": "¿Conviene reparar el pozo ciego o hacer uno nuevo?",
+    "consulta": "reparar o reemplazar pozo ciego",
     "grupo": "Precios y obra",
     "servicio": "evaluacion-de-pozos",
     "relacionados": [
@@ -210,7 +229,8 @@
   },
   {
     "url": "guias/casa-sin-cloacas/",
-    "intencion": "Casa sin cloacas: qué evaluar antes de construir",
+    "intencion": "Voy a construir una casa sin cloacas, ¿qué opciones tengo?",
+    "consulta": "casa sin cloacas",
     "grupo": "Precios y obra",
     "servicio": "pozos-ciegos",
     "relacionados": [
@@ -221,7 +241,8 @@
   },
   {
     "url": "guias/camara-septica-y-pozo-diferencias/",
-    "intencion": "Cámara séptica y pozo ciego: qué función tiene cada uno",
+    "intencion": "¿Qué diferencia hay entre una cámara séptica y un pozo ciego?",
+    "consulta": "cámara séptica y pozo ciego",
     "grupo": "Sistemas sanitarios",
     "servicio": "camaras-septicas",
     "relacionados": [
@@ -232,7 +253,8 @@
   },
   {
     "url": "guias/camara-inspeccion-camara-septica/",
-    "intencion": "Cámara de inspección y cámara séptica: no cumplen lo mismo",
+    "intencion": "¿Cómo distingo una cámara de inspección de una cámara séptica?",
+    "consulta": "cámara de inspección o séptica",
     "grupo": "Sistemas sanitarios",
     "servicio": "camaras-septicas",
     "relacionados": [
@@ -243,7 +265,8 @@
   },
   {
     "url": "guias/pozo-ciego-pozo-absorbente-pozo-negro/",
-    "intencion": "Pozo ciego, pozo negro y pozo absorbente: cómo pedir el trabajo",
+    "intencion": "Pozo ciego, pozo negro y pozo absorbente, ¿son lo mismo?",
+    "consulta": "pozo absorbente o pozo negro",
     "grupo": "Sistemas sanitarios",
     "servicio": "pozos-ciegos",
     "relacionados": [
@@ -254,7 +277,8 @@
   },
   {
     "url": "guias/terreno-no-absorbe-efluentes/",
-    "intencion": "Terreno que no absorbe: cómo afecta al sistema sanitario",
+    "intencion": "¿Qué hago si el suelo de mi lote no absorbe el agua?",
+    "consulta": "terreno con poca absorción",
     "grupo": "Sistemas sanitarios",
     "servicio": "evaluacion-de-pozos",
     "relacionados": [
@@ -265,7 +289,8 @@
   },
   {
     "url": "guias/napa-alta-pozo-biodigestor/",
-    "intencion": "Napa alta: qué evaluar antes de hacer un pozo o biodigestor",
+    "intencion": "¿Pozo ciego o biodigestor si la napa está alta?",
+    "consulta": "napa alta y pozo ciego",
     "grupo": "Sistemas sanitarios",
     "servicio": "evaluacion-de-pozos",
     "relacionados": [
@@ -276,7 +301,8 @@
   },
   {
     "url": "guias/precio-instalacion-biodigestor/",
-    "intencion": "¿Cuánto cuesta instalar un biodigestor completo?",
+    "intencion": "¿Cuánto sale instalar un biodigestor en Buenos Aires?",
+    "consulta": "precio de instalación de biodigestor",
     "grupo": "Biodigestores",
     "servicio": "biodigestores",
     "relacionados": [
@@ -287,7 +313,8 @@
   },
   {
     "url": "guias/reemplazar-pozo-por-biodigestor/",
-    "intencion": "¿Se puede reemplazar un pozo ciego por un biodigestor?",
+    "intencion": "¿Puedo reemplazar el pozo ciego por un biodigestor?",
+    "consulta": "reemplazar pozo por biodigestor",
     "grupo": "Biodigestores",
     "servicio": "biodigestores",
     "relacionados": [
@@ -298,7 +325,8 @@
   },
   {
     "url": "guias/biodigestor-o-camara-septica/",
-    "intencion": "Biodigestor o cámara séptica: qué comparar antes de elegir",
+    "intencion": "¿Qué conviene para mi casa, biodigestor o cámara séptica?",
+    "consulta": "biodigestor o cámara séptica",
     "grupo": "Biodigestores",
     "servicio": "biodigestores",
     "relacionados": [
@@ -309,7 +337,8 @@
   },
   {
     "url": "guias/capacidad-biodigestor-vivienda/",
-    "intencion": "¿Qué capacidad de biodigestor necesita una vivienda?",
+    "intencion": "¿De cuántos litros tiene que ser el biodigestor de mi casa?",
+    "consulta": "capacidad de biodigestor familiar",
     "grupo": "Biodigestores",
     "servicio": "biodigestores",
     "relacionados": [
@@ -320,7 +349,8 @@
   },
   {
     "url": "guias/como-funciona-biodigestor-domiciliario/",
-    "intencion": "Cómo funciona un biodigestor domiciliario",
+    "intencion": "¿Cómo funciona un biodigestor domiciliario?",
+    "consulta": "cómo funciona un biodigestor",
     "grupo": "Biodigestores",
     "servicio": "biodigestores",
     "relacionados": [
@@ -331,7 +361,8 @@
   },
   {
     "url": "guias/salida-efluente-biodigestor/",
-    "intencion": "¿A dónde va el agua que sale de un biodigestor?",
+    "intencion": "¿Adónde va el agua que sale de un biodigestor?",
+    "consulta": "salida de agua del biodigestor",
     "grupo": "Biodigestores",
     "servicio": "biodigestores",
     "relacionados": [
@@ -342,7 +373,8 @@
   },
   {
     "url": "guias/mantenimiento-biodigestor/",
-    "intencion": "Mantenimiento del biodigestor: qué hay que prever",
+    "intencion": "¿Qué mantenimiento necesita un biodigestor domiciliario?",
+    "consulta": "mantenimiento del biodigestor",
     "grupo": "Biodigestores",
     "servicio": "biodigestores",
     "relacionados": [
@@ -353,7 +385,8 @@
   },
   {
     "url": "guias/biodigestor-autolimpiable/",
-    "intencion": "Biodigestor autolimpiable: qué significa y qué no",
+    "intencion": "¿El biodigestor autolimpiable se limpia solo?",
+    "consulta": "biodigestor autolimpiable",
     "grupo": "Biodigestores",
     "servicio": "biodigestores",
     "relacionados": [
@@ -364,7 +397,8 @@
   },
   {
     "url": "guias/biodigestor-mal-olor/",
-    "intencion": "El biodigestor tiene mal olor: qué revisar",
+    "intencion": "¿Por qué hay mal olor cerca del biodigestor?",
+    "consulta": "biodigestor con mal olor",
     "grupo": "Biodigestores",
     "servicio": "biodigestores",
     "relacionados": [
@@ -375,7 +409,8 @@
   },
   {
     "url": "guias/biodigestor-rebalsa/",
-    "intencion": "El biodigestor rebalsa: entrada, equipo y salida",
+    "intencion": "Mi biodigestor rebalsa, ¿qué hago?",
+    "consulta": "biodigestor rebalsado",
     "grupo": "Biodigestores",
     "servicio": "biodigestores",
     "relacionados": [
@@ -386,7 +421,8 @@
   },
   {
     "url": "guias/productos-limpieza-biodigestor/",
-    "intencion": "Productos de limpieza y biodigestor: qué consultar",
+    "intencion": "¿Qué productos de limpieza puedo usar si tengo biodigestor?",
+    "consulta": "productos de limpieza y biodigestor",
     "grupo": "Biodigestores",
     "servicio": "biodigestores",
     "relacionados": [
@@ -397,7 +433,8 @@
   },
   {
     "url": "guias/lavarropas-biodigestor/",
-    "intencion": "¿Se puede conectar el lavarropas a un biodigestor?",
+    "intencion": "¿Puedo conectar el lavarropas al biodigestor?",
+    "consulta": "lavarropas y biodigestor",
     "grupo": "Biodigestores",
     "servicio": "biodigestores",
     "relacionados": [
@@ -408,7 +445,8 @@
   },
   {
     "url": "guias/biodigestor-debajo-entrada-autos/",
-    "intencion": "¿Se puede instalar un biodigestor donde pasan autos?",
+    "intencion": "¿Puedo instalar un biodigestor debajo de la entrada del auto?",
+    "consulta": "biodigestor bajo entrada de autos",
     "grupo": "Biodigestores",
     "servicio": "biodigestores",
     "relacionados": [
@@ -419,7 +457,8 @@
   },
   {
     "url": "guias/comprar-biodigestor-antes-instalar/",
-    "intencion": "Qué revisar antes de comprar un biodigestor",
+    "intencion": "¿Qué tengo que saber antes de comprar un biodigestor?",
+    "consulta": "comprar un biodigestor",
     "grupo": "Biodigestores",
     "servicio": "biodigestores",
     "relacionados": [
@@ -430,7 +469,8 @@
   },
   {
     "url": "guias/puesta-en-marcha-biodigestor/",
-    "intencion": "Biodigestor nuevo: qué revisar en la entrega y puesta en marcha",
+    "intencion": "Biodigestor nuevo, ¿cuándo puedo empezar a usarlo?",
+    "consulta": "puesta en marcha de biodigestor",
     "grupo": "Biodigestores",
     "servicio": "biodigestores",
     "relacionados": [
@@ -441,7 +481,8 @@
   },
   {
     "url": "guias/anular-pozo-ciego/",
-    "intencion": "Cómo encarar la anulación de un pozo ciego en desuso",
+    "intencion": "¿Cómo se anula un pozo ciego en desuso?",
+    "consulta": "sellar o anular un pozo ciego",
     "grupo": "Pozos existentes",
     "servicio": "evaluacion-de-pozos",
     "relacionados": [
@@ -452,7 +493,8 @@
   },
   {
     "url": "guias/localizar-pozo-ciego/",
-    "intencion": "No sé dónde está el pozo ciego: cómo iniciar el relevamiento",
+    "intencion": "¿Cómo averiguo dónde está el pozo ciego de mi casa?",
+    "consulta": "localizar un pozo ciego",
     "grupo": "Pozos existentes",
     "servicio": "evaluacion-de-pozos",
     "relacionados": [
@@ -463,7 +505,8 @@
   },
   {
     "url": "guias/pozo-antiguo-durante-obra/",
-    "intencion": "Apareció un pozo antiguo durante una obra: qué hacer",
+    "intencion": "Encontré un pozo viejo durante una obra, ¿cómo sigo?",
+    "consulta": "pozo viejo debajo del piso",
     "grupo": "Pozos existentes",
     "servicio": "evaluacion-de-pozos",
     "relacionados": [
@@ -474,7 +517,8 @@
   },
   {
     "url": "guias/comprar-casa-pozo-ciego/",
-    "intencion": "Qué revisar al comprar una casa con pozo ciego",
+    "intencion": "¿Qué reviso antes de comprar una casa con pozo ciego?",
+    "consulta": "comprar una casa con pozo ciego",
     "grupo": "Pozos existentes",
     "servicio": "evaluacion-de-pozos",
     "relacionados": [
@@ -485,7 +529,8 @@
   },
   {
     "url": "guias/construir-sobre-pozo-ciego/",
-    "intencion": "¿Se puede construir encima de un pozo ciego antiguo?",
+    "intencion": "¿Se puede construir sobre un pozo ciego anulado?",
+    "consulta": "construir sobre un pozo ciego",
     "grupo": "Pozos existentes",
     "servicio": "evaluacion-de-pozos",
     "relacionados": [
@@ -496,7 +541,8 @@
   },
   {
     "url": "guias/raices-canerias-pozo-ciego/",
-    "intencion": "Raíces y cañerías del pozo: qué revisar antes de intervenir",
+    "intencion": "Aparecieron raíces en los caños del pozo ciego, ¿qué hago?",
+    "consulta": "raíces en cañerías",
     "grupo": "Pozos existentes",
     "servicio": "evaluacion-de-pozos",
     "relacionados": [
@@ -507,7 +553,8 @@
   },
   {
     "url": "guias/agregar-bano-pozo-ciego/",
-    "intencion": "Voy a agregar un baño: ¿alcanza el pozo existente?",
+    "intencion": "¿Puedo conectar otro baño al mismo pozo ciego?",
+    "consulta": "agregar baño al pozo ciego",
     "grupo": "Pozos existentes",
     "servicio": "evaluacion-de-pozos",
     "relacionados": [
@@ -518,7 +565,8 @@
   },
   {
     "url": "guias/casa-fin-semana-sistema-sanitario/",
-    "intencion": "Pozo o biodigestor en una casa de fin de semana: qué cambia",
+    "intencion": "¿Pozo ciego o biodigestor para una casa de fin de semana?",
+    "consulta": "saneamiento de casa de fin de semana",
     "grupo": "Pozos existentes",
     "servicio": "biodigestores",
     "relacionados": [
@@ -529,7 +577,8 @@
   },
   {
     "url": "guias/separar-pluviales-pozo-ciego/",
-    "intencion": "Agua de lluvia al pozo ciego: por qué revisar las conexiones",
+    "intencion": "¿Puede ir el agua de lluvia del techo al pozo ciego?",
+    "consulta": "separar pluviales del pozo",
     "grupo": "Pozos existentes",
     "servicio": "evaluacion-de-pozos",
     "relacionados": [
@@ -540,7 +589,8 @@
   },
   {
     "url": "guias/llego-cloaca-que-hacer-pozo/",
-    "intencion": "Llegó la cloaca: qué hacer con el pozo ciego",
+    "intencion": "Llegó la cloaca a mi cuadra, ¿qué hago con el pozo ciego?",
+    "consulta": "cegar pozo al conectar a cloacas",
     "grupo": "Pozos existentes",
     "servicio": "evaluacion-de-pozos",
     "relacionados": [

@@ -77,7 +77,10 @@ article_files=list(ROOT.glob('guias/*/index.html'))
 assert len(article_files)==50
 assert {p.parent.name for p in article_files}==set(SEARCH)
 assert 'id="quote"' in home
-for price in [*prices['pozo'].values(),*prices['camara'].values(),*prices['metro'].values()]:
+from html import unescape
+assert json.loads(unescape(home.split('data-wells="')[1].split('"')[0]))==prices['pozo']
+assert '$' not in home.split('<form id="quote"')[1].split('</form>')[0]
+for price in [*prices['camara'].values(),*prices['metro'].values()]:
  assert f'data-price="{price}"' in home
 for place in districts:assert f'value="{place}"' in home
 for p in gallery:assert (ROOT/'assets'/p['file']).exists()
@@ -85,6 +88,10 @@ assert len({a['title'] for a in ARTICLES})==50
 for f in article_files:
  text=f.read_text()
  assert all(('assets/'+p['file']) in text for p in gallery)
+ for suffix in ['.webp','-sm.webp']:
+  photo='assets/guias/'+f.parent.name+suffix
+  assert photo in text and (ROOT/photo).is_file()
+ assert 'class="article-image"' in text and 'data-placement="intro"' in text
  assert DECISIONS[f.parent.name][0] in text and SEARCH[f.parent.name][1] in text
  if 'class="button floating wa-link"' not in text:errors.append(f'{f.name}: floating WhatsApp missing')
  if '>Trabajos realizados</h2>' not in text:errors.append(f'{f.name}: gallery missing')

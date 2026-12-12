@@ -17,7 +17,7 @@ Para probar los importes con Node sin instalar paquetes, ejecutar `node scripts/
 
 Editar `content/prices.json` y volver a generar y validar. Los importes son pesos argentinos en efectivo por mano de obra. La cámara chica mide 0,5 × 0,5 m y la grande 1 × 1 m. Las longitudes sobre tierra y sobre los otros pisos se suman en renglones separados. El traslado se aplica una sola vez por obra según el partido o el importe de Capital Federal. Se trata de zonas de prueba, sin geolocalización ni kilometraje automático. Las localidades fuera de los partidos configurados no se cotizan.
 
-El campo `prueba` controla el aviso de valores de prueba, tanto en la web como en el mensaje de presupuesto. Cambiar a `false` cuando las tarifas y la cobertura estén confirmadas. La estimación seguirá siendo provisoria. El ejemplo de la guía de precio y el listado de zonas se actualizan con la misma configuración.
+El campo `prueba` controla el aviso de valores de prueba, tanto en la web como en el mensaje de presupuesto. Cambiar a `false` cuando las tarifas y la cobertura estén confirmadas. La estimación seguirá siendo provisoria. Las medidas se ingresan sin precios visibles. Solo se estima el pozo cuando existe una tarifa para la profundidad exacta. Si falta, se ofrece enviar las medidas por WhatsApp.
 
 ## Contenido
 
@@ -26,7 +26,7 @@ El campo `prueba` controla el aviso de valores de prueba, tanto en la web como e
 - `content/gallery.json`: galería compartida por inicio, servicios, artículos y trabajos. Agregar allí nuevas fotos y sus descripciones, poner el archivo optimizado en `assets/` y regenerar. No inventar localidad, fecha, cliente o solución de una obra.
 - `content/search.py`, `content/decisions.py`, `content/faq.py` y `content/related.py` mantienen los títulos y descripciones de búsqueda, ejemplos prácticos, preguntas y relaciones editoriales de las guías.
 - `scripts/home.py` y `scripts/components.py` arman la portada, la calculadora y los elementos compartidos. `templates/home-original.txt` conserva la referencia histórica del diseño, el mapa y las cláusulas originales de garantía y jurisdicción.
-- `content/imagenes.md` documenta los recursos ilustrativos. Las fuentes locales se distribuyen con sus licencias en `assets/fonts`.
+- `content/imagenes.md` documenta los recursos ilustrativos. Las portadas de las guías están en `assets/guias/` y se describen en `content/covers.json`. Las fuentes locales se distribuyen con sus licencias en `assets/fonts`.
 - `assets/site.css` y `assets/site.js`: diseño, filtros, galería ampliable y consultas por WhatsApp.
 - `site_config.json`: teléfono, dominio canónico y etiquetas de medición.
 

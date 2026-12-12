@@ -37,3 +37,7 @@ assert.match(msg,/Materiales aparte/);
 assert.match(msg,/Moreno/);
 assert.doesNotMatch(message({place:'CABA',topic:'un biodigestor'}),/provisorio/);
 console.log(tests + ' combinaciones verificadas, más casos de validación y mensajes.');
+const {meters} = require('../assets/site.js');
+for (const input of ['2,5','2.5']) assert.equal(meters(input),2.5);
+for (const input of ['','-1','1,35','abc','0x4']) assert(Number.isNaN(meters(input)));
+assert.equal(meters('',true),0);

@@ -4,15 +4,15 @@ DECISIONS = {
     # Problemas
     'pozo-ciego-desmoronado': (
         '¿A quién llamo si el derrumbe cortó el único paso de la casa?',
-        'Si alguien quedó atrapado, aislado o en peligro, llamá al 911 desde un lugar seguro. Indicá la localidad, la calle, la altura y la esquina más cercana. Si es una casa al fondo, explicá por dónde se entra y qué parte del pasillo cedió. No cruces el sector para guiar a nadie. Una vez resuelta la emergencia, podés consultar por la reconstrucción o la anulación del pozo.',
+        'Si alguien quedó atrapado o en peligro, llamá al 911 desde un lugar seguro. Indicá la dirección, la esquina más cercana y cuántas personas necesitan ayuda. Si es una casa al fondo, explicá por dónde se entra y qué parte del pasillo cedió. No cruces el sector para guiar a nadie ni esperes una respuesta por WhatsApp.',
     ),
     'pozo-ciego-se-llena-rapido': (
-        '¿Cuánto estás gastando en desagotes por mes?',
-        'Sumá lo que pagaste en los últimos tres meses y dividilo por tres. Si en ese tiempo pasaste de pedir un camión cada dos meses a pedir dos por mes, calculá también el gasto del último mes por separado. Con esas dos cifras podés decidir cuánto te conviene invertir en averiguar qué cambió, sin dar por hecho que una obra va a eliminar todos los desagotes.',
+        '¿Se llena más seguido o el camión retira menos en cada viaje?',
+        'Mirá los comprobantes del atmosférico. Si antes pedías un camión grande y ahora el prestador manda uno más chico, la cantidad de viajes puede confundir. Preguntá cuánto retiró en cada visita y si pudo completar el trabajo. Compará los volúmenes de dos meses con un uso parecido de la casa antes de decidir si te conviene hacer otra obra.',
     ),
     'pozo-se-llena-despues-del-desagote': (
-        '¿Qué conviene preguntarle a la empresa del camión?',
-        'Averiguá desde qué punto retiraron líquido y si pudieron completar el trabajo previsto. Si te dijeron “se llenó”, preguntá si hablaban del camión o del pozo. Una carga completa del camión deja abierta la pregunta de cuánto quedó en la instalación. Esa aclaración cambia la consulta que vas a hacer si el baño volvió a fallar esa misma tarde.',
+        '¿Qué parte de la instalación desagotaron?',
+        'Si el baño volvió a fallar esa tarde, preguntá al prestador desde qué punto retiró el líquido. Puede haber más de una cámara y hasta dos pozos en un lote donde se construyó una segunda vivienda. Pedile que señale en un croquis dónde trabajó y después marcá qué baño sigue con problemas. Podés hacerlo sin abrir ninguna tapa.',
     ),
     'pozo-ciego-no-absorbe': (
         '¿Qué tendría que demostrar una propuesta de recuperación?',
@@ -46,15 +46,15 @@ DECISIONS = {
     # Precios y obra
     'cuanto-cuesta-pozo-ciego': (
         '¿Cuánto efectivo necesito para arrancar?',
-        'Tomá la mitad del importe de mano de obra acordado con WEC y sumale los materiales que tengas que comprar antes de empezar. La otra mitad de la mano de obra se paga al terminar. Si comparás un trabajo en Moreno con otro en La Plata, revisá también el traslado. Antes de comprar, confirmá el presupuesto definitivo para tu dirección y separá cualquier gasto de flete o volquete.',
+        'Una vez que acordemos el presupuesto definitivo, reservá el 50 % para el inicio y el otro 50 % para el final de la obra. Si corresponde un traslado, verificá que esté contemplado en el total acordado. Calculá aparte lo que te pide el corralón por los materiales y el envío. Consultá también si vas a necesitar un volquete y cuándo se paga.',
     ),
     'comparar-presupuestos-pozo-ciego': (
-        'El mismo recorrido, dos precios por metro',
+        '¿Cómo comparo dos propuestas si hay jardín y piso de cemento?',
         'Imaginá que entre el pozo y la cámara hay tres metros de jardín y dos de piso de cemento. Si una propuesta dice “cinco metros de conexión” y la otra separa los tramos, preguntá qué superficies tuvo en cuenta la primera. Aclarar quién pica el cemento, quién retira el escombro y quién repone el piso te permite comparar cuánto vas a gastar hasta tener el patio terminado.',
     ),
     'cuanto-tarda-hacer-pozo-ciego': (
         'Si empezamos un jueves, ¿terminamos el lunes?',
-        'En WEC estimamos hasta cinco días hábiles para una obra típica de pozo ciego. Confirmamos el plazo al revisar el lugar. Si el jueves fuera el primer día y se trabajara de lunes a viernes sin feriados, el quinto día sería el miércoles siguiente. Si tenés una mudanza o una entrega de llaves, avisá antes de fijar el inicio para coordinar esas fechas con la obra.',
+        'Si la obra empieza el jueves y se trabaja de lunes a viernes sin feriados, el lunes recién sería el tercer día hábil. El quinto caería el miércoles. Si tenés una mudanza o una entrega de llaves, avisá antes de fijar el inicio. Consultá en particular desde cuándo vas a poder usar el baño y el acceso para ingresar los muebles.',
     ),
     'materiales-pozo-ciego': (
         '¿Cómo sé si el corralón me cotizó la cantidad correcta?',
@@ -69,8 +69,8 @@ DECISIONS = {
         'Si existe esa posibilidad, contala como una alternativa a confirmar. En una casa de pasillo, poder entrar por un portón lateral puede cambiar el recorrido de la tierra y los materiales. Pedí que se compare el costo de usar tu acceso con el de preparar y devolver en condiciones el otro paso. Antes de contar con esa entrada, acordá el permiso y los horarios con tu vecino.',
     ),
     'profundidad-pozo-ciego': (
-        'La calculadora ofrece 4 y 6 metros, ¿cuál elijo?',
-        'Si ya recibiste una propuesta para tu terreno, usá la profundidad indicada para estimar la mano de obra. Si recién estás averiguando, podés comparar ambos importes como referencias de costo. Dejá aclarado en el mensaje que la medida está por definir. Elegir una opción en la web no implica que tengas que encargar esa profundidad ni que resulte viable en tu lote.',
+        '¿Qué profundidad cargo en la calculadora?',
+        'Ingresá en metros la profundidad que te indicaron para la obra nueva. Si todavía no la conocés, consultanos por WhatsApp y contanos en qué localidad está la casa, cuántas personas viven ahí y qué problema querés resolver. Para estimar el costo del pozo necesitamos esa medida. Si la calculadora no te da un importe, envianos la propuesta que tengas para revisarla.',
     ),
     'ubicacion-pozo-ciego-terreno': (
         '¿Conviene más el frente o el fondo de la casa?',
@@ -91,7 +91,7 @@ DECISIONS = {
         'Podés pedir dos importes. En el primero, cotizá la obra suponiendo que la revisión confirme que la cámara sirve y se puede conectar al nuevo pozo. En el segundo, sumá el reemplazo de la cámara. Asegurate de que ambos contemplen cuántos metros de caño hacen falta desde la ubicación que corresponda en cada caso. Ahí vas a ver cuánto depende de conservarla.',
     ),
     'camara-inspeccion-camara-septica': (
-        'En el presupuesto figura “cámara de 50 × 50”, ¿cuál es?',
+        'Si el presupuesto solo indica las medidas de la cámara, ¿cómo sé cuál es?',
         'La medida sola deja la duda abierta. Preguntá qué va a hacer esa cámara dentro de la instalación. Si la respuesta es “permitir un destape en la curva del pasillo”, están describiendo un acceso de inspección. Si la propuesta también contempla tratamiento antes del pozo, pedí que te señalen dónde se realiza y en qué renglón del presupuesto está incluido.',
     ),
     'pozo-ciego-pozo-absorbente-pozo-negro': (
@@ -176,7 +176,7 @@ DECISIONS = {
     ),
     'localizar-pozo-ciego': (
         '¿Dónde consigo un plano sanitario viejo en Capital Federal?',
-        'Para inmuebles de CABA, AySA ofrece un trámite para pedir una copia digital de los planos sanitarios históricos que conserva. Si encontrás el plano, compará su fecha con la de la última reforma del baño o del fondo. En la provincia de Buenos Aires, consultá por los antecedentes en el municipio de la propiedad. El trámite de planos domiciliarios de AySA está limitado a inmuebles de la Ciudad.',
+        'Para inmuebles de CABA, podés pedir una copia digital de los planos sanitarios históricos en la Oficina Virtual de AySA. Si no están en su archivo, consultá a la Dirección General de Registro de Obras y Catastro de la Ciudad. Compará la fecha del plano con la de la última reforma del baño o del fondo. En provincia, consultá en el municipio donde está la propiedad.',
     ),
     'pozo-antiguo-durante-obra': (
         '¿Qué hago con los materiales y entregas que ya contraté?',

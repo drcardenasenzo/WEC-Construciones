@@ -38,7 +38,7 @@ def carousel():
         {slides}
         <button class="slide-control prev" aria-label="Servicio anterior">{icon('left')}</button>
         <button class="slide-control next" aria-label="Servicio siguiente">{icon('right')}</button>
-        <div class="slide-nav">{dots}<button class="rotation" aria-label="Pausar carrusel">{icon('pause')}{icon('play')}</button></div>
+        <div class="slide-nav">{dots}<button class="rotation" aria-label="Pausar fotos del carrusel">Pausar fotos</button></div>
     </section>"""
 
 PROJECT_IDS = {'pozos-ciegos':2, 'biodigestores':1, 'camaras-septicas':3, 'evaluacion-de-pozos':4}
@@ -63,7 +63,7 @@ def home(cards):
     ]
     process = ''.join(f'<article>{icon(symbol)}<h3>{i}. {title}</h3><p>{desc}</p></article>' for i,(symbol,title,desc) in enumerate(steps,1))
     questions = [
-        ('¿Cuánto cuesta hacer un pozo ciego?', 'El precio depende de la profundidad, la cámara y el tipo de piso por donde pasan los caños. En la <a href="#presupuesto">calculadora</a> podés combinar esas opciones y ver cuánto se suma por traslado.'),
+        ('¿Cuánto cuesta hacer un pozo ciego?', 'El precio depende de la profundidad que requiere la obra, la cámara y las superficies del recorrido de los caños. En la <a href="#presupuesto">calculadora</a> podés ingresar las medidas de tu proyecto y ver cuánto se suma por traslado.'),
         ('¿El presupuesto incluye materiales?', 'Los valores publicados corresponden a mano de obra en efectivo y, si corresponde, traslado. Te indicamos qué comprar en el corralón. El retiro de tierra, el volquete y la reposición del piso se acuerdan por separado.'),
         ('¿Cuánto tarda la obra?', 'Para un pozo ciego típico estimamos hasta cinco días hábiles. Confirmamos el plazo según el terreno, el acceso, el clima y el trabajo acordado.'),
         ('¿Qué garantía tiene el pozo?', 'Ofrecemos 10 años de garantía por defectos estructurales de los pozos que construimos. Consultá el <a href="informacion/#garantia">alcance y las condiciones</a>.'),

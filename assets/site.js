@@ -17,6 +17,12 @@ function calculate({well, chamber, pipes, travel}) {
   return {lines, total, labor, advance: total / 2};
 }
 
+function meters(raw,blankAllowed=false) {
+  const text=raw.trim().replace(',','.');
+  if (!text && blankAllowed) return 0;
+  return /^(?:\d{1,6}(?:\.\d)?|\.\d)$/.test(text) ? Number(text) : NaN;
+}
+
 function money(value) {
   return '$' + new Intl.NumberFormat('es-AR', {maximumFractionDigits:2}).format(value);
 }
@@ -36,7 +42,7 @@ function message({name, place, description, topic, estimate, demo}) {
   return parts.join('\n');
 }
 
-if (typeof module !== 'undefined') module.exports = {calculate, message};
+if (typeof module !== 'undefined') module.exports = {calculate, message, meters};
 if (typeof document !== 'undefined') (() => {
   const $ = (selector, root=document) => root.querySelector(selector);
   const $$ = (selector, root=document) => [...root.querySelectorAll(selector)];
@@ -46,7 +52,7 @@ if (typeof document !== 'undefined') (() => {
   const direct = $('#consulta-form');
   const menu = $('.mobile-nav');
   const links = $$('.wa-link');
-  let topic = '', placement = 'form', quoteEdited = false;
+  let topic = '', placement = 'form';
 
   function track(source) {
     if (typeof window.gtag !== 'function') return;
@@ -72,91 +78,158 @@ if (typeof document !== 'undefined') (() => {
     return {place, travel: fee == null ? null : Number(fee)};
   }
 
-  function offer() {
-    const option = field => {
-      const input = $('input[name="' + field + '"]:checked',quote);
-      return {price: Number(input.dataset.price), label: input.nextElementSibling.firstChild.textContent};
-    };
+  const depths = quote && JSON.parse(quote.dataset.wells);
+  let calculated = false;
+  function quantities() {
+    const elements = quote.elements;
+    const depth = elements.sinPozo.checked ? 0 : meters(elements.profundidad.value);
     const pipes = $$('.pipe input',quote).map(input => ({
-      meters: input.valueAsNumber, price: Number(input.dataset.price),
+      meters: meters(input.value,true), price: Number(input.dataset.price), input,
       label: input.name === 'tierra' ? 'sobre tierra' : 'sobre cemento u otro piso'
     }));
-    const {travel} = locationInfo(quote);
-    return calculate({well:option('pozo'), chamber:option('camara'), pipes, travel});
+    const camera = $('input[name=camara]:checked', quote);
+    const chamber = {price:Number(camera.dataset.price),label:camera.nextElementSibling.textContent};
+    return {depth,pipes,chamber};
+  }
+
+  function offer() {
+    const {depth,pipes,chamber} = quantities();
+    if (depth && !Object.hasOwn(depths,depth)) return null;
+    const well = {price:depths[depth] || 0,label:depth+' metros'};
+    return calculate({well,chamber,pipes,travel:locationInfo(quote).travel});
+  }
+
+  function state(step) {
+    calculated = step === 'ready';
+    $('#quote-output').hidden = !calculated;
+    $('#quote-intro').hidden = step !== 'editing';
+    $('#custom-result').hidden = step !== 'custom';
+    $('#quote-error').hidden = true;
+    $('#quote button[type=submit]').disabled = !calculated;
+    $$('#customer input, #customer select, #customer textarea').forEach(field => field.disabled = !calculated);
+    if (calculated) syncLocation(quote);
+    else {
+      $('#total').textContent = '';
+      $('#lines').replaceChildren();
+      $('#installments').textContent = '';
+      $('#estimate-info').textContent = '';
+    }
   }
 
   function renderQuote() {
     const result = offer();
+    if (!result?.labor) return state('editing');
     const {travel} = locationInfo(quote);
     const rows = $('#lines');
     rows.replaceChildren();
-    if (result?.labor) {
-      for (const [label, price] of result.lines) {
-        const row = document.createElement('div');
-        const name = document.createElement('span');
-        const amount = document.createElement('strong');
-        name.textContent = label;
-        amount.textContent = price ? money(price) : 'Sin cargo';
-        row.append(name,amount);
-        rows.append(row);
-      }
-    } else {
-      rows.textContent = result ? 'Seleccioná al menos un trabajo para cotizar.' : 'Revisá los metros. Usá números positivos o cero, con un decimal como máximo.';
+    for (const [label,price] of result.lines) {
+      const row = document.createElement('div');
+      const name = document.createElement('span');
+      const amount = document.createElement('strong');
+      name.textContent = label;
+      amount.textContent = price ? money(price) : 'Sin cargo';
+      row.append(name,amount);
+      rows.append(row);
     }
     $('#total-title').textContent = travel === null ? 'Mano de obra' : 'Total estimado';
-    $('#total').textContent = result?.labor ? money(result.total) : '—';
-    $('#installments').textContent = result?.labor ? '50 % al empezar y 50 % al terminar. Dos pagos de ' + money(result.advance) + ' en efectivo.' : '';
+    $('#total').textContent = money(result.total);
+    $('#installments').textContent = '50 % al empezar y 50 % al terminar. Dos pagos de ' + money(result.advance) + ' en efectivo.';
     const notice = quote.dataset.demo === '1' ? 'Valores de prueba. ' : '';
-    const summary = travel === null ? 'Elegí tu zona para sumar el traslado. ' :
-      (result?.labor ? 'Total con traslado incluido, ' + money(result.total) + '. ' : '');
+    const summary = travel === null ? 'Elegí tu zona para sumar el traslado. ' : 'Total con traslado incluido, ' + money(result.total) + '. ';
     $('#estimate-info').textContent = summary + notice + 'Materiales aparte. Hasta 5 días hábiles de obra, sujeto a evaluación.';
-    $('#quote [type=submit]').disabled = !result?.labor;
+  }
+
+  function generate() {
+    const {depth,pipes,chamber} = quantities();
+    const error = (input, text) => {
+      state('editing');
+      $('#quote-error').hidden=false;
+      $('#quote-error').textContent=text;
+      input.focus();
+    };
+    if (!quote.elements.sinPozo.checked && !(depth>0)) {
+      return error($('#depth'),'Ingresá la profundidad de tu proyecto en metros o marcá que solo necesitás cámara o conexiones.');
+    }
+    const invalid = pipes.find(p => !Number.isFinite(p.meters));
+    if (invalid) return error(invalid.input,'Usá una longitud positiva o cero. Podés ingresar un decimal con coma o punto.');
+    if (!depth && !pipes.some(p=>p.meters) && !chamber.price) {
+      return error($('input[name=camara]:checked',quote),'Indicá una cámara o los metros de conexión que necesitás.');
+    }
+    if (depth && !Object.hasOwn(depths,depth)) {
+      const detail = ['pozo de ' + depth.toLocaleString('es-AR') + ' m'];
+      if (chamber.price) detail.push('cámara de ' + chamber.label);
+      for (const p of pipes) if (p.meters) detail.push(p.meters.toLocaleString('es-AR') + ' m ' + p.label);
+      $('#custom-result p').textContent = 'Para un ' + detail.join(', ') + ' necesitamos evaluar la obra antes de dar un importe. Podés enviar estas medidas por WhatsApp.';
+      $('#custom-result a').dataset.topic = detail.join(', ');
+      state('custom');
+    } else {
+      state('ready');
+      renderQuote();
+    }
+    const target = $('.receipt');
+    target.focus({preventScroll:true});
+    target.scrollIntoView({block:'nearest'});
+    if (target.getBoundingClientRect().top < 90 || innerWidth <= 960) target.scrollIntoView({block:'start'});
   }
 
   function submit(event) {
     event.preventDefault();
     const form = event.currentTarget;
+    if (form === quote && !calculated) {generate();return;}
     syncLocation(form);
     if (!form.reportValidity()) return;
-    const {place, travel} = locationInfo(form);
+    const {place,travel} = locationInfo(form);
     const estimate = form === quote ? offer() : null;
     if (travel === null || (form === quote && !estimate?.labor)) return;
-    const text = message({name:form.elements.nombre.value.trim(), place,
-      description:form.elements.detalle?.value.trim(), topic, estimate, demo:form.dataset.demo === '1'});
+    const text = message({name:form.elements.nombre.value.trim(),place,
+      description:form.elements.detalle?.value.trim(), topic,estimate,demo:form.dataset.demo==='1'});
     track(estimate ? 'calculator' : placement);
     window.open('https://wa.me/' + document.body.dataset.phone + '?text=' + encodeURIComponent(text), '_blank', 'noopener,noreferrer');
   }
 
   for (const form of [direct,quote].filter(Boolean)) {
-    const refresh = () => {
-      syncLocation(form);
-      if (form === quote) renderQuote();
-    };
-    form.addEventListener('input', event => {
-      if (form === quote) quoteEdited = true;
-      if (event.target.name === 'zona') {
+    const refresh = event => {
+      if (form === quote && event.target.closest('.quote-items')) {
+        $('#depth').disabled = form.elements.sinPozo.checked;
+        state('editing');
+        return;
+      }
+      if (event.target.name==='zona' && event.type==='input') {
         form.elements.partido.value = '';
         form.elements.localidad.value = '';
       }
-      refresh();
-    });
-    form.addEventListener('change', refresh);
-    form.addEventListener('submit', submit);
-    window.addEventListener('pageshow', refresh);
-    refresh();
+      if (event.target.name==='partido' && event.type==='input') form.elements.localidad.value='';
+      syncLocation(form);
+      if (form === quote && calculated && ['zona','partido'].includes(event.target.name)) renderQuote();
+    };
+    form.addEventListener('input',refresh);
+    form.addEventListener('change',refresh);
+    form.addEventListener('submit',submit);
   }
+  window.addEventListener('pageshow', () => {
+    syncLocation(direct);
+    if (quote) {
+      $('#depth').disabled=quote.elements.sinPozo.checked;
+      if (calculated) {syncLocation(quote);renderQuote();}
+    }
+  });
   if (quote) {
-    quote.hidden = false;
+    state('editing');
+    quote.hidden=false;
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(entries => {
         document.body.classList.toggle('quoting',entries[0].isIntersecting);
-      }, {rootMargin:'-90px 0px -30px'}).observe(quote);
+      },{rootMargin:'-90px 0px -30px'}).observe(quote);
     }
+    $('#compute').addEventListener('click',generate);
+    $('.quote-items').addEventListener('keydown',event=>{
+      if (event.key==='Enter' && event.target.tagName==='INPUT') {event.preventDefault();generate();}
+    });
     $$('.stepper button').forEach(button => button.addEventListener('click', () => {
       const input = $('input',button.parentElement);
-      input.value = Math.max(0,Math.round(((input.valueAsNumber || 0) + Number(button.dataset.delta))*10)/10);
-      quoteEdited = true;
-      renderQuote();
+      const next = (meters(input.value,true)||0) + Number(button.dataset.delta);
+      input.value = Math.max(0, Math.round(next*10)/10).toString().replace('.',',');
+      state('editing');
     }));
   }
 
@@ -165,7 +238,7 @@ if (typeof document !== 'undefined') (() => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       placement = link.dataset.placement;
-      if (placement === 'floating' && quoteEdited && offer()?.labor) {
+      if (placement === 'floating' && calculated && offer()?.labor) {
         $('#customer').scrollIntoView({block:'center'});
         const missing = $(':invalid', $('#customer'));
         (missing || $('#quote [type=submit]')).focus({preventScroll:true});
@@ -233,6 +306,14 @@ if (typeof document !== 'undefined') (() => {
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && menu.open) {menu.open=false;$('summary',menu).focus();}
   });
+  const strip = $('.announcement-bar');
+  const pauseStrip = $('.pause-strip');
+  pauseStrip.addEventListener('click',()=>{
+    const paused=strip.classList.toggle('stopped');
+    pauseStrip.textContent=paused?'Reanudar':'Pausar';
+    pauseStrip.setAttribute('aria-label', paused?'Reanudar avisos':'Pausar avisos');
+  });
+
   const hero = $('#inicio');
   if (hero) {
     const slides = $$('.swiper-slide',hero);
@@ -242,8 +323,8 @@ if (typeof document !== 'undefined') (() => {
     function play(enabled) {
       playing = enabled;
       clearInterval(timer);
-      rotation.classList.toggle('paused', !playing);
-      rotation.setAttribute('aria-label', playing ? 'Pausar carrusel' : 'Reproducir carrusel');
+      rotation.textContent = playing ? 'Pausar fotos' : 'Reanudar fotos';
+      rotation.setAttribute('aria-label', playing ? 'Pausar fotos del carrusel' : 'Reanudar fotos del carrusel');
       if (playing) timer = setInterval(() => {
         if (!document.hidden && !document.querySelector('dialog[open]') &&
             hero.getBoundingClientRect().bottom > 180 && !$('.current',hero).matches(':focus-within')) show(index+1);

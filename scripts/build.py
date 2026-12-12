@@ -20,6 +20,7 @@ from home import home, service_cards, SERVICE_PHOTOS
 BASE = C['base_url'].rstrip('/') + '/'
 BY = {a['slug']:a for a in ARTICLES}
 PAGES = []
+COVERS = json.loads((ROOT/'content/covers.json').read_text())
 MODIFIED = '12 de diciembre de 2026'
 
 def layout(path, title, description, body, kind='WebPage', article=None, topic='', image='pozos', crumbs=None):
@@ -35,6 +36,21 @@ def layout(path, title, description, body, kind='WebPage', article=None, topic='
     page = {'@type':kind,'@id':url+'#page','url':url,'name':title,'description':description,
         'inLanguage':'es-AR','publisher':{'@id':BASE+'#business'},'image':photo,'dateModified':C['modified_date']}
     graph = [business,page]
+    extra = ''
+    if article:
+        cover = COVERS[article['slug']]
+        keywords = [cover['keyword'], SERVICES[article['service']]['short'], 'Capital Federal', 'Gran Buenos Aires']
+        page.update({'keywords':keywords,'thumbnailUrl':photo, 'spatialCoverage':['Capital Federal','Gran Buenos Aires']})
+        extra = f'''<meta name="author" content="{C['brand']}">
+<meta name="robots" content="max-image-preview:large">
+<meta property="article:tag" content="{esc(cover['keyword'])}">
+<meta property="article:section" content="{esc(article['category'])}">
+<meta property="article:published_time" content="{C['publication_date']}">
+<meta property="article:modified_time" content="{C['modified_date']}">
+<meta property="og:image:width" content="656"><meta property="og:image:height" content="368">
+<meta property="og:image:alt" content="{esc(cover['alt'])}">
+<meta name="twitter:image" content="{photo}">
+<meta name="twitter:image:alt" content="{esc(cover['alt'])}">'''
     if article:
         page.update({'headline':topic,'datePublished':C['publication_date'],'articleSection':article['category'],
             'author':{'@type':'Organization','name':C['brand'],'url':BASE},'mainEntityOfPage':url})
@@ -70,13 +86,14 @@ def layout(path, title, description, body, kind='WebPage', article=None, topic='
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(description)}">
 <meta property="og:url" content="{url}"><meta property="og:image" content="{photo}">
 <meta name="twitter:card" content="summary_large_image">
+{extra}
 <link rel="icon" href="{prefix}assets/favicon.png">
 <link rel="preload" href="{prefix}assets/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{prefix}assets/fonts/poppins-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{prefix}assets/site.css?v=3">
+<link rel="stylesheet" href="{prefix}assets/site.css?v=4">
 <script type="application/ld+json">{schema}</script>
 {analytics}
-<script defer src="{prefix}assets/site.js?v=3"></script>
+<script defer src="{prefix}assets/site.js?v=4"></script>
 </head><body data-phone="{C['phone']}">
 {header(prefix)}
 <main id="contenido">{body}</main>
@@ -91,8 +108,16 @@ def layout(path, title, description, body, kind='WebPage', article=None, topic='
     else:
         PAGES.append(path)
 
+def cover_img(slug, prefix, main=False):
+    src = prefix+'assets/guias/'+slug
+    alt = esc(COVERS[slug]['alt'])
+    priority = 'fetchpriority="high"' if main else 'loading="lazy" decoding="async"'
+    sizes = '(max-width: 860px) 90vw, 520px' if main else '(max-width: 700px) 90vw, 385px'
+    return f'<img src="{src}.webp" srcset="{src}-sm.webp 400w, {src}.webp 656w" sizes="{sizes}" width="656" height="368" alt="{alt}" {priority}>'
+
 def cards(articles, prefix=''):
     return ''.join(f"""<a class="guide-card" href="{prefix}guias/{a['slug']}/">
+        <span class="card-image">{cover_img(a['slug'],prefix)}</span>
         <span class="tag">{a['category']}</span><h3>{esc(SEARCH[a['slug']][0])}</h3>
         <p>{esc(SEARCH[a['slug']][1])}</p><span class="inline-link">Leer artículo</span></a>""" for a in articles)
 
@@ -146,15 +171,22 @@ SOURCES = {
         ('Trámites comerciales de ABSA','https://www.aguasbonaerenses.com.ar/usuarios/tramites-comerciales/')],
     'localizar-pozo-ciego':[('Planos domiciliarios de AySA','https://www.aysa.com.ar/portal/no-follow/tramites/Solicitar_Planos_Domiciliarios')]
 }
-for i in [0,7,8]:
+for i in [0,7,8,33,44]:
     SOURCES[ARTICLES[i]['slug']]=[('Emergencias 911','https://www.argentina.gob.ar/seguridad/911emergencias'),
         ('Espacios confinados, SRT','https://www.argentina.gob.ar/node/122618')]
 
-def price_example():
-    well, chamber, pipe = PRICES['pozo']['4'], PRICES['camara']['grande'], PRICES['metro']['tierra']
-    return f"""<section class="example"><h2>Ejemplo de mano de obra en efectivo</h2>
-    <p>Un pozo de 4 m ({money(well)}), una cámara de 1 × 1 m ({money(chamber)}) y 3 metros de conexión sobre tierra ({money(3*pipe)}) suman <strong>{money(well+chamber+3*pipe)}</strong> antes del traslado.</p>
-    <p>{'Valores de prueba. ' if PRICES['prueba'] else ''}Materiales aparte. El precio definitivo depende de la evaluación de la obra.</p>{estimate_link('../../','Calcular con mis medidas')}</section>"""
+SOURCES['productos-limpieza-biodigestor'] = [('Centro Nacional de Intoxicaciones', 'https://www.argentina.gob.ar/node/145981')]
+SOURCES['pozo-ciego-rebalsa-cuando-llueve'] = [('Recomendaciones ante lluvias fuertes del Ministerio de Salud', 'https://www.argentina.gob.ar/salud/dinesa/recomendaciones/control-vientos-lluvia')]
+for slug in ['profundidad-pozo-ciego','ubicacion-pozo-ciego-terreno','camara-septica-y-pozo-diferencias',
+             'pozo-ciego-pozo-absorbente-pozo-negro','terreno-no-absorbe-efluentes','napa-alta-pozo-biodigestor']:
+    SOURCES[slug] = [('Aguas residuales y aguas subterráneas (PDF)', 'https://www.argentina.gob.ar/sites/default/files/2017_rivero_et_al_aguas_residuales_y_aguas_subterraneas.pdf')]
+
+def article_actions(a, placement):
+    cover = COVERS[a['slug']]
+    chat = wa(cover['cta'], a['title'], placement)
+    if a['category']=='Biodigestores' or a['service']=='biodigestores':
+        return chat
+    return chat + estimate_link('../../','Calcular presupuesto','secondary')
 
 for i,a in enumerate(ARTICLES):
     slug, service = a['slug'], a['service']
@@ -164,41 +196,52 @@ for i,a in enumerate(ARTICLES):
     sections = ''.join(f'<section id="parte-{j}"><h2>{esc(h)}</h2><p>{esc(p)}</p></section>' for j,(h,p) in enumerate(topics,1))
     toc = ''.join(f'<a href="#parte-{j}">{esc(h)}</a>' for j,(h,p) in enumerate(topics,1))
     checks = ''.join('<li>'+esc(t)+'</li>' for t in a['check'])
-    refs = SOURCES.get(slug,[])
+    refs = SOURCES.get(slug,[])[:]
     if a['category']=='Biodigestores':
-        refs = [('Manual de instalación y mantenimiento de Rotoplas (PDF)','https://rotoplas.com.ar/rtp_resources/fichas-tecnicas/Manual-Biodigestor.pdf')]
+        refs.append(('Manual de instalación y mantenimiento de Rotoplas (PDF)','https://rotoplas.com.ar/rtp_resources/fichas-tecnicas/Manual-Biodigestor.pdf'))
     sources = ' · '.join(f'<a href="{url}" target="_blank" rel="noopener noreferrer">{label}</a>' for label,url in refs)
     related = cards([ARTICLES[n] for n in RELATIONS[i]],'../../')
-    advice = 'Si hay personas en peligro, alejate y llamá al <a href="tel:911">911</a>. No esperes una respuesta por WhatsApp.' if i in [7,8] else ''
-    link = estimate_link('../../','Calcular mano de obra','secondary') if service!='biodigestores' else ''
-    photo = SERVICE_PHOTOS[service][0]
-    body = f"""<div class="wrap">
-    <header class="article-header"><p class="eyebrow">{esc(a['category'])}</p>
-      <h1>{esc(a['title'])}</h1>
-      <p class="meta">WEC Construcciones · {MODIFIED} · Capital Federal y GBA</p>
-      <p class="article-lead">{esc(a['intro'])} {advice}</p>
-    </header>
-    <div class="article-layout">
-      <article class="article-body">
-        {price_example() if i==10 else ''}
-        <details class="toc"><summary>En este artículo</summary><nav>{toc}</nav></details>
-        {sections}
-        <section class="article-checklist"><h2>Qué podés enviarnos para evaluar tu caso</h2>
-          <ul>{checks}</ul>
-          <div class="actions">{wa('Consultar por mi caso',a['title'],'article')}{link}</div>
-        </section>
-        {'<p class="reference-note">Para saber más · '+sources+'</p>' if sources else ''}
-        <p class="reference-note">La orientación es general. Antes de definir una obra revisamos la instalación, el acceso, el suelo y los requisitos de tu zona.</p>
-      </article>
-      <aside class="article-aside">
-        <div class="aside-card">
-         <h2>¿Querés que veamos tu caso?</h2>
-         <p>Contanos qué pasa y en qué barrio o localidad estás.</p>
-         {wa('Hablar con WEC',a['title'],'aside')}{link}
-         <a class="inline-link" href="../../servicios/{service}/">{SERVICES[service]['short']}</a>
+    lead = esc(a['intro']).replace('al 911','al <a href="tel:911">911</a>')
+    if i in (7,8):
+        lead += ' Si alguien está en peligro, llamá al <a href="tel:911">911</a> desde un lugar seguro.'
+    photo = 'guias/'+slug
+    eligibility = 'La calculadora estima obras de pozo, cámara y conexiones. Para una reparación o un sellado, consultanos por WhatsApp.'
+    if service=='biodigestores':
+        eligibility = 'Para presupuestar la instalación de un biodigestor revisamos el modelo y las condiciones del terreno.'
+    body = f"""<div class="wrap reading">
+    <article>
+      <header class="article-header">
+        <div class="summary">
+          <div class="byline"><span class="tag">{esc(a['category'])}</span>
+            <span>Por WEC Construcciones</span></div>
+          <h1>{esc(a['title'])}</h1>
+          <p class="article-lead">{lead}</p>
+          <div class="actions">{article_actions(a,'intro')}</div>
         </div>
-      </aside>
-    </div>
+        <figure class="article-image">{cover_img(slug,'../../',True)}
+           <figcaption>Imagen ilustrativa</figcaption>
+        </figure>
+      </header>
+      <div class="article-layout">
+        <div class="article-body">
+          <p class="meta">Actualizado el <time datetime="{C['modified_date']}">{MODIFIED}</time> · Capital Federal y Gran Buenos Aires</p>
+          {sections}
+          <section class="article-checklist"><h2>Qué podés enviarnos para evaluar tu caso</h2>
+            <ul>{checks}</ul><p>{eligibility}</p>
+            <div class="actions">{article_actions(a,'article')}</div>
+          </section>
+          {'<p class="reference-note">Para saber más · '+sources+'</p>' if sources else ''}
+          <p class="reference-note">Esta guía es orientativa. La propuesta depende de la instalación, el acceso, el suelo y los requisitos de tu zona.</p>
+        </div>
+        <aside class="article-aside">
+          <div class="aside-card">
+            <details class="toc" open><summary>En este artículo</summary><nav>{toc}</nav></details>
+            <a class="service-reference" href="../../servicios/{service}/"><small>Servicio relacionado</small>{SERVICES[service]['short']}</a>
+            {wa('Consultar por WhatsApp',a['title'],'aside')}
+          </div>
+        </aside>
+      </div>
+    </article>
     {gallery('../../')}
     <section class="section"><div class="section-head"><h2>También te puede servir</h2></div>
     <div class="guide-grid">{related}</div>
@@ -206,18 +249,20 @@ for i,a in enumerate(ARTICLES):
     </div>"""
     layout(path,title,desc,body,'Article',a,image=photo,crumbs=[('Artículos','guias/'),(title,path)])
 
+
 layout('trabajos/','Fotos de trabajos de pozos ciegos y cámaras',
     'Conocé obras anteriores de WEC Construcciones. Fotos de pozos ciegos, cámaras y conexiones. Consultá tu proyecto en CABA o el conurbano.',
     f"""<div class="wrap">{intro('Galería de obras','Ampliá las fotos para ver los detalles de las distintas etapas.')}
     {gallery('../')}{contact('../')}</div>""",'CollectionPage',image='pozo-interior',crumbs=[('Trabajos','trabajos/')])
 
-zones = ''.join(f'<li><strong>{money(area["traslado"]) if area["traslado"] else "Sin adicional"}</strong><span>{", ".join(area["partidos"])}</span></li>' for area in PRICES['provincia'])
+zones = ', '.join(sorted(TRAVEL))
 layout('zonas/','Zonas de atención en Capital Federal y Buenos Aires',
     'Consultá la cobertura y el traslado desde la zona de Moreno y José C. Paz para construir, reparar o sellar tu pozo e instalar biodigestores.',
     f"""<div class="wrap">{intro('Zonas de atención','Trabajamos en Capital Federal, el conurbano y alrededores. Confirmamos la cobertura de cada domicilio antes de coordinar la obra.')}
     <section class="info-body"><h2>Traslado estimado por obra</h2>
     <p>{'Valores de prueba. ' if PRICES['prueba'] else ''}La calculadora usa el partido de la obra para estimar el viaje desde la zona de Moreno y José C. Paz. El acceso y la dirección exacta pueden cambiar el importe.</p>
-    <ul class="zones"><li><strong>{money(PRICES['capital'])}</strong>Capital Federal (CABA)</li>{zones}</ul>
+    <h2>Capital Federal</h2><p>Para una obra en CABA, indicá el barrio donde se hará el trabajo.</p>
+    <h2>Partidos de la provincia de Buenos Aires</h2><p>{zones}.</p>
     <p>Si tu localidad no aparece, no tenemos una tarifa de traslado para esa zona. Podés consultar la cobertura al <a href="tel:+{C['phone']}">{C['display_phone']}</a>.</p>
     </section>{contact('../','cobertura para mi localidad')}</div>""",crumbs=[('Zonas de atención','zonas/')])
 
@@ -235,7 +280,7 @@ info = f"""<div class="wrap">{intro('Servicio y privacidad','Términos y condici
     <p>{'Los valores publicados en la calculadora son de prueba. ' if PRICES['prueba'] else ''}La estimación es provisoria y está sujeta a evaluación de la obra. Incluye la mano de obra seleccionada y el traslado indicado en pesos argentinos. Los materiales se abonan aparte. El cliente coordina la compra para el inicio de la obra. Volquetes, retiro de tierra y reposición de pisos se acuerdan expresamente.</p>
     <p>El pago en efectivo se divide en un 50 % al comenzar y un 50 % al terminar. Para obras habituales de pozo ciego estimamos hasta cinco días hábiles de ejecución, según el terreno, el acceso y las condiciones del trabajo. El presupuesto definitivo especifica tareas, materiales, plazos y garantías.</p>
     <h2 id="garantia">Garantía y responsabilidad</h2>{original_clause(4)}
-    <h2>Imágenes</h2><p>Las imágenes de portada y servicios se generaron con inteligencia artificial con fines ilustrativos. La galería de trabajos realizados muestra fotos reales de WEC. Su reproducción requiere autorización.</p>
+    <h2>Imágenes</h2><p>Las ilustraciones de portada, servicios y artículos se generaron con inteligencia artificial con fines ilustrativos. La galería de trabajos realizados muestra fotos reales de WEC. Su reproducción requiere autorización.</p>
     <h2>Consultas por WhatsApp</h2>
     <p>Los datos del formulario se usan en tu navegador para preparar la consulta. Al continuar, se abre WhatsApp con el texto que podés revisar antes de enviar. El sitio no guarda tus respuestas en una base de datos propia. WhatsApp aplica sus condiciones y su política de privacidad.</p>
     <h2>Medición del sitio</h2>
@@ -250,7 +295,7 @@ layout('404/','Página no encontrada','Buscá la guía que necesitás.',f'<secti
 urls = ''.join(f'<url><loc>{BASE+p}</loc><lastmod>{C["modified_date"]}</lastmod></url>\n' for p in PAGES)
 (ROOT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls+'</urlset>\n')
 (ROOT/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+BASE+'sitemap.xml\n')
-editorial = [{'url':'guias/'+a['slug']+'/','intencion':a['title'],'grupo':a['category'],'servicio':a['service'],
+editorial = [{'url':'guias/'+a['slug']+'/','intencion':a['title'],'consulta':COVERS[a['slug']]['keyword'],'grupo':a['category'],'servicio':a['service'],
               'relacionados':[ARTICLES[i]['slug'] for i in RELATIONS[j]]} for j,a in enumerate(ARTICLES)]
 (ROOT/'content/editorial-map.json').write_text(json.dumps(editorial,ensure_ascii=False,indent=2)+'\n')
 print(f'{len(PAGES)} páginas indexables, {len(ARTICLES)} artículos. Base {BASE}')
