@@ -17,7 +17,9 @@ from services import SERVICES
 from components import guide_links, C, PRICES, TRAVEL, money, icon, wa, estimate_link, header, footer, gallery, contact
 from estudio import carousel, contact_card
 from home import home, service_cards, SERVICE_PHOTOS
-import piscinas
+import piscinas, albanileria
+
+SITES = {s.path:s for s in (piscinas.site, albanileria.site)}
 
 BASE = C['base_url'].rstrip('/') + '/'
 BY = {a['slug']:a for a in ARTICLES}
@@ -29,7 +31,7 @@ COUNT = len(ARTICLES)
 def layout(path, title, description, body, kind='WebPage', article=None, topic='', image='pozos', crumbs=None):
     prefix = '../' * path.count('/')
     url = BASE + path
-    pool = path.startswith('piscinas/')
+    site = SITES.get(path.partition('/')[0])
     is404 = path == '404/'
     if article:
         topic = article['title']
@@ -42,25 +44,27 @@ def layout(path, title, description, body, kind='WebPage', article=None, topic='
     graph = [business,page]
     extra = ''
     study_assets = ''
-    if pool:
-        business.update(image=BASE+'assets/piscinas/deck.webp', areaServed=['Ciudad Autónoma de Buenos Aires','Gran Buenos Aires'])
-        if path == 'piscinas/':
+    if site:
+        business.update(image=BASE+'assets/'+site.path+'/'+site.cover+'.webp')
+        if path == site.path+'/':
             graph.append({'@type':'Service','@id':url+'#servicio','name':title,'url':url,
-                          'serviceType':'Reparación y renovación de piscinas de material',
+                          'serviceType':site.service,
                           'provider':{'@id':BASE+'#business'},'areaServed':business['areaServed']})
-        elif path == 'piscinas/guias/':
-            page['mainEntity'] = {'@type':'ItemList','numberOfItems':len(piscinas.GUIDES),
+        elif path == site.path+'/guias/':
+            page['mainEntity'] = {'@type':'ItemList','numberOfItems':len(site.guides),
                 'itemListElement':[{'@type':'ListItem','position':n,'name':a['title'],'url':url+a['slug']+'/'}
-                                   for n,a in enumerate(piscinas.GUIDES,1)]}
-        extra = f'<meta property="og:image:alt" content="{esc(piscinas.PHOTOS[image.split("/")[-1]][2])}">'
+                                   for n,a in enumerate(site.guides,1)]}
+        extra = f'<meta property="og:image:alt" content="{esc(site.photos[image.split("/")[-1]][2])}">'
     if article:
         study_assets = f'''
 <link rel="stylesheet" href="{prefix}assets/estudio/avisos.css?v=1">
 <script defer src="{prefix}assets/estudio/avisos.js?v=2"></script>'''
-        cover = article if pool else COVERS[article['slug']]
+        cover = article if site else COVERS[article['slug']]
         published = article['published'] or C['publication_date']
-        keywords = [cover['keyword'], 'Reparación de piscinas' if pool else SERVICES[article['service']]['short'], 'Capital Federal', 'Gran Buenos Aires']
-        width, height = piscinas.PHOTOS[article['photo']][:2] if pool else (656,368)
+        keywords = [cover['keyword'], site.service if site else SERVICES[article['service']]['short'], 'Capital Federal', 'Gran Buenos Aires']
+        if site:
+            keywords.append('Provincia de Buenos Aires')
+        width, height = site.photos[article['photo']][:2] if site else (656,368)
         page.update({'keywords':keywords,'thumbnailUrl':photo, 'spatialCoverage':[{'@type':'Place','name':area} for area in ['Capital Federal','Gran Buenos Aires']]})
         extra = f'''<meta name="author" content="{C['brand']}">
 <meta name="robots" content="max-image-preview:large">
@@ -75,17 +79,18 @@ def layout(path, title, description, body, kind='WebPage', article=None, topic='
         page.update({'headline':topic,'datePublished':published,'articleSection':article['category'],
             'author':{'@type':'Organization','name':C['brand'],'url':BASE},'mainEntityOfPage':url})
     if crumbs:
-        parts = ([('Piscinas','piscinas/')] if pool else [('Inicio','')])+crumbs
+        parts = ([(site.label,site.path+'/')] if site else [('Inicio','')])+crumbs
         route = ''.join(f'<a href="{prefix}{p}">{esc(text)}</a><span aria-hidden="true">/</span>' for text,p in parts[:-1])
         body = f'<nav class="wrap breadcrumbs" aria-label="Ruta de navegación">{route}<span aria-current="page">{esc(parts[-1][0])}</span></nav>'+body
         graph.append({'@type':'BreadcrumbList','itemListElement':[
             {'@type':'ListItem','position':i,'name':label,'item':BASE+p} for i,(label,p) in enumerate(parts,1)]})
-    if pool:
+    if site:
         study_assets += f'''
-<link rel="stylesheet" href="{prefix}assets/piscinas/piscinas.css?v=1">'''
-    if path == 'piscinas/':
+<link rel="stylesheet" href="{prefix}assets/especialidad.css?v=1">
+<link rel="stylesheet" href="{prefix}assets/{site.path}/{site.path}.css?v=2">'''
+    if site and path == site.path+'/':
         study_assets += f'''
-<script defer src="{prefix}assets/piscinas/piscinas.js?v=1"></script>'''
+<script defer src="{prefix}assets/{site.path}/{site.path}.js?v=2"></script>'''
     schema = json.dumps({'@context':'https://schema.org','@graph':graph},ensure_ascii=False).replace('</','<\\/')
     analytics = f"""<script>
     if(location.hostname===new URL('{BASE}').hostname){{
@@ -106,24 +111,24 @@ def layout(path, title, description, body, kind='WebPage', article=None, topic='
 {'<meta name="robots" content="noindex">' if is404 else ''}
 <title>{esc(title)} | {'WEC' if article else C['brand']}</title>
 <meta name="description" content="{esc(description)}"><link rel="canonical" href="{url}">
-<meta name="theme-color" content="{'#1e90ff' if pool else '#ff6600'}">
+<meta name="theme-color" content="{site.color if site else '#ff6600'}">
 <meta property="og:type" content="{'article' if article else 'website'}">
 <meta property="og:locale" content="es_AR"><meta property="og:site_name" content="{C['brand']}">
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(description)}">
 <meta property="og:url" content="{url}"><meta property="og:image" content="{photo}">
 <meta name="twitter:card" content="summary_large_image">
 {extra}
-<link rel="icon" href="{prefix}assets/{'piscinas/icono' if pool else 'favicon'}.png">
+<link rel="icon" href="{prefix}assets/{site.favicon if site else 'favicon'}.png">
 <link rel="preload" href="{prefix}assets/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{prefix}assets/fonts/poppins-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{prefix}assets/site.css?v=5">{study_assets}
 <script type="application/ld+json">{schema}</script>
 {analytics}
-<script defer src="{prefix}assets/site.js?v={'6' if pool else '5'}"></script>
+<script defer src="{prefix}assets/site.js?v={'7' if site else '5'}"></script>
 </head><body data-phone="{C['phone']}">
-{piscinas.header(prefix, topic) if pool else header(prefix)}
+{site.header(prefix, topic) if site else header(prefix)}
 <main id="contenido">{body}</main>
-{piscinas.footer(prefix,topic) if pool else footer(prefix,topic)}
+{site.footer(prefix,topic) if site else footer(prefix,topic)}
 </body></html>"""
     target = ROOT/path/'index.html'
     target.parent.mkdir(parents=True,exist_ok=True)
@@ -157,7 +162,7 @@ layout('', 'Pozos ciegos y biodigestores en Capital Federal y GBA',
 layout('servicios/','Pozos, biodigestores y cámaras en CABA y GBA',
     'Obra nueva, reparación, sellado de pozos ciegos y conexiones sanitarias en Capital Federal y el Gran Buenos Aires. Consultá el alcance de cada trabajo.',
     f"""<div class="wrap">{intro('Nuestros servicios','Obras sanitarias en Capital Federal y el Gran Buenos Aires.')}{service_cards('../')}
-    <p class="custom-quote">¿Necesitás arreglar tu pileta? <a class="inline-link" href="../piscinas/">Reparación de piscinas</a></p>
+    <p class="custom-quote">Más servicios de WEC · <a class="inline-link" href="../piscinas/">Reparación de piscinas</a> · <a class="inline-link" href="../albanileria/">Albañilería general</a></p>
     {contact('../')}</div>""",'CollectionPage',crumbs=[('Servicios','servicios/')])
 for key,s in SERVICES.items():
     path='servicios/'+key+'/'
@@ -369,11 +374,12 @@ info = f"""<div class="wrap">{intro('Servicio y privacidad','Términos y condici
 layout('informacion/','Términos de servicio y privacidad','Alcance de las estimaciones, materiales, garantía, condiciones de pago y privacidad de WEC Construcciones.',info,crumbs=[('Información','informacion/')])
 layout('404/','Página no encontrada','Buscá la guía que necesitás.',f'<section class="page-intro wrap"><h1>Página no encontrada</h1><a class="button primary" href="{BASE}guias/">Explorar las guías</a></section>')
 
-piscinas.build(layout)
+piscinas.site.build(layout, piscinas.home())
+albanileria.site.build(layout, albanileria.home())
 urls = ''.join(f'<url><loc>{BASE+p}</loc><lastmod>{C["modified_date"]}</lastmod></url>\n' for p in PAGES)
 (ROOT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls+'</urlset>\n')
 (ROOT/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+BASE+'sitemap.xml\n')
 editorial = [{'url':'guias/'+a['slug']+'/','intencion':a['title'],'consulta':COVERS[a['slug']]['keyword'],'grupo':a['category'],'servicio':a['service'],
               'relacionados':[ARTICLES[i]['slug'] for i in RELATIONS[j]]} for j,a in enumerate(ARTICLES)]
 (ROOT/'content/editorial-map.json').write_text(json.dumps(editorial,ensure_ascii=False,indent=2)+'\n')
-print(f'{len(PAGES)} páginas indexables, {len(ARTICLES)} guías sanitarias y {len(piscinas.GUIDES)} de piscinas. Base {BASE}')
+print(f'{len(PAGES)} páginas indexables, {len(ARTICLES)} guías sanitarias y {len(piscinas.GUIDES)} de piscinas y {len(albanileria.GUIDES)} de albañilería. Base {BASE}')

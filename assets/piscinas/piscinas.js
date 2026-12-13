@@ -4,27 +4,6 @@
   const link = studio.querySelector('.wa-link');
   const selected = {};
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  // Dejar libres los controles de la portada y las muestras en pantallas chicas.
-  const bubble = document.querySelector('.floating');
-  const controls = [...document.querySelectorAll('.slide-control.next, .swiper-slide .actions, .selector, .contact-section .actions')];
-  let frame;
-  function clearControls() {
-    frame = null;
-    const b = bubble.getBoundingClientRect();
-    const overlap = controls.some(el => {
-      const r = el.getBoundingClientRect();
-      return r.right > b.left - 5 && r.left < b.right + 5 && r.bottom > b.top - 5 && r.top < b.bottom + 5;
-    });
-    bubble.classList.toggle('pool-clear',overlap);
-  }
-  function refresh() {
-    if (!frame) frame = requestAnimationFrame(clearControls);
-  }
-  window.addEventListener('scroll',refresh,{passive:true});
-  window.addEventListener('resize',refresh);
-  window.addEventListener('pageshow',refresh);
-  if ('ResizeObserver' in window) new ResizeObserver(refresh).observe(studio);
-  refresh();
   function update() {
     const label = selected.revestimiento + ' · Borde ' + selected.borde.toLocaleLowerCase('es');
     studio.querySelector('#selection').textContent = label;

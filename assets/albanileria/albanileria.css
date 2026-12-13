@@ -1,0 +1,64 @@
+/* Petróleo y arena, con acento de arcilla. */
+:root{
+  --petroleo:#10594f;--pino:#103c39;--laton:#dea45f;--arena:#f7f5ee;
+  --deep:var(--petroleo);--ink:#163735;--text:#354e4c;--line:#dae5df;
+  --orange:var(--laton);--gris:#f2f6f4;--gray:var(--arena);
+  --shadow:0 10px 32px -8px #0b38351a;
+}
+.announcement-bar,.footer{background:linear-gradient(115deg,#103c39,#1c6158)}
+.ticker>span>span:after,.slide-nav button[aria-pressed=true]::before{background:var(--laton)}
+.brand,.section-head h2,.card-copy h3,.lightbox figcaption,.reading .service-reference,.reading .toc a:hover,
+.inline-link,.guide-card .inline-link,.article-body section a:not(.button),.article-body .reference-note a:not(.button),
+.breadcrumbs a,.faq a,.button.inline-link,.desktop-nav{color:var(--petroleo)}
+.brand small{color:#865329;border-color:#d6c5ab}
+.primary,.slide-content .primary{background:var(--petroleo);box-shadow:0 5px 19px #06231833}
+.primary:hover,.slide-content .primary:hover{background:var(--pino)}
+.slide-content .primary{background:#ffdb9e;color:#183835}
+.slide-content .primary:hover{background:#ffebc6}
+.secondary,.secondary:hover{border-color:#79a59b;color:var(--petroleo);background:#fff}
+.secondary:hover,.tag,.guide-card .tag,.byline .tag{color:var(--petroleo);background:#edf6f1;border-color:#c8ddd4}
+.pale,.cover,.card-image,.reading .article-checklist,.reading .article-image{background:var(--arena)}
+.reading .aside-card{border-top-color:var(--laton)}
+.service-card,.guide-card,.faq details,.guide-library .search-box input,.reading .article-checklist{border-color:var(--line)}
+.service-card:hover,.guide-card:hover{border-color:#87b6a4}
+.article-body p a:not(.button){text-decoration-color:#69ac96}
+.article-body p a:not(.button):hover{color:var(--pino)}
+input:focus,textarea:focus,select:focus{border-color:#357c6b;box-shadow:0 0 0 3px #135b4e14}
+@keyframes section-focus{from{background:#fff3d9}to{background:transparent}}
+.swiper-container-hero{background:var(--pino)}
+.swiper-slide:before{background:radial-gradient(ellipse at 50% 50%,#071917af,#091c1780 43%,#091b161c 92%),linear-gradient(0deg,#0d191751,transparent)}
+.swiper-slide .glass,.slide-nav .rotation,.slide-content .glass{background:#0a242175}
+.slide-content .glass:hover{background:#0a2421aa}
+.location-title svg{stroke:#ffd699}
+.photo-note,.reading .article-image figcaption{background:#112724b8}
+.work-contact{margin-top:32px}
+.measure{display:grid;grid-template-columns:1fr 1fr;background:white;overflow:hidden;box-shadow:var(--shadow);border-radius:20px;max-width:1030px;margin:auto}
+.measure-photo{position:relative;min-height:280px}
+.measure-photo img{position:absolute;width:100%;height:100%;inset:0;object-fit:cover}
+#surface{display:grid;gap:20px;padding:clamp(24px,3vw,45px);min-width:0}
+#surface label{display:block;font-size:14px;font-weight:650;min-width:0}
+#surface :is(select,input){display:block;width:100%;min-width:0;font-weight:450;margin-top:5px}
+#surface [aria-invalid=true]{border-color:#a32513}
+.dimensions{display:grid;gap:16px;grid-template-columns:1fr 1fr}
+.surface-result{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;color:var(--petroleo);background:#edf6f1;padding:18px;gap:6px 14px;border-radius:11px;font-weight:600;font-size:14px}
+.surface-result output{font:700 clamp(22px,2vw,26px)/1.1 var(--heading);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#surface .note{font-size:13px;color:#47605b}
+.measure-hint{font-size:13px;line-height:1.5;color:#913710}
+.measure-hint:empty{display:none}
+.measure noscript{padding:20px}
+@media(min-width:961px) and (max-width:1200px){.brand{font-size:21px;gap:7px}.brand small{font-size:10px;padding-left:7px}}
+@media(max-width:850px){
+  .measure{grid-template-columns:1fr;max-width:530px}
+  .measure-photo{min-height:0;aspect-ratio:2.5}
+  #surface{gap:15px}
+}
+@media(max-width:700px){
+  .swiper-slide:before{background:linear-gradient(180deg,#0b211d5e,#0d211c99 25%,#0d211ca6 78%,#0d211c75)}
+  .brand{font-size:clamp(17px,5.2vw,25px);gap:7px}
+  .brand small{font-size:9px;padding-left:7px}
+  #surface{padding:19px 17px}
+  #surface .button{white-space:normal;font-size:14px;padding-inline:9px}
+  .dimensions{gap:10px}
+  .surface-result{padding:12px 14px}
+}
+@media(max-width:360px){.brand{font-size:16.5px}.brand small{font-size:8.5px;letter-spacing:.05em}}

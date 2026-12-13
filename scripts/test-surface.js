@@ -1,0 +1,16 @@
+const assert = require('node:assert/strict');
+const surface = require('../assets/albanileria/albanileria.js');
+
+for (const [x,y,area] of [
+  ['3,5','2.60',9.1], ['1,15','0,07',0.0805], [' 5 ','.25',1.25],
+  ['3,33','2,22',7.3926], [',01','0,01',0.0001], ['9999.99','1',9999.99],
+]) {
+  const result = surface(x,y);
+  assert.equal(result.area,area);
+  assert.deepEqual(surface(y,x),{width:result.height,height:result.width,area});
+}
+for (const value of ['', ' ', '0', '00,00', '-2', '+1', '2,', '1.2.3', '1,234', '1e2', '1m', '10000', 'Infinity']) {
+  assert.equal(surface(value,'1'),null);
+  assert.equal(surface('1',value),null);
+}
+console.log('OK: superficies, coma y punto decimal, límites y medidas incompletas.');

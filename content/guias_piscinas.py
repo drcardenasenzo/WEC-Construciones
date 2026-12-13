@@ -1,5 +1,11 @@
 """Consultas de reparación. Cada clave corta es estable para los enlaces relacionados."""
 SOURCES = {
+    'sarro': ('Mendopool, depósitos blancos en piscinas', 'https://mendopool.com.ar/articulos/eflorescencia-piscinas-capa-blanca.html'),
+    'cal': ('Vedek, mantenimiento de venecitas', 'https://www.vedek.com.ar/blog/como-mantener-y-limpiar-las-venecitas-de-la-pileta'),
+    'solarium': ('Tersuave, pisos atérmicos', 'https://tersuave.com.ar/productos/piscinas-pisos-atermicos/'),
+    'acrilico': ('Tersuave, pintura acrílica para piletas', 'https://tersuave.com.ar/productos/piscinas-caucho-acrilico/'),
+    'rejillas': ('Piscina Segura, tapas y desagües', 'https://www.poolsafely.gov/espanol/padres/consejos-de-seguridad/'),
+    'prevencion': ('Ministerio de Salud, prevención de accidentes', 'https://www.argentina.gob.ar/salud/verano/prevenciondeaccidentes'),
     'ven': ('Klaukol, adhesivo para venecitas en piscinas', 'https://arg.sika.com/klaukol/es/productos/adhesivos/klaukol-blanco-pro.html'),
     'juntas': ('Sinteplast, mosaicos y juntas para piscinas (PDF, p. 47)', 'https://sinteplastconstruccion.com.ar/descargas/Cat%C3%A1logoProductosSinteplast_202609.pdf#page=47'),
     'imper': ('Sika Argentina, impermeabilización de piletas (PDF)', 'https://arg.sika.com/dam/dms/ar01/q/sikatop_seal-107flex.pdf'),
@@ -34,7 +40,7 @@ guide('sueltas','venecitas-despegadas','Venecitas','venecitas-sueltas',
 ('¿Se va a notar el parche?',
 'Incluso un azul parecido puede verse distinto bajo el agua. Influyen el tamaño de cada pieza, el brillo y [el color de las juntas](igualar-color-venecitas). Si ya no se consigue la partida original, otra opción es renovar una guarda completa hasta una esquina en vez de intercalar piezas difíciles de igualar.')],
 'Consultar por venecitas','¿Dónde faltan las piezas?','Mencioná si es en la línea de agua, el fondo o la escalera. Si conservás una plancha de repuesto, una foto de la caja o de la etiqueta puede ayudar a identificarla.',
-'ven juntas','pastina color metro','contacto')
+'ven juntas','pastina color guarda','contacto')
 
 guide('pintar','pintar-pileta-de-material','Pintura','pintada',
 'Pintado de piletas de material en CABA y GBA',
@@ -119,7 +125,7 @@ guide('costo','precio-reparacion-piscina','Presupuestos','material',
 ('Qué mirar junto al importe final',
 'Buscá el detalle de materiales, retiro de lo existente, disposición de restos y terminación. También conviene que figuren vigencia, forma de pago y fecha estimada de llenado. Comparar solo el total puede ocultar que una propuesta deja la pileta lista para pintar y otra incluye [el pintado](precio-pintar-pileta).')],
 'Pedir un presupuesto','Armemos una consulta concreta','Decinos el barrio o partido, la terminación actual y el resultado que buscás. Si tenés dos problemas distintos, mencioná ambos para poder separar los rubros desde el comienzo.',
-'ven pint','metro precio-pintura elegir','obra')
+'ven pint','metro precio-pintura cambio','obra')
 
 guide('descascara','pintura-pileta-se-descascara','Pintura','pintura-suelta',
 '¿Por qué se descascara la pintura de la pileta?',
@@ -204,7 +210,7 @@ guide('precio-pintura','precio-pintar-pileta','Presupuestos','pared',
 ('El costo de coordinar la obra',
 'La disponibilidad de agua, el acceso por la vivienda y el manejo del vaciado pueden cambiar la organización. Preguntá quién se ocupa de cada etapa y cuándo podría volver a llenarse la pileta según las condiciones reales de secado.')],
 'Pedir precio de pintura','¿Qué incluye tu repintado?','Indicá si querés incluir materiales, si hay una guarda que deba conservarse y si conocés el producto de la última temporada. No hace falta comprar pintura antes de consultar.',
-'pint amp','pintar costo descascara','obra')
+'pint amp','pintar pintura descascara','obra')
 
 guide('llenar','cuando-llenar-piscina-reparada','Pintura','agua',
 'Cuándo llenar la pileta después de pintar o revestir',
@@ -221,7 +227,7 @@ guide('llenar','cuando-llenar-piscina-reparada','Pintura','agua',
 ('Cuando se hicieron dos trabajos distintos',
 'Una pileta puede tener [una pared repintada](pintar-pileta-de-material) y un escalón reparado con mortero y mosaicos. Para volver al uso se deben cumplir las condiciones de todos los sistemas afectados. Por eso el fin de la tarea del pintor y la fecha de llenado pueden quedar separados.')],
 'Consultar por los plazos','¿Qué trabajo se hizo y cuándo terminó?','Contanos la fecha de la última mano, si llovió y el nombre del material que te indicaron. Para una renovación pendiente, mencioná si tenés una fecha de uso prevista.',
-'pint ven','pintar descascara paso','institucional')
+'pint ven','pintar descascara vacia','institucional')
 
 guide('filtro','pierde-agua-al-filtrar','Grietas y pérdidas','material',
 'La pileta pierde agua cuando funciona la bomba',
@@ -255,7 +261,7 @@ guide('skimmer','pierde-agua-hasta-skimmer','Grietas y pérdidas','skimmer',
 ('El detalle que cambia el costo',
 'Una boca debajo de una pieza especial de borde tiene un acceso distinto al de otra con una zona libre detrás. Antes de decidir el reemplazo conviene incluir en el alcance la recuperación de la pared y del borde que pudiera afectar el trabajo.')],
 'Consultar por el skimmer','¿A qué altura queda el agua?','Una foto general desde el borde y el dato de si hubo un cambio reciente de marco, bomba o revestimiento ayudan a decidir qué revisar en la visita.',
-'fuga agua','filtro agua borde','contacto')
+'fuga agua','filtro agua rejilla','contacto')
 
 guide('imper','impermeabilizar-piscina-de-material','Grietas y pérdidas','esquina',
 'Impermeabilizar una pileta de material antes de revestir',
@@ -289,7 +295,7 @@ guide('revoque','revoque-pileta-desprendido','Grietas y pérdidas','pared',
 ('Cómo se termina la pared reparada',
 'El espesor recuperado influye en la continuidad con la zona sana. Si la pared va pintada, una diferencia de textura puede notarse con el sol de costado. Si lleva venecitas, hay que reservar espacio para que los cuadrados queden alineados con los existentes.')],
 'Consultar por el revoque','¿Se desprendió pintura o material?','Indicá en qué pared está el daño, si aparece óxido y si se trata de una zona ya reparada. No hace falta tocar la superficie para hacer la consulta.',
-'horm imper','grieta descascara sueltas','contacto')
+'horm imper','grieta escalon sueltas','contacto')
 
 guide('borde','bordes-atermicos-flojos','Bordes','borde',
 'Bordes atérmicos flojos o rotos en la piscina',
@@ -306,7 +312,7 @@ guide('borde','bordes-atermicos-flojos','Bordes','borde',
 ('Qué tiene que quedar incluido',
 'Preguntá si el precio corresponde al cambio de piezas o también contempla recomponer la base, resolver juntas y ajustar los encuentros con el piso existente. Si se propone cambiar una línea completa, pedí la cantidad de metros y las piezas especiales previstas.')],
 'Consultar por los bordes','¿Es una baldosa o todo un tramo?','Indicá si el sector afectado es recto o curvo y si también hay desnivel en la vereda. Podés elegir un borde de referencia en el muestrario y enviarnos la combinación.',
-'borde fuga','agua skimmer costo','areas')
+'borde fuga','junta calor charco','areas')
 
 guide('elegir','pintura-o-venecitas','Venecitas','venecitas',
 '¿Pintura o venecitas para renovar una pileta usada?',
@@ -324,6 +330,210 @@ guide('elegir','pintura-o-venecitas','Venecitas','venecitas',
 'Si pensás usar la pileta en una fecha concreta, pedí el calendario de cada alternativa hasta el llenado. Una opción que insume menos jornadas de trabajo puede exigir otra espera de curado. Si el plazo es ajustado, conviene definir prioridades antes de empezar a retirar el acabado.')],
 'Comparar terminaciones','¿Qué te gustaría cambiar?','Decinos si buscás corregir un problema repetido, cambiar el color o reducir los repintados. Con la terminación actual y las medidas aproximadas podemos orientar las alternativas.',
 'ven pint','paso pintar metro','areas')
+
+guide('sarro','manchas-blancas-venecitas','Venecitas','sarro',
+'Manchas blancas y sarro en las venecitas de la pileta',
+'Se formó una franja blanca en las venecitas, ¿se arruinó el revestimiento?',
+'sarro en venecitas de piscina','línea de agua flotación manchas blancas sarro costra áspera calcio sales limpiar blanquecina borde',
+'Qué diferencia hay entre un depósito sobre el vidrio, sales en las juntas y una pérdida de material.',
+'Una franja blanca que sigue el nivel del agua puede ser un depósito mineral sobre el mosaico. Si las marcas parecen salir de una junta y bajan en forma de chorreadura, también conviene estudiar la humedad que atraviesa ese sector.',[
+('Una línea continua alrededor de la pileta',
+'Cuando la marca se repite a la misma altura en paredes con distinto uso y exposición al sol, interesa conocer el agua de reposición y los antecedentes de mantenimiento. Es posible que debajo del depósito el vidrio conserve el color original.'),
+('Qué cambia si lo blanco nace entre las piezas',
+'Una marca que parte de un punto concreto puede deberse a sales que arrastra la humedad. El profesional evalúa si el material de la junta está entero, si se desgrana o si se abrió una vía de agua detrás del paño.'),
+('Cuándo alcanza con recuperar la superficie',
+'Si el depósito es superficial y las piezas están firmes, puede evaluarse un tratamiento de limpieza compatible con el revestimiento. Una intervención agresiva podría dañar la pastina. No hace falta probar ácidos ni raspar el vidrio para consultar.'),
+('Cuándo se presupuesta una reparación',
+'Si además hay juntas vacías o [venecitas que se desprenden](venecitas-despegadas), conviene separar el costo de la limpieza del arreglo del paño. Cuando la marca regresa en la misma esquina, el presupuesto debería aclarar qué se verificará en ese encuentro.')],
+'Consultar por manchas','¿La línea rodea toda la pileta?','Describí si la marca sigue el nivel del agua o nace en una junta. Si ya hubo un tratamiento, contanos cuánto tardó en reaparecer.',
+'sarro cal','pastina guarda sueltas','contacto')
+
+guide('guarda','guarda-venecitas-pileta-pintada','Venecitas','venecitas',
+'Guarda de venecitas en la línea de agua de una pileta',
+'¿Se puede poner solo una guarda de venecitas y dejar el resto pintado?',
+'guarda de venecitas en pileta pintada','franja banda cenefa línea de flotación borde superior solo una fila mosaicos guarda perimetral pintura',
+'Qué altura elegir para la guarda y qué pasa en la unión con la pintura, la boca del skimmer y los escalones.',
+'Sí, se puede evaluar una franja de mosaico en la línea de agua y mantener pintado el resto. Para saber si conviene hay que estudiar la pared de esa franja, el nivel habitual de la pileta y la transición entre las dos terminaciones.',[
+('Dónde va a quedar el agua',
+'Una guarda que queda completamente sumergida o muy por encima del nivel puede verse distinta de lo que imaginabas. Las marcas antiguas de flotación y la posición del skimmer ayudan a ubicar el diseño en relación con el uso real.'),
+('El encuentro de dos espesores',
+'Las piezas y su adhesivo ocupan más lugar que una película de pintura. El colocador evalúa la preparación del soporte y cómo terminar el canto inferior para evitar un resalto incómodo o un borde de vidrio expuesto.'),
+('Las esquinas también cuentan',
+'Si una escalera cruza la línea de agua o hay una boca en medio de la franja, el tamaño de cada mosaico influye en los cortes. Comparar alturas de plancha puede ayudar a evitar tiras muy angostas alrededor de esos encuentros.'),
+('Cómo pedir una cotización comparable',
+'El perímetro por sí solo no dice cuántos metros de material requiere la guarda. Pedí que se indique el alto de la banda, la [superficie de venecitas](precio-venecitas-por-metro), la preparación de la base y si habrá que retocar la pintura que se conserva.')],
+'Consultar por una guarda','¿Qué parte querés revestir?','Indicá el largo y el ancho aproximados, si hay escalones en la zona y qué pintura tiene la pileta. Podés elegir un color en el muestrario.',
+'ven juntas','metro paso sarro','institucional')
+
+guide('calor','borde-atermico-calienta','Bordes','solarium',
+'El borde atérmico de la pileta quema, ¿se puede recuperar?',
+'El piso de la pileta se calienta mucho al sol, ¿tengo que cambiarlo?',
+'recuperar bordes atérmicos de piscina','solarium quema pies se calienta borde atérmico pintura pintar losetas gastadas baldosas recubrimiento calor',
+'Qué revisar si el piso de la pileta se oscureció, se gastó o se calienta más después de pintarlo.',
+'Un borde atérmico también puede calentarse con el sol. Si antes era cómodo y ahora resulta difícil pisarlo, interesa saber si cambió la superficie, si se oscureció con el uso o si recibió un recubrimiento distinto del original.',[
+('Dos lados de la misma pileta',
+'El sector que recibe sol desde la mañana puede comportarse distinto al que queda bajo la galería. Si solo cambió una zona reparada, conviene identificar qué piezas se repusieron y qué terminación se aplicó allí.'),
+('La textura es tan importante como el color',
+'En el perímetro se camina descalzo y con los pies mojados. Al evaluar una renovación hay que considerar cómo responde la superficie húmeda, si está demasiado pulida o si se deshace. Una muestra de color no permite evaluar esas condiciones.'),
+('Cuándo estudiar un recubrimiento',
+'Hay productos formulados para pisos atérmicos. Antes de proponerlos hay que reconocer el material, comprobar la firmeza de la superficie y revisar qué se aplicó anteriormente. Pintar no resuelve una [baldosa suelta o con desnivel](bordes-atermicos-flojos).'),
+('Recuperar un tramo o renovar todo',
+'Si el desgaste se concentra en el acceso, se puede comparar la intervención de esa zona con la del perímetro completo. Pedí que se distinga la preparación, la terminación y el tiempo de espera para volver a transitar el borde.')],
+'Consultar por el borde','¿Se aplicó algo sobre las baldosas?','Si tenés el nombre de la pintura anterior o una foto de una pieza guardada, podés adjuntarla. Contanos qué parte recibe más sol.',
+'solarium borde','borde junta charco','areas')
+
+guide('junta','junta-abierta-borde-pileta','Bordes','solarium',
+'Se abrió la junta entre el borde de la pileta y el piso',
+'¿Por qué se separó el solárium del borde de la pileta?',
+'junta de dilatación abierta en borde de piscina','separación hueco entre baldosas y pileta se abrió junta sellador grieta perimetral vereda borde solarium dilatacion',
+'Cómo distinguir una junta prevista para admitir movimiento de una separación por pérdida de apoyo.',
+'Entre el borde de la pileta y el piso exterior puede existir una junta diseñada para admitir movimiento. Cuando se pierde el material que la protege, conviene saber si la abertura conserva su forma o si una de las partes cambió de posición.',[
+('Un espacio parejo que perdió el relleno',
+'Si la línea conserva el ancho y sigue una separación prevista, el profesional puede evaluar el estado de los bordes y del material de sellado. Una junta de movimiento exige una solución distinta de la pastina común entre dos piezas.'),
+('Una esquina más baja que antes',
+'Cuando el hueco aumenta hacia un extremo y aparece un escalón entre los dos lados, hay que revisar el apoyo de la vereda. Reponer el relleno puede tapar el síntoma por un tiempo y dejar pendiente el desnivel.'),
+('La relación con el agua del patio',
+'Un [charco permanente al lado de la pileta](charcos-solarium-pileta) puede aportar agua a una abertura. También interesa si el suelo sigue mojado en días sin uso y si el nivel de la piscina baja de forma anormal. Cada observación orienta una revisión diferente.'),
+('Qué debería cotizarse por separado',
+'En una junta sana que perdió el sello puede presupuestarse la renovación por metro lineal. Si hay cantos rotos, una base que cedió o placas que se mueven, pedí que se detalle la reparación de esos sectores antes del sellado.')],
+'Consultar por la junta','¿Los dos lados siguen a la misma altura?','Indicá si la separación es pareja, si recorre todo un lado y si ya la rellenaron alguna vez. No hace falta tocar las piezas para mostrar el problema.',
+'borde','borde charco calor','contacto')
+
+guide('charco','charcos-solarium-pileta','Bordes','solarium',
+'Charcos en el solárium y lluvia que entra a la piscina',
+'Cuando llueve, el agua de la vereda arrastra tierra a la pileta',
+'pendiente del solárium de la piscina','borde charco encharca llena tierra barro lluvia entra agua desde patio a piscina pendiente desagüe vereda solarium',
+'Qué se revisa cuando el agua del jardín cruza las baldosas o queda acumulada al pie del borde.',
+'Si el agua de lluvia llega desde el jardín con tierra y hojas, conviene mirar el recorrido completo hasta la pileta. El problema puede empezar donde termina el césped, en una depresión del piso o en el punto que debería recibir el agua.',[
+('La tierra quedó más alta que las baldosas',
+'Después de renovar el jardín, agregar tierra o cambiar canteros, el nivel del terreno puede quedar por encima de la vereda. Aunque las baldosas estén firmes, ese cambio puede dirigir el escurrimiento hacia el borde.'),
+('Cuando se forma siempre el mismo charco',
+'Una loseta hundida puede retener agua mientras el resto del piso drena. El albañil compara alturas y observa si la [separación junto al borde](junta-abierta-borde-pileta) también cambió. Corregir la superficie puede requerir recuperar el apoyo de varias piezas.'),
+('Cuando toda la vereda queda cubierta',
+'Si la rejilla recibe agua de un techo además de la del patio, el caudal puede superar lo previsto. Conviene diferenciar el arreglo del solárium de la revisión de la instalación pluvial y confirmar dónde puede descargar el agua.'),
+('Qué pasa si se conserva el borde',
+'Un cambio de altura puede afectar la entrada a la galería o dejar un escalón junto al agua. Antes de cotizar una renovación, pedí que se indiquen los niveles que se conservan y las franjas que habría que rehacer.')],
+'Consultar por el solárium','¿Por dónde entra el agua?','Contanos si el agua viene del jardín, del techo o de otro patio, y si queda acumulada después de la lluvia. Una vista general sirve más que un detalle aislado.',
+'borde','junta borde agua','institucional')
+
+guide('escalon','escalones-pileta-rotos','Reformas','escalones',
+'Reparar escalones rotos de una pileta de material',
+'Se rompió el canto del escalón de la pileta y quedó filoso',
+'reparación de escalones de piscina','escalón roto escalera pileta material filo punta corta raspadura nariz canto se desgranó venecitas escalones rotos',
+'Cuándo falta solo una pieza de terminación y cuándo hay que recuperar la forma del escalón.',
+'Un borde filoso en la entrada puede lastimar incluso si el faltante parece chico. Evitá usar ese acceso y mantené el sector fuera de uso hasta que lo evalúen. La reparación cambia según se haya roto el mosaico, el revoque o el cuerpo del escalón.',[
+('Qué se perdió con el golpe',
+'Una esquina de venecita puede dejar un filo de vidrio. Si además falta material por debajo, pegar una pieza plana no recupera la forma del borde. El profesional necesita identificar cuánto apoyo queda y cómo continuaba el perfil original.'),
+('Cuando varios peldaños fallan en la misma línea',
+'La repetición sobre los cantos lleva a revisar los cambios de plano, los cortes y la continuidad del soporte. Si hay una línea que sigue hacia la pared, también corresponde evaluar si se trata de [una fisura más extensa](grietas-pileta-de-material).'),
+('Por qué importa conservar la forma',
+'El pie apoya sobre la cara horizontal del peldaño. El espesor de un parche o un revestimiento adicional puede modificar el apoyo y la transición con los demás escalones. Conviene considerar el conjunto al elegir el acabado.'),
+('Qué acordar antes de volver a usar la entrada',
+'Pedí que la propuesta separe la recuperación de la base, la terminación de la arista, la revisión de las piezas vecinas y el plazo de puesta en servicio. Si es el único acceso, ese plazo condiciona el uso de toda la piscina.')],
+'Consultar por un escalón','¿Dónde está el daño?','Indicá si es un canto, una esquina o toda la cara del peldaño y si la escalera está pintada o revestida. Podés usar una foto tomada desde afuera.',
+'horm ven','escalera sueltas revoque','contacto')
+
+guide('escalera','agregar-escalera-pileta','Reformas','escalones',
+'Agregar una escalera de material a una pileta existente',
+'¿Puedo reemplazar la escalera de metal por escalones de material?',
+'agregar escalera de material a piscina existente','escalera de obra escalones acceso entrada sacar inox romana pileta vieja escalera metal banco peldaños',
+'Qué espacio puede ocupar una escalera fija y qué revisar antes de cambiar el acceso a una piscina.',
+'Una escalera de material se puede estudiar en una pileta ya hecha. Para decidir dónde ubicarla hay que considerar cuánto lugar queda para nadar, qué profundidad tiene ese sector y cómo se relacionará la intervención con la estructura existente.',[
+('Qué uso querés darle al acceso',
+'Una entrada amplia para quien tiene dificultad para bajar por una escalera vertical plantea necesidades diferentes de un banco para sentarse. El ancho disponible, los apoyos y la forma de llegar desde el patio conviene definirlos al principio.'),
+('La diferencia entre una esquina y todo el ancho',
+'Una escalera transversal reduce el largo libre de la piscina. Una lateral puede interferir con el paso por el costado o con una boca de retorno. Comparar las opciones sobre un croquis permite ver qué se pierde y qué se gana en cada caso.'),
+('El encuentro con la pileta existente',
+'El peso agregado, la vinculación con las paredes y la continuidad de la impermeabilización requieren evaluación técnica. Si existen [grietas en la zona de apoyo](grietas-pileta-de-material), hay que conocer su origen antes de proyectar un cambio.'),
+('El acceso terminado',
+'Consultá qué terminación se propone para las huellas, cómo se distinguirá cada escalón bajo el agua y si conviene prever un apoyo de mano. También hay que resolver las fijaciones que deje la escalera anterior y la reposición del borde.')],
+'Consultar por una escalera','¿Qué te cuesta del acceso actual?','Contanos en qué extremo está la escalera, si hay una parte baja y cuánto lugar libre querés conservar. Una foto desde el patio ayuda a entender la distribución.',
+'imper prevencion','escalon playa cambio','areas')
+
+guide('playa','agregar-playa-humeda','Reformas','agua',
+'Playa húmeda o banco en una pileta ya construida',
+'¿Entra una playa húmeda en mi pileta o conviene hacer un banco?',
+'playa húmeda en piscina existente','agregar banco asiento sector bajo playa humeda solarium sumergido pileta ya hecha reformar descansar',
+'Cómo comparar una plataforma baja y un asiento sumergido según la superficie que querés conservar.',
+'Una playa húmeda es una plataforma con poca agua por encima. Un banco sumergido permite sentarse en el perímetro y suele ocupar menos superficie. Antes de decidir conviene comparar el espacio de descanso con el que quedará libre para nadar.',[
+('Una comparación con la pileta vista desde arriba',
+'En una pileta rectangular de 6 por 3 metros, destinar una franja de 1,50 por 3 a una plataforma ocupa 4,5 de los 18 m² en planta. Si cruza todo el ancho, quedan 4,50 metros de largo libre. Es un ejemplo para visualizar el espacio, no una medida de diseño.'),
+('Qué puede interferir con el sector bajo',
+'Una boquilla, una luz o el recorrido del limpiafondo pueden quedar afectados. También hay que estudiar cómo circulará el agua en el nuevo sector. La evaluación debe considerar los apoyos y la continuidad del sistema impermeable.'),
+('El paso al sector profundo',
+'El cambio de nivel debe ser perceptible con la piscina llena. Conviene evaluar el acceso y la terminación junto con los [escalones de entrada](agregar-escalera-pileta). Una zona de poca profundidad también necesita supervisión permanente cuando hay chicos.'),
+('Qué pedir para comparar alternativas',
+'Solicitá un esquema con el largo libre, la ubicación de la plataforma y las instalaciones que se modifican. El costo de adaptar un retorno o recuperar el revestimiento alrededor puede cambiar la comparación entre las dos propuestas.')],
+'Consultar por una playa húmeda','¿Para qué querés usar ese espacio?','Indicá largo y ancho de la pileta, si la usás para nadar y qué tipo de acceso tiene. Podemos conversar sobre el alcance de la reforma.',
+'prevencion imper','escalera cambio escalon','institucional')
+
+guide('cambio','reformar-piscina-antigua','Reformas','material',
+'Reformar una piscina antigua en Buenos Aires por etapas',
+'Compré una casa con pileta vieja, ¿por dónde empiezo a renovarla?',
+'reforma de piscina antigua por etapas','pileta abandonada años sin usar casa nueva compré usada remodelación restaurar reformar recuperar pileta vieja puesta en valor',
+'Cómo ordenar una renovación cuando desconocés si la pileta pierde o qué instalaciones se pueden conservar.',
+'Si recibiste una pileta sin historial de mantenimiento, separá las dudas sobre su estado de los cambios que te gustaría hacer. Una instalación sin probar o un revestimiento que oculta parches puede cambiar las prioridades y el costo de la reforma.',[
+('Primero, qué se sabe de la pileta',
+'Una factura anterior, el modelo del filtro o una foto de cuando estaba llena pueden orientar la visita. Si está vacía desde hace tiempo, el profesional debe evaluar su estado antes de decidir cualquier prueba de llenado.'),
+('Una evaluación por partes',
+'La estructura, el revestimiento y el circuito de agua pueden tener edades distintas. Una pintura envejecida no determina el estado de las cañerías. Una [pérdida al filtrar](pierde-agua-al-filtrar) tampoco implica que haya que revestir toda la pileta.'),
+('Decisiones que conviene adelantar',
+'Si querés cambiar el acceso o agregar un banco, plantealo antes de renovar el interior. Aunque se ejecute por etapas, puede ser necesario prever las bocas afectadas y los encuentros con las superficies que quedarán a la vista.'),
+('Cómo armar un presupuesto por prioridades',
+'Pedí que se distingan revisión inicial, trabajos necesarios para usar la pileta, mejoras de comodidad y decisiones estéticas. Para cada etapa interesa saber qué queda terminado, qué se puede postergar y qué debería conservarse para evitar abrir dos veces.')],
+'Consultar por una reforma','¿En qué estado la encontraste?','Describí si tiene agua, qué equipos quedaron, cuándo fue el último uso conocido y qué te gustaría cambiar. No hace falta ponerla en marcha para consultar.',
+'agua horm','escalera playa costo','obra')
+
+guide('pintura','litros-pintura-para-pileta','Pintura','pintada',
+'¿Cuántos litros de pintura lleva una pileta de 8 × 4?',
+'¿Cómo se calcula la pintura que lleva una pileta de material?',
+'cuántos litros de pintura para pileta 8x4','rendimiento pintura litros balde pileta 6x3 calcular cantidad metros cuadrados manos cuánto rinde comprar pintura',
+'Un ejemplo de 8 por 4 para entender la diferencia entre superficie, rendimiento por mano y trabajo completo.',
+'Una pileta de 8 por 4 metros tiene 32 m² vistos desde arriba. Esa cifra deja afuera las paredes. Para interpretar una cotización de pintura hay que conocer la superficie interior y cómo expresa el fabricante el rendimiento del producto.',[
+('Ejemplo con fondo plano',
+'Si las cuatro paredes son verticales y se pintan hasta 1,50 m, el perímetro de 24 m aporta otros 36 m². Con el fondo, son 68 m² por mano. El ejemplo supone una pileta rectangular sin banco, escalones, guarda ni variaciones de profundidad.'),
+('Qué significa “por mano”',
+'Tomemos un rendimiento hipotético de 10 m² por litro por mano. Sobre 68 m², dos manos representarían 13,6 litros teóricos. Si una ficha expresa el rendimiento para el trabajo completo, volver a multiplicar por la cantidad de manos duplicaría la estimación.'),
+('Por qué la compra puede ser distinta',
+'Un parche de revoque puede absorber de otra manera que una superficie ya pintada. También influyen las caras de los escalones, las curvas y las zonas que tienen [una guarda de mosaicos](guarda-venecitas-pileta-pintada). La cantidad real se confirma con el producto y el estado de la base.'),
+('Qué dato pedir al pintor',
+'Pedí que indique el área considerada, el material compatible y si el cálculo corresponde a primera aplicación o repintado. Antes de comprar, aclarar qué envases se necesitan permite comparar dos propuestas de mano de obra con el mismo alcance.')],
+'Cotizar el pintado','¿Qué medidas tiene tu pileta?','Además del largo y el ancho, indicá profundidad mínima y máxima, escalones y sectores que van a quedar sin pintar.',
+'pint acrilico','precio-pintura pintar guarda','obra')
+
+guide('vacia','vaciar-pileta-para-reparar','Reformas','pared',
+'¿Hay que vaciar la pileta antes de pedir una reparación?',
+'¿Conviene vaciar la piscina si pierde agua o hay que pintarla?',
+'vaciar pileta de material para reparar','vaciar desagotar piscina vacía napa alta terreno lluvia agua subterránea reparación antes visita cuánto tiempo vaciada',
+'Por qué el nivel del agua, la lluvia reciente y las condiciones del terreno cambian la decisión de vaciar.',
+'Para pedir una primera evaluación podés dejar la pileta como está. Tenerla vacía puede facilitar algunos trabajos, pero también puede borrar una pista sobre la pérdida o dejar una estructura enterrada expuesta a la presión del agua del terreno.',[
+('Si el problema es una pérdida',
+'Una marca de nivel o el punto donde el descenso se detuvo en ocasiones anteriores pueden orientar la búsqueda. Si el agua se frenaba [a la altura del skimmer](pierde-agua-hasta-skimmer), ese dato puede ser más útil para la primera consulta que una pileta recién vaciada.'),
+('Si el terreno está saturado',
+'Cuando hay agua en el suelo, esta puede ejercer presión sobre el exterior de la piscina. Al retirar el agua interior cambia el equilibrio. El profesional necesita considerar el tipo de estructura, los antecedentes de napa y las lluvias recientes antes de decidir cómo proceder.'),
+('Si la idea es renovar la pintura',
+'El pintor necesita condiciones de superficie y clima que dependen del producto. Adelantar el vaciado sin fecha de obra puede prolongar el tiempo sin agua y exponer la pileta a nuevas lluvias sin beneficio para la aplicación.'),
+('Qué coordinar con quien haga el trabajo',
+'Acordá quién evalúa la necesidad del vaciado, qué destino tendrá el agua y cómo se programarán la reparación y el llenado posterior. Si la pileta ya está vacía, informá desde cuándo y si apareció agua por el fondo.')],
+'Consultar antes de vaciar','¿Qué arreglo tenés previsto?','Contanos si la pileta está llena, a media altura o vacía y si el patio suele anegarse. No hace falta cambiar el nivel para escribirnos.',
+'napa imper','agua llenar cambio','contacto')
+
+guide('rejilla','rejilla-fondo-pileta-rota','Reformas','material',
+'Rejilla del fondo de la piscina rota o faltante',
+'Se rompió la tapa del desagüe del fondo, ¿se puede usar la pileta?',
+'rejilla de fondo de piscina rota','falta rejilla succión desagote sumidero toma aspiración desagüe tapa fondo pileta rota suelta reemplazar antisucción',
+'Por qué una tapa rota requiere suspender el uso y qué se revisa antes de elegir un repuesto.',
+'Si la rejilla de una toma de aspiración falta, está partida o se soltó, suspendé el uso de la pileta y evitá el acceso hasta que un técnico revise la instalación. Una toma desprotegida puede causar atrapamiento. No intentes comprobar la succión con la mano.',[
+('Qué diferencia hace el tipo de boca',
+'Una boca en la pared y una en el fondo pueden cumplir funciones distintas. La ubicación o el aspecto exterior no confirman cómo están conectadas. El especialista necesita identificar la toma y el circuito al que pertenece.'),
+('Por qué importa el conjunto',
+'El tamaño de la tapa es solo uno de los datos. También importan la compatibilidad con el cuerpo instalado, el estado de las fijaciones y las condiciones de funcionamiento previstas. Una rejilla suelta que parece entrar en el hueco no acredita esa compatibilidad.'),
+('Cuándo puede hacer falta albañilería',
+'Si se deterioró el material que rodea la boca, puede ser necesario recuperar el apoyo o acceder al cuerpo empotrado. El presupuesto debería diferenciar la intervención hidráulica de la reposición del revoque, la impermeabilización y el acabado.'),
+('Qué información sirve sin acercarse',
+'Si se conservan el manual del equipo o fotos de una reparación anterior, pueden ayudar a identificar la instalación. El técnico debe definir el acceso y si corresponde [modificar el nivel de agua](vaciar-pileta-para-reparar). La pileta tiene que permanecer fuera de uso hasta su verificación.')],
+'Consultar por una rejilla','¿Qué parte se dañó?','Indicá si la tapa falta o está quebrada y dónde se encuentra. Usá únicamente imágenes que ya tengas o que puedas tomar desde afuera.',
+'rejillas prevencion','vacia cambio filtro','contacto')
 
 SLUGS = {g['key']:g['slug'] for g in GUIDES}
 for guide_data in GUIDES:

@@ -1,0 +1,129 @@
+"""Portada de albañilería y calculadora de superficies."""
+from especialidad import Especialidad, head
+from guias_albanileria import GUIDES, SOURCES
+
+PHOTOS = {
+    'ladrillos': (1536,1024,'Cuchara de albañil y mezcla fresca sobre una hilada de ladrillos'),
+    'patio': (1536,1024,'Patio de baldosas claras con pared de ladrillo visto y galería'),
+    'humedad': (1080,720,'Pintura descascarada y manchas de humedad junto al zócalo'),
+    'revoque': (1536,1024,'Terminación del revoque con llana junto a una pared de ladrillos'),
+    'grieta': (1080,720,'Fisura diagonal que parte de la esquina de una ventana'),
+    'piso': (1080,720,'Colocación de porcelanato con adhesivo sobre la carpeta'),
+    'ceramicos': (1080,720,'Dos baldosas levantadas en la unión entre las piezas'),
+    'bano': (1536,1024,'Ducha con mampara, piso cerámico y revestimiento de pared verde'),
+    'terraza': (1080,720,'Agua acumulada cerca de una rejilla en una terraza de baldosas rojas'),
+    'marco': (1080,720,'Vano de una puerta con el borde de ladrillo a la vista'),
+}
+
+
+class Albanileria(Especialidad):
+    path = 'albanileria'
+    label = 'Albañilería'
+    color = '#10594f'
+    favicon = 'favicon'
+    cover, library_cover = 'ladrillos','revoque'
+    service = topic = 'Albañilería general'
+    labels = 'Paredes, pisos y reformas'
+    tool, tool_name, tool_link = '#medidas', 'Medidas', 'Calcular superficie'
+    other = ('piscinas','Piscinas')
+    dialog_title = 'Consultá por tu obra'
+    example = 'Por ejemplo, hay humedad en el comedor y se desprendió el revoque.'
+    contact_title = 'Pedí un presupuesto de albañilería'
+    contact_copy = 'Contanos qué querés reparar o renovar. En WhatsApp podés sumar una foto del ambiente y otra del detalle.'
+    home_title = 'Albañilería general en Capital Federal y Gran Buenos Aires'
+    description = 'Albañiles para arreglos y reformas en CABA y el conurbano bonaerense. Revoques, paredes, pisos, patios y baños. Consultá por tu obra en WhatsApp.'
+    search_title = 'Guías de albañilería, arreglos y reformas en Buenos Aires'
+    search_description = 'Humedad, grietas, pisos sueltos y otras consultas de albañilería en Capital Federal y Provincia de Buenos Aires. Qué revisar antes de pedir un presupuesto.'
+    library_title = 'Guías de albañilería y reformas'
+    library_intro = 'Buscá el problema que ves en casa o el trabajo que querés presupuestar.'
+    search_hint = 'se levantó el piso'
+    terms = 'albañil albañiles albañilería general reparación reparaciones arreglos arreglar casa obra vivienda'
+    queries = {'humedad':'humedad en la pared', 'piso':'se levantó el piso', 'precio':'precio albañil', 'grieta':'grieta',
+               'revoque':'revoque', 'baño':'reforma de baño', 'patio':'patio'}
+    nav = [('Inicio','#inicio'),('Trabajos','#reparaciones'),('Medidas','#medidas'),
+           ('Artículos','guias/'),('Contacto','#contacto')]
+    slides = [
+        ('ladrillos','Albañilería<br>general','Desde reparar un revoque hasta levantar una pared. Contanos qué necesitás hacer en tu casa.',
+         'Ver trabajos','#reparaciones',topic),
+        ('patio','Pisos y patios','¿Se levantaron las baldosas o queda agua cuando llueve? Revisamos la base y las pendientes antes de colocar el piso.',
+         'Calcular superficie','#medidas','Reparación de pisos y patios'),
+        ('bano','Reformas<br>de baños','Cambio de bañera por ducha, renovación de pisos y revestimientos. Consultá qué incluye cada etapa.',
+         'Ver guía de reformas','guias/reformar-bano/','Reforma de baño'),
+    ]
+
+
+site = Albanileria(GUIDES,SOURCES,PHOTOS,set(PHOTOS))
+
+
+def measure():
+    return f'''<section class="section pale" id="medidas"><div class="wrap">
+    {head('¿Cuántos metros cuadrados tiene tu obra?', 'Calculá la superficie de un sector rectangular y mandanos las medidas por WhatsApp.')}
+    <div class="measure">
+      <div class="measure-photo">
+        {site.photo('revoque','../')}
+        <small class="photo-note">{site.credit('revoque')}</small>
+      </div>
+      <form id="surface" hidden>
+        <label>Trabajo a consultar
+          <select name="trabajo"><option>Revoque de pared</option><option>Revestimiento de pared</option><option>Piso interior</option><option>Piso de patio</option></select>
+        </label>
+        <div class="dimensions">
+          <label>Ancho (m)<input name="ancho" id="ancho" inputmode="decimal" aria-describedby="measure-hint" placeholder="Ej. 3,5" maxlength="8" autocomplete="off"></label>
+          <label><span id="second-label">Alto (m)</span><input name="segunda" id="segunda" inputmode="decimal" aria-describedby="measure-hint" placeholder="Ej. 2,6" maxlength="8" autocomplete="off"></label>
+        </div>
+        <div class="surface-result">
+          <span>Superficie aproximada</span>
+          <output for="ancho segunda" aria-live="polite">— m²</output>
+        </div>
+        <p id="measure-hint" class="measure-hint" aria-live="polite"></p>
+        <p class="note">Es la superficie de una cara, sin descontar aberturas ni sumar recortes. El precio se define al evaluar el trabajo.</p>
+        {site.chat('Consultar sin medidas',site.topic,'medidas')}
+      </form>
+      <noscript>Si tenés medidas aproximadas, podés incluirlas en tu consulta. {site.chat('Consultar por WhatsApp',site.topic,'medidas')}</noscript>
+    </div></div></section>'''
+
+
+def home():
+    services = [
+      ('humedad','Humedad en paredes','Manchas junto al zócalo, pintura que se infla o revoque que se desprende.','humedad-en-la-pared'),
+      ('grieta','Grietas y fisuras','Qué revisar si una rajadura cruza la pared o vuelve a abrirse cerca de una ventana.','grietas-en-paredes'),
+      ('piso','Pisos y revestimientos','Reposición de piezas, reparación de carpetas y colocación de cerámicos o porcelanato.','cambiar-piso-ceramico'),
+      ('marco','Paredes y aberturas','Divisiones interiores, cierre de puertas y terminaciones después de una reforma.','levantar-pared-interior'),
+      ('terraza','Patios y terrazas','Pendientes, juntas y encuentros con las rejillas cuando el agua se acumula.','agua-estancada-patio'),
+      ('bano','Baños y duchas','Qué conviene definir antes de cambiar los revestimientos o reemplazar la bañera.','reformar-bano'),
+    ]
+    cards = ''.join(f'''<a class="service-card" href="guias/{slug}/">
+      <div class="cover">{site.photo(pic,'../',thumb=True)}<small class="photo-note">{site.credit(pic)}</small></div>
+      <div class="card-copy"><h3>{title}</h3><p>{text}</p><span class="inline-link">Ver qué conviene revisar</span></div>
+    </a>''' for pic,title,text,slug in services)
+    topics = ['precio-albanil','revoque-se-desprende','ceramicos-levantados']
+    gallery = ''.join(f'''<figure><a class="gallery-link" data-caption="{title} · Imagen ilustrativa · IA" href="../assets/albanileria/{pic}.webp">
+        {site.photo(pic,'../',thumb=True)}</a><figcaption>{title}</figcaption></figure>'''
+        for pic,title in [('ladrillos','Mampostería'),('revoque','Revoques'),('bano','Duchas'),('patio','Pisos de exterior')])
+    return f'''{site.hero()}
+    <section id="reparaciones" class="section wrap">
+      {head('¿Qué necesitás arreglar o renovar?', 'Trabajos de albañilería en casas, departamentos y PH de Capital Federal y el conurbano bonaerense.')}
+      <div class="services-grid">{cards}</div>
+      <div class="actions work-contact">{site.chat('Consultar por otro trabajo',site.topic,'trabajos')}</div>
+    </section>
+    {measure()}
+    <section class="section wrap" id="articulos">
+      {head('Antes de pedir un presupuesto')}
+      <div class="guide-grid">{site.cards(topics,'../')}</div>
+      <div class="actions"><a class="button secondary" href="guias/">Ver los {len(GUIDES)} artículos de albañilería</a></div>
+    </section>
+    <section class="section pale" id="terminaciones"><div class="wrap">
+      {head('Ideas de terminación','Imágenes ilustrativas generadas con IA. Tocá una para ampliarla.')}
+      <div class="gallery-grid">{gallery}</div>
+    </div></section>
+    <section class="section faq"><div class="wrap">
+      {head('Consultas sobre la obra')}
+      <details><summary>¿Puedo consultar por un arreglo chico?</summary>
+        <p>Sí. Contanos qué parte está afectada y en qué barrio o localidad está la obra. Una foto general ayuda a distinguir un arreglo puntual de un trabajo que requiere revisar el resto del ambiente.</p></details>
+      <details><summary>¿Necesito saber los metros exactos?</summary>
+        <p>Podés consultar sin medidas. Si ya conocés el ancho y el alto de una pared o el largo y el ancho del piso, la <a href="#medidas">calculadora de superficie</a> te permite incluirlos en el mensaje.</p></details>
+      <details><summary>¿Qué debería incluir el presupuesto?</summary>
+        <p>Conviene distinguir la mano de obra, los materiales, la protección de los ambientes y el retiro de escombros. Si hay que coordinar con otros oficios, acordá qué parte toma cada uno y en qué estado se entrega el sector.</p></details>
+      <details><summary>¿En qué zonas trabajan?</summary>
+        <p>En Capital Federal y Provincia de Buenos Aires, con foco en el Gran Buenos Aires y alrededores. Elegí Capital o Provincia en el formulario y agregá tu barrio o localidad para consultar disponibilidad.</p></details>
+    </div></section>{site.contact()}'''

@@ -1,6 +1,6 @@
 # WEC Construcciones
 
-Sitio estático de WEC Construcciones. La portada principal presenta pozos ciegos y biodigestores. La reparación de piscinas tiene su propia portada en `/piscinas/`. GitHub Pages publica la carpeta raíz de `main`.
+Sitio estático de WEC Construcciones. La portada principal presenta pozos ciegos y biodigestores. Las especialidades tienen portadas independientes en `/piscinas/` y `/albanileria/`. GitHub Pages publica la carpeta raíz de `main`.
 
 ## Regenerar
 
@@ -11,13 +11,25 @@ python3 scripts/validate.py
 
 No necesita Node, dependencias web, base de datos ni un compilador CSS. Los HTML generados se versionan para GitHub Pages.
 
-Para probar los importes con Node sin instalar paquetes, ejecutar `node scripts/test-quote.js`.
+Para probar los importes y las superficies con Node sin instalar paquetes, ejecutar `node scripts/test-quote.js` y `node scripts/test-surface.js`.
 
-## Reparación de piscinas
+## Portadas y guías por especialidad
+
+En `scripts/especialidad.py` se generan la navegación, las tarjetas, la galería de portada, las guías con publicidad y el formulario compartido. Las entradas están enlazadas desde Servicios y en los pies de ambas especialidades. Cada publicación tiene URL propia, metadatos, datos estructurados y entrada en el sitemap.
+
+### Albañilería general
+
+La portada de `albanileria/` se configura en `scripts/albanileria.py`. Las 21 guías y sus fuentes se mantienen en `content/guias_albanileria.py`. Los estilos y el cálculo de superficies están en `assets/albanileria/`.
+
+En `albanileria/#medidas` se calcula el área bruta de una cara rectangular con dos medidas en metros. Se admite coma o punto y hasta dos decimales. Las medidas válidas y el tipo de trabajo se incorporan al mensaje de WhatsApp. También se puede consultar sin medidas. El precio queda sujeto a evaluación.
+
+[Imágenes de albañilería y de las nuevas guías de piscinas](content/imagenes-albanileria.md). Las ilustraciones están rotuladas en las páginas. Si se agregan fotos de obra, indicar su procedencia y mantener en el conjunto de imágenes generadas solo las que corresponda.
+
+### Reparación de piscinas
 
 Desde Servicios se puede entrar a `piscinas/`. La portada, el buscador de `piscinas/guias/` y las páginas individuales se generan con los comandos anteriores. Las consultas de piscinas usan el teléfono de WEC y las zonas configuradas. La persona puede indicar el problema o elegir una combinación de materiales. El valor se solicita por WhatsApp, sin aplicar los precios ni el traslado de las obras sanitarias.
 
-- En `content/guias_piscinas.py` se mantienen las guías, consultas de búsqueda, textos, palabras clave y fuentes. Cada guía necesita una clave y una ruta únicas. Las referencias en el texto usan `[texto](ruta-de-la-guia)` y las tres guías relacionadas usan claves cortas.
+- En `content/guias_piscinas.py` se mantienen las 30 guías, consultas de búsqueda, textos, palabras clave y fuentes. Cada guía necesita una clave y una ruta únicas. Las referencias en el texto usan `[texto](ruta-de-la-guia)` y las tres guías relacionadas usan claves cortas.
 - En `scripts/piscinas.py` se definen las páginas, las imágenes, los modelos y los nombres de los materiales. Al incorporar imágenes ilustrativas, agregarlas a `GENERATED` para identificarlas también en las tarjetas.
 - El muestrario aplica las texturas de `assets/piscinas/muestras/` al dibujo de `templates/piscina.svg`. Los revestimientos siguen el orden de `TILES` y las piezas de borde el de `EDGES`. El estilo y la interacción están en `assets/piscinas/`. [Origen de las fotos y de las ilustraciones](content/piscinas-imagenes.md).
 

@@ -8,7 +8,9 @@ import json,sys,re,xml.etree.ElementTree as ET
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'content'))
 from articles import ARTICLES
-from piscinas import GUIDES, SOURCES, PHOTOS, TILES, EDGES, GENERATED
+from piscinas import site as pools, TILES, EDGES
+from albanileria import site as masonry
+sites={site.path:site for site in (pools,masonry)}
 from faq import FAQ
 from related import RELATIONS
 from search import SEARCH
@@ -69,8 +71,8 @@ class Doc(HTMLParser):
 @lru_cache(None)
 def read_doc(f):
  return Doc(f.read_text())
-pool_files=list(ROOT.glob('piscinas/**/index.html'))
-files=[*pool_files,ROOT/'index.html',*ROOT.glob('guias/**/index.html'),*ROOT.glob('servicios/**/index.html'),ROOT/'trabajos/index.html',ROOT/'zonas/index.html',ROOT/'informacion/index.html']
+site_files=[f for name in sites for f in ROOT.glob(name+'/**/index.html')]
+files=[*site_files,ROOT/'index.html',*ROOT.glob('guias/**/index.html'),*ROOT.glob('servicios/**/index.html'),ROOT/'trabajos/index.html',ROOT/'zonas/index.html',ROOT/'informacion/index.html']
 for f in files:
  try:d=read_doc(f)
  except Exception as e:errors.append(f'{f}: HTML/schema {e}');continue
@@ -79,13 +81,17 @@ for f in files:
  if d.canonical!=[BASE+'/'+rel]:errors.append(f'{rel}: canonical {d.canonical}')
  if not d.schema:errors.append(f'{rel}: schema')
  if not {'consulta','consulta-form'}<=d.ids:errors.append(f'{rel}: form')
- if rel.startswith('piscinas/'):
+ section=rel.split('/')[0]
+ if section in sites:
   text=f.read_text()
   assert not any(mark in text for mark in ('data-fee=', 'id="quote"', '5491151063817','noindex','data-price=')),rel
-  assert 'assets/piscinas/piscinas.css' in text and 'data-placement="piscinas-flotante"' in text,rel
+  assert 'assets/especialidad.css' in text and f'assets/{section}/{section}.css' in text,rel
+  assert f'data-placement="{section}-flotante"' in text,rel
+  assert (f'assets/{section}/{section}.js' in text)==(rel==section+'/'),rel
+  assert {'Capital Federal','Provincia de Buenos Aires',*districts} <= set(re.findall(r'<option value="([^"]+)"',text)),rel
  elif not any('presupuesto' in link for link in d.links):errors.append(f'{rel}: calculator')
  if not d.wa:errors.append(f'{rel}: WhatsApp missing')
- if not re.fullmatch(r'(?:piscinas/)?guias/[^/]+/',rel):
+ if not re.fullmatch(r'guias/[^/]+/',rel.removeprefix(section+'/') if section in sites else rel):
   assert not d.notices and 'publicidad' not in d.ids and not any('assets/estudio/' in link for link in d.links), rel
  if d.image_alts:errors.append(f'{rel}: alt missing')
  for link in d.links:
@@ -179,57 +185,63 @@ for f in article_files:
  if '>Trabajos realizados</h2>' not in text:errors.append(f'{f.name}: gallery missing')
  if text.count('class="gallery-link"')!=len(gallery):errors.append(f'{f.name}: photo count')
  if text.count('class="guide-card"')!=3:errors.append(f'{f.name}: related guides count')
-# Portada, muestrario y guías de reparación de piscinas.
-pool_root=ROOT/'piscinas'
-pool_home=(pool_root/'index.html').read_text()
-pool_library=(pool_root/'guias/index.html').read_text()
-pool_slugs={a['slug'] for a in GUIDES}
-for key in ('key','slug','title','seo','keyword','description'):
- assert len({a[key].casefold() for a in GUIDES})==len(GUIDES),key
-assert set(pool_files)=={pool_root/'index.html',pool_root/'guias/index.html'} | {
- pool_root/'guias'/slug/'index.html' for slug in pool_slugs}
-assert 'href="../piscinas/"' in (ROOT/'servicios/index.html').read_text()
-assert {s for a in GUIDES for s in a['related']}==pool_slugs
-assert pool_home.count('data-name="')==len(TILES)+len(EDGES)
-assert pool_home.count('class="swiper-slide ')==3
-assert pool_library.count('class="guide-card"')==len(GUIDES)
-collection=next(node for node in read_doc(pool_root/'guias/index.html').schema[0]['@graph'] if node['@type']=='CollectionPage')
-items=collection['mainEntity']['itemListElement']
-assert collection['mainEntity']['numberOfItems']==len(items)==len(GUIDES)
-assert [item['url'] for item in items]==[BASE+'/piscinas/guias/'+g['slug']+'/' for g in GUIDES]
-assert all(m in pool_home for m in ('id="muestras"','id="tile-image"','id="edge-image"','piscinas/piscinas.js'))
-for name in PHOTOS:
- for ext in ('.webp','-sm.webp'):
-  assert (ROOT/'assets/piscinas'/(name+ext)).is_file(),name
-for a in GUIDES:
- slug=a['slug']
- f=pool_root/'guias'/slug/'index.html'
- text=f.read_text()
- doc=read_doc(f)
- check_ads(text,a,'../../../',doc)
- assert '](' not in text and re.search(r'<a href="\.\./[a-z0-9-]+/">', text.split('<div class="article-body">')[1].split('<aside')[0]),slug
- assert f'href="../../piscinas/guias/{slug}/"' in pool_library,slug
- assert len(set(a['related']))==3 and slug not in a['related'],slug
- assert all(f'href="../../../piscinas/guias/{s}/"' in text for s in a['related']),slug
- assert len(set(h for h,p in a['sections']))==4 and a['sources'],slug
- assert all(escape(SOURCES[k][1]) in text for k in a['sources']),slug
- assert 'data-topic="'+escape(a['title'])+'"' in text and 'data-placement="piscinas-articulo"' in text,slug
- data=next(x for x in doc.schema[0]['@graph'] if x['@type']=='Article')
- assert data['headline']==a['title'] and data['name']==a['seo'],slug
- assert data['url']==data['mainEntityOfPage']==BASE+'/piscinas/guias/'+slug+'/',slug
- assert data['image']==BASE+'/assets/piscinas/'+a['photo']+'.webp',slug
- assert data['description']==a['description'] and a['keyword'] in data['keywords'],slug
- assert data['datePublished']<=data['dateModified'],slug
- assert '<title>'+escape(a['seo'])+' | WEC</title>' in text,slug
- assert '<meta name="description" content="'+escape(a['description'])+'">' in text,slug
- assert '<meta property="og:url" content="'+data['url']+'">' in text,slug
- assert '<meta property="og:image" content="'+data['image']+'">' in text,slug
- if a['photo'] in GENERATED:assert '<figcaption>Imagen ilustrativa · IA</figcaption>' in text,slug
+# Especialidades con su propia portada, herramienta y colección de artículos.
+for section,site in sites.items():
+ root=ROOT/section
+ cover=(root/'index.html').read_text()
+ guides_page=(root/'guias/index.html').read_text()
+ slugs={a['slug'] for a in site.guides}
+ for key in ('key','slug','title','seo','keyword','description'):
+  assert len({a[key].casefold() for a in site.guides})==len(site.guides),key
+ assert set(root.rglob('index.html'))=={root/'index.html',root/'guias/index.html'} | {
+  root/'guias'/slug/'index.html' for slug in slugs}
+ assert f'href="../{section}/"' in (ROOT/'servicios/index.html').read_text()
+ assert {s for a in site.guides for s in a['related']}==slugs
+ assert cover.count('class="swiper-slide ')==3
+ assert guides_page.count('class="guide-card"')==len(site.guides)
+ collection=next(node for node in read_doc(root/'guias/index.html').schema[0]['@graph'] if node['@type']=='CollectionPage')
+ items=collection['mainEntity']['itemListElement']
+ assert collection['mainEntity']['numberOfItems']==len(items)==len(site.guides)
+ assert [item['url'] for item in items]==[BASE+f'/{section}/guias/'+g['slug']+'/' for g in site.guides]
+ if site is pools:
+  assert cover.count('data-name="')==len(TILES)+len(EDGES)
+  assert all(m in cover for m in ('id="muestras"','id="tile-image"','id="edge-image"'))
+ if site is masonry:
+  assert {'surface','ancho','segunda','medidas','measure-hint'} <= read_doc(root/'index.html').ids
+ for name in site.photos:
+  for ext in ('.webp','-sm.webp'):
+   assert (ROOT/'assets'/section/(name+ext)).is_file(),name
+ assert f'href="../{site.other[0]}/"' in cover
+ for a in site.guides:
+  slug=a['slug']
+  f=root/'guias'/slug/'index.html'
+  text=f.read_text()
+  doc=read_doc(f)
+  check_ads(text,a,'../../../',doc)
+  assert f'href="../../{site.tool}"' in text and text.count('class="guide-card"')==3,slug
+  assert '](' not in text and re.search(r'<a href="\.\./[a-z0-9-]+/">', text.split('<div class="article-body">')[1].split('<aside')[0]),slug
+  assert f'href="../../{section}/guias/{slug}/"' in guides_page,slug
+  assert len(set(a['related']))==3 and slug not in a['related'],slug
+  assert all(f'href="../../../{section}/guias/{s}/"' in text for s in a['related']),slug
+  assert len(set(h for h,p in a['sections']))==4 and a['sources'],slug
+  assert all(escape(site.sources[k][1]) in text for k in a['sources']),slug
+  assert 'data-topic="'+escape(a['title'])+'"' in text and f'data-placement="{section}-articulo"' in text,slug
+  data=next(x for x in doc.schema[0]['@graph'] if x['@type']=='Article')
+  assert data['headline']==a['title'] and data['name']==a['seo'],slug
+  assert data['url']==data['mainEntityOfPage']==BASE+f'/{section}/guias/'+slug+'/',slug
+  assert data['image']==BASE+f'/assets/{section}/'+a['photo']+'.webp',slug
+  assert data['description']==a['description'] and a['keyword'] in data['keywords'],slug
+  assert data['datePublished']<=data['dateModified'],slug
+  assert '<title>'+escape(a['seo'])+' | WEC</title>' in text,slug
+  assert '<meta name="description" content="'+escape(a['description'])+'">' in text,slug
+  assert '<meta property="og:url" content="'+data['url']+'">' in text,slug
+  assert '<meta property="og:image" content="'+data['image']+'">' in text,slug
+  if a['photo'] in site.generated:assert '<figcaption>Imagen ilustrativa · IA</figcaption>' in text,slug
 urls=ET.parse(ROOT/'sitemap.xml').getroot()
 assert len(urls)==len(files), (len(urls),len(files))
 assert {u[0].text for u in urls}=={BASE+'/'+f.relative_to(ROOT).as_posix().removesuffix('index.html') for f in files}
 words=[sum(len(t.split()) for t in [a['intro'],*[p for h,p in a['sections']],*a['check'],FAQ[a['slug']][1],DECISIONS[a['slug']][1]]) for a in ARTICLES]
-print(f'{len(files)} páginas; {len(article_files)} guías sanitarias y {len(GUIDES)} de piscinas; {min(words)}–{max(words)} palabras propias por guía sanitaria, sin navegación ni galería.')
+print(f'{len(files)} páginas; {len(article_files)} guías sanitarias y {len(pools.guides)} de piscinas y {len(masonry.guides)} de albañilería; {min(words)}–{max(words)} palabras propias por guía sanitaria, sin navegación ni galería.')
 if errors:
  print('\n'.join(errors));sys.exit(1)
-print(f'OK: rutas, anclas, canónicas, JSON-LD, H1, galería, contacto de WEC y {(len(article_files)+len(GUIDES))*len(NOTICES)} avisos con WhatsApp del estudio.')
+print(f'OK: rutas, anclas, canónicas, JSON-LD, H1, galería, contacto de WEC y {(len(article_files)+sum(len(site.guides) for site in sites.values()))*len(NOTICES)} avisos con WhatsApp del estudio.')
