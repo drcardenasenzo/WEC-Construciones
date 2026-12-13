@@ -34,7 +34,7 @@ El campo `prueba` controla el aviso de valores de prueba, tanto en la web como e
 
 Cada artículo incluye un solo espacio después de la segunda sección. En `scripts/estudio.py` se mantienen los cuatro avisos, el orden, la selección inicial por tema y los datos del estudio. Al regenerar se actualiza también la ficha `assets/estudio/contacto.vcf`. El logo y la vista de Puerto Madero provienen del sitio de Cárdenas & Asociados.
 
-El diseño y la rotación viven en `assets/estudio/avisos.css` y `assets/estudio/avisos.js`. El intervalo es de diez segundos mientras el anuncio está visible. La opción de movimiento reducido del dispositivo inicia la rotación en pausa. Para comprobar un aviso se puede agregar `#publicidad` a la URL de una guía.
+El diseño y la rotación viven en `assets/estudio/avisos.css` y `assets/estudio/avisos.js`. Los avisos cambian cada seis segundos desde que carga la guía, incluso cuando quedan fuera de pantalla al leer. Al elegir un aviso manualmente empieza un nuevo intervalo. El carrusel respeta la pausa manual, la interacción con el anuncio y la preferencia de movimiento reducido. Para comprobar un aviso se puede agregar `#publicidad` a la URL de una guía.
 
 Los enlaces al sitio del estudio llevan el aviso y la guía en `utm_content`. El botón del estudio prepara su propio mensaje de WhatsApp con ambos nombres. El formulario y las conversiones de obra siguen reservados para los contactos de WEC.
 

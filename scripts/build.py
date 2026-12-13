@@ -43,7 +43,7 @@ def layout(path, title, description, body, kind='WebPage', article=None, topic='
     if article:
         study_assets = f'''
 <link rel="stylesheet" href="{prefix}assets/estudio/avisos.css?v=1">
-<script defer src="{prefix}assets/estudio/avisos.js?v=1"></script>'''
+<script defer src="{prefix}assets/estudio/avisos.js?v=2"></script>'''
         cover = COVERS[article['slug']]
         published = article['published'] or C['publication_date']
         keywords = [cover['keyword'], SERVICES[article['service']]['short'], 'Capital Federal', 'Gran Buenos Aires']

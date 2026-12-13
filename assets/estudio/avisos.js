@@ -6,23 +6,20 @@
   const dots = [...panel.querySelectorAll('.cya-dots button')];
   const pause = panel.querySelector('.cya-pause');
   const bubble = document.querySelector('.floating');
-  const header = document.getElementById('header');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const delay = 10000;
+  const delay = 6000;
   let index = slides.findIndex(slide => slide.getAttribute('aria-hidden') === 'false');
   let paused = reduced.matches;
-  let visible = false, hover = false, touching = false, timer = null;
+  let hover = false, touching = false, timer = null;
 
-  function canRotate() {
-    return visible && !paused && !hover && !touching && !document.hidden &&
-      !document.querySelector('dialog[open], .mobile-nav[open]') &&
-      !panel.querySelector('.cya-stage :focus, .cya-dots :focus-visible');
-  }
-
+  // El reloj sigue corriendo aunque el lector pase de largo o vuelva a subir.
   function schedule() {
-    clearTimeout(timer);
-    if (canRotate()) timer = setTimeout(() => {
-      if (canRotate()) show(index + 1);
+    clearInterval(timer);
+    if (paused || document.hidden) return;
+    timer = setInterval(() => {
+      if (hover || touching || document.querySelector('dialog[open], .mobile-nav[open]')) return;
+      if (panel.querySelector('.cya-stage :focus-visible, .cya-dots :focus-visible')) return;
+      show(index + 1);
     }, delay);
   }
 
@@ -33,7 +30,6 @@
       slide.toggleAttribute('inert', i !== index);
       dots[i].setAttribute('aria-pressed', String(i === index));
     });
-    schedule();
   }
 
   function setPaused(value) {
@@ -45,44 +41,33 @@
   }
 
   dots.forEach((dot, i) => {
-    dot.addEventListener('click', () => show(i));
+    dot.addEventListener('click', () => { show(i); schedule(); });
     dot.addEventListener('keydown', event => {
       if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
       event.preventDefault();
       show(i + (event.key === 'ArrowLeft' ? -1 : 1));
+      schedule();
       dots[index].focus({preventScroll:true});
     });
   });
   pause.addEventListener('click', () => setPaused(!paused));
   reduced.addEventListener('change', () => setPaused(reduced.matches));
 
-  panel.addEventListener('pointerenter', event => {
-    if (event.pointerType === 'mouse') { hover = true; schedule(); }
+  // Al desplazar el artículo, el aviso puede pasar bajo un cursor quieto.
+  panel.addEventListener('pointermove', event => {
+    if (event.pointerType === 'mouse' && (event.movementX || event.movementY)) hover = true;
   });
-  panel.addEventListener('pointerleave', () => { hover = false; schedule(); });
-  panel.addEventListener('pointerdown', () => { touching = true; schedule(); });
-  function release() {
-    if (touching) { touching = false; schedule(); }
-  }
+  panel.addEventListener('pointerleave', () => { hover = false; });
+  panel.addEventListener('pointerdown', () => { touching = true; });
+  function release() { touching = false; }
   window.addEventListener('pointerup', release);
   window.addEventListener('pointercancel', release);
-  panel.addEventListener('focusin', schedule);
-  panel.addEventListener('focusout', () => queueMicrotask(schedule));
   document.addEventListener('visibilitychange', schedule);
-  const overlays = new MutationObserver(schedule);
-  document.querySelectorAll('dialog, .mobile-nav').forEach(el =>
-    overlays.observe(el, {attributes:true, attributeFilter:['open']})
-  );
 
-  // También funciona en pantallas más bajas que el propio anuncio.
   let frame = 0;
   function measure() {
     frame = 0;
     const box = panel.getBoundingClientRect();
-    const top = Math.max(0, header.getBoundingClientRect().bottom);
-    const seen = Math.min(innerHeight, box.bottom) - Math.max(top, box.top);
-    const inView = seen > 0 && seen >= Math.min(box.height, innerHeight - top) / 2;
-    if (inView !== visible) { visible = inView; schedule(); }
     // No dejar que el teléfono flotante de WEC tape un enlace del estudio.
     const b = bubble.getBoundingClientRect();
     bubble.classList.toggle('cya-clear', box.right > b.left - 5 && box.left < b.right + 5 &&
@@ -91,7 +76,10 @@
   function refresh() {
     if (!frame) frame = requestAnimationFrame(measure);
   }
-  window.addEventListener('scroll', refresh, {passive:true});
+  window.addEventListener('scroll', () => {
+    hover = false;
+    refresh();
+  }, {passive:true});
   window.addEventListener('resize', refresh);
   window.addEventListener('pageshow', refresh);
   if ('ResizeObserver' in window) new ResizeObserver(refresh).observe(panel);
