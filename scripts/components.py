@@ -1,5 +1,6 @@
 """Componentes de la portada, las guías y la calculadora."""
 import json
+import re
 import unicodedata
 from html import escape as esc
 from pathlib import Path
@@ -30,6 +31,15 @@ def icon(name):
 
 def money(value):
     return '$' + format(value, ',').replace(',', '.')
+
+def guide_links(body, slug, guides):
+    """Admite únicamente enlaces editoriales a otras guías registradas."""
+    def link(match):
+        label, target = match.groups()
+        if target not in guides or target == slug:
+            raise ValueError(f'Enlace inválido en {slug}: {target}')
+        return f'<a href="../{target}/">{label}</a>'
+    return re.sub(r'\[([^\]]+)\]\(([a-z0-9-]+)\)', link, esc(body))
 
 def wa(label='Consultar por WhatsApp', context='', placement='content', style='whatsapp'):
     text = 'Hola, me contacto desde la página web de WEC. ' + ('Mi consulta es sobre «' + context + '».' if context else 'Me gustaría consultar por una obra.')
@@ -87,14 +97,16 @@ def footer(prefix, context):
       </form>
     </dialog>"""
 
-def location_fields(key):
+def location_fields(key, *, fees=True):
     places = sorted(TRAVEL, key=lambda p:unicodedata.normalize('NFD',p.lower()))
-    options = ''.join(f'<option value="{esc(place)}" data-fee="{TRAVEL[place]}">{esc(place)}</option>' for place in places)
+    def fee(amount):
+        return f' data-fee="{amount}"' if fees else ''
+    options = ''.join(f'<option value="{esc(place)}"{fee(TRAVEL[place])}>{esc(place)}</option>' for place in places)
     return f"""
     <div class="location">
       <label>¿Dónde es la obra?
         <select name="zona" required>
-          <option value="">Elegí una zona</option><option value="Capital Federal" data-fee="{PRICES['capital']}">Capital Federal (CABA)</option>
+          <option value="">Elegí una zona</option><option value="Capital Federal"{fee(PRICES['capital'])}>Capital Federal (CABA)</option>
           <option value="Provincia de Buenos Aires">Provincia de Buenos Aires</option>
         </select>
       </label>

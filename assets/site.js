@@ -180,7 +180,7 @@ if (typeof document !== 'undefined') (() => {
     if (!form.reportValidity()) return;
     const {place,travel} = locationInfo(form);
     const estimate = form === quote ? offer() : null;
-    if (travel === null || (form === quote && !estimate?.labor)) return;
+    if (form === quote && (travel === null || !estimate?.labor)) return;
     const text = message({name:form.elements.nombre.value.trim(),place,
       description:form.elements.detalle?.value.trim(), topic,estimate,demo:form.dataset.demo==='1'});
     track(estimate ? 'calculator' : placement);
@@ -249,7 +249,7 @@ if (typeof document !== 'undefined') (() => {
       modal.showModal();
       direct.elements.zona.focus();
     }));
-    $('.inline-link',modal).addEventListener('click',() => modal.close());
+    $('.inline-link',modal)?.addEventListener('click',() => modal.close());
   }
 
   $$('dialog').forEach(dialog => {

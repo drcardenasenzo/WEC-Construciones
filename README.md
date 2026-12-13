@@ -1,6 +1,6 @@
 # WEC Construcciones
 
-Sitio estático de pozos ciegos y biodigestores, con carrusel, fotos de trabajos y cotizador de mano de obra. Publicación: GitHub Pages desde `main`, carpeta raíz.
+Sitio estático de WEC Construcciones. La portada principal presenta pozos ciegos y biodigestores. La reparación de piscinas tiene su propia portada en `/piscinas/`. GitHub Pages publica la carpeta raíz de `main`.
 
 ## Regenerar
 
@@ -13,7 +13,15 @@ No necesita Node, dependencias web, base de datos ni un compilador CSS. Los HTML
 
 Para probar los importes con Node sin instalar paquetes, ejecutar `node scripts/test-quote.js`.
 
-## Presupuestos y cobertura
+## Reparación de piscinas
+
+Desde Servicios se puede entrar a `piscinas/`. La portada, el buscador de `piscinas/guias/` y las páginas individuales se generan con los comandos anteriores. Las consultas de piscinas usan el teléfono de WEC y las zonas configuradas. La persona puede indicar el problema o elegir una combinación de materiales. El valor se solicita por WhatsApp, sin aplicar los precios ni el traslado de las obras sanitarias.
+
+- En `content/guias_piscinas.py` se mantienen las guías, consultas de búsqueda, textos, palabras clave y fuentes. Cada guía necesita una clave y una ruta únicas. Las referencias en el texto usan `[texto](ruta-de-la-guia)` y las tres guías relacionadas usan claves cortas.
+- En `scripts/piscinas.py` se definen las páginas, las imágenes, los modelos y los nombres de los materiales. Al incorporar imágenes ilustrativas, agregarlas a `GENERATED` para identificarlas también en las tarjetas.
+- El muestrario aplica las texturas de `assets/piscinas/muestras/` al dibujo de `templates/piscina.svg`. Los revestimientos siguen el orden de `TILES` y las piezas de borde el de `EDGES`. El estilo y la interacción están en `assets/piscinas/`. [Origen de las fotos y de las ilustraciones](content/piscinas-imagenes.md).
+
+## Presupuestos y cobertura de obras sanitarias
 
 Editar `content/prices.json` y volver a generar y validar. Los importes son pesos argentinos en efectivo por mano de obra. La cámara chica mide 0,5 × 0,5 m y la grande 1 × 1 m. Las longitudes sobre tierra y sobre los otros pisos se suman en renglones separados. El traslado se aplica una sola vez por obra según el partido o el importe de Capital Federal. Se trata de zonas de prueba, sin geolocalización ni kilometraje automático. Las localidades fuera de los partidos configurados no se cotizan.
 

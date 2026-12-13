@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """Comprueba publicación, rutas internas y requisitos del contenido."""
 from pathlib import Path
+from functools import lru_cache
 from html.parser import HTMLParser
 from urllib.parse import urlparse,unquote,parse_qs
 import json,sys,re,xml.etree.ElementTree as ET
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'content'))
 from articles import ARTICLES
+from piscinas import GUIDES, SOURCES, PHOTOS, TILES, EDGES, GENERATED
 from faq import FAQ
 from related import RELATIONS
 from search import SEARCH
@@ -46,8 +48,8 @@ class Doc(HTMLParser):
    if 'data-notice' in a:self.notices.append(a)
   if a.get('id'):self.ids.add(a['id'])
   if tag=='h1':self.headings+=1
-  if tag in ['a','link','script','img']:
-   val=a.get('href') if tag in ['a','link'] else a.get('src')
+  if tag in ['a','link','script','img','image']:
+   val=a.get('href') if tag in ['a','link','image'] else a.get('src')
    if val is not None:self.links.append(val)
   if tag=='link' and a.get('rel')=='canonical':self.canonical.append(a.get('href'))
   if tag=='img' and 'alt' not in a:self.image_alts.append(a)
@@ -64,18 +66,26 @@ class Doc(HTMLParser):
   if tag=='div':self.divs.pop()
  def handle_data(self,data):
   if self.in_schema:self.schema.append(json.loads(data))
-files=[ROOT/'index.html',*ROOT.glob('guias/**/index.html'),*ROOT.glob('servicios/**/index.html'),ROOT/'trabajos/index.html',ROOT/'zonas/index.html',ROOT/'informacion/index.html']
+@lru_cache(None)
+def read_doc(f):
+ return Doc(f.read_text())
+pool_files=list(ROOT.glob('piscinas/**/index.html'))
+files=[*pool_files,ROOT/'index.html',*ROOT.glob('guias/**/index.html'),*ROOT.glob('servicios/**/index.html'),ROOT/'trabajos/index.html',ROOT/'zonas/index.html',ROOT/'informacion/index.html']
 for f in files:
- try:d=Doc(f.read_text())
+ try:d=read_doc(f)
  except Exception as e:errors.append(f'{f}: HTML/schema {e}');continue
  rel=f.relative_to(ROOT).as_posix().removesuffix('index.html')
  if d.headings!=1:errors.append(f'{rel}: H1 count {d.headings}')
  if d.canonical!=[BASE+'/'+rel]:errors.append(f'{rel}: canonical {d.canonical}')
  if not d.schema:errors.append(f'{rel}: schema')
  if not {'consulta','consulta-form'}<=d.ids:errors.append(f'{rel}: form')
- if not any('presupuesto' in link for link in d.links):errors.append(f'{rel}: calculator')
+ if rel.startswith('piscinas/'):
+  text=f.read_text()
+  assert not any(mark in text for mark in ('data-fee=', 'id="quote"', '5491151063817','noindex','data-price=')),rel
+  assert 'assets/piscinas/piscinas.css' in text and 'data-placement="piscinas-flotante"' in text,rel
+ elif not any('presupuesto' in link for link in d.links):errors.append(f'{rel}: calculator')
  if not d.wa:errors.append(f'{rel}: WhatsApp missing')
- if not re.fullmatch('guias/[^/]+/',rel):
+ if not re.fullmatch(r'(?:piscinas/)?guias/[^/]+/',rel):
   assert not d.notices and 'publicidad' not in d.ids and not any('assets/estudio/' in link for link in d.links), rel
  if d.image_alts:errors.append(f'{rel}: alt missing')
  for link in d.links:
@@ -88,7 +98,7 @@ for f in files:
   target=(f.parent/unquote(u.path)).resolve()
   if target.is_dir():target=target/'index.html'
   if not target.exists():errors.append(f'{rel}: broken link {link}')
-  if u.fragment and target.suffix=='.html' and target.exists() and unquote(u.fragment) not in Doc(target.read_text()).ids:errors.append(f'{rel}: broken target anchor {link}')
+  if u.fragment and target.suffix=='.html' and target.exists() and unquote(u.fragment) not in read_doc(target).ids:errors.append(f'{rel}: broken target anchor {link}')
 home=(ROOT/'index.html').read_text()
 for marker in ['swiper-container-hero','announcement-bar','id="header"','id="proyectos"','id="como-trabajamos"','id="sobre-nosotros"']:
  assert marker in home, ('Diseño original ausente',marker)
@@ -108,16 +118,9 @@ for p in gallery:assert (ROOT/'assets'/p['file']).exists()
 assert len({a['title'] for a in ARTICLES})==len(ARTICLES)
 library=(ROOT/'guias/index.html').read_text()
 assert f'{len(ARTICLES)} artículos' in library and f'Ver los {len(ARTICLES)} artículos' in home
-records={a['slug']:a for a in ARTICLES}
-for f in article_files:
- text=f.read_text()
- slug=f.parent.name
- article=records[slug]
- assert f'href="../guias/{slug}/"' in library
- assert 'noindex' not in text and '](' not in text,slug
- assert re.search(r'<a href="\.\./[a-z0-9-]+/">', text.split('<div class="article-body">')[1].split('<aside')[0]),slug
+def check_ads(text,article,prefix,doc):
+ slug=article['slug']
  assert text.count('id="publicidad"')==1 and text.index('id="parte-2"') < text.index('id="publicidad"') < text.index('id="parte-3"'),slug
- doc=Doc(text)
  assert [a['data-notice'] for a in doc.notices]==list(NOTICES),slug
  assert [a['data-notice'] for a in doc.notices if a['aria-hidden']=='false']==[first_notice(article)],slug
  assert all(('inert' in a)==(a['aria-hidden']=='true') for a in doc.notices),slug
@@ -128,7 +131,7 @@ for f in article_files:
   url=urlparse(a['href'])
   assert 'wa-link' not in a['class'].split(),slug
   if a['class']=='cya-save':
-   assert url.path=='../../assets/estudio/contacto.vcf' and 'download' in a,slug
+   assert url.path==prefix+'assets/estudio/contacto.vcf' and 'download' in a,slug
    continue
   assert url.scheme=='https' and 'sponsored' in a['rel'].split() and 'noopener' in a['rel'].split(),slug
   query=parse_qs(url.query)
@@ -141,6 +144,17 @@ for f in article_files:
    assert url.netloc==DOMAIN and query['utm_content']==[key+'_'+slug],slug
    if a['class']=='cya-area':areas.add(url.path.lstrip('/'))
  assert chats==list(NOTICES) and areas==set(AREAS.values()),slug
+
+records={a['slug']:a for a in ARTICLES}
+for f in article_files:
+ text=f.read_text()
+ slug=f.parent.name
+ article=records[slug]
+ assert f'href="../guias/{slug}/"' in library
+ assert 'noindex' not in text and '](' not in text,slug
+ assert re.search(r'<a href="\.\./[a-z0-9-]+/">', text.split('<div class="article-body">')[1].split('<aside')[0]),slug
+ doc=read_doc(f)
+ check_ads(text,article,'../../',doc)
  assert 'data-placement="article"' in text
  assert 'data-topic="'+escape(article['title'])+'"' in text
  data=next(x for x in doc.schema[0]['@graph'] if x['@type']=='Article')
@@ -165,11 +179,53 @@ for f in article_files:
  if '>Trabajos realizados</h2>' not in text:errors.append(f'{f.name}: gallery missing')
  if text.count('class="gallery-link"')!=len(gallery):errors.append(f'{f.name}: photo count')
  if text.count('class="guide-card"')!=3:errors.append(f'{f.name}: related guides count')
+# Portada, muestrario y guías de reparación de piscinas.
+pool_root=ROOT/'piscinas'
+pool_home=(pool_root/'index.html').read_text()
+pool_library=(pool_root/'guias/index.html').read_text()
+pool_slugs={a['slug'] for a in GUIDES}
+for key in ('key','slug','title','seo','keyword','description'):
+ assert len({a[key].casefold() for a in GUIDES})==len(GUIDES),key
+assert set(pool_files)=={pool_root/'index.html',pool_root/'guias/index.html'} | {
+ pool_root/'guias'/slug/'index.html' for slug in pool_slugs}
+assert 'href="../piscinas/"' in (ROOT/'servicios/index.html').read_text()
+assert {s for a in GUIDES for s in a['related']}==pool_slugs
+assert pool_home.count('data-name="')==len(TILES)+len(EDGES)
+assert pool_home.count('class="swiper-slide ')==3
+assert pool_library.count('class="guide-card"')==len(GUIDES)
+assert all(m in pool_home for m in ('id="muestras"','id="tile-image"','id="edge-image"','piscinas/piscinas.js'))
+for name in PHOTOS:
+ for ext in ('.webp','-sm.webp'):
+  assert (ROOT/'assets/piscinas'/(name+ext)).is_file(),name
+for a in GUIDES:
+ slug=a['slug']
+ f=pool_root/'guias'/slug/'index.html'
+ text=f.read_text()
+ doc=read_doc(f)
+ check_ads(text,a,'../../../',doc)
+ assert '](' not in text and re.search(r'<a href="\.\./[a-z0-9-]+/">', text.split('<div class="article-body">')[1].split('<aside')[0]),slug
+ assert f'href="../../piscinas/guias/{slug}/"' in pool_library,slug
+ assert len(set(a['related']))==3 and slug not in a['related'],slug
+ assert all(f'href="../../../piscinas/guias/{s}/"' in text for s in a['related']),slug
+ assert len(set(h for h,p in a['sections']))==4 and a['sources'],slug
+ assert all(escape(SOURCES[k][1]) in text for k in a['sources']),slug
+ assert 'data-topic="'+escape(a['title'])+'"' in text and 'data-placement="piscinas-articulo"' in text,slug
+ data=next(x for x in doc.schema[0]['@graph'] if x['@type']=='Article')
+ assert data['headline']==a['title'] and data['name']==a['seo'],slug
+ assert data['url']==data['mainEntityOfPage']==BASE+'/piscinas/guias/'+slug+'/',slug
+ assert data['image']==BASE+'/assets/piscinas/'+a['photo']+'.webp',slug
+ assert data['description']==a['description'] and a['keyword'] in data['keywords'],slug
+ assert data['datePublished']<=data['dateModified'],slug
+ assert '<title>'+escape(a['seo'])+' | WEC</title>' in text,slug
+ assert '<meta name="description" content="'+escape(a['description'])+'">' in text,slug
+ assert '<meta property="og:url" content="'+data['url']+'">' in text,slug
+ assert '<meta property="og:image" content="'+data['image']+'">' in text,slug
+ if a['photo'] in GENERATED:assert '<figcaption>Imagen ilustrativa · IA</figcaption>' in text,slug
 urls=ET.parse(ROOT/'sitemap.xml').getroot()
 assert len(urls)==len(files), (len(urls),len(files))
 assert {u[0].text for u in urls}=={BASE+'/'+f.relative_to(ROOT).as_posix().removesuffix('index.html') for f in files}
 words=[sum(len(t.split()) for t in [a['intro'],*[p for h,p in a['sections']],*a['check'],FAQ[a['slug']][1],DECISIONS[a['slug']][1]]) for a in ARTICLES]
-print(f'{len(files)} páginas; {len(article_files)} artículos; {min(words)}–{max(words)} palabras propias por artículo, sin navegación ni galería.')
+print(f'{len(files)} páginas; {len(article_files)} guías sanitarias y {len(GUIDES)} de piscinas; {min(words)}–{max(words)} palabras propias por guía sanitaria, sin navegación ni galería.')
 if errors:
  print('\n'.join(errors));sys.exit(1)
-print(f'OK: rutas, anclas, canónicas, JSON-LD, H1, galería, contacto de WEC y {len(article_files)*len(NOTICES)} avisos con WhatsApp del estudio.')
+print(f'OK: rutas, anclas, canónicas, JSON-LD, H1, galería, contacto de WEC y {(len(article_files)+len(GUIDES))*len(NOTICES)} avisos con WhatsApp del estudio.')
