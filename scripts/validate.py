@@ -2,7 +2,7 @@
 """Comprueba publicación, rutas internas y requisitos del contenido."""
 from pathlib import Path
 from html.parser import HTMLParser
-from urllib.parse import urlparse,unquote
+from urllib.parse import urlparse,unquote,parse_qs
 import json,sys,re,xml.etree.ElementTree as ET
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'content'))
@@ -11,6 +11,7 @@ from faq import FAQ
 from related import RELATIONS
 from search import SEARCH
 from decisions import DECISIONS
+from estudio import NOTICES, DOMAIN, PHONE, AREAS, first_notice
 assert set(SEARCH)==set(DECISIONS)=={a['slug'] for a in ARTICLES}
 assert len(set(a[0] for a in SEARCH.values()))==len(set(a[1] for a in SEARCH.values()))==len(ARTICLES)
 covers=json.loads((ROOT/'content/covers.json').read_text())
@@ -23,6 +24,9 @@ districts=[name for area in prices['provincia'] for name in area['partidos']]
 assert len(districts)==len(set(districts)) and 'Bahía Blanca' not in districts
 assert all(isinstance(t,int) and t>=0 for t in [prices['capital']]+[a['traslado'] for a in prices['provincia']])
 phone=json.loads((ROOT/'site_config.json').read_text())['phone']
+assert PHONE!=phone
+assert 'TEL;TYPE=CELL,VOICE:+'+PHONE in (ROOT/'assets/estudio/contacto.vcf').read_text()
+assert (ROOT/'assets/fonts/lora.woff2').is_file()
 gallery=json.loads((ROOT/'content/gallery.json').read_text())
 assert set(RELATIONS)==set(range(len(ARTICLES)))
 assert set(j for related in RELATIONS.values() for j in related)==set(range(len(ARTICLES)))
@@ -33,9 +37,13 @@ BASE=json.loads((ROOT/'site_config.json').read_text())['base_url'].rstrip('/')
 errors=[]
 class Doc(HTMLParser):
  def __init__(self,text):
-  super().__init__(); self.links=[];self.ids=set();self.headings=0;self.canonical=[];self.image_alts=[];self.wa=0;self.schema=[];self.in_schema=False;self.feed(text)
+  super().__init__(); self.links=[];self.ids=set();self.headings=0;self.canonical=[];self.image_alts=[];self.wa=0;self.schema=[];self.in_schema=False
+  self.divs=[];self.notices=[];self.study_links=[];self.feed(text)
  def handle_starttag(self,tag,attrs):
   a=dict(attrs)
+  if tag=='div':
+   self.divs.append(a)
+   if 'data-notice' in a:self.notices.append(a)
   if a.get('id'):self.ids.add(a['id'])
   if tag=='h1':self.headings+=1
   if tag in ['a','link','script','img']:
@@ -43,10 +51,17 @@ class Doc(HTMLParser):
    if val is not None:self.links.append(val)
   if tag=='link' and a.get('rel')=='canonical':self.canonical.append(a.get('href'))
   if tag=='img' and 'alt' not in a:self.image_alts.append(a)
-  if tag=='a' and 'wa.me/' in a.get('href',''):self.wa+=1
+  if tag=='a':
+   notice=next((el['data-notice'] for el in self.divs if 'data-notice' in el),None)
+   if notice and any(el.get('id')=='publicidad' for el in self.divs):
+    self.study_links.append((notice,a))
+   elif urlparse(a.get('href','')).netloc=='wa.me':
+    assert urlparse(a['href']).path=='/'+phone and 'wa-link' in a['class'].split(),a['href']
+    self.wa+=1
   if tag=='script' and a.get('type')=='application/ld+json':self.in_schema=True
  def handle_endtag(self,tag):
   if tag=='script':self.in_schema=False
+  if tag=='div':self.divs.pop()
  def handle_data(self,data):
   if self.in_schema:self.schema.append(json.loads(data))
 files=[ROOT/'index.html',*ROOT.glob('guias/**/index.html'),*ROOT.glob('servicios/**/index.html'),ROOT/'trabajos/index.html',ROOT/'zonas/index.html',ROOT/'informacion/index.html']
@@ -60,10 +75,11 @@ for f in files:
  if not {'consulta','consulta-form'}<=d.ids:errors.append(f'{rel}: form')
  if not any('presupuesto' in link for link in d.links):errors.append(f'{rel}: calculator')
  if not d.wa:errors.append(f'{rel}: WhatsApp missing')
+ if not re.fullmatch('guias/[^/]+/',rel):
+  assert not d.notices and 'publicidad' not in d.ids and not any('assets/estudio/' in link for link in d.links), rel
  if d.image_alts:errors.append(f'{rel}: alt missing')
  for link in d.links:
   u=urlparse(link)
-  if u.netloc=='wa.me' and u.path!='/'+phone:errors.append(f'{rel}: WhatsApp number')
   if u.scheme=='tel' and u.path not in ('+'+phone,'911','08003330160'):errors.append(f'{rel}: phone')
   if u.scheme or u.netloc:continue
   if not u.path:
@@ -100,9 +116,34 @@ for f in article_files:
  assert f'href="../guias/{slug}/"' in library
  assert 'noindex' not in text and '](' not in text,slug
  assert re.search(r'<a href="\.\./[a-z0-9-]+/">', text.split('<div class="article-body">')[1].split('<aside')[0]),slug
+ assert text.count('id="publicidad"')==1 and text.index('id="parte-2"') < text.index('id="publicidad"') < text.index('id="parte-3"'),slug
+ doc=Doc(text)
+ assert [a['data-notice'] for a in doc.notices]==list(NOTICES),slug
+ assert [a['data-notice'] for a in doc.notices if a['aria-hidden']=='false']==[first_notice(article)],slug
+ assert all(('inert' in a)==(a['aria-hidden']=='true') for a in doc.notices),slug
+ assert text.count('aria-controls="aviso-')==len(NOTICES) and 'data-nosnippet' in text,slug
+ assert 'assets/estudio/avisos.css' in text and 'assets/estudio/avisos.js' in text,slug
+ chats=[];areas=set()
+ for key,a in doc.study_links:
+  url=urlparse(a['href'])
+  assert 'wa-link' not in a['class'].split(),slug
+  if a['class']=='cya-save':
+   assert url.path=='../../assets/estudio/contacto.vcf' and 'download' in a,slug
+   continue
+  assert url.scheme=='https' and 'sponsored' in a['rel'].split() and 'noopener' in a['rel'].split(),slug
+  query=parse_qs(url.query)
+  if a['class']=='cya-chat':
+   assert url.netloc=='wa.me' and url.path=='/'+PHONE,slug
+   message=query['text'][0]
+   assert article['title'] in message and NOTICES[key] in message,slug
+   chats.append(key)
+  else:
+   assert url.netloc==DOMAIN and query['utm_content']==[key+'_'+slug],slug
+   if a['class']=='cya-area':areas.add(url.path.lstrip('/'))
+ assert chats==list(NOTICES) and areas==set(AREAS.values()),slug
  assert 'data-placement="article"' in text
  assert 'data-topic="'+escape(article['title'])+'"' in text
- data=next(x for x in Doc(text).schema[0]['@graph'] if x['@type']=='Article')
+ data=next(x for x in doc.schema[0]['@graph'] if x['@type']=='Article')
  assert data['headline']==article['title'] and data['name']==SEARCH[slug][0]
  assert data['url']==data['mainEntityOfPage']==BASE+'/guias/'+slug+'/'
  assert data['image']==BASE+'/assets/guias/'+slug+'.webp'
@@ -131,4 +172,4 @@ words=[sum(len(t.split()) for t in [a['intro'],*[p for h,p in a['sections']],*a[
 print(f'{len(files)} páginas; {len(article_files)} artículos; {min(words)}–{max(words)} palabras propias por artículo, sin navegación ni galería.')
 if errors:
  print('\n'.join(errors));sys.exit(1)
-print('OK: rutas internas, anclas, canónicas, JSON-LD, H1, galería y contacto.')
+print(f'OK: rutas, anclas, canónicas, JSON-LD, H1, galería, contacto de WEC y {len(article_files)*len(NOTICES)} avisos con WhatsApp del estudio.')

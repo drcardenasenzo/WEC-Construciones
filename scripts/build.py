@@ -15,6 +15,7 @@ from related import RELATIONS
 from search import SEARCH
 from services import SERVICES
 from components import C, PRICES, TRAVEL, money, icon, wa, estimate_link, header, footer, gallery, contact
+from estudio import carousel, contact_card
 from home import home, service_cards, SERVICE_PHOTOS
 
 BASE = C['base_url'].rstrip('/') + '/'
@@ -38,7 +39,11 @@ def layout(path, title, description, body, kind='WebPage', article=None, topic='
         'inLanguage':'es-AR','publisher':{'@id':BASE+'#business'},'image':photo,'dateModified':C['modified_date']}
     graph = [business,page]
     extra = ''
+    study_assets = ''
     if article:
+        study_assets = f'''
+<link rel="stylesheet" href="{prefix}assets/estudio/avisos.css?v=1">
+<script defer src="{prefix}assets/estudio/avisos.js?v=1"></script>'''
         cover = COVERS[article['slug']]
         published = article['published'] or C['publication_date']
         keywords = [cover['keyword'], SERVICES[article['service']]['short'], 'Capital Federal', 'Gran Buenos Aires']
@@ -91,7 +96,7 @@ def layout(path, title, description, body, kind='WebPage', article=None, topic='
 <link rel="icon" href="{prefix}assets/favicon.png">
 <link rel="preload" href="{prefix}assets/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{prefix}assets/fonts/poppins-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{prefix}assets/site.css?v=5">
+<link rel="stylesheet" href="{prefix}assets/site.css?v=5">{study_assets}
 <script type="application/ld+json">{schema}</script>
 {analytics}
 <script defer src="{prefix}assets/site.js?v=5"></script>
@@ -236,12 +241,14 @@ def article_actions(a, placement):
         return chat if placement=='intro' else chat + estimate_link('../../','Estimar obra nueva','secondary')
     return chat + estimate_link('../../','Calcular presupuesto','secondary')
 
+(ROOT/'assets/estudio/contacto.vcf').write_bytes(contact_card().encode('utf-8'))
 for i,a in enumerate(ARTICLES):
     slug, service = a['slug'], a['service']
     path = 'guias/'+slug+'/'
     title,desc,_ = SEARCH[slug]
     topics = [*a['sections'],DECISIONS[slug],FAQ[slug]]
-    sections = ''.join(f'<section id="parte-{j}"><h2>{esc(h)}</h2><p>{paragraph(p, slug)}</p></section>' for j,(h,p) in enumerate(topics,1))
+    sections = [f'<section id="parte-{j}"><h2>{esc(h)}</h2><p>{paragraph(p, slug)}</p></section>' for j,(h,p) in enumerate(topics,1)]
+    sections.insert(2, carousel(a))
     toc = ''.join(f'<a href="#parte-{j}">{esc(h)}</a>' for j,(h,p) in enumerate(topics,1))
     checks = ''.join('<li>'+esc(t)+'</li>' for t in a['check'])
     refs = SOURCES.get(slug,[])[:]
@@ -280,7 +287,7 @@ for i,a in enumerate(ARTICLES):
       <div class="article-layout">
         <div class="article-body">
           <p class="meta">Actualizado el <time datetime="{C['modified_date']}">{MODIFIED}</time> · Capital Federal y Gran Buenos Aires</p>
-          {sections}
+          {''.join(sections)}
           <section class="article-checklist"><h2>{esc(COVERS[slug]["cta"])}</h2>
             <p>{eligibility} Estos datos nos ayudan a orientarte.</p><ul>{checks}</ul>
             <div class="actions">{article_actions(a,'article')}</div>

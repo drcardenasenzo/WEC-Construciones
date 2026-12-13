@@ -30,6 +30,14 @@ El campo `prueba` controla el aviso de valores de prueba, tanto en la web como e
 - `assets/site.css` y `assets/site.js`: diseño, filtros, galería ampliable y consultas por WhatsApp.
 - `site_config.json`: teléfono, dominio canónico y etiquetas de medición.
 
+## Publicidad en las guías
+
+Cada artículo incluye un solo espacio después de la segunda sección. En `scripts/estudio.py` se mantienen los cuatro avisos, el orden, la selección inicial por tema y los datos del estudio. Al regenerar se actualiza también la ficha `assets/estudio/contacto.vcf`. El logo y la vista de Puerto Madero provienen del sitio de Cárdenas & Asociados.
+
+El diseño y la rotación viven en `assets/estudio/avisos.css` y `assets/estudio/avisos.js`. El intervalo es de diez segundos mientras el anuncio está visible. La opción de movimiento reducido del dispositivo inicia la rotación en pausa. Para comprobar un aviso se puede agregar `#publicidad` a la URL de una guía.
+
+Los enlaces al sitio del estudio llevan el aviso y la guía en `utm_content`. El botón del estudio prepara su propio mensaje de WhatsApp con ambos nombres. El formulario y las conversiones de obra siguen reservados para los contactos de WEC.
+
 ## Dominio temporal y renovación
 
 El dominio personalizado vencido se retiró para utilizar `https://drcardenasenzo.github.io/WEC-Construciones/`. Canonicals, enlaces compartidos y sitemap usan esa base.
