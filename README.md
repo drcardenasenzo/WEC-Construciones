@@ -21,7 +21,7 @@ El campo `prueba` controla el aviso de valores de prueba, tanto en la web como e
 
 ## Contenido
 
-- `content/articles.py`: 50 artículos, cada uno con una intención principal, secciones propias y datos para iniciar una consulta.
+- `content/articles.py`: 56 artículos, cada uno con una intención principal, secciones propias y datos para iniciar una consulta.
 - `content/editorial-map.json`: mapa de URLs e intenciones generado; revisar antes de agregar artículos para evitar solapamientos.
 - `content/gallery.json`: galería compartida por inicio, servicios, artículos y trabajos. Agregar allí nuevas fotos y sus descripciones, poner el archivo optimizado en `assets/` y regenerar. No inventar localidad, fecha, cliente o solución de una obra.
 - `content/search.py`, `content/decisions.py`, `content/faq.py` y `content/related.py` mantienen los títulos y descripciones de búsqueda, ejemplos prácticos, preguntas y relaciones editoriales de las guías.
@@ -52,3 +52,6 @@ Al continuar a WhatsApp, los formularios emiten `whatsapp_click` con ubicación 
 Los temas afines se conectan por enlaces; no se crean páginas clonadas por localidad. No se prometen diagnósticos a distancia, resultados o precios sin presupuesto. Las guías de biodigestores enlazan documentación de fabricante y distinguen tratamiento de disposición. La galería se identifica como trabajos anteriores, no como imágenes del caso narrado.
 
 Se conservó sin modificar la carpeta preexistente del generador de presupuestos. No forma parte del sitemap ni de la navegación comercial.
+
+
+Cada nueva guía lleva su propia fecha de publicación en `published`, portada, frase principal, título, descripción y enlaces. Las 50 originales conservan sus rutas y fecha base. Los enlaces dentro de los párrafos se escriben como `[nombre del tema](slug-de-la-guia)`. El generador solo admite destinos de otras guías registradas. Antes de publicar, actualizá la fecha de revisión y ejecutá el generador y las pruebas. Las expresiones de búsqueda adicionales en `search.py` se usan en el buscador interno.

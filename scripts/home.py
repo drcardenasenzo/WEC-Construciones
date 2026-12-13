@@ -54,7 +54,7 @@ def service_cards(prefix='', home=False):
         </a>"""
     return f'<div class="services-grid {"four" if not home else ""}">{result}</div>'
 
-def home(cards):
+def home(cards, guide_count):
     steps = [
         ('receipt', 'Presupuesto', 'Calculá un valor inicial o consultanos por WhatsApp. Te pedimos los datos del lugar y del trabajo.'),
         ('pin', 'Evaluación', 'Revisamos el terreno y el acceso. Confirmamos el alcance, los materiales y el precio por escrito.'),
@@ -89,7 +89,7 @@ def home(cards):
         <div class="section-head"><h2>¿Qué le pasa a tu pozo?</h2>
             <p>Encontrá respuestas según lo que estás viendo en tu casa.</p></div>
         <div class="guide-grid">{cards}</div>
-        <div class="actions"><a href="guias/" class="button primary">Ver los 50 artículos</a></div>
+        <div class="actions"><a href="guias/" class="button primary">Ver los {guide_count} artículos</a></div>
     </section>
     <section class="faq section pale">
         <div class="section-head"><h2>Preguntas frecuentes</h2></div>

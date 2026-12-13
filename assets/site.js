@@ -275,18 +275,42 @@ if (typeof document !== 'undefined') (() => {
 
   const normalize = text => text.toLocaleLowerCase('es').normalize('NFD').replace(/[\u0300-\u036f]/g,'')
     .replace(/\bposos?\b|\bpozos\b/g,'pozo').replace(/\bnegros?\b|\bciegos\b/g,'ciego')
+    .replace(/\bcamaras\b/g,'camara').replace(/\bsepticas\b/g,'septica').replace(/\bbiodigestores\b/g,'biodigestor')
+    .replace(/\bpozociego\b/g,'pozo ciego').replace(/\bcamaraseptica\b/g,'camara septica')
     .replace(/[^a-z0-9]+/g,' ').trim();
   const search = $('#guide-search');
   if (search) {
     let category = 'Todas';
-    const items = $$('.filter-item').map(el => ({el,terms:normalize(el.dataset.search)}));
+    const grid = $('.library-grid');
+    const items = $$('.filter-item').map((el,index) => ({
+      el, index, terms:normalize(el.dataset.search), query:normalize(el.dataset.query),
+      title:normalize($('h3', el).textContent)
+    }));
     const filters = $$('.filter-button');
     const update = () => {
-      const words = normalize(search.value).split(' ').filter(w => w && !/^(el|la|los|las|un|una|es|y|a|al|de|del|en|que|como|mi|me|se|por|para|puedo|hacer|con|le|lo|tengo|muy|ya)$/.test(w));
+      const phrase = normalize(search.value);
+      const words = phrase.split(' ').filter(w => w && !/^(el|la|los|las|un|una|es|y|a|al|de|del|en|que|como|mi|me|se|por|para|puedo|hacer|con|le|lo|tengo|muy|ya)$/.test(w));
       let count = 0;
-      items.forEach(({el,terms}) => {
+      // Ordenar primero la consulta principal, luego las coincidencias del título.
+      for (const item of items) {
+        const {el,terms,query,title} = item;
         el.hidden = !((category==='Todas' || el.dataset.category===category) && words.every(word => terms.includes(word)));
-        if (!el.hidden) count++;
+        item.score = 0;
+        if (el.hidden) continue;
+        count++;
+        if (words.length) {
+          if (query === phrase) item.score += 50;
+          if (title.includes(phrase)) item.score += 12;
+          if (terms.includes(phrase)) item.score += 5;
+          for (const word of words) {
+            if (query.includes(word)) item.score += 3;
+            if (title.includes(word)) item.score += 2;
+          }
+        }
+      }
+      items.sort((a,b) => b.score - a.score || a.index - b.index);
+      items.forEach(({el}, index) => {
+        if (grid.children[index] !== el) grid.insertBefore(el, grid.children[index]);
       });
       $('.result-count').textContent = count + (count===1 ? ' artículo' : ' artículos');
       $('.empty-results').hidden = count>0;

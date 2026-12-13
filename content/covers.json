@@ -2,7 +2,7 @@
   "pozo-ciego-desmoronado": {
     "alt": "Pozo ciego desmoronado en el jardín de una vivienda",
     "keyword": "derrumbe de pozo ciego",
-    "cta": "Evaluar el derrumbe"
+    "cta": "Consultar por la reconstrucción"
   },
   "pozo-ciego-se-llena-rapido": {
     "alt": "Agua acumulada alrededor de la tapa de un pozo ciego",
@@ -12,7 +12,7 @@
   "pozo-se-llena-despues-del-desagote": {
     "alt": "Camión atmosférico con una manguera de desagote frente a una casa",
     "keyword": "pozo lleno después del desagote",
-    "cta": "Revisar qué pasó después del desagote"
+    "cta": "Consultar por otro rebalse"
   },
   "pozo-ciego-no-absorbe": {
     "alt": "Suelo encharcado junto al cierre de un pozo absorbente",
@@ -111,7 +111,7 @@
   },
   "pozo-ciego-pozo-absorbente-pozo-negro": {
     "alt": "Interior de un pozo revestido con ladrillos y entrada de cañería",
-    "keyword": "pozo absorbente o pozo negro",
+    "keyword": "pozo cloacal y pozo absorbente",
     "cta": "Consultar por el tipo de pozo"
   },
   "terreno-no-absorbe-efluentes": {
@@ -141,7 +141,7 @@
   },
   "capacidad-biodigestor-vivienda": {
     "alt": "Dos biodigestores de distinta capacidad en un depósito",
-    "keyword": "capacidad de biodigestor familiar",
+    "keyword": "biodigestor para 4 personas",
     "cta": "Consultar la capacidad"
   },
   "como-funciona-biodigestor-domiciliario": {
@@ -201,7 +201,7 @@
   },
   "anular-pozo-ciego": {
     "alt": "Terminación de hormigón sobre el cierre de un pozo en desuso",
-    "keyword": "sellar o anular un pozo ciego",
+    "keyword": "cegado de pozos ciegos",
     "cta": "Consultar por el sellado"
   },
   "localizar-pozo-ciego": {
@@ -248,5 +248,35 @@
     "alt": "Tapa de la red de saneamiento en una calle residencial",
     "keyword": "cegar pozo al conectar a cloacas",
     "cta": "Consultar por la anulación"
+  },
+  "camara-septica-pvc-o-cemento": {
+    "alt": "Cámara plástica y cámara premoldeada de hormigón antes de instalarse",
+    "keyword": "cámara séptica PVC o cemento",
+    "cta": "Consultar qué cámara elegir"
+  },
+  "precio-camara-septica": {
+    "alt": "Plano, calculadora y accesorio de cañería frente a una cámara de hormigón",
+    "keyword": "precio de cámara séptica instalada",
+    "cta": "Cotizar mi cámara séptica"
+  },
+  "camara-septica-llena": {
+    "alt": "Tapa de hormigón y baldosas húmedas en un patio",
+    "keyword": "cámara séptica llena de agua",
+    "cta": "Consultar por el rebalse de la cámara"
+  },
+  "pozo-ciego-para-bano": {
+    "alt": "Baño en obra con inodoro nuevo y salida al jardín",
+    "keyword": "pozo ciego para baño",
+    "cta": "Cotizar el pozo para mi baño"
+  },
+  "cada-cuanto-desagotar-pozo-ciego": {
+    "alt": "Camión atmosférico con manguera de aspiración frente a una vivienda",
+    "keyword": "cada cuánto se vacía un pozo ciego",
+    "cta": "Evaluar por qué se llena seguido"
+  },
+  "reactivador-pozo-ciego": {
+    "alt": "Envase cerrado y tapa de un pozo en el jardín",
+    "keyword": "reactivador de pozo ciego",
+    "cta": "Consultar por falta de absorción"
   }
 }

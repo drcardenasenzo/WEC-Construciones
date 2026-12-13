@@ -471,7 +471,10 @@ body:has(dialog[open]){overflow:hidden}
 @keyframes highlight{0%{background:#ffefe0}100%{background:transparent}}
 .reading .article-checklist{background:#fff8f2;border:1px solid #f2dccb}
 .reading .article-checklist h2{margin:0}
-.reading .article-checklist p{font-size:14px;margin-bottom:20px}
+.reading .article-checklist p{font-size:15px;margin:10px 0}
+.reading .article-checklist ul{margin:10px 0 22px}
+.reading .article-body section p a:not(.button){text-decoration-thickness:1px}
+.reading .article-body section p a:not(.button):hover{text-decoration-thickness:2px}
 .reading .aside-card{padding:18px 24px 24px;text-align:left}
 .reading .toc{background:transparent;padding:0}
 .reading .toc summary{padding-top:6px;font-family:var(--heading);font-size:18px}

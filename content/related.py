@@ -1,8 +1,59 @@
 """Enlaces editoriales: índice estable de articles.py, tres guías por artículo."""
 RELATIONS={
-0:[7,8,18],1:[2,3,46],2:[1,4,23],3:[23,20,18],4:[48,24,2],5:[6,21,33],6:[9,1,21],7:[0,8,44],8:[7,44,0],9:[6,2,45],
-10:[11,13,14],11:[10,18,25],12:[13,14,15],13:[10,11,12],14:[15,10,12],15:[14,17,12],16:[24,23,17],17:[16,19,41],18:[3,10,26],19:[20,27,49],
-20:[21,22,27],21:[20,46,48],22:[20,19,29],23:[3,24,30],24:[23,16,30],25:[38,30,28],26:[18,27,40],27:[20,28,25],28:[46,47,38],29:[30,32,27],
-30:[23,24,34],31:[32,39,35],32:[31,38,29],33:[34,31,5],34:[30,33,36],35:[31,33,36],36:[28,35,34],37:[17,44,38],38:[25,28,37],39:[31,32,29],
-40:[49,42,44],41:[42,43,17],42:[40,41,44],43:[41,18,49],44:[40,7,37],45:[9,21,18],46:[28,20,21],47:[28,31,19],48:[4,21,19],49:[40,19,21]
+    0: [7, 8, 18],  # pozo-ciego-desmoronado
+    1: [2, 3, 54],  # pozo-ciego-se-llena-rapido
+    2: [1, 4, 54],  # pozo-se-llena-despues-del-desagote
+    3: [23, 55, 18],  # pozo-ciego-no-absorbe
+    4: [48, 24, 2],  # pozo-ciego-rebalsa-cuando-llueve
+    5: [6, 21, 33],  # olor-pozo-ciego-patio
+    6: [9, 1, 21],  # vuelve-agua-inodoro-pozo-ciego
+    7: [0, 8, 44],  # piso-hundido-cerca-pozo
+    8: [7, 44, 0],  # tapa-pozo-ciego-rota
+    9: [6, 52, 45],  # pozo-ciego-o-caneria-tapada
+    10: [11, 13, 51],  # cuanto-cuesta-pozo-ciego
+    11: [10, 18, 25],  # comparar-presupuestos-pozo-ciego
+    12: [13, 14, 15],  # cuanto-tarda-hacer-pozo-ciego
+    13: [10, 11, 12],  # materiales-pozo-ciego
+    14: [15, 10, 12],  # retiro-tierra-pozo-ciego
+    15: [14, 17, 12],  # pozo-ciego-sin-acceso-maquina
+    16: [24, 23, 53],  # profundidad-pozo-ciego
+    17: [16, 19, 41],  # ubicacion-pozo-ciego-terreno
+    18: [3, 10, 26],  # reparar-o-hacer-pozo-nuevo
+    19: [53, 22, 49],  # casa-sin-cloacas
+    20: [21, 52, 51],  # camara-septica-y-pozo-diferencias
+    21: [20, 50, 48],  # camara-inspeccion-camara-septica
+    22: [20, 19, 53],  # pozo-ciego-pozo-absorbente-pozo-negro
+    23: [3, 24, 30],  # terreno-no-absorbe-efluentes
+    24: [23, 16, 30],  # napa-alta-pozo-biodigestor
+    25: [38, 30, 28],  # precio-instalacion-biodigestor
+    26: [18, 27, 40],  # reemplazar-pozo-por-biodigestor
+    27: [50, 28, 25],  # biodigestor-o-camara-septica
+    28: [46, 47, 38],  # capacidad-biodigestor-vivienda
+    29: [30, 32, 27],  # como-funciona-biodigestor-domiciliario
+    30: [23, 24, 34],  # salida-efluente-biodigestor
+    31: [32, 39, 35],  # mantenimiento-biodigestor
+    32: [31, 38, 29],  # biodigestor-autolimpiable
+    33: [34, 31, 5],  # biodigestor-mal-olor
+    34: [30, 33, 36],  # biodigestor-rebalsa
+    35: [31, 33, 36],  # productos-limpieza-biodigestor
+    36: [28, 35, 34],  # lavarropas-biodigestor
+    37: [17, 44, 38],  # biodigestor-debajo-entrada-autos
+    38: [25, 28, 37],  # comprar-biodigestor-antes-instalar
+    39: [31, 32, 29],  # puesta-en-marcha-biodigestor
+    40: [49, 42, 44],  # anular-pozo-ciego
+    41: [42, 43, 17],  # localizar-pozo-ciego
+    42: [40, 41, 44],  # pozo-antiguo-durante-obra
+    43: [41, 18, 49],  # comprar-casa-pozo-ciego
+    44: [40, 7, 37],  # construir-sobre-pozo-ciego
+    45: [9, 21, 18],  # raices-canerias-pozo-ciego
+    46: [28, 53, 21],  # agregar-bano-pozo-ciego
+    47: [28, 31, 19],  # casa-fin-semana-sistema-sanitario
+    48: [4, 21, 19],  # separar-pluviales-pozo-ciego
+    49: [40, 19, 21],  # llego-cloaca-que-hacer-pozo
+    50: [51, 21, 27],  # camara-septica-pvc-o-cemento
+    51: [50, 20, 11],  # precio-camara-septica
+    52: [20, 9, 54],  # camara-septica-llena
+    53: [19, 20, 46],  # pozo-ciego-para-bano
+    54: [1, 2, 52],  # cada-cuanto-desagotar-pozo-ciego
+    55: [3, 1, 9],  # reactivador-pozo-ciego
 }

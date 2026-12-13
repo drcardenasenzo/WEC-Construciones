@@ -114,7 +114,7 @@ def calculator():
             amount = PRICES['camara'].get(value, 0)
             items += f"""<label class="choice"><input type="radio" name="camara" value="{value}" data-price="{amount}" {'checked' if value == '0' else ''}>
                 <span>{name}</span></label>"""
-        return f'<fieldset><legend>Cámara séptica</legend><div class="choices">{items}</div></fieldset>'
+        return f'<fieldset><legend>Cámara séptica</legend><p class="note">Usá las medidas indicadas para tu proyecto. Si no las conocés, <a class="inline-link" href="guias/precio-camara-septica/">consultá cómo se estima la cámara</a>.</p><div class="choices">{items}</div></fieldset>'
     def pipe(key, title):
         return f"""<div class="pipe"><label for="{key}">{title}</label>
           <div class="stepper"><button type="button" data-delta="-1" aria-label="Restar un metro de {key}">−</button>

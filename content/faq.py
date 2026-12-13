@@ -1,29 +1,30 @@
-"""Preguntas complementarias para las 50 guías de obra y mantenimiento."""
+"""Preguntas complementarias para las guías de obra y mantenimiento."""
 
 FAQ = {
+    # Problemas
     'pozo-ciego-desmoronado': (
         '¿Puedo usar el otro baño de la casa?',
         'Si los dos baños descargan al mismo pozo, cambiar de baño sigue enviando agua al sector dañado. Suspendé el uso de los artefactos afectados hasta que un profesional revise la instalación. Si desconocés el recorrido, consultá a quien hizo la obra o buscá el plano sanitario desde un lugar seguro.',
     ),
     'pozo-ciego-se-llena-rapido': (
-        '¿Qué anoto si recién me mudé y no conozco los desagotes anteriores?',
-        'Pedile al dueño anterior el contacto del prestador o algún comprobante. Si no conseguís esos datos, empezá desde la mudanza. Un mensaje como “somos tres desde agosto, en septiembre empezó a rebalsar el patio y no había llovido” ya permite ordenar los primeros antecedentes. No hace falta abrir el pozo para registrar lo que pasa.',
+        '¿Y si el pozo se llenó de golpe?',
+        'Cuando el baño funcionaba ayer y hoy devuelve agua, la primera duda es si el líquido llega al pozo. Una obstrucción en la cañería común puede producir ese cambio brusco. Si además hubo una tormenta, importa saber si el primer rebalse coincidió con la lluvia o vino después.',
     ),
     'pozo-se-llena-despues-del-desagote': (
         '¿Hace falta pedir otro desagote mientras espero la revisión?',
         'Si hay un desborde, evitá el contacto con el agua residual y mantené a personas y mascotas lejos del sector. Consultá con un prestador habilitado si hace falta retirar líquido. Si el baño volvió a fallar a las pocas horas, pedí además una revisión de la instalación antes de contratar una serie de desagotes.',
     ),
     'pozo-ciego-no-absorbe': (
-        '¿Un producto para pozos puede recuperar la absorción?',
-        'Antes de comprarlo, preguntá qué problema concreto está destinado a resolver y cómo se identificó esa falla en tu casa. Si el agua entra por una pérdida o hay una conexión rota, hace falta revisar esa falla. Evitá verter mezclas caseras o combinar productos para probar si baja el nivel.',
+        '¿Sirven los productos para destapar un pozo ciego?',
+        'Una dosis de [reactivador para pozos](reactivador-pozo-ciego) no permite detectar si hay un caño obstruido o una napa alta. Si ya se usó algún producto, informá cuál fue antes de la visita. Evitá agregar químicos o intervenir las paredes del pozo.',
     ),
     'pozo-ciego-rebalsa-cuando-llueve': (
         '¿Necesito filmar el rebalse en plena tormenta?',
         'No. Si ya tenés un video tomado desde un lugar protegido o una grabación de una cámara de seguridad, puede ayudar a ver en qué orden se inundaron los sectores. También sirve un relato breve con los horarios aproximados. Evitá salir al patio, pisar tapas o atravesar agua para conseguir imágenes.',
     ),
     'olor-pozo-ciego-patio': (
-        '¿Qué pasa si cambié la tapa y el olor sigue?',
-        'Indicá si cambiaron solo la pieza superior o también el marco y su apoyo. Contá si el olor permaneció igual, desapareció por unos días o empezó en otra parte del patio. Antes de encargar otro cierre, pedí que revisen la ventilación y las conexiones próximas. No selles respiraderos por tu cuenta.',
+        '¿Por qué sigue el olor después de desagotar?',
+        'El camión retira líquido, pero una junta deteriorada o un respiradero mal ubicado quedan en el mismo lugar. Si el baño funciona bien y el olor sigue, la revisión puede centrarse en esos puntos. Si también [vuelve agua por el inodoro](vuelve-agua-inodoro-pozo-ciego), habrá que revisar por dónde circula la descarga.',
     ),
     'vuelve-agua-inodoro-pozo-ciego': (
         '¿Qué le cuento al técnico si el agua ya bajó?',
@@ -34,20 +35,21 @@ FAQ = {
         'No. Podés describirlo con referencias que ya conozcas, como “se hundieron dos hileras de baldosas frente a la puerta de la cocina”. Si el área creció, contá desde cuándo. No te acerques con una cinta métrica ni levantes el piso. La parte visible puede ser menor que el área afectada.',
     ),
     'tapa-pozo-ciego-rota': (
-        '¿Quién se ocupa de reponer las baldosas alrededor del cierre?',
-        'Preguntalo antes de aceptar el trabajo. Un presupuesto puede incluir el nuevo apoyo de la tapa y dejar la colocación de baldosas a cargo de otro oficio. Si tenés piezas de repuesto, podés mandar una foto de las que guardaste. Dejá el sector dañado fuera de uso hasta que lo revisen.',
+        '¿Quién repone las baldosas alrededor de la tapa?',
+        'Cuando hay que retirar el marco, a veces se levanta también parte del piso. Confirmá si el presupuesto incluye las piezas y la colocación. Si el cierre queda en el único acceso al fondo, acordá con el responsable de obra una alternativa de circulación hasta que pueda habilitar el paso.',
     ),
     'pozo-ciego-o-caneria-tapada': (
         '¿Qué le pido a quien ya hizo un destape?',
         'Pedile que marque en un dibujo por dónde entró, hasta dónde llegó y qué quedó sin revisar. Si te dejó una filmación, conservá el archivo completo con su fecha. Un recorrido que termina en la cámara del patio deja pendiente lo que pasa entre esa cámara y el pozo.',
     ),
+    # Precios y obra
     'cuanto-cuesta-pozo-ciego': (
         '¿Qué pasa si todavía no sé cuánto mide el pozo que necesito?',
         'Podés consultar por WhatsApp sin inventar medidas. Decinos en qué barrio o localidad está la obra, cuántas personas viven en la casa y si hay una instalación anterior. Si también querés anular el pozo viejo, incluí ese pedido en el mensaje para que podamos evaluar las dos tareas por separado.',
     ),
     'comparar-presupuestos-pozo-ciego': (
-        '¿Cómo comparo dos presupuestos emitidos en fechas distintas?',
-        'Mirá hasta cuándo se mantiene cada propuesta y cuándo podría empezar cada equipo. Si el corralón te mantiene los precios hasta el viernes pero la compra sería el mes que viene, pedí una actualización de la misma lista. Incluí el envío al comparar los totales.',
+        'Qué conviene dejar por escrito',
+        'Guardá la fecha de vigencia, las tareas incluidas, el plazo previsto, la forma de pago y las condiciones de garantía. Si la lista de materiales tiene otro vencimiento, actualizala para la fecha de compra. Un flete adicional o una segunda visita también pueden cambiar el total que vas a pagar.',
     ),
     'cuanto-tarda-hacer-pozo-ciego': (
         '¿Qué conviene dejar resuelto si el dueño no va a estar?',
@@ -81,14 +83,16 @@ FAQ = {
         '¿Qué hago si ya encargué el plano de la casa?',
         'Pedile al proyectista una copia con las salidas previstas de baños, cocina y lavadero. Agregá en qué etapas vas a construir. Si primero se ocupa la planta baja y más adelante se suma un departamento arriba, conviene estudiar ambas etapas antes de cerrar los pisos del patio.',
     ),
+    # Cámaras sépticas
     'camara-septica-y-pozo-diferencias': (
-        '¿Qué servicio pido si me dijeron que hay que vaciar la cámara?',
-        'Preguntá a qué componente se referían y qué motivo dieron para vaciarlo. El pedido puede estar relacionado con el mantenimiento de la cámara aunque el pozo siga funcionando. Si te recomendaron reemplazar el pozo además del desagote, pedí que te expliquen qué observaron en cada parte de la instalación.',
+        '¿Hay que vaciar la cámara cuando está llena de agua?',
+        'Una cámara en funcionamiento conserva líquido hasta el nivel previsto de salida. El mantenimiento se decide según la acumulación de barros y la condición de los componentes. Si el líquido desborda por la tapa, el problema requiere una revisión específica.',
     ),
     'camara-inspeccion-camara-septica': (
         '¿Hay que presupuestar otra cámara al mover el baño?',
         'Pedile al instalador que marque en el plano qué acceso mantendría, cuál quedaría fuera del recorrido y para qué serviría el nuevo. Si el baño cambia de pared, también puede cambiar la ubicación de las conexiones. Con ese dibujo podés identificar qué parte del presupuesto corresponde a la reforma.',
     ),
+    # Sistemas sanitarios
     'pozo-ciego-pozo-absorbente-pozo-negro': (
         '¿Qué escribo si no sé cómo se llama la instalación?',
         'Un mensaje como “Vivo en un PH de San Miguel. En el patio hay dos tapas y cada vez que llueve vuelve agua por la rejilla del lavadero. No sé si compartimos el desagüe con la otra unidad” alcanza para iniciar la consulta. Adaptalo a lo que sabés de tu casa.',
@@ -101,6 +105,7 @@ FAQ = {
         '¿Qué hago si aparece agua durante la obra?',
         'Mantenete fuera de la excavación y avisá al responsable desde un lugar seguro. Pedile que te explique cómo afecta el hallazgo al proyecto y qué evaluación necesita antes de continuar. Si propone otra ubicación o un cambio de equipo, solicitá que te detalle cómo cambian el costo, los materiales y el plazo.',
     ),
+    # Biodigestores
     'precio-instalacion-biodigestor': (
         '¿La calculadora de pozos sirve para estimar un biodigestor?',
         'Para un biodigestor pedinos una propuesta específica. Si ya te ofrecieron un equipo, compartí por WhatsApp la ficha del modelo y el listado de accesorios. Contanos si te lo entregan en la vivienda y si tenés que retirar una instalación anterior. Esos datos ayudan a separar lo que aporta el vendedor de lo que falta cotizar en obra.',
@@ -134,8 +139,8 @@ FAQ = {
         'Revisá las condiciones del fabricante y el presupuesto del instalador por separado. Por ejemplo, si falla una unión entre el tanque y la cañería, conviene saber a quién pedir la revisión y si la visita está incluida. Guardá la factura, el comprobante de instalación y los registros de mantenimiento.',
     ),
     'biodigestor-mal-olor': (
-        '¿Qué puedo contar si el olor se siente dentro de la casa?',
-        'Desde un lugar seguro, indicá dónde lo notaste primero y si también hubo agua en el piso o problemas para desagotar. No intentes localizar el origen acercando la cara a una rejilla o una tapa. Si hay personas en peligro, alejate y llamá al 911 sin esperar una respuesta por WhatsApp.',
+        '¿Necesita un activador si empezó a oler mal?',
+        'El olor por sí solo no permite deducir que falten bacterias. Agregar un producto tampoco corrige un caño fisurado o una ventilación que quedó dentro de una galería. Si usaste algún limpiador diferente, avisale al técnico para que pueda revisar su compatibilidad con el modelo.',
     ),
     'biodigestor-rebalsa': (
         '¿Sirve cambiar el equipo por uno más grande?',
@@ -161,6 +166,7 @@ FAQ = {
         '¿Qué información le dejo al inquilino que va a estrenar el sistema?',
         'Prepará una copia de las instrucciones del modelo, el contacto del instalador y un croquis de los sectores que deben quedar accesibles. Acordá a quién avisar si aparece un rebalse o si hay que programar el mantenimiento. Guardá también la fecha en que la vivienda empezó a usarse.',
     ),
+    # Pozos existentes
     'anular-pozo-ciego': (
         '¿Quién confirma que el pozo ya no recibe agua de otra vivienda?',
         'Si en el lote hay dos casas, pedí que el profesional revise las conexiones de ambas. Puede haber un baño del fondo o un lavadero agregado después del plano original. Acordá con los vecinos el acceso y la fecha de revisión antes de programar la anulación.',
@@ -174,16 +180,16 @@ FAQ = {
         'Pedí al responsable que separe los gastos de proteger y evaluar el sector de los trabajos que proponga después. Si hay que modificar el plano, preguntá qué tareas del presupuesto original dejan de hacerse. Compará lo que se agrega con lo que ya estaba previsto antes de aceptar el nuevo total.',
     ),
     'comprar-casa-pozo-ciego': (
-        '¿Conviene pedir los comprobantes de desagote?',
-        'Sí. Buscá las fechas, los datos del prestador y, si figura, la cantidad retirada. Preguntá también si la propiedad estaba ocupada todo el año. Un solo desagote en una casa que estuvo vacía varios meses aporta poca información sobre cómo va a responder cuando se mude tu familia.',
+        '¿Sirve un comprobante de desagote reciente?',
+        'El comprobante ayuda a confirmar la fecha y el servicio prestado. Si se vació el pozo justo antes de mostrar la casa, la visita puede coincidir con un período de alivio. Pedí los registros anteriores para evaluar [cada cuánto se pedía el camión](cada-cuanto-desagotar-pozo-ciego) y cuánta gente vivía ahí en ese momento.',
     ),
     'construir-sobre-pozo-ciego': (
         '¿Qué hago si ya hay una habitación encima del pozo viejo?',
         'Reuní el plano de esa habitación, la fecha en que se construyó y los antecedentes de anulación que existan. Consultá a un profesional que pueda revisar tanto la estructura como el terreno. Si aparecen grietas recientes o un hundimiento, mantenete fuera del sector. Si hay personas en peligro, llamá al 911.',
     ),
     'raices-canerias-pozo-ciego': (
-        '¿Cómo dejo identificado el tramo que se reemplazó?',
-        'Pedile al equipo de obra un croquis con los dos extremos del tramo y su distancia a referencias fijas, como una medianera o la pared de la casa. Si pueden registrar la reparación antes de cerrar el piso, guardá esas fotos con el comprobante. Van a servir para ubicar las uniones si aparece otra obstrucción.',
+        '¿Cómo distingo raíces de un pozo lleno?',
+        'El antecedente más útil es dónde apareció el material durante el destape. Que haya un árbol cerca o que el inodoro descargue lento no confirma la causa. Si ya despejaron la cañería y persiste el problema, puede ser necesario [revisar la cámara y el pozo](pozo-ciego-o-caneria-tapada).',
     ),
     'agregar-bano-pozo-ciego': (
         '¿Qué cambia si el baño es para una segunda vivienda en el lote?',
@@ -200,5 +206,33 @@ FAQ = {
     'llego-cloaca-que-hacer-pozo': (
         '¿Puedo pedir un único presupuesto para conectar la casa y anular el pozo?',
         'Podés pedir que ambas tareas figuren por separado en la misma propuesta. Preguntá dónde termina la intervención del prestador, qué caños se modificarían dentro del terreno y cuándo quedaría el pozo sin descargas. Confirmá también quién se encarga del cierre y de reponer el piso del patio.',
+    ),
+    # Cámaras sépticas
+    'camara-septica-pvc-o-cemento': (
+        '¿Cuál termina saliendo menos?',
+        'Si en un PH hay que contratar un equipo de izaje para pasar una pieza por encima de la casa, cambia la cuenta. Compará el [precio de la cámara instalada](precio-camara-septica) con flete, ingreso, conexiones, accesos y reposición de pisos incluidos en las dos propuestas.',
+    ),
+    'precio-camara-septica': (
+        '¿Influye la zona de la obra?',
+        'Para estimar el traslado en la provincia de Buenos Aires se toma el partido donde está la vivienda. Si vivís en Capital y la obra es en Pilar, corresponde indicar Pilar. El acceso al patio y las tareas acordadas se confirman antes de definir el precio final.',
+    ),
+    'camara-septica-llena': (
+        '¿Tengo que cambiar la cámara completa?',
+        'Si la falla se limita a una unión y el cuerpo conserva su estanqueidad y capacidad, puede evaluarse una reparación puntual. Si hay fisuras, pérdida de apoyo o un volumen insuficiente para la vivienda actual, pedí una comparación con el [reemplazo de la cámara](precio-camara-septica).',
+    ),
+    # Precios y obra
+    'pozo-ciego-para-bano': (
+        'Qué pedir cuando te pasan un precio por el pozo',
+        'Confirmá si el precio cubre la excavación y el cierre solamente o también la cámara y los dos tramos de caño, del baño a la cámara y de la cámara al pozo. Si la casa ya tiene baño en uso, corresponde evaluar si se puede [sumar otro al sistema existente](agregar-bano-pozo-ciego).',
+    ),
+    # Pozos existentes
+    'cada-cuanto-desagotar-pozo-ciego': (
+        'Cuándo consultar por una obra',
+        'Si el intervalo entre visitas se achica aunque la casa tenga el mismo uso y se retiren volúmenes parecidos, vale la pena revisar la causa. Una pérdida continua o una [falla de absorción](pozo-ciego-se-llena-rapido) pueden hacer que cada retiro dé menos tiempo de alivio.',
+    ),
+    # Problemas
+    'reactivador-pozo-ciego': (
+        '¿Que haya bajado el nivel unos días significa que funcionó?',
+        'Si al mismo tiempo dejó de llover, se hizo un desagote o hubo menos personas en la casa, también cambió el balance de agua. Lo importante es saber qué pasa con el uso habitual y si vuelven los síntomas. Para eso sirven las fechas de los episodios, sin necesidad de abrir el pozo.',
     ),
 }

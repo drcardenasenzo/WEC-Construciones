@@ -20,7 +20,7 @@
     "relacionados": [
       "pozo-se-llena-despues-del-desagote",
       "pozo-ciego-no-absorbe",
-      "agregar-bano-pozo-ciego"
+      "cada-cuanto-desagotar-pozo-ciego"
     ]
   },
   {
@@ -32,7 +32,7 @@
     "relacionados": [
       "pozo-ciego-se-llena-rapido",
       "pozo-ciego-rebalsa-cuando-llueve",
-      "terreno-no-absorbe-efluentes"
+      "cada-cuanto-desagotar-pozo-ciego"
     ]
   },
   {
@@ -43,7 +43,7 @@
     "servicio": "evaluacion-de-pozos",
     "relacionados": [
       "terreno-no-absorbe-efluentes",
-      "camara-septica-y-pozo-diferencias",
+      "reactivador-pozo-ciego",
       "reparar-o-hacer-pozo-nuevo"
     ]
   },
@@ -115,7 +115,7 @@
     "servicio": "evaluacion-de-pozos",
     "relacionados": [
       "vuelve-agua-inodoro-pozo-ciego",
-      "pozo-se-llena-despues-del-desagote",
+      "camara-septica-llena",
       "raices-canerias-pozo-ciego"
     ]
   },
@@ -128,7 +128,7 @@
     "relacionados": [
       "comparar-presupuestos-pozo-ciego",
       "materiales-pozo-ciego",
-      "retiro-tierra-pozo-ciego"
+      "precio-camara-septica"
     ]
   },
   {
@@ -200,7 +200,7 @@
     "relacionados": [
       "napa-alta-pozo-biodigestor",
       "terreno-no-absorbe-efluentes",
-      "ubicacion-pozo-ciego-terreno"
+      "pozo-ciego-para-bano"
     ]
   },
   {
@@ -234,8 +234,8 @@
     "grupo": "Precios y obra",
     "servicio": "pozos-ciegos",
     "relacionados": [
-      "camara-septica-y-pozo-diferencias",
-      "biodigestor-o-camara-septica",
+      "pozo-ciego-para-bano",
+      "pozo-ciego-pozo-absorbente-pozo-negro",
       "llego-cloaca-que-hacer-pozo"
     ]
   },
@@ -243,36 +243,36 @@
     "url": "guias/camara-septica-y-pozo-diferencias/",
     "intencion": "¿Qué diferencia hay entre una cámara séptica y un pozo ciego?",
     "consulta": "cámara séptica y pozo ciego",
-    "grupo": "Sistemas sanitarios",
+    "grupo": "Cámaras sépticas",
     "servicio": "camaras-septicas",
     "relacionados": [
       "camara-inspeccion-camara-septica",
-      "pozo-ciego-pozo-absorbente-pozo-negro",
-      "biodigestor-o-camara-septica"
+      "camara-septica-llena",
+      "precio-camara-septica"
     ]
   },
   {
     "url": "guias/camara-inspeccion-camara-septica/",
     "intencion": "¿Cómo distingo una cámara de inspección de una cámara séptica?",
     "consulta": "cámara de inspección o séptica",
-    "grupo": "Sistemas sanitarios",
+    "grupo": "Cámaras sépticas",
     "servicio": "camaras-septicas",
     "relacionados": [
       "camara-septica-y-pozo-diferencias",
-      "agregar-bano-pozo-ciego",
+      "camara-septica-pvc-o-cemento",
       "separar-pluviales-pozo-ciego"
     ]
   },
   {
     "url": "guias/pozo-ciego-pozo-absorbente-pozo-negro/",
     "intencion": "Pozo ciego, pozo negro y pozo absorbente, ¿son lo mismo?",
-    "consulta": "pozo absorbente o pozo negro",
+    "consulta": "pozo cloacal y pozo absorbente",
     "grupo": "Sistemas sanitarios",
     "servicio": "pozos-ciegos",
     "relacionados": [
       "camara-septica-y-pozo-diferencias",
       "casa-sin-cloacas",
-      "como-funciona-biodigestor-domiciliario"
+      "pozo-ciego-para-bano"
     ]
   },
   {
@@ -330,15 +330,15 @@
     "grupo": "Biodigestores",
     "servicio": "biodigestores",
     "relacionados": [
-      "camara-septica-y-pozo-diferencias",
+      "camara-septica-pvc-o-cemento",
       "capacidad-biodigestor-vivienda",
       "precio-instalacion-biodigestor"
     ]
   },
   {
     "url": "guias/capacidad-biodigestor-vivienda/",
-    "intencion": "¿De cuántos litros tiene que ser el biodigestor de mi casa?",
-    "consulta": "capacidad de biodigestor familiar",
+    "intencion": "¿Qué biodigestor necesito para 4 o 6 personas?",
+    "consulta": "biodigestor para 4 personas",
     "grupo": "Biodigestores",
     "servicio": "biodigestores",
     "relacionados": [
@@ -482,7 +482,7 @@
   {
     "url": "guias/anular-pozo-ciego/",
     "intencion": "¿Cómo se anula un pozo ciego en desuso?",
-    "consulta": "sellar o anular un pozo ciego",
+    "consulta": "cegado de pozos ciegos",
     "grupo": "Pozos existentes",
     "servicio": "evaluacion-de-pozos",
     "relacionados": [
@@ -544,7 +544,7 @@
     "intencion": "Aparecieron raíces en los caños del pozo ciego, ¿qué hago?",
     "consulta": "raíces en cañerías",
     "grupo": "Pozos existentes",
-    "servicio": "evaluacion-de-pozos",
+    "servicio": "camaras-septicas",
     "relacionados": [
       "pozo-ciego-o-caneria-tapada",
       "camara-inspeccion-camara-septica",
@@ -556,10 +556,10 @@
     "intencion": "¿Puedo conectar otro baño al mismo pozo ciego?",
     "consulta": "agregar baño al pozo ciego",
     "grupo": "Pozos existentes",
-    "servicio": "evaluacion-de-pozos",
+    "servicio": "camaras-septicas",
     "relacionados": [
       "capacidad-biodigestor-vivienda",
-      "camara-septica-y-pozo-diferencias",
+      "pozo-ciego-para-bano",
       "camara-inspeccion-camara-septica"
     ]
   },
@@ -580,7 +580,7 @@
     "intencion": "¿Puede ir el agua de lluvia del techo al pozo ciego?",
     "consulta": "separar pluviales del pozo",
     "grupo": "Pozos existentes",
-    "servicio": "evaluacion-de-pozos",
+    "servicio": "camaras-septicas",
     "relacionados": [
       "pozo-ciego-rebalsa-cuando-llueve",
       "camara-inspeccion-camara-septica",
@@ -597,6 +597,78 @@
       "anular-pozo-ciego",
       "casa-sin-cloacas",
       "camara-inspeccion-camara-septica"
+    ]
+  },
+  {
+    "url": "guias/camara-septica-pvc-o-cemento/",
+    "intencion": "¿Cámara séptica de PVC, de cemento o de ladrillos?",
+    "consulta": "cámara séptica PVC o cemento",
+    "grupo": "Cámaras sépticas",
+    "servicio": "camaras-septicas",
+    "relacionados": [
+      "precio-camara-septica",
+      "camara-inspeccion-camara-septica",
+      "biodigestor-o-camara-septica"
+    ]
+  },
+  {
+    "url": "guias/precio-camara-septica/",
+    "intencion": "¿Cuánto cuesta hacer e instalar una cámara séptica?",
+    "consulta": "precio de cámara séptica instalada",
+    "grupo": "Cámaras sépticas",
+    "servicio": "camaras-septicas",
+    "relacionados": [
+      "camara-septica-pvc-o-cemento",
+      "camara-septica-y-pozo-diferencias",
+      "comparar-presupuestos-pozo-ciego"
+    ]
+  },
+  {
+    "url": "guias/camara-septica-llena/",
+    "intencion": "Cámara séptica llena de agua, ¿es normal o necesita limpieza?",
+    "consulta": "cámara séptica llena de agua",
+    "grupo": "Cámaras sépticas",
+    "servicio": "camaras-septicas",
+    "relacionados": [
+      "camara-septica-y-pozo-diferencias",
+      "pozo-ciego-o-caneria-tapada",
+      "cada-cuanto-desagotar-pozo-ciego"
+    ]
+  },
+  {
+    "url": "guias/pozo-ciego-para-bano/",
+    "intencion": "Pozo ciego para un baño nuevo, ¿qué instalación necesito?",
+    "consulta": "pozo ciego para baño",
+    "grupo": "Precios y obra",
+    "servicio": "pozos-ciegos",
+    "relacionados": [
+      "casa-sin-cloacas",
+      "camara-septica-y-pozo-diferencias",
+      "agregar-bano-pozo-ciego"
+    ]
+  },
+  {
+    "url": "guias/cada-cuanto-desagotar-pozo-ciego/",
+    "intencion": "¿Cada cuánto se vacía un pozo ciego y cuándo llamar al atmosférico?",
+    "consulta": "cada cuánto se vacía un pozo ciego",
+    "grupo": "Pozos existentes",
+    "servicio": "evaluacion-de-pozos",
+    "relacionados": [
+      "pozo-ciego-se-llena-rapido",
+      "pozo-se-llena-despues-del-desagote",
+      "camara-septica-llena"
+    ]
+  },
+  {
+    "url": "guias/reactivador-pozo-ciego/",
+    "intencion": "¿Sirve un reactivador para un pozo ciego lleno que no absorbe?",
+    "consulta": "reactivador de pozo ciego",
+    "grupo": "Problemas",
+    "servicio": "evaluacion-de-pozos",
+    "relacionados": [
+      "pozo-ciego-no-absorbe",
+      "pozo-ciego-se-llena-rapido",
+      "pozo-ciego-o-caneria-tapada"
     ]
   }
 ]

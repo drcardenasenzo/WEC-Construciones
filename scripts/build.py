@@ -21,7 +21,8 @@ BASE = C['base_url'].rstrip('/') + '/'
 BY = {a['slug']:a for a in ARTICLES}
 PAGES = []
 COVERS = json.loads((ROOT/'content/covers.json').read_text())
-MODIFIED = '12 de diciembre de 2026'
+MODIFIED = '13 de diciembre de 2026'
+COUNT = len(ARTICLES)
 
 def layout(path, title, description, body, kind='WebPage', article=None, topic='', image='pozos', crumbs=None):
     prefix = '../' * path.count('/')
@@ -39,20 +40,20 @@ def layout(path, title, description, body, kind='WebPage', article=None, topic='
     extra = ''
     if article:
         cover = COVERS[article['slug']]
+        published = article['published'] or C['publication_date']
         keywords = [cover['keyword'], SERVICES[article['service']]['short'], 'Capital Federal', 'Gran Buenos Aires']
-        page.update({'keywords':keywords,'thumbnailUrl':photo, 'spatialCoverage':['Capital Federal','Gran Buenos Aires']})
+        page.update({'keywords':keywords,'thumbnailUrl':photo, 'spatialCoverage':[{'@type':'Place','name':area} for area in ['Capital Federal','Gran Buenos Aires']]})
         extra = f'''<meta name="author" content="{C['brand']}">
 <meta name="robots" content="max-image-preview:large">
 <meta property="article:tag" content="{esc(cover['keyword'])}">
 <meta property="article:section" content="{esc(article['category'])}">
-<meta property="article:published_time" content="{C['publication_date']}">
+<meta property="article:published_time" content="{published}">
 <meta property="article:modified_time" content="{C['modified_date']}">
 <meta property="og:image:width" content="656"><meta property="og:image:height" content="368">
 <meta property="og:image:alt" content="{esc(cover['alt'])}">
 <meta name="twitter:image" content="{photo}">
 <meta name="twitter:image:alt" content="{esc(cover['alt'])}">'''
-    if article:
-        page.update({'headline':topic,'datePublished':C['publication_date'],'articleSection':article['category'],
+        page.update({'headline':topic,'datePublished':published,'articleSection':article['category'],
             'author':{'@type':'Organization','name':C['brand'],'url':BASE},'mainEntityOfPage':url})
     if crumbs:
         parts = [('Inicio','')]+crumbs
@@ -90,10 +91,10 @@ def layout(path, title, description, body, kind='WebPage', article=None, topic='
 <link rel="icon" href="{prefix}assets/favicon.png">
 <link rel="preload" href="{prefix}assets/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{prefix}assets/fonts/poppins-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{prefix}assets/site.css?v=4">
+<link rel="stylesheet" href="{prefix}assets/site.css?v=5">
 <script type="application/ld+json">{schema}</script>
 {analytics}
-<script defer src="{prefix}assets/site.js?v=4"></script>
+<script defer src="{prefix}assets/site.js?v=5"></script>
 </head><body data-phone="{C['phone']}">
 {header(prefix)}
 <main id="contenido">{body}</main>
@@ -126,7 +127,7 @@ def intro(title, desc):
 
 layout('', 'Pozos ciegos y biodigestores en Capital Federal y GBA',
     'Construcción, reparación y sellado de pozos ciegos, cámaras e instalación de biodigestores. Calculá la mano de obra y consultá por WhatsApp en CABA y provincia.',
-    home(cards([ARTICLES[i] for i in (0,1,10)])))
+    home(cards([ARTICLES[i] for i in (0,1,10)]), COUNT))
 
 layout('servicios/','Pozos, biodigestores y cámaras en CABA y GBA',
     'Obra nueva, reparación, sellado de pozos ciegos y conexiones sanitarias en Capital Federal y el Gran Buenos Aires. Consultá el alcance de cada trabajo.',
@@ -151,18 +152,29 @@ for key,s in SERVICES.items():
 
 cats = list(dict.fromkeys(a['category'] for a in ARTICLES))
 filters = ''.join(f"""<button type="button" class="filter-button" data-category="{cat}" aria-pressed="{'true' if cat=='Todas' else 'false'}">{cat} <span>{sum(cat in ('Todas',a['category']) for a in ARTICLES)}</span></button>""" for cat in ['Todas']+cats)
-allcards = ''.join(f"""<div class="filter-item" data-category="{a['category']}" data-search="{esc(' '.join([a['title'], a['intro'], *SEARCH[a['slug']]]))}">{cards([a],'../')}</div>""" for a in ARTICLES)
+def library_card(a):
+    slug = a['slug']
+    headings = [h for h,_ in a['sections']]
+    query = COVERS[slug]['keyword']
+    terms = ' '.join([a['title'], a['intro'], query, *SEARCH[slug], *headings])
+    return f'<div class="filter-item" data-category="{a["category"]}" data-query="{esc(query)}" data-search="{esc(terms)}">{cards([a],"../")}</div>'
+
+# Intercalar dudas frecuentes de distintos servicios sin alterar los índices editoriales.
+featured = ['pozo-ciego-se-llena-rapido','pozo-ciego-desmoronado','cuanto-cuesta-pozo-ciego',
+            'camara-septica-pvc-o-cemento','capacidad-biodigestor-vivienda','precio-camara-septica',
+            'camara-septica-llena','pozo-ciego-para-bano','anular-pozo-ciego']
+allcards = ''.join(library_card(BY[slug]) for slug in dict.fromkeys([*featured, *BY]))
 body = f"""<div class="wrap">
-{intro('Guías de pozos ciegos y biodigestores','50 respuestas para tu vivienda en Capital Federal y el Gran Buenos Aires.')}
+{intro('Guías de pozos ciegos, cámaras sépticas y biodigestores',f'{COUNT} respuestas para tu vivienda en Capital Federal, el conurbano bonaerense y alrededores.')}
 <section class="guide-library" aria-label="Biblioteca de guías">
     <div class="search-box">{icon('search')}<input type="search" aria-label="Buscá una pregunta" id="guide-search" placeholder="Buscá por problema, precio o tipo de obra" autocomplete="off"></div>
     <div class="filters" role="group" aria-label="Filtrar por tema">{filters}</div>
-    <p class="result-count" aria-live="polite">50 artículos</p>
+    <p class="result-count" aria-live="polite">{COUNT} artículos</p>
     <div class="guide-grid library-grid">{allcards}</div>
     <p class="empty-results" hidden>Probá con otra palabra o <a class="inline-link" href="#contacto">contanos tu caso</a>.</p>
 </section>{contact('../')}</div>"""
-layout('guias/','50 guías sobre pozos ciegos y biodigestores en Buenos Aires',
-       'Respuestas sobre derrumbes, pozos que se llenan rápido, precios, obra nueva y biodigestores. Consultanos por tu casa en Capital Federal y el conurbano.',
+layout('guias/','Guías sobre pozos ciegos, cámaras sépticas y biodigestores',
+       'Consultas sobre derrumbes, pozos llenos, cámaras sépticas, precios y biodigestores. Consultanos por tu casa en Capital Federal y el conurbano.',
        body,'CollectionPage',crumbs=[('Artículos','guias/')])
 
 SOURCES = {
@@ -171,21 +183,57 @@ SOURCES = {
         ('Trámites comerciales de ABSA','https://www.aguasbonaerenses.com.ar/usuarios/tramites-comerciales/')],
     'localizar-pozo-ciego':[('Planos domiciliarios de AySA','https://www.aysa.com.ar/portal/no-follow/tramites/Solicitar_Planos_Domiciliarios')]
 }
-for i in [0,7,8,33,44]:
-    SOURCES[ARTICLES[i]['slug']]=[('Emergencias 911','https://www.argentina.gob.ar/seguridad/911emergencias'),
-        ('Espacios confinados, SRT','https://www.argentina.gob.ar/node/122618')]
 
-SOURCES['productos-limpieza-biodigestor'] = [('Centro Nacional de Intoxicaciones', 'https://www.argentina.gob.ar/node/145981')]
-SOURCES['pozo-ciego-rebalsa-cuando-llueve'] = [('Recomendaciones ante lluvias fuertes del Ministerio de Salud', 'https://www.argentina.gob.ar/salud/dinesa/recomendaciones/control-vientos-lluvia')]
-for slug in ['profundidad-pozo-ciego','ubicacion-pozo-ciego-terreno','camara-septica-y-pozo-diferencias',
-             'pozo-ciego-pozo-absorbente-pozo-negro','terreno-no-absorbe-efluentes','napa-alta-pozo-biodigestor']:
-    SOURCES[slug] = [('Aguas residuales y aguas subterráneas (PDF)', 'https://www.argentina.gob.ar/sites/default/files/2017_rivero_et_al_aguas_residuales_y_aguas_subterraneas.pdf')]
+def references(slugs, label, url):
+    for slug in slugs.split():
+        assert slug in BY, slug
+        SOURCES.setdefault(slug, []).append((label, url))
+
+references('pozo-ciego-desmoronado piso-hundido-cerca-pozo tapa-pozo-ciego-rota biodigestor-mal-olor construir-sobre-pozo-ciego pozo-antiguo-durante-obra',
+    'Emergencias 911', 'https://www.argentina.gob.ar/seguridad/911emergencias')
+references('pozo-ciego-desmoronado pozo-antiguo-durante-obra anular-pozo-ciego olor-pozo-ciego-patio localizar-pozo-ciego',
+    'Espacios confinados, SRT (PDF)', 'https://www.argentina.gob.ar/sites/default/files/ft_espacios_confinados_ago2021.pdf')
+references('piso-hundido-cerca-pozo tapa-pozo-ciego-rota construir-sobre-pozo-ciego pozo-ciego-sin-acceso-maquina reparar-o-hacer-pozo-nuevo',
+    'Prevención en obra, SRT', 'https://www.argentina.gob.ar/srt/prevencion/programas/construccion')
+references('productos-limpieza-biodigestor reactivador-pozo-ciego', 'Centro Nacional de Intoxicaciones', 'https://www.argentina.gob.ar/node/145981')
+references('pozo-ciego-rebalsa-cuando-llueve', 'Recomendaciones ante inundaciones', 'https://www.argentina.gob.ar/sinagir/riesgos-frecuentes/inundacion/que-hacer')
+references('pozo-ciego-rebalsa-cuando-llueve cada-cuanto-desagotar-pozo-ciego napa-alta-pozo-biodigestor biodigestor-rebalsa',
+    'Sistemas sépticos e inundaciones, EPA (inglés)', 'https://www.epa.gov/ground-water-and-drinking-water/septic-systems-what-do-after-flood')
+references('reactivador-pozo-ciego pozo-ciego-no-absorbe', 'Aditivos para sistemas sépticos, EPA (PDF en inglés)',
+    'https://www.epa.gov/system/files/documents/2024-09/septictankadditivesfactsheet.pdf')
+references('pozo-ciego-se-llena-rapido pozo-se-llena-despues-del-desagote pozo-ciego-no-absorbe pozo-ciego-o-caneria-tapada vuelve-agua-inodoro-pozo-ciego olor-pozo-ciego-patio camara-septica-llena raices-canerias-pozo-ciego biodigestor-mal-olor',
+    'Fallas en sistemas sépticos, EPA (inglés)', 'https://www.epa.gov/septic/resolving-septic-system-malfunctions')
+references('casa-sin-cloacas llego-cloaca-que-hacer-pozo pozo-ciego-para-bano anular-pozo-ciego comprar-casa-pozo-ciego camara-inspeccion-camara-septica',
+    'Conexión a la red cloacal, AySA (PDF)', 'https://www.aysa.com.ar/media-library/usuarios/informacion_util/datos_utiles_para_el_usuario/la_red_de_desagues_cloacales.pdf')
+references('llego-cloaca-que-hacer-pozo casa-sin-cloacas', 'Marco regulatorio, art. 10', 'https://www.argentina.gob.ar/normativa/nacional/decreto-805-2025-420123/texto')
+references('biodigestor-debajo-entrada-autos', 'Cuidado de la zona de infiltración, EPA (inglés)', 'https://www.epa.gov/septic/how-care-your-septic-system')
+references('capacidad-biodigestor-vivienda', 'Tabla de capacidades de Rotoplas Argentina', 'https://rotoplas.com.ar/catalogo/biodigestor-autolimpiable/')
+references('''profundidad-pozo-ciego ubicacion-pozo-ciego-terreno camara-septica-y-pozo-diferencias
+    pozo-ciego-pozo-absorbente-pozo-negro terreno-no-absorbe-efluentes napa-alta-pozo-biodigestor
+    pozo-ciego-para-bano camara-septica-pvc-o-cemento precio-camara-septica camara-septica-llena
+    pozo-ciego-no-absorbe camara-inspeccion-camara-septica casa-sin-cloacas biodigestor-o-camara-septica
+    cada-cuanto-desagotar-pozo-ciego agregar-bano-pozo-ciego reemplazar-pozo-por-biodigestor
+    salida-efluente-biodigestor separar-pluviales-pozo-ciego materiales-pozo-ciego''',
+    'Guía de instalaciones sanitarias domiciliarias (PDF)', 'https://www.argentina.gob.ar/sites/default/files/if-2023-141050544-apn-dnapysmop-guia.pdf')
+
+def paragraph(body, slug):
+    """Admite únicamente enlaces editoriales a otras guías registradas."""
+    def link(match):
+        label, target = match.groups()
+        if target not in BY or target == slug:
+            raise ValueError(f'Enlace inválido en {slug}: {target}')
+        return f'<a href="../{target}/">{label}</a>'
+    html = re.sub(r'\[([^\]]+)\]\(([a-z0-9-]+)\)', link, esc(body))
+    return html.replace('al 911', 'al <a href="tel:911">911</a>').replace('0800 333 0160', '<a href="tel:08003330160">0800 333 0160</a>')
 
 def article_actions(a, placement):
     cover = COVERS[a['slug']]
-    chat = wa(cover['cta'], a['title'], placement)
-    if a['category']=='Biodigestores' or a['service']=='biodigestores':
+    chat = wa(cover['cta'] if placement == 'intro' else 'Consultar por WhatsApp', a['title'], placement)
+    if a['service']=='biodigestores' or a['slug']=='cada-cuanto-desagotar-pozo-ciego':
         return chat
+    if a['service']=='evaluacion-de-pozos' or a['slug'] in ('raices-canerias-pozo-ciego','separar-pluviales-pozo-ciego','camara-septica-llena'):
+        # Los trabajos a medida requieren consulta. El cotizador sirve si hay obra nueva.
+        return chat if placement=='intro' else chat + estimate_link('../../','Estimar obra nueva','secondary')
     return chat + estimate_link('../../','Calcular presupuesto','secondary')
 
 for i,a in enumerate(ARTICLES):
@@ -193,21 +241,28 @@ for i,a in enumerate(ARTICLES):
     path = 'guias/'+slug+'/'
     title,desc,_ = SEARCH[slug]
     topics = [*a['sections'],DECISIONS[slug],FAQ[slug]]
-    sections = ''.join(f'<section id="parte-{j}"><h2>{esc(h)}</h2><p>{esc(p)}</p></section>' for j,(h,p) in enumerate(topics,1))
+    sections = ''.join(f'<section id="parte-{j}"><h2>{esc(h)}</h2><p>{paragraph(p, slug)}</p></section>' for j,(h,p) in enumerate(topics,1))
     toc = ''.join(f'<a href="#parte-{j}">{esc(h)}</a>' for j,(h,p) in enumerate(topics,1))
     checks = ''.join('<li>'+esc(t)+'</li>' for t in a['check'])
     refs = SOURCES.get(slug,[])[:]
-    if a['category']=='Biodigestores':
+    if service=='biodigestores':
         refs.append(('Manual de instalación y mantenimiento de Rotoplas (PDF)','https://rotoplas.com.ar/rtp_resources/fichas-tecnicas/Manual-Biodigestor.pdf'))
     sources = ' · '.join(f'<a href="{url}" target="_blank" rel="noopener noreferrer">{label}</a>' for label,url in refs)
     related = cards([ARTICLES[n] for n in RELATIONS[i]],'../../')
-    lead = esc(a['intro']).replace('al 911','al <a href="tel:911">911</a>')
-    if i in (7,8):
+    lead = paragraph(a['intro'], slug)
+    if slug in ('piso-hundido-cerca-pozo','tapa-pozo-ciego-rota'):
         lead += ' Si alguien está en peligro, llamá al <a href="tel:911">911</a> desde un lugar seguro.'
     photo = 'guias/'+slug
-    eligibility = 'La calculadora estima obras de pozo, cámara y conexiones. Para una reparación o un sellado, consultanos por WhatsApp.'
-    if service=='biodigestores':
-        eligibility = 'Para presupuestar la instalación de un biodigestor revisamos el modelo y las condiciones del terreno.'
+    eligibility = {
+        'evaluacion-de-pozos':'Contanos dónde es la obra y qué observaste. Las reparaciones y el sellado se cotizan según el caso.',
+        'biodigestores':'Para evaluar la instalación, contanos en qué localidad está la obra y si ya elegiste el equipo.',
+        'camaras-septicas':'Para consultar por las conexiones de tu casa, indicá el barrio o la localidad de la obra.',
+        'pozos-ciegos':'Si ya tenés las medidas del proyecto, podés estimar la mano de obra. Si todavía no las conocés, escribinos con la localidad de la obra.'
+    }[service]
+    if slug=='cada-cuanto-desagotar-pozo-ciego':
+        eligibility = 'Si los desagotes duran cada vez menos, consultanos para evaluar si hace falta reparar la instalación.'
+    if slug=='casa-fin-semana-sistema-sanitario':
+        eligibility = 'Contanos en qué localidad está la quinta y qué sistema usa hoy.'
     body = f"""<div class="wrap reading">
     <article>
       <header class="article-header">
@@ -226,12 +281,12 @@ for i,a in enumerate(ARTICLES):
         <div class="article-body">
           <p class="meta">Actualizado el <time datetime="{C['modified_date']}">{MODIFIED}</time> · Capital Federal y Gran Buenos Aires</p>
           {sections}
-          <section class="article-checklist"><h2>Qué podés enviarnos para evaluar tu caso</h2>
-            <ul>{checks}</ul><p>{eligibility}</p>
+          <section class="article-checklist"><h2>{esc(COVERS[slug]["cta"])}</h2>
+            <p>{eligibility} Estos datos nos ayudan a orientarte.</p><ul>{checks}</ul>
             <div class="actions">{article_actions(a,'article')}</div>
           </section>
           {'<p class="reference-note">Para saber más · '+sources+'</p>' if sources else ''}
-          <p class="reference-note">Esta guía es orientativa. La propuesta depende de la instalación, el acceso, el suelo y los requisitos de tu zona.</p>
+          <p class="reference-note">WEC Construcciones · <a href="../../zonas/">Zonas de atención en Capital Federal y provincia de Buenos Aires</a></p>
         </div>
         <aside class="article-aside">
           <div class="aside-card">
@@ -245,7 +300,7 @@ for i,a in enumerate(ARTICLES):
     {gallery('../../')}
     <section class="section"><div class="section-head"><h2>También te puede servir</h2></div>
     <div class="guide-grid">{related}</div>
-    <div class="actions"><a class="inline-link" href="../">Ver los 50 artículos</a></div></section>
+    <div class="actions"><a class="inline-link" href="../">Ver los {COUNT} artículos</a></div></section>
     </div>"""
     layout(path,title,desc,body,'Article',a,image=photo,crumbs=[('Artículos','guias/'),(title,path)])
 

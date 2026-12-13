@@ -3,7 +3,7 @@
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlparse,unquote
-import json,sys,xml.etree.ElementTree as ET
+import json,sys,re,xml.etree.ElementTree as ET
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'content'))
 from articles import ARTICLES
@@ -12,15 +12,20 @@ from related import RELATIONS
 from search import SEARCH
 from decisions import DECISIONS
 assert set(SEARCH)==set(DECISIONS)=={a['slug'] for a in ARTICLES}
-assert len(set(a[0] for a in SEARCH.values()))==len(set(a[1] for a in SEARCH.values()))==50
+assert len(set(a[0] for a in SEARCH.values()))==len(set(a[1] for a in SEARCH.values()))==len(ARTICLES)
+covers=json.loads((ROOT/'content/covers.json').read_text())
+assert set(covers)==set(SEARCH)
+assert len({cover['keyword'].casefold() for cover in covers.values()})==len(ARTICLES)
+assert len({cover['alt'] for cover in covers.values()})==len(ARTICLES)
+assert len(ARTICLES)>=56
 prices=json.loads((ROOT/'content/prices.json').read_text())
 districts=[name for area in prices['provincia'] for name in area['partidos']]
 assert len(districts)==len(set(districts)) and 'Bahía Blanca' not in districts
 assert all(isinstance(t,int) and t>=0 for t in [prices['capital']]+[a['traslado'] for a in prices['provincia']])
 phone=json.loads((ROOT/'site_config.json').read_text())['phone']
 gallery=json.loads((ROOT/'content/gallery.json').read_text())
-assert set(RELATIONS)==set(range(50))
-assert set(j for related in RELATIONS.values() for j in related)==set(range(50))
+assert set(RELATIONS)==set(range(len(ARTICLES)))
+assert set(j for related in RELATIONS.values() for j in related)==set(range(len(ARTICLES)))
 for i, related in RELATIONS.items():
  assert len(related)==len(set(related))==3 and i not in related
 assert set(FAQ)=={a['slug'] for a in ARTICLES}
@@ -59,7 +64,7 @@ for f in files:
  for link in d.links:
   u=urlparse(link)
   if u.netloc=='wa.me' and u.path!='/'+phone:errors.append(f'{rel}: WhatsApp number')
-  if u.scheme=='tel' and u.path not in ('+'+phone,'911'):errors.append(f'{rel}: phone')
+  if u.scheme=='tel' and u.path not in ('+'+phone,'911','08003330160'):errors.append(f'{rel}: phone')
   if u.scheme or u.netloc:continue
   if not u.path:
    if u.fragment and unquote(u.fragment) not in d.ids:errors.append(f'{rel}: missing anchor {link}')
@@ -74,31 +79,54 @@ for marker in ['swiper-container-hero','announcement-bar','id="header"','id="pro
 assert 'hero-stamp' not in home and 'brand-symbol' not in home
 assert '↗' not in (ROOT/'guias/pozo-ciego-desmoronado/index.html').read_text()
 article_files=list(ROOT.glob('guias/*/index.html'))
-assert len(article_files)==50
+assert len(article_files)==len(ARTICLES)
 assert {p.parent.name for p in article_files}==set(SEARCH)
 assert 'id="quote"' in home
-from html import unescape
+from html import escape, unescape
 assert json.loads(unescape(home.split('data-wells="')[1].split('"')[0]))==prices['pozo']
 assert '$' not in home.split('<form id="quote"')[1].split('</form>')[0]
 for price in [*prices['camara'].values(),*prices['metro'].values()]:
  assert f'data-price="{price}"' in home
 for place in districts:assert f'value="{place}"' in home
 for p in gallery:assert (ROOT/'assets'/p['file']).exists()
-assert len({a['title'] for a in ARTICLES})==50
+assert len({a['title'] for a in ARTICLES})==len(ARTICLES)
+library=(ROOT/'guias/index.html').read_text()
+assert f'{len(ARTICLES)} artículos' in library and f'Ver los {len(ARTICLES)} artículos' in home
+records={a['slug']:a for a in ARTICLES}
 for f in article_files:
  text=f.read_text()
+ slug=f.parent.name
+ article=records[slug]
+ assert f'href="../guias/{slug}/"' in library
+ assert 'noindex' not in text and '](' not in text,slug
+ assert re.search(r'<a href="\.\./[a-z0-9-]+/">', text.split('<div class="article-body">')[1].split('<aside')[0]),slug
+ assert 'data-placement="article"' in text
+ assert 'data-topic="'+escape(article['title'])+'"' in text
+ data=next(x for x in Doc(text).schema[0]['@graph'] if x['@type']=='Article')
+ assert data['headline']==article['title'] and data['name']==SEARCH[slug][0]
+ assert data['url']==data['mainEntityOfPage']==BASE+'/guias/'+slug+'/'
+ assert data['image']==BASE+'/assets/guias/'+slug+'.webp'
+ assert data['description']==SEARCH[slug][1] and covers[slug]['keyword'] in data['keywords']
+ assert data['datePublished']<=data['dateModified'] and f'''<meta property="article:published_time" content="{data['datePublished']}">''' in text
+ assert '<title>'+escape(data['name'])+' | WEC</title>' in text
+ assert '<meta name="description" content="'+escape(data['description'])+'">' in text
+ assert '<meta property="og:url" content="'+data['url']+'">' in text
+ assert '<meta property="og:image" content="'+data['image']+'">' in text
+ assert len(set(x[0] for x in [*article['sections'],FAQ[slug],DECISIONS[slug]]))==5
+
  assert all(('assets/'+p['file']) in text for p in gallery)
  for suffix in ['.webp','-sm.webp']:
   photo='assets/guias/'+f.parent.name+suffix
   assert photo in text and (ROOT/photo).is_file()
  assert 'class="article-image"' in text and 'data-placement="intro"' in text
- assert DECISIONS[f.parent.name][0] in text and SEARCH[f.parent.name][1] in text
+ assert escape(DECISIONS[slug][0]) in text and escape(SEARCH[slug][1]) in text
  if 'class="button floating wa-link"' not in text:errors.append(f'{f.name}: floating WhatsApp missing')
  if '>Trabajos realizados</h2>' not in text:errors.append(f'{f.name}: gallery missing')
  if text.count('class="gallery-link"')!=len(gallery):errors.append(f'{f.name}: photo count')
  if text.count('class="guide-card"')!=3:errors.append(f'{f.name}: related guides count')
 urls=ET.parse(ROOT/'sitemap.xml').getroot()
 assert len(urls)==len(files), (len(urls),len(files))
+assert {u[0].text for u in urls}=={BASE+'/'+f.relative_to(ROOT).as_posix().removesuffix('index.html') for f in files}
 words=[sum(len(t.split()) for t in [a['intro'],*[p for h,p in a['sections']],*a['check'],FAQ[a['slug']][1],DECISIONS[a['slug']][1]]) for a in ARTICLES]
 print(f'{len(files)} páginas; {len(article_files)} artículos; {min(words)}–{max(words)} palabras propias por artículo, sin navegación ni galería.')
 if errors:

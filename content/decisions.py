@@ -3,8 +3,8 @@
 DECISIONS = {
     # Problemas
     'pozo-ciego-desmoronado': (
-        '¿A quién llamo si el derrumbe cortó el único paso de la casa?',
-        'Si alguien quedó atrapado o en peligro, llamá al 911 desde un lugar seguro. Indicá la dirección, la esquina más cercana y cuántas personas necesitan ayuda. Si es una casa al fondo, explicá por dónde se entra y qué parte del pasillo cedió. No cruces el sector para guiar a nadie ni esperes una respuesta por WhatsApp.',
+        'El derrumbe cortó el único paso de la casa',
+        'Al pedir ayuda, indicá la dirección, la esquina más cercana y cuántas personas quedaron aisladas. Si es una casa al fondo, explicá qué parte del pasillo cedió. Nadie debería cruzar la zona para guiar a los equipos de emergencia. La consulta por la obra puede esperar.',
     ),
     'pozo-ciego-se-llena-rapido': (
         '¿Se llena más seguido o el camión retira menos en cada viaje?',
@@ -24,7 +24,7 @@ DECISIONS = {
     ),
     'olor-pozo-ciego-patio': (
         '¿Conviene pedir una visita si el olor va y viene?',
-        'Si ya sabés en qué horario suele sentirse, contalo al coordinar la revisión. En un PH de Capital Federal, por ejemplo, puede coincidir con el uso del lavadero compartido aun cuando tu unidad esté vacía. Preguntales a los demás ocupantes si lo notaron dentro de sus casas o sólo en el patio. Esa diferencia ayuda a decidir a qué ambientes hará falta acceder el día de la visita.',
+        'Si ya sabés en qué horario suele sentirse, contalo al coordinar la revisión. En un PH de Capital Federal, por ejemplo, puede coincidir con el uso del lavadero compartido aun cuando tu unidad esté vacía. Preguntales a los demás ocupantes si lo notaron dentro de sus casas o solo en el patio. Esa diferencia ayuda a decidir a qué ambientes hará falta acceder el día de la visita.',
     ),
     'vuelve-agua-inodoro-pozo-ciego': (
         'Vivo en un PH, ¿a quién le aviso primero?',
@@ -35,34 +35,33 @@ DECISIONS = {
         'Buscá las fotos de la reparación anterior y compará la ubicación usando como referencia una puerta o la esquina de una pared. ¿Volvió a bajar la parte reparada o apareció un hundimiento al lado? Si conservás el presupuesto anterior, fijate si describía trabajos debajo del piso. Podés compartir esos antecedentes sin acercarte para hacer mediciones nuevas.',
     ),
     'tapa-pozo-ciego-rota': (
-        '¿Compro una tapa de repuesto antes de la visita?',
-        'Esperá a que se identifique la pieza que hay que cambiar. Si se rompió la tapa de inspección, además de la medida exterior interesa saber con qué marco tiene que encajar. Si conocés la marca por una factura, pasale ese dato a quien revise el cierre. Pedí que te confirme si se conserva el marco actual, quién provee el conjunto y cuándo podrá volver a usarse el paso. Mientras tanto, mantené el sector fuera de uso.',
+        'La tapa se mueve o hace ruido, ¿se puede volver a apoyar?',
+        'Una tapa que se desplaza puede tener un marco deformado o haber perdido parte del asiento. Aunque se vea entera, el apoyo podría fallar al recibir peso. Quien revise el cierre tendrá que distinguir si corresponde cambiar la pieza, rehacer el asiento o reconstruir la cubierta. Evitá probarla con el pie.',
     ),
     'pozo-ciego-o-caneria-tapada': (
-        '¿Qué servicio pido si la cocina y el baño fallan en días distintos?',
-        'Contá los dos episodios por separado, con las fechas y el resultado de cualquier intervención. Si al destapar la cocina volvió a desagotar la pileta pero el baño siguió igual, aclaralo al pedir la visita. Preguntá hasta dónde llega la revisión inicial y cuánto costaría ampliarla si se detectan dos problemas independientes. Así podés decidir qué trabajo autorizar primero.',
+        '¿Y si el problema está después de la cañería?',
+        'Si el caño está libre y el agua no encuentra salida, la revisión continúa por la cámara séptica y el pozo. Una [cámara que rebalsa](camara-septica-llena) puede tener la salida obstruida aunque todavía quede lugar en el pozo. En cambio, si la cámara descarga bien y el suelo está saturado, hay que evaluar la infiltración.',
     ),
-
     # Precios y obra
     'cuanto-cuesta-pozo-ciego': (
-        '¿Cuánto efectivo necesito para arrancar?',
-        'Una vez que acordemos el presupuesto definitivo, reservá el 50 % para el inicio y el otro 50 % para el final de la obra. Si corresponde un traslado, verificá que esté contemplado en el total acordado. Calculá aparte lo que te pide el corralón por los materiales y el envío. Consultá también si vas a necesitar un volquete y cuándo se paga.',
+        'Traslado y forma de pago en Buenos Aires',
+        'Para una obra en la provincia, elegí el partido del domicilio. Por ejemplo, si es en Paso del Rey, corresponde Moreno. En Capital Federal indicá el barrio. Al revisar el total, separá la estimación de la web del importe finalmente acordado. En WEC el pago en efectivo se divide en dos partes iguales, una al empezar y otra al terminar.',
     ),
     'comparar-presupuestos-pozo-ciego': (
         '¿Cómo comparo dos propuestas si hay jardín y piso de cemento?',
         'Imaginá que entre el pozo y la cámara hay tres metros de jardín y dos de piso de cemento. Si una propuesta dice “cinco metros de conexión” y la otra separa los tramos, preguntá qué superficies tuvo en cuenta la primera. Aclarar quién pica el cemento, quién retira el escombro y quién repone el piso te permite comparar cuánto vas a gastar hasta tener el patio terminado.',
     ),
     'cuanto-tarda-hacer-pozo-ciego': (
-        'Si empezamos un jueves, ¿terminamos el lunes?',
-        'Si la obra empieza el jueves y se trabaja de lunes a viernes sin feriados, el lunes recién sería el tercer día hábil. El quinto caería el miércoles. Si tenés una mudanza o una entrega de llaves, avisá antes de fijar el inicio. Consultá en particular desde cuándo vas a poder usar el baño y el acceso para ingresar los muebles.',
+        '¿Desde cuándo se cuentan los días hábiles?',
+        'El plazo de ejecución empieza con la obra. El relevamiento previo, la coordinación de una fecha y la entrega de materiales pueden llevar tiempo adicional. Si se empieza un jueves y se trabaja de lunes a viernes sin feriados, el quinto día hábil cae el miércoles siguiente. Confirmá por separado cuándo se habilita el paso de vehículos.',
     ),
     'materiales-pozo-ciego': (
         '¿Cómo sé si el corralón me cotizó la cantidad correcta?',
         'Compará las unidades de cada renglón. Si la lista de obra indica metros de caño y el corralón cotiza por tramo entero, pedí que aclare cuánto mide cada tramo y cuántos entrega. Preguntá también si los accesorios vienen incluidos o se venden por separado. Una foto del pedido completo permite revisar esas diferencias con WEC antes de pagar el flete.',
     ),
     'retiro-tierra-pozo-ciego': (
-        '¿Qué significa que el retiro está incluido?',
-        'En una casa al fondo puede haber tres trabajos distintos. Alguien saca la tierra del patio por el pasillo, alguien la carga en el contenedor y un transportista se lleva ese contenedor. Pedí que te confirmen hasta dónde llega el precio que te pasaron. Si también hay que levantar un piso, consultá al proveedor del volquete qué materiales acepta y cómo cotiza los viajes adicionales.',
+        '¿Dónde puede quedar el contenedor?',
+        'En Capital Federal y en los partidos del conurbano pueden cambiar las condiciones para dejar un volquete en la calle. Consultá al proveedor por las reglas que rigen en tu dirección, el tiempo de permanencia y los materiales que acepta. Si la cuadra tiene poco espacio para maniobrar, conviene resolverlo antes de la [fecha de inicio](cuanto-tarda-hacer-pozo-ciego).',
     ),
     'pozo-ciego-sin-acceso-maquina': (
         '¿Vale la pena ofrecer la entrada por el lote de al lado?',
@@ -84,16 +83,16 @@ DECISIONS = {
         'Me dijeron que la red llega pronto, ¿cómo planifico la obra?',
         'Pedí al prestador una respuesta para tu domicilio y contrastala con la fecha en que pensás ocupar la casa. Si estás en el área de AySA y vas a construir o ampliar, podés consultar la factibilidad técnica. Mientras se confirma, preguntale a quien proyecta la vivienda qué partes del recorrido sanitario se podrían aprovechar si más adelante hubiera que conectar la casa a la red.',
     ),
-
-    # Sistemas sanitarios
+    # Cámaras sépticas
     'camara-septica-y-pozo-diferencias': (
         'Si ya tengo cámara séptica, ¿la sumo al presupuesto del pozo nuevo?',
         'Podés pedir dos importes. En el primero, cotizá la obra suponiendo que la revisión confirme que la cámara sirve y se puede conectar al nuevo pozo. En el segundo, sumá el reemplazo de la cámara. Asegurate de que ambos contemplen cuántos metros de caño hacen falta desde la ubicación que corresponda en cada caso. Ahí vas a ver cuánto depende de conservarla.',
     ),
     'camara-inspeccion-camara-septica': (
-        'Si el presupuesto solo indica las medidas de la cámara, ¿cómo sé cuál es?',
-        'La medida sola deja la duda abierta. Preguntá qué va a hacer esa cámara dentro de la instalación. Si la respuesta es “permitir un destape en la curva del pasillo”, están describiendo un acceso de inspección. Si la propuesta también contempla tratamiento antes del pozo, pedí que te señalen dónde se realiza y en qué renglón del presupuesto está incluido.',
+        'Me cotizaron una cámara cloacal para conectar a la red',
+        'Si la casa va a conectarse a la red, consultá qué punto de inspección prevé el prestador para la instalación interna. Puede que el presupuesto incluya ese acceso y falte indicar qué pasará con la [instalación sanitaria anterior](llego-cloaca-que-hacer-pozo). El esquema de la conexión debería mostrar dónde termina cada ramal.',
     ),
+    # Sistemas sanitarios
     'pozo-ciego-pozo-absorbente-pozo-negro': (
         'Me ofrecieron un “pozo nuevo”, ¿qué tendría que preguntar?',
         'Preguntá qué va a pasar con el líquido que llega al pozo. ¿Se va a almacenar para que lo retire un camión o se prevé que se infiltre en el terreno? Si la propuesta es de almacenamiento, te interesa saber cómo se organizarían los retiros. Si prevé infiltración, preguntá qué evaluación respalda esa opción para tu lote. Podés pedir estas aclaraciones aunque el anuncio diga simplemente “pozos negros”.',
@@ -106,7 +105,6 @@ DECISIONS = {
         '¿Desde dónde midieron la profundidad del agua?',
         'Si te pasaron una medida al hacer una pileta o construir la casa, averiguá dónde se tomó. Tal vez después de esa obra rellenaron el lote o quizás midieron en la parte más baja del fondo. Adjuntá la fecha y una referencia del lugar. Si recibiste dos informes con valores distintos, mandá ambos en vez de elegir el que parece más favorable.',
     ),
-
     # Biodigestores
     'precio-instalacion-biodigestor': (
         '¿Qué pieza puede faltar aunque compres el kit completo?',
@@ -121,8 +119,8 @@ DECISIONS = {
         'Dibujá en el mismo plano el espacio que requeriría cada instalación completa. En la opción con biodigestor incluí los accesorios del modelo y, si corresponde, la cámara de barros. En ambas, marcá el destino del líquido tratado y el espacio que tiene que quedar accesible. Después superponé el patio que imaginás usar. Ahí vas a ver si alguna alternativa interfiere con la galería, el lavadero o la parrilla.',
     ),
     'capacidad-biodigestor-vivienda': (
-        '¿Por qué me ofrecen dos capacidades para una familia de cuatro?',
-        'Preguntá qué columna de la tabla del fabricante usó cada vendedor. El manual de Rotoplas, por ejemplo, diferencia las viviendas donde el equipo recibe solamente aguas del inodoro de aquellas que también envían aguas jabonosas. Si un vendedor contó sólo el baño y el otro incluyó el resto de la casa, conviene que ambos revisen el mismo esquema antes de que elijas el modelo.',
+        'Por qué el volumen del tanque no es el consumo diario',
+        'Los litros del nombre comercial describen un volumen. El uso diario depende de las duchas, los lavados y los inodoros conectados. El tanque mantiene líquido durante el funcionamiento y lo desplaza hacia la salida con cada aporte. Dividir los litros de la etiqueta por la cantidad de habitantes no permite dimensionarlo.',
     ),
     'como-funciona-biodigestor-domiciliario': (
         '¿Es normal que el tanque esté lleno?',
@@ -133,16 +131,16 @@ DECISIONS = {
         'Pedí que lo ubiquen a escala en el plano del lote. En su manual, Rotoplas relaciona la longitud de cañería del campo con el modelo del equipo y el tiempo que tarda el suelo en absorber agua. Por eso interesa conocer qué dato del terreno usaron para calcular el tendido. Si ese dato está pendiente, tomá la superficie dibujada como preliminar antes de encargar el jardín o una pileta.',
     ),
     'mantenimiento-biodigestor': (
-        '¿Desde cuándo cuento para el primer mantenimiento?',
-        'Buscá la fecha en que la casa empezó a usar el equipo. Si lo compraste en marzo y te mudaste en agosto, esas fechas pueden dar calendarios muy distintos. El manual de Rotoplas toma el inicio del uso como referencia para la primera extracción de barros y luego ajusta la frecuencia según lo observado. Confirmá con el responsable del servicio qué indicación corresponde a tu modelo.',
+        'Compré una casa y no sé si le hicieron mantenimiento',
+        'Buscá la constancia de instalación y los comprobantes de servicio. Un recibo del camión atmosférico puede ser de un pozo anterior. Antes de tomar esa fecha como referencia, verificá qué componente atendieron. Si no hay registros, una revisión inicial permite acordar qué tareas quedan pendientes.',
     ),
     'biodigestor-autolimpiable': (
         '¿Voy a seguir necesitando un camión atmosférico?',
-        'Antes de descontar ese gasto de tus cuentas, preguntá cómo se retiran los barros del modelo elegido y qué pasa con ellos después. En el diseño de Rotoplas, por ejemplo, la extracción conduce los barros a una cámara prevista para recibirlos. Si en tu lote también queda un pozo existente, averiguá qué mantenimiento tendrá por separado. La respuesta para el tanque cubre sólo una parte del sistema.',
+        'Depende de cómo se resuelva el manejo de los barros y de qué otros componentes sigan activos. Por ejemplo, si la descarga termina en un pozo que pierde absorción, ese problema puede requerir atención aunque el mecanismo de limpieza del tanque funcione bien.',
     ),
     'biodigestor-mal-olor': (
-        '¿A quién consulto si el olor apareció justo después de un service?',
-        'Empezá por pedirle a quien hizo el mantenimiento el detalle de las tareas. Si además trabajaron en el lavadero o cambiaron un piso esa semana, incluí ambos antecedentes en el mismo mensaje. Por ejemplo, “antes el olor se sentía sólo afuera, desde el viernes también llega al baño del fondo”. Eso permite coordinar una revisión de los lugares afectados antes de encargar otra limpieza.',
+        '¿A quién consulto si el olor apareció justo después del mantenimiento?',
+        'Empezá por pedirle a quien hizo el mantenimiento el detalle de las tareas. Si además trabajaron en el lavadero o cambiaron un piso esa semana, incluí ambos antecedentes en el mismo mensaje. Por ejemplo, “antes el olor se sentía solo afuera, desde el viernes también llega al baño del fondo”. Eso permite coordinar una revisión de los lugares afectados antes de encargar otra limpieza.',
     ),
     'biodigestor-rebalsa': (
         'El instalador y quien hizo la salida son distintos, ¿a cuál llamo?',
@@ -150,15 +148,15 @@ DECISIONS = {
     ),
     'productos-limpieza-biodigestor': (
         '¿Alcanza con que el envase diga “biodegradable”?',
-        'Buscá si la etiqueta menciona expresamente el uso en sistemas sépticos y contrastala con las indicaciones del biodigestor. Por ejemplo, Rotoplas advierte en su manual sobre la descarga de productos como cloro o amoníaco. Si el envase sólo describe cómo limpiar una superficie y tenés dudas sobre el desagüe, consultá al fabricante con una foto de los ingredientes antes de usarlo.',
+        'Buscá si la etiqueta menciona expresamente el uso en sistemas sépticos y contrastala con las indicaciones del biodigestor. Por ejemplo, Rotoplas advierte en su manual sobre la descarga de productos como cloro o amoníaco. Si el envase solo describe cómo limpiar una superficie y tenés dudas sobre el desagüe, consultá al fabricante con una foto de los ingredientes antes de usarlo.',
     ),
     'lavarropas-biodigestor': (
         '¿Qué dato del lavarropas sirve para evaluar la conexión?',
         'Buscá en la ficha del lavarropas cuántos litros consume el programa que usás habitualmente. Si figura el consumo por ciclo, multiplicalo por la cantidad de lavados de un día de mucha ropa. Indicá qué programa tomaste como referencia y si hacés las cargas seguidas. Compartí esa estimación con el instalador para que la considere junto con las demás descargas de la vivienda.',
     ),
     'biodigestor-debajo-entrada-autos': (
-        'El auto estaciona lejos del tanque, ¿qué dibujo en el plano?',
-        'Marcá el recorrido desde el portón hasta donde queda el auto, incluido el giro para entrar o salir marcha atrás. Sumá los lugares donde suele detenerse una camioneta de reparto y el paso que necesitaría un camión durante una reforma. Si el equipo ya existe, usá el plano disponible para pedir la evaluación sin hacer maniobras de prueba sobre el terreno.',
+        'Entradas que también usan camionetas o camiones',
+        'Una cochera proyectada para el uso habitual de un auto puede ser el único paso para una entrega de materiales o una máquina durante una reforma. Si el equipo ya está instalado, informá esa situación antes de coordinar el ingreso y evitá el tránsito por sectores cuya aptitud no esté confirmada.',
     ),
     'comprar-biodigestor-antes-instalar': (
         'El precio incluye envío, ¿me lo dejan donde se va a instalar?',
@@ -168,11 +166,10 @@ DECISIONS = {
         '¿Qué hago si la obra termina ahora y me mudo en unos meses?',
         'Pedí que quede anotado qué parte de la puesta en marcha se completó durante la entrega y qué queda pendiente para el día de la mudanza. Si hace falta otra visita, acordá quién la coordina y si está incluida. Guardá por separado la fecha de entrega y la del primer uso, junto con las indicaciones del fabricante para el tiempo que la casa quede vacía.',
     ),
-
     # Pozos existentes
     'anular-pozo-ciego': (
-        'Me ofrecen sellar el pozo, ¿eso incluye la anulación completa?',
-        'Preguntá qué va a quedar debajo del piso una vez terminado el trabajo. Si la descripción se limita a cerrar la abertura, todavía falta saber cómo van a resolver las conexiones, el contenido y el espacio que ocupa el pozo. Si el plan es hacer una cochera, decilo al consultar. Vas a necesitar que quien proyecte esa obra conozca el alcance exacto de la anulación.',
+        'Qué pedir al terminar la anulación',
+        'Conservá un croquis de la ubicación, una descripción de los trabajos y los comprobantes de retiro de residuos que correspondan. Si queda una cámara en servicio, pedí que la identifiquen. En una reforma futura esa distinción permite ubicar los accesos que todavía se necesitan.',
     ),
     'localizar-pozo-ciego': (
         '¿Dónde consigo un plano sanitario viejo en Capital Federal?',
@@ -209,5 +206,33 @@ DECISIONS = {
     'llego-cloaca-que-hacer-pozo': (
         '¿Dónde consulto por la conexión si estoy en CABA o en La Plata?',
         'En Capital Federal y en las localidades del conurbano atendidas por AySA, buscá el trámite “Solicitar una conexión”. Si la propiedad está en La Plata y la atiende ABSA, consultá la solicitud de conexión en sus trámites comerciales. Cuando tengas la respuesta para tu domicilio, compartí con quien haga la obra interna la ubicación prevista para conectar y las fechas que te haya confirmado el prestador.',
+    ),
+    # Cámaras sépticas
+    'camara-septica-pvc-o-cemento': (
+        '¿La misma medida exterior significa la misma capacidad?',
+        'Dos cámaras de un metro de ancho pueden tener distinto espesor de pared, altura de salida y espacio reservado para barros. La comparación útil es la cantidad de líquido que pueden tratar con el uso previsto. Por eso un instalador también pregunta cuántas personas viven en la casa y qué desagües se conectan.',
+    ),
+    'precio-camara-septica': (
+        'Qué queda fuera del cálculo',
+        'Los materiales y el envío se pagan aparte. La conexión desde el baño hasta la cámara, una demolición, el retiro de tierra y la reposición de baldosas necesitan un detalle propio. Cuando se cotiza una cámara comprada de antemano, el montaje se revisa según el modelo.',
+    ),
+    'camara-septica-llena': (
+        'Cómo influye una reforma del patio',
+        'Si el problema empezó después de cambiar el piso o mover el lavadero, el instalador puede comparar el recorrido original con el nuevo. Una conexión que quedó a otra altura puede alterar la salida. Una bajada de lluvia incorporada por error puede sobrecargar el sistema durante una tormenta.',
+    ),
+    # Precios y obra
+    'pozo-ciego-para-bano': (
+        'Por qué conviene revisar los niveles antes de hacer el piso',
+        'Un baño al fondo puede quedar más bajo que el punto previsto para la cámara. Si el desnivel resulta insuficiente, el proyecto puede requerir otro recorrido o una ubicación diferente. Revisarlo con el instalador sanitario antes de cerrar el contrapiso permite comparar esas opciones sin tener que levantar una terminación nueva.',
+    ),
+    # Pozos existentes
+    'cada-cuanto-desagotar-pozo-ciego': (
+        '¿Cuánto cuesta el desagote del pozo ciego?',
+        'El precio del viaje lo confirma el prestador habilitado. Consultá qué volumen incluye, si llega con la manguera hasta el acceso y cómo cotiza un segundo viaje. La calculadora de WEC estima trabajos de construcción y conexiones. No calcula el servicio del camión atmosférico.',
+    ),
+    # Problemas
+    'reactivador-pozo-ciego': (
+        'Qué hacer si ya usaste un producto',
+        'Avisá al prestador antes de la visita. Si ya tenés el envase a mano, basta con el nombre y la fecha aproximada de uso. Evitá combinar productos o agregar otras sustancias. Ante una posible exposición, el Centro Nacional de Intoxicaciones atiende en el 0800 333 0160.',
     ),
 }

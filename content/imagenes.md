@@ -78,3 +78,16 @@ Create one precisely aligned editorial photography CONTACT SHEET. A full bleed m
 - `assets/guias/casa-fin-semana-sistema-sanitario.webp` y `assets/guias/casa-fin-semana-sistema-sanitario-sm.webp` — Lower right: relaxing weekend cottage with red tile roof, garden with pool and leafy trees in the green outskirts of Buenos Aires, afternoon sunlight.
 - `assets/guias/separar-pluviales-pozo-ciego.webp` y `assets/guias/separar-pluviales-pozo-ciego-sm.webp` — Upper left: In heavy rain a white rain gutter downpipe emptying clean rainwater into a stormwater grate at edge of tiled house patio.
 - `assets/guias/llego-cloaca-que-hacer-pozo.webp` y `assets/guias/llego-cloaca-que-hacer-pozo-sm.webp` — Upper right: Fresh dark round municipal sewer manhole embedded in a new asphalt residential street in Buenos Aires in front of single storey homes, orange barriers in distance, late afternoon sunlight.
+
+## Guías nuevas del 13 de diciembre de 2026
+
+Generación integrada de imágenes. Cada escena se exporta como `assets/guias/{slug}.webp` y `assets/guias/{slug}-sm.webp`. Se usó el siguiente texto común seguido del texto de cada escena.
+
+Photorealistic wide 16:9 magazine editorial photo in suburban Buenos Aires Argentina, single scene in warm daylight with terracotta brick and soft green accents, natural and detailed worksite photography. No text, no logos, no watermark, no identifiable people, no exposed sewage or unprotected holes.
+
+- `camara-septica-pvc-o-cemento` — Two new domestic buried septic tanks awaiting installation standing above ground in a building supplier yard. A black ribbed horizontal plastic tank with a closed top access cap and a large rectangular grey precast concrete tank with a heavy closed slab lid and pipe socket, side by side. Tight three-quarter view.
+- `precio-camara-septica` — Close three-quarter view of a contractor's wooden table in a yard. A folded sanitary plan with faint lines, an orange tape measure, a grey pipe elbow and calculator seen from behind. A closed concrete septic chamber in the background, no legible numbers.
+- `camara-septica-llena` — A slightly raised closed square grey concrete access lid with metal handle, damp patches and wet pavers around it outside a modest Argentine house. Low angle, late afternoon light.
+- `pozo-ciego-para-bano` — An unfinished small bathroom addition with a new white toilet on an ungrouted floor. Through a wide open side door one sees an Argentine back yard with short grass and a small stack of terracotta drainage pipes waiting to be installed. Eye level, no people.
+- `cada-cuanto-desagotar-pozo-ciego` — The side of an unbranded vacuum tanker truck with a dull silver cylindrical tank and coiled thick green suction hose parked at the curb of an Argentine suburban house, no readable plates, garden gate and trees in the background.
+- `reactivador-pozo-ciego` — One closed plain white opaque unlabelled plastic bottle standing upright on a brick ledge in a sunny back yard. Focus also shows, in middle distance on the lawn, a round closed concrete access cover flush to the ground. Editorial, not a product ad.
