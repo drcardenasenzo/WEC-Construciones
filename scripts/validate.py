@@ -193,6 +193,10 @@ assert {s for a in GUIDES for s in a['related']}==pool_slugs
 assert pool_home.count('data-name="')==len(TILES)+len(EDGES)
 assert pool_home.count('class="swiper-slide ')==3
 assert pool_library.count('class="guide-card"')==len(GUIDES)
+collection=next(node for node in read_doc(pool_root/'guias/index.html').schema[0]['@graph'] if node['@type']=='CollectionPage')
+items=collection['mainEntity']['itemListElement']
+assert collection['mainEntity']['numberOfItems']==len(items)==len(GUIDES)
+assert [item['url'] for item in items]==[BASE+'/piscinas/guias/'+g['slug']+'/' for g in GUIDES]
 assert all(m in pool_home for m in ('id="muestras"','id="tile-image"','id="edge-image"','piscinas/piscinas.js'))
 for name in PHOTOS:
  for ext in ('.webp','-sm.webp'):

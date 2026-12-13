@@ -48,6 +48,10 @@ def layout(path, title, description, body, kind='WebPage', article=None, topic='
             graph.append({'@type':'Service','@id':url+'#servicio','name':title,'url':url,
                           'serviceType':'Reparación y renovación de piscinas de material',
                           'provider':{'@id':BASE+'#business'},'areaServed':business['areaServed']})
+        elif path == 'piscinas/guias/':
+            page['mainEntity'] = {'@type':'ItemList','numberOfItems':len(piscinas.GUIDES),
+                'itemListElement':[{'@type':'ListItem','position':n,'name':a['title'],'url':url+a['slug']+'/'}
+                                   for n,a in enumerate(piscinas.GUIDES,1)]}
         extra = f'<meta property="og:image:alt" content="{esc(piscinas.PHOTOS[image.split("/")[-1]][2])}">'
     if article:
         study_assets = f'''
@@ -78,7 +82,9 @@ def layout(path, title, description, body, kind='WebPage', article=None, topic='
             {'@type':'ListItem','position':i,'name':label,'item':BASE+p} for i,(label,p) in enumerate(parts,1)]})
     if pool:
         study_assets += f'''
-<link rel="stylesheet" href="{prefix}assets/piscinas/piscinas.css?v=1">
+<link rel="stylesheet" href="{prefix}assets/piscinas/piscinas.css?v=1">'''
+    if path == 'piscinas/':
+        study_assets += f'''
 <script defer src="{prefix}assets/piscinas/piscinas.js?v=1"></script>'''
     schema = json.dumps({'@context':'https://schema.org','@graph':graph},ensure_ascii=False).replace('</','<\\/')
     analytics = f"""<script>
