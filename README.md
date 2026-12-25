@@ -58,18 +58,11 @@ El diseño y la rotación viven en `assets/estudio/avisos.css` y `assets/estudio
 
 Los enlaces al sitio del estudio llevan el aviso y la guía en `utm_content`. El botón del estudio prepara su propio mensaje de WhatsApp con ambos nombres. El formulario y las conversiones de obra siguen reservados para los contactos de WEC.
 
-## Dominio temporal y renovación
+## Dominio y publicación
 
-El dominio personalizado vencido se retiró para utilizar `https://drcardenasenzo.github.io/WEC-Construciones/`. Canonicals, enlaces compartidos y sitemap usan esa base.
+GitHub Pages publica la raíz de `main` en `https://www.wecconstrucciones.com.ar/`. El archivo `CNAME` y la propiedad `base_url` de `site_config.json` deben usar el mismo dominio. Al cambiar esa dirección, regenerar y validar las páginas, `robots.txt` y `sitemap.xml`.
 
-Al renovar el dominio:
-1. Comprobar que el DNS apunte correctamente a GitHub Pages.
-2. Cambiar `base_url` en `site_config.json` por `https://www.wecconstrucciones.com.ar`.
-3. Regenerar y validar.
-4. Restablecer el dominio en GitHub Pages y su archivo `CNAME`; verificar HTTPS y redirecciones.
-5. Revisar Search Console y enviar el sitemap del dominio restablecido.
-
-No publicar simultáneamente dos versiones con canonicals distintos. El `robots.txt` a nivel de proyecto de GitHub Pages no sustituye al del host raíz; el sitemap sigue siendo accesible y se puede enviar directamente a Search Console.
+NIC Argentina delega en Cloudflare. En Cloudflare, `www` apunta mediante CNAME a `drcardenasenzo.github.io` y el dominio sin www usa los registros A y AAAA de GitHub Pages. Comprobar que ambas variantes lleguen a la versión HTTPS con www y conserven la ruta de cada guía.
 
 ## Medición
 

@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://drcardenasenzo.github.io/WEC-Construciones/sitemap.xml
+Sitemap: https://www.wecconstrucciones.com.ar/sitemap.xml
