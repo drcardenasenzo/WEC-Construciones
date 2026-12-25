@@ -110,7 +110,7 @@
   {
     "url": "guias/pozo-ciego-o-caneria-tapada/",
     "intencion": "¿Cómo sé si el pozo ciego está lleno o hay un caño tapado?",
-    "consulta": "pozo lleno o cañería tapada",
+    "consulta": "pozo ciego tapado",
     "grupo": "Problemas",
     "servicio": "evaluacion-de-pozos",
     "relacionados": [
@@ -182,7 +182,7 @@
   {
     "url": "guias/pozo-ciego-sin-acceso-maquina/",
     "intencion": "¿Se puede hacer un pozo ciego si no entra una máquina?",
-    "consulta": "pozo ciego sin acceso de máquina",
+    "consulta": "pozo ciego a mano",
     "grupo": "Precios y obra",
     "servicio": "pozos-ciegos",
     "relacionados": [
@@ -266,7 +266,7 @@
   {
     "url": "guias/pozo-ciego-pozo-absorbente-pozo-negro/",
     "intencion": "Pozo ciego, pozo negro y pozo absorbente, ¿son lo mismo?",
-    "consulta": "pozo cloacal y pozo absorbente",
+    "consulta": "qué es un pozo ciego",
     "grupo": "Sistemas sanitarios",
     "servicio": "pozos-ciegos",
     "relacionados": [
@@ -350,7 +350,7 @@
   {
     "url": "guias/como-funciona-biodigestor-domiciliario/",
     "intencion": "¿Cómo funciona un biodigestor domiciliario?",
-    "consulta": "cómo funciona un biodigestor",
+    "consulta": "qué es un biodigestor y para qué sirve",
     "grupo": "Biodigestores",
     "servicio": "biodigestores",
     "relacionados": [
@@ -482,7 +482,7 @@
   {
     "url": "guias/anular-pozo-ciego/",
     "intencion": "¿Cómo se anula un pozo ciego en desuso?",
-    "consulta": "cegado de pozos ciegos",
+    "consulta": "sellar un pozo ciego viejo",
     "grupo": "Pozos existentes",
     "servicio": "evaluacion-de-pozos",
     "relacionados": [

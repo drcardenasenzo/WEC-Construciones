@@ -1,5 +1,5 @@
 """Portada y guías de reparación de piletas."""
-from components import ROOT, icon
+from components import ROOT
 from especialidad import Especialidad, head
 from guias_piscinas import GUIDES, SOURCES
 
@@ -7,8 +7,8 @@ PHOTOS = {
     'solarium': (1080,720,'Agua acumulada en las baldosas del solárium junto al borde de la pileta'),
     'sarro': (1080,720,'Depósito blanco sobre las venecitas a la altura de la línea de agua'),
     'skimmer': (1000,667,'Nivel del agua por debajo de la boca del skimmer de una pileta'),
-    'deck': (1540,886,'Pileta de agua turquesa junto a un deck de madera'),
-    'agua': (1600,900,'Piscina llena con escalones bajo el agua y borde claro'),
+    'deck': (1540,886,'Pileta junto a un deck de madera con reflejos en el agua'),
+    'agua': (1600,900,'Piscina rectangular con agua turquesa y borde claro en un jardín'),
     'pintada': (1599,899,'Terminación azul en las paredes y escalones de una pileta de material'),
     'borde': (1000,563,'Borde perimetral claro alrededor de una piscina pintada de azul'),
     'material': (1000,750,'Pared y fondo de una pileta con revestimiento continuo y bocas de retorno'),
@@ -35,7 +35,7 @@ class Piscinas(Especialidad):
     service = 'Reparación de piscinas'
     topic = 'Reparación de piscinas de material'
     labels = 'Pintura, venecitas y bordes'
-    tool, tool_name, tool_link = '#muestras', 'Muestrario', 'Ver revestimientos'
+    tool, tool_name, tool_link = '#muestras', 'Muestrario', 'Probar venecitas y bordes'
     other = ('albanileria','Albañilería')
     dialog_title = 'Consultá por tu pileta'
     example = 'Por ejemplo, se levantó la pintura de los escalones.'
@@ -54,9 +54,9 @@ class Piscinas(Especialidad):
            ('Artículos','guias/'),('Contacto','#contacto')]
     slides = [
         ('deck','Reparación de<br>piscinas','¿Tu pileta pierde agua, se agrietó o perdió venecitas? Evaluamos la reparación y las opciones de terminación.',
-         'Ver reparaciones','#reparaciones',topic),
+         'Probar venecitas y bordes','#muestras',topic),
         ('venecitas','Venecitas y<br>revestimientos','Reponemos paños sueltos y renovamos piletas pintadas. Probá colores y bordes en el muestrario.',
-         'Probar combinaciones','#muestras','Revestimiento de piscina con venecitas'),
+         'Ver el muestrario','#muestras','Revestimiento de piscina con venecitas'),
         ('pintada','Pintura para<br>piletas de material','¿Se descascaró la pintura? Antes de repintar, revisamos qué capas se pueden conservar y qué necesita la superficie.',
          'Ver guía de pintura','guias/pintar-pileta-de-material/','Repintado de una pileta de material'),
     ]
@@ -66,34 +66,39 @@ site = Piscinas(GUIDES,SOURCES,PHOTOS,GENERATED)
 
 
 def options(code, labels, selected):
-    kind = 'revestimiento' if code=='v' else 'borde'
+    tile = code == 'v'
+    kind = 'revestimiento' if tile else 'borde'
     rows = ''
     for i,label in enumerate(labels,1):
-        name = 'Venecitas '+label if code=='v' and label!='Piedra Bali' else label
-        rows += f'''<button type="button" data-name="{name}" aria-label="{name}" aria-pressed="{str(i==selected).lower()}">
+        name = 'Venecitas '+label if tile and label!='Piedra Bali' else label
+        rows += f'''<button type="button" data-name="{name}" aria-label="{name}" title="{name}" aria-pressed="{str(i==selected).lower()}" tabindex="{0 if i==selected else -1}">
           <img src="../assets/piscinas/muestras/{code}{i}.webp" loading="lazy" alt="" width="120" height="120"><span>{label}</span>
         </button>'''
     return f'''<div class="samples" data-choice="{kind}">
-      <div class="sample-head"><h3>{'Revestimiento' if code=='v' else 'Borde atérmico'}</h3>
-       <div class="sample-controls"><button class="back" type="button" aria-label="Anterior de {kind}">{icon('left')}</button>
-       <span class="counter">{selected} / {len(labels)}</span><button class="forward" type="button" aria-label="Siguiente de {kind}">{icon('right')}</button></div>
-      </div><div class="swatches" role="group" aria-label="Muestras de {kind}">{rows}</div>
+      <div class="sample-head"><h3 id="{kind}">{'Revestimiento' if tile else 'Borde atérmico'}</h3>
+        <span class="finish">{labels[selected-1]}</span>
+      </div><div class="swatches" role="group" aria-labelledby="{kind}">{rows}</div>
     </div>'''
 
 
 def studio():
     preview = (ROOT/'templates/piscina.svg').read_text()
     return f'''<section class="section pale" id="muestras"><div class="wrap">
-      {head('Combiná venecitas y bordes','Elegí un revestimiento y un borde para verlos juntos. Podés enviar tu combinación por WhatsApp.')}
+      {head('Combiná venecitas y bordes','Elegí las muestras para verlas en la pileta.')}
       <div class="studio">
-        <figure class="preview">{preview}
+        <figure class="preview">
+          <div class="pool-views" role="group" aria-label="Vista del muestrario" hidden>
+            <button type="button" aria-pressed="true">Pileta completa</button>
+            <button type="button" aria-pressed="false">Detalle del borde</button>
+          </div>
+          {preview}
           <figcaption><strong aria-live="polite" id="selection">Venecitas Aqua · Borde blanco</strong>
-          <span>Simulación ilustrativa. El tono varía con la luz y el agua.</span></figcaption>
+          Simulación de color. El tono real puede variar.</figcaption>
         </figure>
         <div class="selector">
           {options('v',TILES,2)}{options('b',EDGES,1)}
           {site.chat('Consultar esta combinación','Revestimiento de piscina con venecitas Aqua y borde blanco','muestras')}
-          <p class="note">Modelos de referencia, sujetos a disponibilidad.</p>
+          <p class="note">Modelos sujetos a disponibilidad.</p>
         </div>
       </div>
       <noscript><p>Para cambiar la vista de la pileta, activá JavaScript. Podés consultar por cualquier muestra por WhatsApp.</p></noscript>
@@ -112,7 +117,7 @@ def home():
       <div class="card-copy"><h3>{title}</h3><p>{copy}</p><span class="inline-link">Ver opciones de reparación</span></div>
       </a>''' for (photo_id,title,copy),slug in zip(services,common))
     gallery = ''
-    for pic,caption in [('escalones','Escalones y playa húmeda'),('pared','Paredes de la pileta'),('pintada','Terminación azul'),('borde','Borde perimetral')]:
+    for pic,caption in [('escalones','Escalones integrados'),('pared','Paredes de la pileta'),('pintada','Terminación azul'),('borde','Borde perimetral')]:
         gallery += f'''<figure><a class="gallery-link" data-caption="{caption} · Foto de referencia" href="../assets/piscinas/{pic}.webp">
           {site.photo(pic,'../',thumb=True)}</a><figcaption>{caption}</figcaption></figure>'''
     more = ['pileta-pierde-agua','de-pintura-a-venecitas','precio-reparacion-piscina']
@@ -129,7 +134,7 @@ def home():
       <div class="actions"><a class="button secondary" href="guias/">Ver los {len(GUIDES)} artículos de piscinas</a></div>
     </section>
     <section id="terminaciones" class="section pale"><div class="wrap">
-      {head('Detalles de terminación','Fotos de referencia del archivo de WEC Piscinas. Tocá una imagen para ampliarla.')}
+      {head('Detalles de terminación','Fotos de referencia del archivo de WEC Piscinas. Tocá una foto para ampliarla.')}
       <div class="gallery-grid">{gallery}</div>
     </div></section>
     <section class="section faq"><div class="wrap">

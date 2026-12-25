@@ -45,11 +45,11 @@ DECISIONS = {
     # Precios y obra
     'cuanto-cuesta-pozo-ciego': (
         'Traslado y forma de pago en Buenos Aires',
-        'Para una obra en la provincia, elegí el partido del domicilio. Por ejemplo, si es en Paso del Rey, corresponde Moreno. En Capital Federal indicá el barrio. Al revisar el total, separá la estimación de la web del importe finalmente acordado. En WEC el pago en efectivo se divide en dos partes iguales, una al empezar y otra al terminar.',
+        'Si la obra está en Paso del Rey, por ejemplo, en el formulario corresponde elegir Provincia de Buenos Aires y el partido de Moreno. Si está en Capital Federal, indicá el barrio. El pago en efectivo se divide en dos partes iguales sobre el importe acordado, una al empezar y otra al terminar.',
     ),
     'comparar-presupuestos-pozo-ciego': (
-        '¿Cómo comparo dos propuestas si hay jardín y piso de cemento?',
-        'Imaginá que entre el pozo y la cámara hay tres metros de jardín y dos de piso de cemento. Si una propuesta dice “cinco metros de conexión” y la otra separa los tramos, preguntá qué superficies tuvo en cuenta la primera. Aclarar quién pica el cemento, quién retira el escombro y quién repone el piso te permite comparar cuánto vas a gastar hasta tener el patio terminado.',
+        '¿Qué pasa si ambos presupuestos dicen “conexión incluida”?',
+        'Pedí que cada instalador marque en el plano dónde empieza y termina su trabajo. Una oferta puede incluir desde el baño hasta el pozo y otra, solo desde la cámara al pozo. Si falta el tramo que atraviesa la cocina, preguntá cuánto costaría agregarlo con la reposición del piso incluida.',
     ),
     'cuanto-tarda-hacer-pozo-ciego': (
         '¿Desde cuándo se cuentan los días hábiles?',
@@ -86,7 +86,7 @@ DECISIONS = {
     # Cámaras sépticas
     'camara-septica-y-pozo-diferencias': (
         'Si ya tengo cámara séptica, ¿la sumo al presupuesto del pozo nuevo?',
-        'Podés pedir dos importes. En el primero, cotizá la obra suponiendo que la revisión confirme que la cámara sirve y se puede conectar al nuevo pozo. En el segundo, sumá el reemplazo de la cámara. Asegurate de que ambos contemplen cuántos metros de caño hacen falta desde la ubicación que corresponda en cada caso. Ahí vas a ver cuánto depende de conservarla.',
+        'Pedí dos presupuestos. El primero puede contemplar la conexión del pozo nuevo a la cámara actual si está en condiciones. En el segundo, incluí el reemplazo de la cámara. Compará también el recorrido de los caños. Si la cámara nueva se ubica en otro lugar, pueden cambiar los metros de conexión y el piso que habría que levantar.',
     ),
     'camara-inspeccion-camara-septica': (
         'Me cotizaron una cámara cloacal para conectar a la red',
@@ -148,7 +148,7 @@ DECISIONS = {
     ),
     'productos-limpieza-biodigestor': (
         '¿Alcanza con que el envase diga “biodegradable”?',
-        'Buscá si la etiqueta menciona expresamente el uso en sistemas sépticos y contrastala con las indicaciones del biodigestor. Por ejemplo, Rotoplas advierte en su manual sobre la descarga de productos como cloro o amoníaco. Si el envase solo describe cómo limpiar una superficie y tenés dudas sobre el desagüe, consultá al fabricante con una foto de los ingredientes antes de usarlo.',
+        'La palabra “biodegradable” no indica por sí sola si el producto es apto para un sistema séptico. Revisá si la etiqueta menciona ese uso y contrastala con el manual del equipo. Si la duda surgió por una falla, anotá el producto, la fecha y el lugar donde lo usaste. Esa coincidencia por sí sola no demuestra la causa.',
     ),
     'lavarropas-biodigestor': (
         '¿Qué dato del lavarropas sirve para evaluar la conexión?',

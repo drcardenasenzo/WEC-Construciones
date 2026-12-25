@@ -11,7 +11,7 @@ PHOTOS = {
     'piso': (1080,720,'Colocación de porcelanato con adhesivo sobre la carpeta'),
     'ceramicos': (1080,720,'Dos baldosas levantadas en la unión entre las piezas'),
     'bano': (1536,1024,'Ducha con mampara, piso cerámico y revestimiento de pared verde'),
-    'terraza': (1080,720,'Agua acumulada cerca de una rejilla en una terraza de baldosas rojas'),
+    'terraza': (1080,720,'Charco junto al desagüe en una terraza de baldosas rojas'),
     'marco': (1080,720,'Vano de una puerta con el borde de ladrillo a la vista'),
 }
 
@@ -94,7 +94,7 @@ def home():
     ]
     cards = ''.join(f'''<a class="service-card" href="guias/{slug}/">
       <div class="cover">{site.photo(pic,'../',thumb=True)}<small class="photo-note">{site.credit(pic)}</small></div>
-      <div class="card-copy"><h3>{title}</h3><p>{text}</p><span class="inline-link">Ver qué conviene revisar</span></div>
+      <div class="card-copy"><h3>{title}</h3><p>{text}</p><span class="inline-link">Ver el caso</span></div>
     </a>''' for pic,title,text,slug in services)
     topics = ['precio-albanil','revoque-se-desprende','ceramicos-levantados']
     gallery = ''.join(f'''<figure><a class="gallery-link" data-caption="{title} · Imagen ilustrativa · IA" href="../assets/albanileria/{pic}.webp">

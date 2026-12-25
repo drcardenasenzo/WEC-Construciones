@@ -86,11 +86,11 @@ def layout(path, title, description, body, kind='WebPage', article=None, topic='
             {'@type':'ListItem','position':i,'name':label,'item':BASE+p} for i,(label,p) in enumerate(parts,1)]})
     if site:
         study_assets += f'''
-<link rel="stylesheet" href="{prefix}assets/especialidad.css?v=1">
-<link rel="stylesheet" href="{prefix}assets/{site.path}/{site.path}.css?v=2">'''
+<link rel="stylesheet" href="{prefix}assets/especialidad.css?v=2">
+<link rel="stylesheet" href="{prefix}assets/{site.path}/{site.path}.css?v=3">'''
     if site and path == site.path+'/':
         study_assets += f'''
-<script defer src="{prefix}assets/{site.path}/{site.path}.js?v=2"></script>'''
+<script defer src="{prefix}assets/{site.path}/{site.path}.js?v=3"></script>'''
     schema = json.dumps({'@context':'https://schema.org','@graph':graph},ensure_ascii=False).replace('</','<\\/')
     analytics = f"""<script>
     if(location.hostname===new URL('{BASE}').hostname){{
@@ -121,10 +121,10 @@ def layout(path, title, description, body, kind='WebPage', article=None, topic='
 <link rel="icon" href="{prefix}assets/{site.favicon if site else 'favicon'}.png">
 <link rel="preload" href="{prefix}assets/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{prefix}assets/fonts/poppins-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{prefix}assets/site.css?v=5">{study_assets}
+<link rel="stylesheet" href="{prefix}assets/site.css?v=6">{study_assets}
 <script type="application/ld+json">{schema}</script>
 {analytics}
-<script defer src="{prefix}assets/site.js?v={'7' if site else '5'}"></script>
+<script defer src="{prefix}assets/site.js?v=8"></script>
 </head><body data-phone="{C['phone']}">
 {site.header(prefix, topic) if site else header(prefix)}
 <main id="contenido">{body}</main>
@@ -143,7 +143,7 @@ def cover_img(slug, prefix, main=False):
     src = prefix+'assets/guias/'+slug
     alt = esc(COVERS[slug]['alt'])
     priority = 'fetchpriority="high"' if main else 'loading="lazy" decoding="async"'
-    sizes = '(max-width: 860px) 90vw, 520px' if main else '(max-width: 700px) 90vw, 385px'
+    sizes = '(max-width: 960px) min(90vw, 720px), 560px' if main else '(max-width: 700px) 90vw, 385px'
     return f'<img src="{src}.webp" srcset="{src}-sm.webp 400w, {src}.webp 656w" sizes="{sizes}" width="656" height="368" alt="{alt}" {priority}>'
 
 def cards(articles, prefix=''):
@@ -220,7 +220,7 @@ def references(slugs, label, url):
         assert slug in BY, slug
         SOURCES.setdefault(slug, []).append((label, url))
 
-references('pozo-ciego-desmoronado piso-hundido-cerca-pozo tapa-pozo-ciego-rota biodigestor-mal-olor construir-sobre-pozo-ciego pozo-antiguo-durante-obra',
+references('pozo-ciego-desmoronado piso-hundido-cerca-pozo tapa-pozo-ciego-rota biodigestor-mal-olor construir-sobre-pozo-ciego pozo-antiguo-durante-obra olor-pozo-ciego-patio',
     'Emergencias 911', 'https://www.argentina.gob.ar/seguridad/911emergencias')
 references('pozo-ciego-desmoronado pozo-antiguo-durante-obra anular-pozo-ciego olor-pozo-ciego-patio localizar-pozo-ciego',
     'Espacios confinados, SRT (PDF)', 'https://www.argentina.gob.ar/sites/default/files/ft_espacios_confinados_ago2021.pdf')
@@ -244,7 +244,7 @@ references('''profundidad-pozo-ciego ubicacion-pozo-ciego-terreno camara-septica
     pozo-ciego-para-bano camara-septica-pvc-o-cemento precio-camara-septica camara-septica-llena
     pozo-ciego-no-absorbe camara-inspeccion-camara-septica casa-sin-cloacas biodigestor-o-camara-septica
     cada-cuanto-desagotar-pozo-ciego agregar-bano-pozo-ciego reemplazar-pozo-por-biodigestor
-    salida-efluente-biodigestor separar-pluviales-pozo-ciego materiales-pozo-ciego''',
+    salida-efluente-biodigestor separar-pluviales-pozo-ciego materiales-pozo-ciego como-funciona-biodigestor-domiciliario''',
     'Guía de instalaciones sanitarias domiciliarias (PDF)', 'https://www.argentina.gob.ar/sites/default/files/if-2023-141050544-apn-dnapysmop-guia.pdf')
 
 def paragraph(body, slug):
@@ -301,7 +301,7 @@ for i,a in enumerate(ARTICLES):
           <div class="actions">{article_actions(a,'intro')}</div>
         </div>
         <figure class="article-image">{cover_img(slug,'../../',True)}
-           <figcaption>Imagen ilustrativa</figcaption>
+           <figcaption>Imagen ilustrativa · IA</figcaption>
         </figure>
       </header>
       <div class="article-layout">
@@ -309,7 +309,7 @@ for i,a in enumerate(ARTICLES):
           <p class="meta">Actualizado el <time datetime="{C['modified_date']}">{MODIFIED}</time> · Capital Federal y Gran Buenos Aires</p>
           {''.join(sections)}
           <section class="article-checklist"><h2>{esc(COVERS[slug]["cta"])}</h2>
-            <p>{eligibility} Estos datos nos ayudan a orientarte.</p><ul>{checks}</ul>
+            <p>{eligibility}</p><ul>{checks}</ul>
             <div class="actions">{article_actions(a,'article')}</div>
           </section>
           {'<p class="reference-note">Para saber más · '+sources+'</p>' if sources else ''}
@@ -362,7 +362,7 @@ info = f"""<div class="wrap">{intro('Servicio y privacidad','Términos y condici
     <p>{'Los valores publicados en la calculadora son de prueba. ' if PRICES['prueba'] else ''}La estimación es provisoria y está sujeta a evaluación de la obra. Incluye la mano de obra seleccionada y el traslado indicado en pesos argentinos. Los materiales se abonan aparte. El cliente coordina la compra para el inicio de la obra. Volquetes, retiro de tierra y reposición de pisos se acuerdan expresamente.</p>
     <p>El pago en efectivo se divide en un 50 % al comenzar y un 50 % al terminar. Para obras habituales de pozo ciego estimamos hasta cinco días hábiles de ejecución, según el terreno, el acceso y las condiciones del trabajo. El presupuesto definitivo especifica tareas, materiales, plazos y garantías.</p>
     <h2 id="garantia">Garantía y responsabilidad</h2>{original_clause(4)}
-    <h2>Imágenes</h2><p>Las ilustraciones de portada, servicios y artículos se generaron con inteligencia artificial con fines ilustrativos. La galería de trabajos realizados muestra fotos reales de WEC. Su reproducción requiere autorización.</p>
+    <h2>Imágenes</h2><p>Las portadas, los servicios y las guías combinan fotos de referencia e imágenes ilustrativas generadas con inteligencia artificial. El muestrario de piscinas simula los revestimientos y bordes a partir de fotografías del catálogo. La galería de trabajos realizados muestra fotos reales de WEC. Su reproducción requiere autorización.</p>
     <h2>Consultas por WhatsApp</h2>
     <p>Los datos del formulario se usan en tu navegador para preparar la consulta. Al continuar, se abre WhatsApp con el texto que podés revisar antes de enviar. El sitio no guarda tus respuestas en una base de datos propia. WhatsApp aplica sus condiciones y su política de privacidad.</p>
     <h2>Medición del sitio</h2>

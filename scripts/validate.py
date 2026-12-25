@@ -96,7 +96,7 @@ for f in files:
  if d.image_alts:errors.append(f'{rel}: alt missing')
  for link in d.links:
   u=urlparse(link)
-  if u.scheme=='tel' and u.path not in ('+'+phone,'911','08003330160'):errors.append(f'{rel}: phone')
+  if u.scheme=='tel' and u.path not in ('+'+phone,'911','103','08003330160'):errors.append(f'{rel}: phone')
   if u.scheme or u.netloc:continue
   if not u.path:
    if u.fragment and unquote(u.fragment) not in d.ids:errors.append(f'{rel}: missing anchor {link}')
@@ -204,7 +204,15 @@ for section,site in sites.items():
  assert collection['mainEntity']['numberOfItems']==len(items)==len(site.guides)
  assert [item['url'] for item in items]==[BASE+f'/{section}/guias/'+g['slug']+'/' for g in site.guides]
  if site is pools:
+  assert len(TILES)==len(set(TILES)) and len(EDGES)==len(set(EDGES))
   assert cover.count('data-name="')==len(TILES)+len(EDGES)
+  assert 'class="pool-views"' in cover and 'class="detail"' in cover
+  for code,names,chosen in [('v', TILES,2),('b', EDGES,1)]:
+   for i,label in enumerate(names,1):
+    sample=f'../assets/piscinas/muestras/{code}{i}.webp'
+    assert f'src="{sample}"' in cover and f'<span>{label}</span>' in cover,sample
+   assert f'href="../assets/piscinas/muestras/{code}{chosen}.webp"' in cover
+  assert 'class="sample-controls"' not in cover
   assert all(m in cover for m in ('id="muestras"','id="tile-image"','id="edge-image"'))
  if site is masonry:
   assert {'surface','ancho','segunda','medidas','measure-hint'} <= read_doc(root/'index.html').ids

@@ -8,7 +8,7 @@ FAQ = {
     ),
     'pozo-ciego-se-llena-rapido': (
         '¿Y si el pozo se llenó de golpe?',
-        'Cuando el baño funcionaba ayer y hoy devuelve agua, la primera duda es si el líquido llega al pozo. Una obstrucción en la cañería común puede producir ese cambio brusco. Si además hubo una tormenta, importa saber si el primer rebalse coincidió con la lluvia o vino después.',
+        'Si ayer el baño funcionaba y hoy devuelve agua, suspendé las descargas afectadas. Un [caño tapado](pozo-ciego-o-caneria-tapada) puede frenar el paso antes de que el agua llegue al pozo. Si además hubo una tormenta, contá si el primer rebalse coincidió con la lluvia o apareció más tarde.',
     ),
     'pozo-se-llena-despues-del-desagote': (
         '¿Hace falta pedir otro desagote mientras espero la revisión?',
@@ -32,7 +32,7 @@ FAQ = {
     ),
     'piso-hundido-cerca-pozo': (
         '¿Hace falta medir el hundimiento?',
-        'No. Podés describirlo con referencias que ya conozcas, como “se hundieron dos hileras de baldosas frente a la puerta de la cocina”. Si el área creció, contá desde cuándo. No te acerques con una cinta métrica ni levantes el piso. La parte visible puede ser menor que el área afectada.',
+        'Podés describir lo que ya viste, por ejemplo, “se hundieron dos hileras de baldosas frente a la puerta de la cocina”. Si el área creció, contá desde cuándo. No te acerques para medir ni levantes el piso. El profesional debe decidir desde dónde es seguro evaluar la pérdida de apoyo.',
     ),
     'tapa-pozo-ciego-rota': (
         '¿Quién repone las baldosas alrededor de la tapa?',
@@ -123,8 +123,8 @@ FAQ = {
         'Contá cuántas personas duermen en la casa y durante cuántos días, además de los residentes habituales. Por ejemplo, una pareja que recibe a seis familiares cada fin de semana tiene un patrón distinto al de una pareja que organiza una reunión al año. El instalador puede contrastar ambos usos con las condiciones del modelo.',
     ),
     'como-funciona-biodigestor-domiciliario': (
-        '¿El tanque hace todo el tratamiento por sí solo?',
-        'En el modelo autolimpiable de Rotoplas, el líquido pasa por un filtro interno con piezas que sirven de soporte para las bacterias que participan del tratamiento. Después sigue hacia la salida. Si te ofrecieron el tanque para un lote con poco espacio, pedí que te muestren también dónde y cómo se completaría el sistema en ese terreno.',
+        '¿Se puede conectar la cocina al biodigestor?',
+        'Depende del modelo y de la instalación prevista para la cocina. Las grasas y los restos de comida pueden afectar el funcionamiento. Consultá al instalador si hace falta un interceptor de grasas, qué mantenimiento requiere y si el equipo admite el caudal de la cocina además de las descargas del baño.',
     ),
     'salida-efluente-biodigestor': (
         '¿Qué pasa si la salida coincide con una futura ampliación?',
@@ -144,7 +144,7 @@ FAQ = {
     ),
     'biodigestor-rebalsa': (
         '¿Sirve cambiar el equipo por uno más grande?',
-        'Antes de comprarlo, preguntá qué evidencia indica que el actual quedó chico. Si el desborde empezó justo después de una reforma del patio, contá qué piso se levantó y qué cañerías se tocaron. Cambiar el tamaño del tanque por sí solo no despeja una salida obstruida.',
+        'Antes de cambiarlo, preguntá qué evidencia indica que quedó chico. Si se sumaron habitantes o se conectó un segundo lavadero, hay que comparar el nuevo caudal con la [capacidad del modelo](capacidad-biodigestor-vivienda). También hace falta verificar si la salida y el terreno pueden recibir ese volumen.',
     ),
     'productos-limpieza-biodigestor': (
         '¿Qué hago si usé dos productos de limpieza juntos?',
@@ -160,7 +160,7 @@ FAQ = {
     ),
     'comprar-biodigestor-antes-instalar': (
         '¿Qué hago si ya pagué el equipo y todavía no lo entregaron?',
-        'Averiguá si el proveedor permite cambiar de modelo o reprogramar la entrega. Mandanos la ficha técnica y fotos del acceso antes de que salga el pedido. Si hace falta revisar el lote o cambiar algún accesorio, podés consultarlo con el vendedor antes de coordinar el flete.',
+        'Contactá al vendedor con el número de pedido y confirmá el plazo que tenés para avisar si hace falta otro modelo. Mientras tanto, mandanos la ficha técnica y fotos del acceso. Con esos datos podemos identificar qué medidas falta verificar en el lote antes de recibir el equipo.',
     ),
     'puesta-en-marcha-biodigestor': (
         '¿Qué información le dejo al inquilino que va a estrenar el sistema?',
@@ -228,11 +228,11 @@ FAQ = {
     # Pozos existentes
     'cada-cuanto-desagotar-pozo-ciego': (
         'Cuándo consultar por una obra',
-        'Si el intervalo entre visitas se achica aunque la casa tenga el mismo uso y se retiren volúmenes parecidos, vale la pena revisar la causa. Una pérdida continua o una [falla de absorción](pozo-ciego-se-llena-rapido) pueden hacer que cada retiro dé menos tiempo de alivio.',
+        'Cuando se achica el intervalo entre visitas aunque el uso de la casa y los volúmenes retirados sean parecidos, conviene averiguar [por qué el pozo se llena más rápido](pozo-ciego-se-llena-rapido). Si el problema es una pérdida continua, reparar la instalación puede reducir el caudal. Una falla de absorción requiere evaluar el terreno.',
     ),
     # Problemas
     'reactivador-pozo-ciego': (
-        '¿Que haya bajado el nivel unos días significa que funcionó?',
+        'El nivel bajó durante unos días, ¿cómo sé si fue por el producto?',
         'Si al mismo tiempo dejó de llover, se hizo un desagote o hubo menos personas en la casa, también cambió el balance de agua. Lo importante es saber qué pasa con el uso habitual y si vuelven los síntomas. Para eso sirven las fechas de los episodios, sin necesidad de abrir el pozo.',
     ),
 }

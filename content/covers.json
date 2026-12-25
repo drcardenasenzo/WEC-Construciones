@@ -1,8 +1,8 @@
 {
   "pozo-ciego-desmoronado": {
-    "alt": "Pozo ciego desmoronado en el jardín de una vivienda",
+    "alt": "Hueco y restos de la cubierta de un pozo derrumbado en el jardín",
     "keyword": "derrumbe de pozo ciego",
-    "cta": "Consultar por la reconstrucción"
+    "cta": "Consultar después del derrumbe"
   },
   "pozo-ciego-se-llena-rapido": {
     "alt": "Agua acumulada alrededor de la tapa de un pozo ciego",
@@ -45,8 +45,8 @@
     "cta": "Consultar por la tapa rota"
   },
   "pozo-ciego-o-caneria-tapada": {
-    "alt": "Revisión de la cañería desde la rejilla de un baño",
-    "keyword": "pozo lleno o cañería tapada",
+    "alt": "Técnico con equipo de destape en la rejilla del baño",
+    "keyword": "pozo ciego tapado",
     "cta": "Orientar la revisión"
   },
   "cuanto-cuesta-pozo-ciego": {
@@ -60,7 +60,7 @@
     "cta": "Comparar el alcance de la obra"
   },
   "cuanto-tarda-hacer-pozo-ciego": {
-    "alt": "Reloj, casco y plano de una casa en construcción",
+    "alt": "Reloj, casco y planos de obra sobre una mesa",
     "keyword": "cuánto tarda hacer un pozo",
     "cta": "Consultar los plazos"
   },
@@ -76,7 +76,7 @@
   },
   "pozo-ciego-sin-acceso-maquina": {
     "alt": "Carretilla en un pasillo angosto de acceso al fondo de una casa",
-    "keyword": "pozo ciego sin acceso de máquina",
+    "keyword": "pozo ciego a mano",
     "cta": "Consultar por el acceso"
   },
   "profundidad-pozo-ciego": {
@@ -85,7 +85,7 @@
     "cta": "Consultar las medidas"
   },
   "ubicacion-pozo-ciego-terreno": {
-    "alt": "Relevamiento de un terreno para ubicar la instalación sanitaria",
+    "alt": "Dos técnicos con instrumentos de medición en un jardín",
     "keyword": "ubicación del pozo ciego",
     "cta": "Evaluar la ubicación"
   },
@@ -105,17 +105,17 @@
     "cta": "Consultar por cámara y pozo"
   },
   "camara-inspeccion-camara-septica": {
-    "alt": "Interior de una cámara de inspección con cañería de desagüe",
+    "alt": "Cámara de inspección abierta con el caño y la tapa a la vista",
     "keyword": "cámara de inspección o séptica",
     "cta": "Identificar el tipo de cámara"
   },
   "pozo-ciego-pozo-absorbente-pozo-negro": {
     "alt": "Interior de un pozo revestido con ladrillos y entrada de cañería",
-    "keyword": "pozo cloacal y pozo absorbente",
+    "keyword": "qué es un pozo ciego",
     "cta": "Consultar por el tipo de pozo"
   },
   "terreno-no-absorbe-efluentes": {
-    "alt": "Agua estancada en una muestra de suelo arcilloso",
+    "alt": "Charco en una depresión de tierra junto al césped",
     "keyword": "terreno con poca absorción",
     "cta": "Consultar por el suelo"
   },
@@ -145,8 +145,8 @@
     "cta": "Consultar la capacidad"
   },
   "como-funciona-biodigestor-domiciliario": {
-    "alt": "Detalle de la parte superior de un biodigestor domiciliario y sus conexiones",
-    "keyword": "cómo funciona un biodigestor",
+    "alt": "Bocas de conexión en la parte superior de un tanque plástico",
+    "keyword": "qué es un biodigestor y para qué sirve",
     "cta": "Consultar por la instalación"
   },
   "salida-efluente-biodigestor": {
@@ -160,12 +160,12 @@
     "cta": "Consultar el mantenimiento"
   },
   "biodigestor-autolimpiable": {
-    "alt": "Válvula junto al tanque de un biodigestor autolimpiable",
+    "alt": "Válvula lateral de un tanque y caño de descarga",
     "keyword": "biodigestor autolimpiable",
     "cta": "Consultar por mi equipo"
   },
   "biodigestor-mal-olor": {
-    "alt": "Persona que percibe olor cerca de un biodigestor domiciliario",
+    "alt": "Mujer que se tapa la nariz junto a un tanque en el patio",
     "keyword": "biodigestor con mal olor",
     "cta": "Consultar por el olor"
   },
@@ -185,7 +185,7 @@
     "cta": "Evaluar la conexión"
   },
   "biodigestor-debajo-entrada-autos": {
-    "alt": "Acceso vehicular junto a una tapa de inspección en el jardín",
+    "alt": "Tapa de inspección junto al camino de entrada a la cochera",
     "keyword": "biodigestor bajo entrada de autos",
     "cta": "Revisar la ubicación"
   },
@@ -200,12 +200,12 @@
     "cta": "Consultar por la entrega"
   },
   "anular-pozo-ciego": {
-    "alt": "Terminación de hormigón sobre el cierre de un pozo en desuso",
-    "keyword": "cegado de pozos ciegos",
+    "alt": "Albañil alisando una cubierta circular de cemento en el jardín",
+    "keyword": "sellar un pozo ciego viejo",
     "cta": "Consultar por el sellado"
   },
   "localizar-pozo-ciego": {
-    "alt": "Ubicación del pozo marcada en un plano sanitario de la casa",
+    "alt": "Persona que señala un círculo en el plano de una vivienda",
     "keyword": "localizar un pozo ciego",
     "cta": "Consultar por un relevamiento"
   },
@@ -215,7 +215,7 @@
     "cta": "Evaluar el pozo encontrado"
   },
   "comprar-casa-pozo-ciego": {
-    "alt": "Llaves de una casa con jardín antes de la compra",
+    "alt": "Mano con llaves frente a una casa con jardín",
     "keyword": "comprar una casa con pozo ciego",
     "cta": "Consultar antes de comprar"
   },
@@ -225,12 +225,12 @@
     "cta": "Evaluar la ampliación"
   },
   "raices-canerias-pozo-ciego": {
-    "alt": "Raíces alrededor de un caño de desagüe fisurado",
+    "alt": "Raíces que rodean una cañería de desagüe enterrada",
     "keyword": "raíces en cañerías",
     "cta": "Consultar por la cañería"
   },
   "agregar-bano-pozo-ciego": {
-    "alt": "Conexión sanitaria de un baño en construcción",
+    "alt": "Caño de desagüe que sobresale del piso de un baño en obra",
     "keyword": "agregar baño al pozo ciego",
     "cta": "Evaluar un baño nuevo"
   },
@@ -240,7 +240,7 @@
     "cta": "Consultar por mi quinta"
   },
   "separar-pluviales-pozo-ciego": {
-    "alt": "Bajada de lluvia de un techo junto a una rejilla del patio",
+    "alt": "Bajada pluvial que descarga sobre una rejilla en un patio",
     "keyword": "separar pluviales del pozo",
     "cta": "Revisar los pluviales"
   },
@@ -255,7 +255,7 @@
     "cta": "Consultar qué cámara elegir"
   },
   "precio-camara-septica": {
-    "alt": "Plano, calculadora y accesorio de cañería frente a una cámara de hormigón",
+    "alt": "Plano, calculadora y accesorios con una cámara de hormigón al fondo",
     "keyword": "precio de cámara séptica instalada",
     "cta": "Cotizar mi cámara séptica"
   },

@@ -10,12 +10,12 @@ SEARCH = {
     'pozo-ciego-se-llena-rapido': (
         '¿Por qué se llena tan rápido el pozo ciego?',
         'Pérdidas de agua, barros en la cámara y suelo saturado pueden acortar el tiempo entre desagotes. Cómo se evalúa cada causa antes de hacer otro pozo.',
-        'seguido enseguida cada semana semanas días pocos dos tres meses desagotar vaciar camión atmosféricos dura poco pierde pérdida solo llena siempre frecuencia colmatación soluciones llenos',
+        'seguido enseguida cada semana semanas días pocos dos tres meses desagotar vaciar camión atmosféricos dura poco pierde pérdida solo llena siempre frecuencia colmatación soluciones llenos 2 3 4 5 7 10 15 veces por mes vuelve a llenarse por qué se llena el pozo si no llueve se llenó el pozo',
     ),
     'pozo-se-llena-despues-del-desagote': (
         'Desagoté el pozo ciego y volvió a llenarse, ¿por qué?',
         'El baño vuelve a fallar después del atmosférico. Qué diferencia hay entre un retiro parcial, un caño tapado y un pozo que recibe agua con la casa vacía.',
-        'desagotaron desagotar desagotarlo vacié vaciaron vino ayer día siguiente enseguida vaciado nuevamente sube solo agua vuelve otra vez horas llena igual rápido',
+        'desagotaron desagotar desagotarlo vacié vaciaron vino ayer día siguiente enseguida vaciado nuevamente sube solo agua vuelve otra vez horas llena igual rápido llenó de nuevo vaciarlo vacié',
     ),
     'pozo-ciego-no-absorbe': (
         'Mi pozo ciego ya no absorbe, ¿se puede recuperar?',
@@ -30,7 +30,7 @@ SEARCH = {
     'olor-pozo-ciego-patio': (
         'Olor a pozo ciego en el patio, ¿de dónde viene?',
         'Olor a cloaca después de tirar la cadena o de desagotar el pozo. Qué puede fallar en la ventilación, las uniones y las tapas del patio.',
-        'olores feo apesta huele podrido cloaca cloacal gases ventilación respiradero mal olor sale patio',
+        'olores feo apesta huele podrido cloaca cloacal gases ventilación respiradero mal olor sale patio baño olor a pozo en el baño viento',
     ),
     'vuelve-agua-inodoro-pozo-ciego': (
         'Vuelve agua por el inodoro, ¿será el pozo ciego?',
@@ -50,13 +50,13 @@ SEARCH = {
     'pozo-ciego-o-caneria-tapada': (
         '¿Pozo ciego lleno o caño tapado? Cómo distinguirlos',
         '¿El inodoro descarga lento o también rebalsan las rejillas? Qué datos ayudan a distinguir un pozo ciego lleno de una obstrucción en CABA o GBA.',
-        'tapado tapada caños atasco atascado destapar destapé destape lenta desagüe desagota baño rejilla burbujea saber baja agua sopapa tapón pozo soluciones obstruido cloacal',
+        'tapado tapada caños atasco atascado destapar destapé destape lenta desagüe desagota baño rejilla burbujea saber baja agua sopapa tapón pozo soluciones obstruido cloacal hago cómo saber si hay un caño tapado pozo ciego tapado cómo destapar pozo ciego',
     ),
     # Precios y obra
     'cuanto-cuesta-pozo-ciego': (
         '¿Cuánto sale hacer un pozo ciego en Buenos Aires?',
         'Cómo calcular el precio de un pozo ciego de 4 o 6 metros en Buenos Aires y sumar cámara, caños y traslado. Estimá la mano de obra con tus medidas.',
-        'precio precios cuesta vale valor costo cotización cotizar cobran pesos presupuesto cotizador calculadora calcular caños pocero poceros pozero pozeros construir excavación metro lineal 4m 6m mts zona oeste norte sur por construcción pozos ciegos',
+        'precio precios cuesta vale valor costo cotización cotizar cobran pesos presupuesto cotizador calculadora calcular caños pocero poceros pozero pozeros construir excavación metro lineal 4m 6m mts zona oeste norte sur por construcción pozos ciegos provincia capital federal gba caba buenos aires',
     ),
     'comparar-presupuestos-pozo-ciego': (
         'Cómo comparar dos presupuestos de pozo ciego',
@@ -71,7 +71,7 @@ SEARCH = {
     'materiales-pozo-ciego': (
         'Qué materiales comprar para hacer un pozo ciego',
         'Ladrillos, aros, tapa, caños y accesorios. Qué define el proyecto del pozo ciego y cómo detectar faltantes en la lista del corralón.',
-        'comprar lista compras cantidades materiales corralón ladrillos cemento arena caños entrega faltantes insumos aros premoldeado hormigón bóveda',
+        'comprar lista compras cantidades materiales corralón ladrillos cemento arena caños entrega faltantes insumos aros premoldeado hormigón bóveda cuántos lleva necesito cantidad',
     ),
     'retiro-tierra-pozo-ciego': (
         '¿Quién retira la tierra al hacer un pozo ciego?',
@@ -81,7 +81,7 @@ SEARCH = {
     'pozo-ciego-sin-acceso-maquina': (
         '¿Se puede hacer un pozo ciego si no entra una máquina?',
         'Cómo se evalúa la construcción de un pozo ciego a mano en un PH o una casa al fondo y qué cambia en el costo si el pasillo es angosto.',
-        'máquina retroexcavadora entra acceso mano manual pasillo angosto chico estrecho fondo puerta patio interno ph a excavación PH',
+        'máquina retroexcavadora entra acceso mano manual pasillo angosto chico estrecho fondo puerta patio interno ph a excavación PH pozo ciego a mano',
     ),
     'profundidad-pozo-ciego': (
         '¿De cuántos metros tiene que ser el pozo ciego?',
@@ -91,7 +91,7 @@ SEARCH = {
     'ubicacion-pozo-ciego-terreno': (
         'Dónde conviene hacer un pozo ciego en el terreno',
         'Qué separaciones revisar respecto de la casa, la medianera y el pozo de agua, y cómo comparar el frente o el fondo para instalar el pozo ciego.',
-        'distancia separación cerca pared casa medianera vecino frente fondo patio vereda terreno chico lote espacio perforación lugar ubicar ubicación',
+        'distancia separación cerca pared casa medianera vecino frente fondo patio vereda terreno chico lote espacio perforación lugar ubicar ubicación entre pozo de agua potable pileta puede',
     ),
     'reparar-o-hacer-pozo-nuevo': (
         '¿Conviene reparar el pozo ciego o hacer uno nuevo?',
@@ -118,23 +118,23 @@ SEARCH = {
     'pozo-ciego-pozo-absorbente-pozo-negro': (
         'Pozo ciego, negro, cloacal o absorbente, ¿qué cambia?',
         'Qué es un pozo cloacal, cómo funciona un pozo absorbente y por qué algunas instalaciones necesitan retiros periódicos aunque no estén averiadas.',
-        'nombre nombres llaman mismo significa diferencia absorbente absorvente absorción negro ciego séptico tipos significado pozo cloacal rectangular cuadrado redondo premoldeado estanco qué es',
+        'nombre nombres llaman mismo significa diferencia absorbente absorvente absorción negro ciego séptico tipos significado pozo cloacal rectangular cuadrado redondo premoldeado estanco qué es un pozo ciego qué es un pozo negro para qué sirve',
     ),
     'terreno-no-absorbe-efluentes': (
         'Qué hacer si el suelo del lote no absorbe agua',
         '¿Terreno arcilloso o con agua estancada? Para qué sirve un ensayo de infiltración y qué evaluar si no hay lugar para un pozo absorbente.',
-        'suelo arcilloso arcilla impermeable duro saturado terreno tierra absorbe filtra drena infiltración drenaje encharca estancada tosca ensayo',
+        'suelo arcilloso arcilla impermeable duro saturado terreno tierra absorbe filtra drena infiltración drenaje encharca estancada tosca ensayo arcillosa pozo ciego agua',
     ),
     'napa-alta-pozo-biodigestor': (
         'Napa alta en el terreno, ¿puedo hacer un pozo ciego?',
         'Qué cambia cuando la napa freática está cerca de la superficie y por qué la salida del biodigestor también necesita una evaluación del terreno.',
-        'napa napas freática freáticas alta altas subterránea sube inundable agua poca profundidad terreno húmedo',
+        'napa napas freática freáticas alta altas subterránea sube inundable agua poca profundidad terreno húmedo pasa toca llega pozo ciego',
     ),
     # Biodigestores
     'precio-instalacion-biodigestor': (
         '¿Cuánto cuesta instalar un biodigestor en Buenos Aires?',
         'Precio del biodigestor, colocación, conexiones y campo de infiltración. Qué incluye la instalación completa y cómo cotizarla en el Gran Buenos Aires.',
-        'precios valor sale cuánto cobran costo cotización cotizar instalado instalador colocación colocar mano de obra completo biodigestor precio instalación',
+        'precios valor sale cuánto cobran costo cotización cotizar instalado instalador colocación colocar mano de obra completo biodigestor precio instalación presupuesto precio instalar',
     ),
     'reemplazar-pozo-por-biodigestor': (
         '¿Puedo cambiar mi pozo ciego por un biodigestor?',
@@ -149,12 +149,12 @@ SEARCH = {
     'capacidad-biodigestor-vivienda': (
         'Biodigestor para 4 o 6 personas, ¿cuántos litros necesito?',
         'Cuándo alcanza un biodigestor de 600 litros y qué cambia si además del inodoro recibe aguas grises. Ejemplos con la tabla de Rotoplas Argentina.',
-        'litros personas habitantes familia usuarios baños cuántos capacidad tamaño dimensión medida cálculo calcular alcanza necesito tabla 1 2 3 4 5 6 dos tres cuatro cinco seis biodigestor para 600 950 1300 2000 cuántas',
+        'litros personas habitantes familia usuarios baños cuántos capacidad tamaño dimensión medida cálculo calcular alcanza necesito tabla 1 2 3 4 5 6 dos tres cuatro cinco seis biodigestor para 600 950 1300 2000 cuántas comprar 8 10 ocho diez',
     ),
     'como-funciona-biodigestor-domiciliario': (
         'Cómo funciona un biodigestor domiciliario para el baño',
         'Para qué sirve un biodigestor cloacal, qué pasa con los residuos del baño y por qué un equipo autolimpiable también necesita salida y mantenimiento.',
-        'qué es funcionamiento sirve sanitario cloacal doméstico casa baño tanque aguas negras grises servidas biogás tratamiento residuos líquidos sólidos biodigestor para domiciliario',
+        'qué es funcionamiento sirve sanitario cloacal doméstico casa baño tanque aguas negras grises servidas biogás tratamiento residuos líquidos sólidos biodigestor para domiciliario qué es un biodigestor para qué sirve puedo conectar cocina interceptor grasas',
     ),
     'salida-efluente-biodigestor': (
         '¿Adónde va el agua que sale del biodigestor?',
@@ -164,7 +164,7 @@ SEARCH = {
     'mantenimiento-biodigestor': (
         '¿Cada cuánto hay que hacerle mantenimiento al biodigestor?',
         'Cuándo programar la primera extracción de barros, qué revisar si compraste la casa con el equipo instalado y cuándo anticipar el servicio.',
-        'frecuencia tiempo limpiar limpieza vaciar desagotar purga lodos barro revisión controles pierde manual servicio',
+        'frecuencia tiempo limpiar limpieza vaciar desagotar purga lodos barro revisión controles pierde manual servicio desagote',
     ),
     'biodigestor-autolimpiable': (
         '¿El biodigestor autolimpiable se limpia solo?',
@@ -174,22 +174,22 @@ SEARCH = {
     'biodigestor-mal-olor': (
         '¿Por qué sale mal olor del biodigestor?',
         'Olor a cloaca en el baño o cerca del biodigestor. Qué puede indicar si aparece después del mantenimiento, al volver a la casa o con humedad en el patio.',
-        'olor olores huele feo mal apesta hedor cloaca gases respiradero ventilación patio baño',
+        'olor olores huele feo mal apesta hedor cloaca gases respiradero ventilación patio baño larga podrido cloacal',
     ),
     'biodigestor-rebalsa': (
         'Mi biodigestor rebalsa, ¿qué puede estar pasando?',
         'Qué diferencia hay entre un tanque con líquido y un biodigestor que rebalsa. Qué evaluar si el agua vuelve por el baño o aparece después de la lluvia.',
-        'rebalsó desborda desbordó pierde agua lleno llena rápido tapado tapó no drena tanque funciona inundó lluvia descarga bloqueada',
+        'rebalsó desborda desbordó pierde agua lleno llena rápido tapado tapó no drena tanque funciona inundó lluvia descarga bloqueada pérdida sale afuera fuga por qué mi biodigestor se llena de agua',
     ),
     'productos-limpieza-biodigestor': (
         '¿Qué productos de limpieza admite un biodigestor?',
         'Lavandina, detergente y desinfectantes en una casa con biodigestor. Qué consultar en el manual y cómo distinguir un problema de uso de una falla sanitaria.',
-        'lavandina cloro detergente jabón desinfectante desengrasante químicos productos limpiar baño inodoro tirar usar biodegradable bacterias',
+        'lavandina cloro detergente jabón desinfectante desengrasante químicos productos limpiar baño inodoro tirar usar biodegradable bacterias lavar usar productos de limpieza',
     ),
     'lavarropas-biodigestor': (
         '¿Puedo conectar el lavarropas al biodigestor?',
         '¿El biodigestor admite aguas grises? Qué cambia al sumar el lavarropas y qué revisar si rebalsa la rejilla cuando desagota el lavadero.',
-        'lavarropas lavadora ropa jabón detergente suavizante lavado lavar conectar descarga aguas grises manguera centrifuga espuma desagota rejilla',
+        'lavarropas lavadora ropa jabón detergente suavizante lavado lavar conectar descarga aguas grises manguera centrifuga espuma desagota rejilla lavadero desagüe',
     ),
     'biodigestor-debajo-entrada-autos': (
         '¿Puede ir un biodigestor debajo de la entrada del auto?',
@@ -210,7 +210,7 @@ SEARCH = {
     'anular-pozo-ciego': (
         'Cegado de pozo ciego en desuso, ¿qué incluye y qué cuesta?',
         'Qué diferencia hay entre tapar y anular un pozo ciego, qué cambia el precio del sellado y qué documentación conviene guardar si vas a construir.',
-        'sellado cegado cegar clausura clausurar anulación tapar tapado rellenar relleno cerrar cierre eliminar inutilizar abandonar abandonado inhabilitar cegamiento precio presupuesto costo',
+        'sellado cegado cegar clausura clausurar anulación tapar tapado rellenar relleno cerrar cierre eliminar inutilizar abandonar abandonado inhabilitar cegamiento precio presupuesto costo sellar tapar un pozo ciego viejo',
     ),
     'localizar-pozo-ciego': (
         '¿Cómo saber dónde está el pozo ciego de mi casa?',
@@ -235,7 +235,7 @@ SEARCH = {
     'raices-canerias-pozo-ciego': (
         'Raíces en los caños del pozo ciego, ¿qué revisar?',
         'Raíces en el caño cloacal después de varios destapes. Cuándo investigar una unión rota, reemplazar un tramo o estudiar otro recorrido.',
-        'árbol árboles plantas raíz raíces jardín caño caños rotura roto rompen tapado obstrucción patio',
+        'árbol árboles plantas raíz raíces jardín caño caños rotura roto rompen tapado obstrucción patio eliminar sacar cañerías',
     ),
     'agregar-bano-pozo-ciego': (
         '¿Puedo conectar otro baño al mismo pozo ciego?',
@@ -255,7 +255,7 @@ SEARCH = {
     'llego-cloaca-que-hacer-pozo': (
         'Llegó la red cloacal, ¿qué hago con el pozo ciego?',
         'Cuándo corresponde conectar la casa y cegar el pozo en el área de AySA. Qué confirmar si vivís en Capital, el conurbano o La Plata.',
-        'llegó cloacas cloaca aysa absa conexión red cloacal conectaron conectar conectarme pasar cambiar servicio habilitación cuadra cegar anular trámite cegado de pozo anulación AySA obligatoria',
+        'llegó cloacas cloaca aysa absa conexión red cloacal conectaron conectar conectarme pasar cambiar servicio habilitación cuadra cegar anular trámite cegado de pozo anulación AySA obligatoria obligatorio conectarse',
     ),
     # Cámaras sépticas
     'camara-septica-pvc-o-cemento': (
@@ -271,7 +271,7 @@ SEARCH = {
     'camara-septica-llena': (
         'Cámara séptica llena o tapada, ¿cuándo hay que vaciarla?',
         'Cómo distinguir el nivel normal de una cámara séptica de un rebalse y por qué la causa puede estar en los barros, el caño de salida o el pozo.',
-        'camara septica llena tapada limpiar limpieza desagotar vaciar rebalsa desborda barros agua nivel',
+        'cámara séptica llena tapada limpiar limpieza desagotar vaciar rebalsa desborda barros agua nivel saber está',
     ),
     # Precios y obra
     'pozo-ciego-para-bano': (
@@ -283,7 +283,7 @@ SEARCH = {
     'cada-cuanto-desagotar-pozo-ciego': (
         '¿Cada cuánto se desagota un pozo ciego?',
         'Cuándo pedir el camión atmosférico, qué incluye el precio de desagote y qué señales justifican revisar la instalación en lugar de repetir el vaciado.',
-        'cada cuánto se vacía un pozo ciego frecuencia desagote precio desagotar camión atmosférico viajes vaciar limpieza',
+        'cada cuánto se vacía un pozo ciego frecuencia desagote precio desagotar camión atmosférico viajes vaciar limpieza cuánto cuesta sale valor',
     ),
     # Problemas
     'reactivador-pozo-ciego': (

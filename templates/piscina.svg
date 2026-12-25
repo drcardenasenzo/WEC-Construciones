@@ -1,54 +1,153 @@
-<svg class="pool-view" viewBox="0 0 660 430" role="img" aria-label="Vista ilustrativa de una pileta con la combinación elegida" xmlns="http://www.w3.org/2000/svg">
+<svg class="pool-view" viewBox="0 0 660 408" role="img" aria-labelledby="selection" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <pattern id="tile" patternUnits="userSpaceOnUse" width="94" height="94">
-      <image id="tile-image" href="../assets/piscinas/muestras/v2.webp" width="94" height="94" preserveAspectRatio="xMidYMid slice"/>
+    <pattern id="tile" patternUnits="userSpaceOnUse" width="60" height="60">
+      <image id="tile-image" href="../assets/piscinas/muestras/v2.webp" width="60" height="60"/>
     </pattern>
-    <pattern id="edge" patternUnits="userSpaceOnUse" width="84" height="84">
-      <image id="edge-image" href="../assets/piscinas/muestras/b1.webp" width="84" height="84" preserveAspectRatio="xMidYMid slice"/>
+    <pattern id="edge" patternUnits="userSpaceOnUse" width="90" height="90">
+      <image id="edge-image" href="../assets/piscinas/muestras/b1.webp" width="90" height="90"/>
     </pattern>
-    <pattern id="base" href="#tile" patternTransform="matrix(.92 -.39 .88 .49 60 258)"/>
-    <pattern id="long-face" href="#tile" patternTransform="matrix(.92 -.39 0 .88 60 208)"/>
-    <pattern id="side-face" href="#tile" patternTransform="matrix(.88 .49 0 .88 413 58)"/>
-    <pattern id="coping" href="#edge" patternTransform="matrix(.92 -.39 .88 .49 60 208)"/>
-    <pattern id="joint" patternUnits="userSpaceOnUse" width="46" height="46" patternTransform="matrix(.92 -.39 .88 .49 60 208)">
-      <path d="M0 46V0H46" stroke="#38505d" stroke-opacity=".48" stroke-width="1.15" fill="none"/>
+    <pattern id="pavers" patternUnits="userSpaceOnUse" patternTransform="translate(-24 -24)" width="32" height="32">
+      <path d="M0 32V0H32" stroke="#243b4e" stroke-opacity=".56" stroke-width="1.1" fill="none"/>
     </pattern>
-    <linearGradient id="glass" x1="0" y1="0" x2=".85" y2=".85">
-      <stop stop-color="#72e9ff" stop-opacity=".07"/>
-      <stop offset=".53" stop-color="white" stop-opacity=".17"/>
-      <stop offset="1" stop-color="#179cdb" stop-opacity=".28"/>
+    <linearGradient id="sun" x1="0" x2="1" y1=".1" y2="1">
+      <stop stop-color="#ffffff" stop-opacity=".42"/>
+      <stop offset=".56" stop-color="#d1ecf2" stop-opacity=".09"/>
+      <stop offset="1" stop-color="#056090" stop-opacity=".22"/>
     </linearGradient>
-    <linearGradient id="shadow-wall" x1="0" y1="0" x2="0" y2="1">
-      <stop stop-color="#005277" stop-opacity=".31"/>
-      <stop offset="1" stop-color="#092b4b" stop-opacity=".55"/>
+    <linearGradient id="depth" x1="0" x2="0" y1="0" y2="1">
+      <stop stop-color="#092732" stop-opacity=".6"/>
+      <stop offset=".12" stop-color="#123547" stop-opacity=".2"/>
+      <stop offset=".75" stop-color="#103e58" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#0b3140" stop-opacity=".61"/>
     </linearGradient>
-    <clipPath id="basin"><path d="M60 208 413 58 596 160 243 310Z"/></clipPath>
-    <path id="rim" fill-rule="evenodd" d="M24 206 414 40 632 162 242 328Z M60 208 413 58 596 160 243 310Z"/>
-    <filter id="shade" x="-25%" y="-60%" width="150%" height="250%"><feGaussianBlur stdDeviation="14"/></filter>
-  </defs>
-  <path d="M36 273 415 113 629 229 240 400Z" fill="#083e62" opacity=".19" filter="url(#shade)"/>
-  <path d="M29 208 242 326 627 162V219L242 384 29 265Z" fill="#c3d6de"/>
-  <path d="M242 326 627 162V219L242 384Z" fill="#95afc0"/>
-  <path d="M29 212 242 332 627 167V175L242 342 29 222Z" fill="#385269" opacity=".23"/>
-  <g clip-path="url(#basin)">
-    <path d="M60 208 413 58 596 160 243 310Z" fill="#87ceeb"/>
-    <path d="M60 208 413 58V108L60 258Z" fill="url(#long-face)"/>
-    <path d="M413 58 596 160V210L413 108Z" fill="url(#side-face)"/>
-    <path d="M60 208 413 58 596 160V210L413 108 60 258Z" fill="url(#shadow-wall)"/>
-    <path d="M60 258 413 108 596 210 243 360Z" fill="url(#base)"/>
-    <path d="M60 258 413 108 596 210 243 360Z" fill="#08354b" opacity=".1"/>
-    <g fill="url(#base)">
-      <path d="M60 246 160 203.5 343 305.5 243 348Z"/>
-      <path d="M60 234 127 205.5 310 307.5 243 336Z"/>
-      <path d="M60 222 94 207.5 277 309.5 243 324Z"/>
+    <linearGradient id="plaster" x1="0" x2="0" y1="0" y2="1">
+      <stop stop-color="#879ead"/><stop offset=".23" stop-color="#c6d6df"/><stop offset="1" stop-color="#e3ebf0"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" x2=".24" y1=".15" y2="1">
+      <stop stop-color="#75f4fa" stop-opacity=".1"/>
+      <stop offset=".48" stop-color="#29c6db" stop-opacity=".21"/>
+      <stop offset="1" stop-color="#0784b0" stop-opacity=".52"/>
+    </linearGradient>
+    <linearGradient id="lip" x1="0" x2="0" y1="0" y2="1">
+      <stop stop-color="#fff" stop-opacity=".5"/><stop offset=".08" stop-color="#404745" stop-opacity=".1"/>
+      <stop offset=".85" stop-color="#192d33" stop-opacity=".2"/><stop offset="1" stop-color="#13252e" stop-opacity=".46"/>
+    </linearGradient>
+    <filter id="shade" x="-.2" y="-.5" width="1.4" height="2"><feGaussianBlur stdDeviation="10"/></filter>
+    <clipPath id="basin"><path d="M66 208 418 48 594 144 242 304Z"/></clipPath>
+    <path id="rim" fill-rule="evenodd" d="M-24-24H424V224H-24Z M0 0H400V200H0Z"/>
+    <g id="step">
+      <path d="M0 0H30V200H0Z" fill="url(#tile)"/>
+      <path d="M0 0H30V200H0Z" fill="#e8fcff" opacity=".22"/>
+      <path d="M30 0V200" fill="none" stroke="#f3ffff" stroke-width="1.6" opacity=".8"/>
     </g>
-    <path d="M160 203.5 343 305.5v12l-183-102Z M127 205.5 310 307.5v12l-183-102Z M94 207.5 277 309.5v12l-183-102Z" fill="url(#side-face)"/>
-    <path d="M160 203.5 343 305.5v12l-183-102Z M127 205.5 310 307.5v12l-183-102Z M94 207.5 277 309.5v12l-183-102Z" fill="#002d45" opacity=".36"/>
-    <path d="M60 208 413 58 596 160 243 310Z" fill="url(#glass)"/>
-    <path d="M61 208 413 58 596 160" fill="none" stroke="#0a243b" opacity=".25" stroke-width="12"/>
+    <g id="riser">
+      <path d="M0 0H200V14H0Z" fill="url(#tile)"/>
+      <path d="M0 0H200V14H0Z" fill="#012940" opacity=".49"/>
+      <path d="M0 14H200" fill="none" stroke="#0c2d3f" stroke-width="2" opacity=".3"/>
+    </g>
+    <pattern id="close-tile" href="#tile" patternTransform="scale(4.5)"/>
+    <pattern id="close-edge" href="#edge" patternTransform="scale(3.6)"/>
+    <g id="coping-block">
+      <path d="M0 0H270V142H0Z" fill="url(#close-edge)"/>
+      <path d="M0 0H270V142H0Z" fill="url(#sun)" stroke="#5d6869" stroke-width="2"/>
+      <path d="M2 0V141H270" fill="none" stroke="white" opacity=".8" stroke-width="2"/>
+    </g>
+    <g id="coping-side">
+      <rect width="270" height="22" fill="url(#close-edge)"/>
+      <rect width="270" height="22" fill="url(#lip)" stroke="#41545b" stroke-opacity=".55"/>
+    </g>
+    <g id="wave" fill="none" stroke="#fff" stroke-linecap="round">
+      <path d="M-12 0q38-6 59 1t70 0q40-8 72-1t70 0 70 0c27 5 46 5 76 0" stroke-width="3" opacity=".58"/>
+      <path d="M35 7q17 3 31 1m62-9 23-2m32 7q32 6 56 2m35-9q18-3 54 5m15 3q19 3 28 0" stroke-width="2" opacity=".8"/>
+    </g>
+  </defs>
+  <g class="overview">
+    <path d="M30 266 419 88 632 205 242 385Z" fill="#073352" opacity=".24" filter="url(#shade)"/>
+    <g transform="matrix(.88 .48 0 1 29 212)">
+      <rect width="242" height="52" fill="url(#plaster)"/>
+      <rect x="-5" y="-7" width="247" height="7" fill="url(#edge)"/>
+      <rect x="-5" y="-7" width="247" height="7" fill="url(#lip)"/>
+    </g>
+    <g transform="matrix(.88 -.4 0 1 242 328)">
+      <rect width="442" height="52" fill="url(#plaster)"/>
+      <rect width="442" height="52" fill="#134262" opacity=".2"/>
+      <rect y="-7" width="448" height="7" fill="url(#edge)"/>
+      <rect y="-7" width="448" height="7" fill="url(#lip)"/>
+    </g>
+    <g clip-path="url(#basin)">
+      <rect width="660" height="408" fill="#377890"/>
+      <g transform="matrix(.88 -.4 0 1 66 208)">
+        <rect width="400" height="63" fill="url(#tile)"/>
+        <rect width="400" height="63" fill="url(#depth)"/>
+      </g>
+      <g transform="matrix(.88 .48 0 1 418 48)">
+        <rect width="200" height="63" fill="url(#tile)"/>
+        <rect width="200" height="63" fill="url(#depth)"/>
+        <rect width="200" height="63" fill="#032539" opacity=".18"/>
+      </g>
+      <g transform="matrix(.88 -.4 .88 .48 66 270)">
+        <rect width="400" height="200" fill="url(#tile)"/>
+        <rect width="400" height="200" fill="#146482" opacity=".15"/>
+        <path d="M0 0H400V200H378L354 40 0 23Z" fill="#052f49" opacity=".2"/>
+        <rect width="400" height="200" fill="none" stroke="#012d3b" stroke-width="12" opacity=".14"/>
+      </g>
+      <use href="#step" transform="matrix(.88 -.4 .88 .48 118.8 232)"/>
+      <use href="#riser" transform="matrix(.88 .48 0 1 145.2 220)"/>
+      <use href="#step" transform="matrix(.88 -.4 .88 .48 92.4 230)"/>
+      <use href="#riser" transform="matrix(.88 .48 0 1 118.8 218)"/>
+      <use href="#step" transform="matrix(.88 -.4 .88 .48 66 228)"/>
+      <use href="#riser" transform="matrix(.88 .48 0 1 92.4 216)"/>
+      <g transform="matrix(.88 -.4 .88 .48 66 218)">
+        <rect width="400" height="200" fill="url(#water)"/>
+        <rect width="400" height="200" fill="url(#sun)"/>
+        <path d="M0 0H400V200" fill="none" stroke="white" stroke-width="1.4" opacity=".7"/>
+        <g opacity=".38">
+          <use href="#wave" transform="translate(128 24) scale(.52 .37)"/>
+          <use href="#wave" transform="translate(62 31) scale(.39 .4)"/>
+          <use href="#wave" transform="translate(231 38) scale(.28 .24)"/>
+          <use href="#wave" transform="translate(97 53) scale(.21 .26)"/>
+          <use href="#wave" transform="translate(304 118) scale(.36 .42)"/>
+          <use href="#wave" transform="translate(225 145) scale(.55 .48)"/>
+        </g>
+      </g>
+    </g>
+    <g transform="matrix(.88 -.4 .88 .48 66 208)">
+      <use href="#rim" fill="url(#edge)"/>
+      <use href="#rim" fill="url(#pavers)" x="0"/>
+      <use href="#rim" fill="url(#sun)" stroke="white" stroke-opacity=".9" stroke-width="1.1"/>
+    </g>
   </g>
-  <path d="M24 206 242 328 632 162v8L242 336 24 214Z" fill="url(#edge)"/>
-  <path d="M24 206 242 328 632 162v8L242 336 24 214Z" fill="#244257" opacity=".34"/>
-  <use href="#rim" fill="url(#coping)" stroke="white" stroke-width="1"/>
-  <use href="#rim" fill="url(#joint)"/>
+  <!-- La vista cercana utiliza las mismas dos imágenes, a escala mayor. -->
+  <g class="detail" display="none">
+    <rect width="660" height="408" fill="url(#close-edge)"/>
+    <g transform="matrix(1 -.24 0 1 429 94)">
+      <rect x="-500" width="501" height="350" fill="url(#close-tile)"/>
+      <rect x="-500" width="501" height="350" fill="url(#depth)"/>
+      <rect x="-500" y="74" width="501" height="276" fill="url(#water)"/>
+      <use href="#wave" transform="translate(-490 74) scale(1.27 .69)"/>
+      <use href="#wave" transform="translate(-340 84) scale(.75 .44)" opacity=".52"/>
+      <path d="M-495 109l312 38-80 92Z M-464 109l411 186-50 107Z" opacity=".095" fill="#c6fbff"/>
+    </g>
+    <g transform="matrix(.93 .49 0 1 429 94)">
+      <rect width="330" height="370" fill="url(#close-tile)"/>
+      <rect width="330" height="370" fill="url(#depth)"/>
+      <rect width="330" height="370" fill="#002c42" opacity=".2"/>
+      <rect y="74" width="330" height="290" fill="url(#water)"/>
+      <use href="#wave" transform="translate(0 74) scale(.76 .67)"/>
+      <use href="#wave" transform="translate(22 90) scale(.45 .53)" opacity=".56"/>
+    </g>
+    <g transform="matrix(1 -.24 .93 .49 429 94)">
+      <use href="#coping-block" x="-540" y="-142"/>
+      <use href="#coping-block" x="-270" y="-142"/>
+      <use href="#coping-block" x="0" y="-142"/>
+      <use href="#coping-block" x="0" y="0"/>
+      <use href="#coping-block" x="0" y="142"/>
+    </g>
+    <g transform="matrix(1 -.24 0 1 429 94)">
+      <use href="#coping-side" x="-540"/><use href="#coping-side" x="-270"/>
+    </g>
+    <g transform="matrix(.93 .49 0 1 429 94)">
+      <use href="#coping-side"/><rect width="270" height="22" fill="#0e2a34" opacity=".2"/>
+    </g>
+  </g>
 </svg>

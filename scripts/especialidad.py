@@ -74,7 +74,7 @@ class Especialidad:
         w,h,alt = self.photos[name]
         src = f'{prefix}assets/{self.path}/{name}'
         load = 'fetchpriority="high"' if main else 'loading="lazy" decoding="async"'
-        sizes = '100vw' if hero else '(max-width: 740px) 92vw, 560px' if main else '(max-width: 700px) 90vw, 385px'
+        sizes = '100vw' if hero else '(max-width: 960px) min(92vw, 720px), 560px' if main else '(max-width: 700px) 90vw, 385px'
         if thumb:
             return f'<img src="{src}-sm.webp" width="{w}" height="{h}" alt="{esc(alt)}" {load}>'
         return f'<img src="{src}.webp" srcset="{src}-sm.webp 600w, {src}.webp {w}w" sizes="{sizes}" width="{w}" height="{h}" alt="{esc(alt)}" {load}>'
@@ -151,6 +151,7 @@ class Especialidad:
         months = 'enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split()
         year,month,day = map(int,a['published'].split('-'))
         title = esc(a['title'])
+        lead = esc(a['intro']).replace('al 103 ', 'al <a href="tel:103">103</a> ')
         prefix = '../../../'
         toc = sections = ''
         for n,(heading,text) in enumerate(a['sections'],1):
@@ -165,7 +166,7 @@ class Especialidad:
         <article>
           <header class="article-header"><div class="summary">
             <div class="byline"><span class="tag">{a['category']}</span><span>WEC Construcciones · {self.label}</span></div>
-            <h1>{title}</h1><p class="article-lead">{esc(a['intro'])}</p>
+            <h1>{title}</h1><p class="article-lead">{lead}</p>
             <div class="actions">{self.chat(a['cta'],a['title'],'intro')}
               <a class="button secondary" href="../../{self.tool}">{self.tool_link}</a></div>
           </div>
@@ -182,7 +183,7 @@ class Especialidad:
             </div>
             <aside class="article-aside"><div class="aside-card">
               <details class="toc" open><summary>En este artículo</summary><nav>{toc}</nav></details>
-              <a class="service-reference" href="../../#reparaciones"><small>WEC Construcciones</small>{self.service}</a>
+              <a class="service-reference" href="../../#reparaciones"><small>Servicio relacionado</small>{self.service}</a>
               {self.chat('Consultar por WhatsApp',a['title'],'lateral')}
             </div></aside>
           </div>
