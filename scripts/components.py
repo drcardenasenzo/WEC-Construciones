@@ -92,7 +92,8 @@ def header(prefix):
       </div>
     </header>"""
 
-def footer(prefix, context):
+def footer(prefix, context, example=None):
+    hint=example or 'Por ejemplo, el pozo se llena cada semana.'
     return f"""
     <footer id="main-footer" class="footer"><div class="wrap">
       <strong>WEC Construcciones</strong>
@@ -110,7 +111,7 @@ def footer(prefix, context):
       <form id="consulta-form" method="dialog">
         <h2 id="consulta-titulo">Hablemos de tu obra</h2><p id="tema"></p>
         {location_fields('direct')}
-        <label>¿Qué necesitás? <small>(opcional)</small><textarea name="detalle" maxlength="600" rows="3" placeholder="Por ejemplo, el pozo se llena cada semana."></textarea></label>
+        <label>¿Qué necesitás? <small>(opcional)</small><textarea name="detalle" maxlength="600" rows="3" placeholder="{esc(hint)}"></textarea></label>
         <button class="button whatsapp" type="submit">{icon('wa')}Continuar en WhatsApp</button>
         <p class="note">Vas a poder revisar el mensaje antes de enviarlo.</p>
         <a href="{prefix}#presupuesto" class="inline-link">Prefiero calcular el presupuesto</a>

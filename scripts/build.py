@@ -156,6 +156,10 @@ def layout(path, title, description, body, kind='WebPage', article=None, topic='
       setTimeout(loadTag,2500);
     }}
     </script>"""
+    if site:
+        page_footer = site.footer(prefix, topic, article['ask'] if article else None)
+    else:
+        page_footer = footer(prefix, topic, cover['example'] if article else None)
     doc = f"""<!doctype html>
 <html lang="es-AR"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -173,14 +177,14 @@ def layout(path, title, description, body, kind='WebPage', article=None, topic='
 <link rel="icon" href="{prefix}assets/{site.favicon if site else 'favicon'}.png">
 <link rel="preload" href="{prefix}assets/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{prefix}assets/fonts/poppins-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{prefix}assets/site.css?v=9">{study_assets}
+<link rel="stylesheet" href="{prefix}assets/site.css?v=10">{study_assets}
 <script type="application/ld+json">{schema}</script>
 {analytics}
 <script defer src="{prefix}assets/site.js?v=12"></script>
 </head><body data-phone="{C['phone']}">
 {site.header(prefix, topic) if site else header(prefix)}
 <main id="contenido">{body}</main>
-{site.footer(prefix,topic) if site else footer(prefix,topic)}
+{page_footer}
 </body></html>"""
     target = ROOT/path/'index.html'
     target.parent.mkdir(parents=True,exist_ok=True)
@@ -350,20 +354,7 @@ for i,a in enumerate(ARTICLES):
     if slug in ('piso-hundido-cerca-pozo','tapa-pozo-ciego-rota'):
         lead += ' Si alguien está en peligro, llamá al <a href="tel:911">911</a> desde un lugar seguro.'
     photo = 'guias/'+slug
-    eligibility = {
-        'evaluacion-de-pozos':'Contanos dónde es la obra y qué observaste. Las reparaciones y el sellado se cotizan según el caso.',
-        'biodigestores':'Para evaluar la instalación, contanos en qué localidad está la obra y si ya elegiste el equipo.',
-        'camaras-septicas':'Para consultar por las conexiones de tu casa, indicá el barrio o la localidad de la obra.',
-        'pozos-ciegos':'Si ya tenés las medidas del proyecto, podés estimar la mano de obra. Si todavía no las conocés, escribinos con la localidad de la obra.'
-    }[service]
-    if slug=='cada-cuanto-desagotar-pozo-ciego':
-        eligibility = 'Si los desagotes duran cada vez menos, consultanos para evaluar si hace falta reparar la instalación.'
-    if slug=='casa-fin-semana-sistema-sanitario':
-        eligibility = 'Contanos en qué localidad está la quinta y qué sistema usa hoy.'
-    if slug=='pozo-de-bombeo-cloacal':
-        eligibility = 'Para consultar por la obra sanitaria, contanos dónde está el subsuelo y si se trata de una reforma o de un baño nuevo.'
-    if slug=='camara-inspeccion-cloacal-rota':
-        eligibility = 'Indicá tu localidad y describí la rotura desde un lugar seguro. Dejá la cámara cerrada y mantené el sector libre de circulación.'
+    eligibility = esc(COVERS[slug]['consult'])
     body = f"""<div class="wrap reading">
     <article>
       <header class="article-header">

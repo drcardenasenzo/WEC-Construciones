@@ -27,6 +27,11 @@ covers=json.loads((ROOT/'content/covers.json').read_text())
 assert set(covers)==set(SEARCH)
 assert len({cover['keyword'].casefold() for cover in covers.values()})==len(ARTICLES)
 assert len({cover['alt'] for cover in covers.values()})==len(ARTICLES)
+for key in ('consult','example'):
+ assert len({c[key].strip() for c in covers.values() if c[key].strip()})==len(ARTICLES),key
+hints=[c['example'] for c in covers.values()]
+hints.extend(a['ask'] for site in sites.values() for a in site.guides)
+assert len({hint.strip().casefold() for hint in hints if hint.strip()})==len(hints),'Ayuda del formulario vacía o repetida'
 assert len(ARTICLES)>=61 and len(pools.guides)>=35 and len(masonry.guides)>=29
 prices=json.loads((ROOT/'content/prices.json').read_text())
 districts=[name for area in prices['provincia'] for name in area['partidos']]+prices['consultar']
@@ -265,6 +270,7 @@ for f in article_files:
   photo='assets/guias/'+f.parent.name+suffix
   assert photo in text and (ROOT/photo).is_file()
  assert 'class="article-image"' in text and 'data-placement="intro"' in text
+ assert escape(covers[slug]['consult']) in text and 'placeholder="'+escape(covers[slug]['example'])+'"' in text,slug
  assert escape(DECISIONS[slug][0]) in text and escape(SEARCH[slug][1]) in text
  if 'class="button floating wa-link"' not in text:errors.append(f'{f.name}: floating WhatsApp missing')
  if '>Trabajos realizados</h2>' not in text:errors.append(f'{f.name}: gallery missing')
@@ -313,6 +319,7 @@ for section,site in sites.items():
   text=f.read_text()
   doc=read_doc(f)
   check_ads(text,a,'../../../',doc)
+  assert 'placeholder="'+escape(a['ask'])+'"' in text,slug
   tool=site.guide_tools.get(slug,(site.tool,site.tool_link))[0]
   assert f'href="../../{tool}"' in text and text.count('class="guide-card"')==3,slug
   assert '](' not in text and re.search(r'<a href="\.\./[a-z0-9-]+/">', text.split('<div class="article-body">')[1].split('<aside')[0]),slug

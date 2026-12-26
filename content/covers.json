@@ -2,306 +2,428 @@
   "pozo-ciego-desmoronado": {
     "alt": "Hueco y restos de la cubierta de un pozo derrumbado en el jardín",
     "keyword": "derrumbe de pozo ciego",
-    "cta": "Consultar después del derrumbe"
+    "cta": "Consultar después del derrumbe",
+    "consult": "Para pedir una evaluación alcanza con lo que sabés desde un lugar seguro. No hace falta acercarse para sacar fotos ni medir el hueco.",
+    "example": "Ej. Cedió el piso del patio y el paso al fondo quedó cerrado."
   },
   "pozo-ciego-se-llena-rapido": {
     "alt": "Agua acumulada alrededor de la tapa de un pozo ciego",
     "keyword": "pozo ciego se llena rápido",
-    "cta": "Revisar el llenado frecuente"
+    "cta": "Revisar el llenado frecuente",
+    "consult": "¿Antes pasaban meses entre desagotes y ahora apenas unas semanas? Esa diferencia sirve para decidir qué revisar primero.",
+    "example": "Ej. Antes desagotábamos cada seis meses y ahora todos los meses."
   },
   "pozo-se-llena-despues-del-desagote": {
     "alt": "Camión atmosférico con una manguera de desagote frente a una casa",
     "keyword": "pozo lleno después del desagote",
-    "cta": "Consultar por otro rebalse"
+    "cta": "Consultar por otro rebalse",
+    "consult": "Si conservás el comprobante del atmosférico, la fecha y lo que informó el operario ayudan a reconstruir qué pasó después del vaciado.",
+    "example": "Ej. Lo vaciaron el lunes y el miércoles ya había retorno en el baño."
   },
   "pozo-ciego-no-absorbe": {
     "alt": "Suelo encharcado junto al cierre de un pozo absorbente",
     "keyword": "pozo ciego no absorbe",
-    "cta": "Consultar por la falta de absorción"
+    "cta": "Consultar por la falta de absorción",
+    "consult": "Antes de cotizar otra excavación, interesa saber si falló el terreno de absorción o si la descarga está frenada en otro punto.",
+    "example": "Ej. El problema empezó en verano y siguió aun sin lluvias."
   },
   "pozo-ciego-rebalsa-cuando-llueve": {
     "alt": "Patio inundado alrededor de una tapa durante una tormenta",
     "keyword": "pozo rebalsa cuando llueve",
-    "cta": "Consultar por el rebalse"
+    "cta": "Consultar por el rebalse",
+    "consult": "Una descripción de lo que pasa durante la tormenta y de cuánto tarda en normalizarse el desagüe permite orientar la visita.",
+    "example": "Ej. Desborda al rato de empezar a llover y mejora al día siguiente."
   },
   "olor-pozo-ciego-patio": {
     "alt": "Vecina que percibe un olor desagradable en el patio",
     "keyword": "olor a pozo ciego",
-    "cta": "Consultar por el olor"
+    "cta": "Consultar por el olor",
+    "consult": "Contanos si el olor se concentra en un rincón o si también se siente en el baño. Son recorridos distintos para revisar en la visita.",
+    "example": "Ej. Se siente junto a la galería cuando usamos la ducha."
   },
   "vuelve-agua-inodoro-pozo-ciego": {
     "alt": "Agua alta en la taza del inodoro de una vivienda",
     "keyword": "vuelve agua por el inodoro",
-    "cta": "Consultar por el retorno de agua"
+    "cta": "Consultar por el retorno de agua",
+    "consult": "Si hay retorno de líquidos, evitá el contacto. Para explicarnos el problema usá lo que ya observaste, sin provocar otra descarga.",
+    "example": "Ej. Primero hizo ruido la rejilla y después subió agua por el inodoro."
   },
   "piso-hundido-cerca-pozo": {
     "alt": "Baldosas hundidas y agrietadas alrededor de una tapa",
     "keyword": "hundimiento junto al pozo",
-    "cta": "Evaluar el hundimiento"
+    "cta": "Evaluar el hundimiento",
+    "consult": "Un hundimiento al lado de un pozo merece una revisión antes de presupuestar el piso. No hace falta pisar la zona para describirlo.",
+    "example": "Ej. Se hundieron baldosas en el paso al garaje. El sector está aislado."
   },
   "tapa-pozo-ciego-rota": {
     "alt": "Tapa de hormigón partida en un jardín",
     "keyword": "tapa de pozo rota",
-    "cta": "Consultar por la tapa rota"
+    "cta": "Consultar por la tapa rota",
+    "consult": "El costo puede cambiar si también cedió el apoyo de la tapa. Pedí una revisión con los datos que tengas, sin mover la cubierta.",
+    "example": "Ej. Se rajó la tapa en una zona por donde antes pasaban autos."
   },
   "pozo-ciego-o-caneria-tapada": {
     "alt": "Técnico con equipo de destape en la rejilla del baño",
     "keyword": "pozo ciego tapado",
-    "cta": "Orientar la revisión"
+    "cta": "Orientar la revisión",
+    "consult": "Si sabés qué siguió funcionando cuando apareció la obstrucción, ese dato ayuda a acotar el tramo que habría que revisar.",
+    "example": "Ej. La cocina drena bien, pero el inodoro y la ducha se frenan juntos."
   },
   "cuanto-cuesta-pozo-ciego": {
     "alt": "Plano de vivienda, cinta métrica y calculadora sobre la mesa de obra",
     "keyword": "precio de pozo ciego por metro",
-    "cta": "Cotizar mi pozo ciego"
+    "cta": "Cotizar mi pozo ciego",
+    "consult": "Si tenés medidas de proyecto, podés calcular una referencia. Si todavía no las definiste, contanos cómo se llega al lugar de la obra.",
+    "example": "Ej. El acceso es por un pasillo y necesito una cámara y la conexión."
   },
   "comparar-presupuestos-pozo-ciego": {
     "alt": "Comparación de dos presupuestos para una misma vivienda",
     "keyword": "presupuesto de pozo ciego",
-    "cta": "Comparar el alcance de la obra"
+    "cta": "Comparar el alcance de la obra",
+    "consult": "Podés copiar los renglones que te generan dudas y omitir nombres y datos personales. Lo importante es comparar qué queda terminado en cada propuesta.",
+    "example": "Ej. No sé si los dos precios incluyen la tapa y el retiro de tierra."
   },
   "cuanto-tarda-hacer-pozo-ciego": {
     "alt": "Reloj, casco y planos de obra sobre una mesa",
     "keyword": "cuánto tarda hacer un pozo",
-    "cta": "Consultar los plazos"
+    "cta": "Consultar los plazos",
+    "consult": "Si la casa tiene un solo baño, avisalo al pedir la visita. Hay que prever en qué momento se interrumpe el uso y cuándo se puede retomar.",
+    "example": "Ej. La casa está habitada y necesito coordinar el corte del único baño."
   },
   "materiales-pozo-ciego": {
     "alt": "Ladrillos, cemento y cañerías almacenados para una obra sanitaria",
     "keyword": "materiales para pozo ciego",
-    "cta": "Consultar qué materiales prever"
+    "cta": "Consultar qué materiales prever",
+    "consult": "Si el corralón ya te hizo una cotización, conviene revisar qué corresponde al pozo, qué es para la cámara y qué falta para las conexiones.",
+    "example": "Ej. Tengo una lista para la cámara, pero no sé si incluye la cañería."
   },
   "retiro-tierra-pozo-ciego": {
     "alt": "Volquete con tierra y carretilla frente al terreno de una obra",
     "keyword": "retiro de tierra y volquete",
-    "cta": "Coordinar el retiro de tierra"
+    "cta": "Coordinar el retiro de tierra",
+    "consult": "Para presupuestar el retiro importa tanto el volumen como el camino hasta la calle. Un pasillo largo o con escalones cambia la tarea.",
+    "example": "Ej. Hay veinte metros de pasillo y dos escalones hasta la vereda."
   },
   "pozo-ciego-sin-acceso-maquina": {
     "alt": "Carretilla en un pasillo angosto de acceso al fondo de una casa",
     "keyword": "pozo ciego a mano",
-    "cta": "Consultar por el acceso"
+    "cta": "Consultar por el acceso",
+    "consult": "Mencioná si hay que pasar por la casa o por un pasillo compartido. El punto más angosto puede condicionar cómo organizar la obra.",
+    "example": "Ej. La única entrada es un pasillo techado con un giro al final."
   },
   "profundidad-pozo-ciego": {
     "alt": "Cinta métrica y plano con un pozo revestido al fondo",
     "keyword": "profundidad de pozo ciego",
-    "cta": "Consultar las medidas"
+    "cta": "Consultar las medidas",
+    "consult": "Si te ofrecieron dos profundidades distintas, contanos qué justificación te dieron. No necesitás abrir ni medir un pozo para consultar.",
+    "example": "Ej. Me ofrecieron dos profundidades y no tengo un estudio del suelo."
   },
   "ubicacion-pozo-ciego-terreno": {
     "alt": "Dos técnicos con instrumentos de medición en un jardín",
     "keyword": "ubicación del pozo ciego",
-    "cta": "Evaluar la ubicación"
+    "cta": "Evaluar la ubicación",
+    "consult": "Una idea de cómo quedará el lote después de futuras ampliaciones ayuda a evaluar alternativas de ubicación antes de excavar.",
+    "example": "Ej. Hay una perforación de agua y quiero dejar lugar para ampliar."
   },
   "reparar-o-hacer-pozo-nuevo": {
     "alt": "Tapa agrietada junto a materiales de obra nuevos",
     "keyword": "reparar o reemplazar pozo ciego",
-    "cta": "Evaluar reparación o reemplazo"
+    "cta": "Evaluar reparación o reemplazo",
+    "consult": "Para comparar las dos opciones, primero hay que identificar qué parte falló y qué podría seguir en servicio. Contanos qué arreglo se intentó antes.",
+    "example": "Ej. Ya cambiaron la tapa una vez y volvió a ceder el piso cercano."
   },
   "casa-sin-cloacas": {
     "alt": "Casa en construcción con cañerías sanitarias en una calle de tierra",
     "keyword": "casa sin cloacas",
-    "cta": "Evaluar el sistema para mi casa"
+    "cta": "Evaluar el sistema para mi casa",
+    "consult": "El primer dato para evaluar el proyecto es si hay red disponible frente al lote. Si todavía no lo sabés, mencioná la localidad y la etapa de la obra.",
+    "example": "Ej. Proyecto una casa para cuatro en una cuadra sin cloacas."
   },
   "camara-septica-y-pozo-diferencias": {
     "alt": "Cámara rectangular y boca circular de pozo unidas por un caño",
     "keyword": "cámara séptica y pozo ciego",
-    "cta": "Consultar por cámara y pozo"
+    "cta": "Consultar por cámara y pozo",
+    "consult": "¿Te cotizaron una cámara y también un pozo? Podemos revisar qué función tendría cada parte y cómo quedaría resuelta la descarga final.",
+    "example": "Ej. El plano muestra una cámara pero no adónde descarga."
   },
   "camara-inspeccion-camara-septica": {
     "alt": "Cámara de inspección abierta con el caño y la tapa a la vista",
     "keyword": "cámara de inspección o séptica",
-    "cta": "Identificar el tipo de cámara"
+    "cta": "Identificar el tipo de cámara",
+    "consult": "Si las tapas del patio no están identificadas, un plano anterior o la descripción de un arreglo pueden ayudar a ubicar cada tramo sin abrirlas.",
+    "example": "Ej. Hay dos tapas en el patio y quiero conectar un segundo baño."
   },
   "pozo-ciego-pozo-absorbente-pozo-negro": {
     "alt": "Interior de un pozo revestido con ladrillos y entrada de cañería",
     "keyword": "pozo cloacal",
-    "cta": "Consultar por mi instalación"
+    "cta": "Consultar por mi instalación",
+    "consult": "Si dos presupuestos usan nombres distintos, mandanos la descripción de cada trabajo. Importa saber cómo se recibirían y tratarían las descargas.",
+    "example": "Ej. El plano dice pozo absorbente y la cotización habla de pozo ciego."
   },
   "terreno-no-absorbe-efluentes": {
     "alt": "Charco en una depresión de tierra junto al césped",
     "keyword": "terreno con poca absorción",
-    "cta": "Consultar por el suelo"
+    "cta": "Consultar por el suelo",
+    "consult": "Para evaluar otras formas de disponer el efluente necesitamos conocer el terreno y las limitaciones del lote. Si hay un estudio previo, podés adjuntarlo.",
+    "example": "Ej. Ya tengo un informe de suelo y poco espacio libre en el fondo."
   },
   "napa-alta-pozo-biodigestor": {
     "alt": "Agua acumulada en una excavación poco profunda del terreno",
     "keyword": "napa alta y pozo ciego",
-    "cta": "Consultar por la napa"
+    "cta": "Consultar por la napa",
+    "consult": "El nivel del agua puede variar con la época del año. Si una obra anterior se complicó por la napa, contanos en qué momento ocurrió.",
+    "example": "Ej. En invierno apareció agua durante otra obra en el lote."
   },
   "precio-instalacion-biodigestor": {
     "alt": "Presupuesto de instalación con accesorios y biodigestor al fondo",
     "keyword": "precio de instalación de biodigestor",
-    "cta": "Cotizar la instalación"
+    "cta": "Cotizar la instalación",
+    "consult": "Si el equipo ya está comprado, indicá qué incluye el kit. La excavación, la instalación y la salida del efluente pueden figurar en partidas distintas.",
+    "example": "Ej. Ya tengo el equipo. ¿Cuánto sale instalarlo y hacer la salida?"
   },
   "reemplazar-pozo-por-biodigestor": {
     "alt": "Biodigestor nuevo junto al cierre de un pozo antiguo",
     "keyword": "reemplazar pozo por biodigestor",
-    "cta": "Evaluar el reemplazo"
+    "cta": "Evaluar el reemplazo",
+    "consult": "Si vas a cambiar de sistema, podemos evaluar en la misma visita dónde instalar el biodigestor y qué hacer con el pozo anterior.",
+    "example": "Ej. Quiero cambiar de sistema e incluir el cierre del pozo anterior."
   },
   "biodigestor-o-camara-septica": {
     "alt": "Biodigestor de plástico y cámara de hormigón en un jardín",
     "keyword": "biodigestor o cámara séptica",
-    "cta": "Comparar los sistemas"
+    "cta": "Comparar los sistemas",
+    "consult": "Para comparar las alternativas en tu terreno conviene incluir el espacio de instalación, la salida del efluente y el acceso para mantenimiento.",
+    "example": "Ej. La casa es de uso permanente y tengo poco espacio junto al baño."
   },
   "capacidad-biodigestor-vivienda": {
     "alt": "Dos biodigestores de distinta capacidad en un depósito",
     "keyword": "biodigestor para 4 personas",
-    "cta": "Consultar la capacidad"
+    "cta": "Consultar la capacidad",
+    "consult": "La cantidad de baños por sí sola dice poco sobre la carga real. Contanos cuánta gente vive en la casa y cómo cambia el uso en los días de mayor ocupación.",
+    "example": "Ej. Vivimos tres personas y los fines de semana a veces somos ocho."
   },
   "como-funciona-biodigestor-domiciliario": {
     "alt": "Bocas de conexión en la parte superior de un tanque plástico",
     "keyword": "qué es un biodigestor y para qué sirve",
-    "cta": "Consultar por la instalación"
+    "cta": "Consultar por la instalación",
+    "consult": "Si estás proyectando la instalación, contanos qué ambientes van a descargar al equipo y qué destino se prevé para el agua tratada.",
+    "example": "Ej. Estoy haciendo una casa y todavía no definí la salida del equipo."
   },
   "salida-efluente-biodigestor": {
     "alt": "Tubería perforada sobre grava en un campo de infiltración",
     "keyword": "salida de agua del biodigestor",
-    "cta": "Evaluar la salida del agua"
+    "cta": "Evaluar la salida del agua",
+    "consult": "Algunas cotizaciones terminan en la boca de salida del tanque. Si necesitás resolver el tramo siguiente, indicá qué parte de la obra ya está hecha.",
+    "example": "Ej. El equipo ya está instalado. Falta definir adónde va el líquido."
   },
   "mantenimiento-biodigestor": {
     "alt": "Técnico con planilla junto a la tapa cerrada de un biodigestor",
     "keyword": "mantenimiento del biodigestor",
-    "cta": "Consultar el mantenimiento"
+    "cta": "Consultar el mantenimiento",
+    "consult": "Para decidir qué mantenimiento corresponde hace falta identificar el equipo. Si no tenés la ficha, puede servir el dato que figura en la factura de compra.",
+    "example": "Ej. Tengo la factura y la fecha de la última visita de mantenimiento."
   },
   "biodigestor-autolimpiable": {
     "alt": "Válvula lateral de un tanque y caño de descarga",
     "keyword": "biodigestor autolimpiable",
-    "cta": "Consultar por mi equipo"
+    "cta": "Consultar por mi equipo",
+    "consult": "¿La duda es por la frecuencia del servicio o por un cambio en el funcionamiento? Contanos qué indica el manual de tu modelo, si lo tenés.",
+    "example": "Ej. Quisiera revisar un equipo autolimpiable que ya está en uso."
   },
   "biodigestor-mal-olor": {
     "alt": "Mujer que se tapa la nariz junto a un tanque en el patio",
     "keyword": "biodigestor con mal olor",
-    "cta": "Consultar por el olor"
+    "cta": "Consultar por el olor",
+    "consult": "La ubicación del olor y su relación con el uso del baño orientan la revisión de la ventilación, las conexiones y el equipo.",
+    "example": "Ej. El olor apareció en el baño después de una reforma en el patio."
   },
   "biodigestor-rebalsa": {
     "alt": "Agua en la superficie alrededor de la tapa de un biodigestor",
     "keyword": "biodigestor rebalsado",
-    "cta": "Consultar por el rebalse"
+    "cta": "Consultar por el rebalse",
+    "consult": "Para pedir una revisión del desborde, indicá dónde apareció el líquido y si el problema también se nota dentro de la vivienda. Evitá el contacto con el derrame.",
+    "example": "Ej. Tras la lluvia hubo un desborde y la ducha desagota lento."
   },
   "productos-limpieza-biodigestor": {
     "alt": "Productos de limpieza y guantes en un lavadero",
     "keyword": "productos de limpieza y biodigestor",
-    "cta": "Consultar por la instalación"
+    "cta": "Consultar por la instalación",
+    "consult": "Si el cambio coincidió con el uso de un producto, una foto de su etiqueta puede ayudar a contrastar sus indicaciones con las del fabricante del equipo.",
+    "example": "Ej. Tengo el envase del limpiador y la ficha del biodigestor."
   },
   "lavarropas-biodigestor": {
     "alt": "Lavarropas doméstico con manguera de descarga visible",
     "keyword": "lavarropas y biodigestor",
-    "cta": "Evaluar la conexión"
+    "cta": "Evaluar la conexión",
+    "consult": "Si estás por agregar un lavadero, podemos revisar la conexión prevista y qué admite el modelo instalado antes de modificar las cañerías.",
+    "example": "Ej. Quiero sumar un lavadero. Los sábados hago varias tandas."
   },
   "biodigestor-debajo-entrada-autos": {
     "alt": "Tapa de inspección junto al camino de entrada a la cochera",
     "keyword": "biodigestor bajo entrada de autos",
-    "cta": "Revisar la ubicación"
+    "cta": "Revisar la ubicación",
+    "consult": "Para evaluar una entrada vehicular hay que conocer el tránsito previsto y las condiciones de instalación del fabricante. Si existe un proyecto, podés compartirlo.",
+    "example": "Ej. Quiero hacer la cochera donde figura el equipo en el plano."
   },
   "comprar-biodigestor-antes-instalar": {
     "alt": "Revisión del equipo con un instalador antes de comprarlo",
     "keyword": "comprar un biodigestor",
-    "cta": "Consultar antes de comprar"
+    "cta": "Consultar antes de comprar",
+    "consult": "Antes de encargar el equipo, contanos qué modelos estás comparando. La posibilidad de ingresarlo al fondo y la descarga prevista pueden cambiar la elección.",
+    "example": "Ej. Tengo dos fichas técnicas y el acceso al fondo es estrecho."
   },
   "puesta-en-marcha-biodigestor": {
     "alt": "Entrega de la documentación de la instalación sanitaria en una vivienda",
     "keyword": "puesta en marcha de biodigestor",
-    "cta": "Consultar por la entrega"
+    "cta": "Consultar por la entrega",
+    "consult": "Si todavía no te entregaron la instalación, conviene precisar qué falta verificar antes de usarla. Contanos qué indicó la persona que hizo la obra.",
+    "example": "Ej. Ya instalaron el tanque y falta revisar la salida."
   },
   "anular-pozo-ciego": {
     "alt": "Albañil alisando una cubierta circular de cemento en el jardín",
     "keyword": "sellar un pozo ciego viejo",
-    "cta": "Consultar por el sellado"
+    "cta": "Consultar por el sellado",
+    "consult": "Decinos qué uso va a tener el sector después del cierre. No es lo mismo recuperar un jardín que planificar una futura entrada de vehículos.",
+    "example": "Ej. Ya tengo conexión cloacal y quiero recuperar el espacio del patio."
   },
   "localizar-pozo-ciego": {
     "alt": "Persona que señala un círculo en el plano de una vivienda",
     "keyword": "localizar un pozo ciego",
-    "cta": "Consultar por un relevamiento"
+    "cta": "Consultar por un relevamiento",
+    "consult": "Si desconocés la ubicación del pozo, sirven las referencias de antiguos ocupantes y los planos de reformas. No es necesario buscarlo haciendo perforaciones.",
+    "example": "Ej. Compré la casa y los planos viejos no muestran dónde está el pozo."
   },
   "pozo-antiguo-durante-obra": {
     "alt": "Pozo antiguo descubierto bajo el piso de un patio en obra",
     "keyword": "pozo viejo debajo del piso",
-    "cta": "Evaluar el pozo encontrado"
+    "cta": "Evaluar el pozo encontrado",
+    "consult": "Para orientar la visita, contanos qué estaba haciendo el equipo de obra cuando apareció la cavidad. Mantené el sector aislado y sin cargas hasta que se evalúe.",
+    "example": "Ej. Al levantar el piso apareció un hueco y frenamos la obra."
   },
   "comprar-casa-pozo-ciego": {
     "alt": "Mano con llaves frente a una casa con jardín",
     "keyword": "comprar una casa con pozo ciego",
-    "cta": "Consultar antes de comprar"
+    "cta": "Consultar antes de comprar",
+    "consult": "Si estás evaluando la compra, podemos revisar qué antecedentes existen y qué queda por comprobar en una visita coordinada con el propietario.",
+    "example": "Ej. Voy a comprar una casa y el dueño no tiene planos sanitarios."
   },
   "construir-sobre-pozo-ciego": {
     "alt": "Ampliación de una casa cerca de un pozo antiguo en el patio",
     "keyword": "construir sobre un pozo ciego",
-    "cta": "Evaluar la ampliación"
+    "cta": "Evaluar la ampliación",
+    "consult": "La ubicación de las futuras cargas es clave para coordinar la revisión sanitaria con quien proyecta la estructura. El cierre del pozo es solo una parte de esa evaluación.",
+    "example": "Ej. El plano de ampliación coincide con un pozo que se dejó de usar."
   },
   "raices-canerias-pozo-ciego": {
     "alt": "Raíces que rodean una cañería de desagüe enterrada",
     "keyword": "raíces en cañerías",
-    "cta": "Consultar por la cañería"
+    "cta": "Consultar por la cañería",
+    "consult": "Si las raíces reaparecieron después de un destape, un informe anterior puede indicar dónde conviene evaluar la reparación del conducto.",
+    "example": "Ej. Encontraron raíces dos veces en el mismo tramo del desagüe."
   },
   "agregar-bano-pozo-ciego": {
     "alt": "Caño de desagüe que sobresale del piso de un baño en obra",
     "keyword": "agregar baño al pozo ciego",
-    "cta": "Evaluar un baño nuevo"
+    "cta": "Evaluar un baño nuevo",
+    "consult": "Contanos si el baño nuevo va a servir a los mismos ocupantes o a otra vivienda dentro del lote. Esa diferencia cambia la descarga que habría que admitir.",
+    "example": "Ej. Quiero agregar un baño para un departamento al fondo."
   },
   "casa-fin-semana-sistema-sanitario": {
     "alt": "Casa de fin de semana con jardín y pileta",
     "keyword": "saneamiento de casa de fin de semana",
-    "cta": "Consultar por mi quinta"
+    "cta": "Consultar por mi quinta",
+    "consult": "En una quinta puede cambiar mucho la ocupación de un fin de semana a otro. Indicá cuántos días queda vacía y cuándo recibe más gente.",
+    "example": "Ej. La usamos dos fines de semana por mes y en verano vienen invitados."
   },
   "separar-pluviales-pozo-ciego": {
     "alt": "Bajada pluvial que descarga sobre una rejilla en un patio",
     "keyword": "separar pluviales del pozo",
-    "cta": "Revisar los pluviales"
+    "cta": "Revisar los pluviales",
+    "consult": "Si el problema empezó al techar una galería o agregar una canaleta, contanos qué cambió. Eso ayuda a ubicar el desagüe que habría que revisar.",
+    "example": "Ej. Desde que techamos el patio, la rejilla rebalsa con la lluvia."
   },
   "llego-cloaca-que-hacer-pozo": {
     "alt": "Tapa de la red de saneamiento en una calle residencial",
     "keyword": "cegar pozo al conectar a cloacas",
-    "cta": "Consultar por la anulación"
+    "cta": "Consultar por la anulación",
+    "consult": "La conexión a la red y el cierre del sistema anterior son etapas distintas. Contanos si ya hay servicio habilitado frente a la propiedad.",
+    "example": "Ej. Ya hay red en mi cuadra. Quiero cotizar el cierre del pozo."
   },
   "camara-septica-pvc-o-cemento": {
     "alt": "Cámara plástica y cámara premoldeada de hormigón antes de instalarse",
     "keyword": "cámara séptica PVC o cemento",
-    "cta": "Consultar qué cámara elegir"
+    "cta": "Consultar qué cámara elegir",
+    "consult": "Si tenés una cámara prefabricada en vista, mandanos la ficha. El acceso al fondo y la posición de las conexiones ayudan a comparar con una cámara hecha en el lugar.",
+    "example": "Ej. El pasillo es angosto. ¿Entra una cámara prefabricada?"
   },
   "precio-camara-septica": {
     "alt": "Plano, calculadora y accesorios con una cámara de hormigón al fondo",
     "keyword": "precio de cámara séptica instalada",
-    "cta": "Cotizar mi cámara séptica"
+    "cta": "Cotizar mi cámara séptica",
+    "consult": "Para cotizar una cámara nueva, aclará si hay que retirar otra, modificar la cañería o reponer un piso. Esas tareas pueden cambiar el total.",
+    "example": "Ej. Necesito cambiar la cámara y conservar las baldosas del patio."
   },
   "camara-septica-llena": {
     "alt": "Tapa de hormigón y baldosas húmedas en un patio",
     "keyword": "cámara séptica llena de agua",
-    "cta": "Consultar por el rebalse de la cámara"
+    "cta": "Consultar por el rebalse de la cámara",
+    "consult": "Si el agua se devuelve por una rejilla o hay un derrame, mencioná ese síntoma al consultar. No abras la cámara para comprobar el nivel.",
+    "example": "Ej. La última limpieza fue hace dos meses y volvió el olor en el patio."
   },
   "pozo-ciego-para-bano": {
     "alt": "Baño en obra con inodoro nuevo y salida al jardín",
     "keyword": "pozo ciego para baño",
-    "cta": "Cotizar el pozo para mi baño"
+    "cta": "Cotizar el pozo para mi baño",
+    "consult": "Si el baño todavía está en proyecto, el presupuesto depende también de cómo se llega al punto de descarga. Podés consultar aunque aún no tengas medidas definitivas.",
+    "example": "Ej. Estoy armando un baño al fondo y necesito evaluar cómo conectarlo."
   },
   "cada-cuanto-desagotar-pozo-ciego": {
     "alt": "Camión atmosférico con manguera de aspiración frente a una vivienda",
     "keyword": "cada cuánto se vacía un pozo ciego",
-    "cta": "Evaluar por qué se llena seguido"
+    "cta": "Evaluar por qué se llena seguido",
+    "consult": "Cuando los desagotes duran cada vez menos, interesa saber qué cambió entre una visita y la siguiente. Consultanos si necesitás evaluar la instalación.",
+    "example": "Ej. El último desagote duró un mes y antes duraba casi todo el año."
   },
   "reactivador-pozo-ciego": {
     "alt": "Envase cerrado y tapa de un pozo en el jardín",
     "keyword": "reactivador de pozo ciego",
-    "cta": "Consultar por falta de absorción"
+    "cta": "Consultar por falta de absorción",
+    "consult": "Si ya se usó un producto y el problema continúa, indicá cuál fue y cuándo empezó la falla. Eso permite evaluar qué conviene revisar antes de gastar otra vez.",
+    "example": "Ej. Usaron un reactivador y el desagüe sigue funcionando lento."
   },
   "camara-inspeccion-cloacal-rota": {
     "alt": "Tapa cuadrada agrietada en el piso del patio",
     "keyword": "cámara de inspección cloacal rota",
-    "cta": "Consultar por la cámara rota"
+    "cta": "Consultar por la cámara rota",
+    "consult": "Una rotura de la tapa y un daño en el cuerpo de la cámara tienen alcances distintos. Describí lo que se vea desde un lugar seguro y dejá la cámara cerrada.",
+    "example": "Ej. Cedió una esquina del marco de la tapa en el paso al patio."
   },
   "lecho-nitrificante-o-pozo-absorbente": {
     "alt": "Biodigestor junto a un campo de infiltración con grava y cañerías",
     "keyword": "biodigestor con lecho nitrificante",
-    "cta": "Consultar por la salida"
+    "cta": "Consultar por la salida",
+    "consult": "Si ya elegiste un biodigestor, contanos si la propuesta incluye el sistema de infiltración. Para comparar alternativas hay que evaluar el suelo y el espacio disponible.",
+    "example": "Ej. Me cotizaron el tanque y falta resolver la salida al terreno."
   },
   "pozo-ciego-aros-o-ladrillos": {
     "alt": "Aros de hormigón y ladrillos acopiados en el terreno de la obra",
     "keyword": "aros de cemento para pozo ciego",
-    "cta": "Cotizar la obra completa"
+    "cta": "Cotizar la obra completa",
+    "consult": "Cuando compares aros y ladrillos, fijate si las dos cotizaciones contemplan el ingreso de materiales, la cubierta y las conexiones. Podemos revisar el alcance de la obra.",
+    "example": "Ej. Tengo dos propuestas. ¿Cómo entrarían los aros al fondo?"
   },
   "pozo-de-bombeo-cloacal": {
     "alt": "Desagüe previsto en el piso de un subsuelo con una ventana a nivel de la vereda",
     "keyword": "pozo de bombeo cloacal",
-    "cta": "Consultar por el desagüe"
+    "cta": "Consultar por el desagüe",
+    "consult": "Si tenés un corte del proyecto con los niveles del subsuelo y de la vereda, podés adjuntarlo por WhatsApp. También sirve contar qué artefactos necesitan desagüe.",
+    "example": "Ej. El baño está en el subsuelo. ¿Hace falta una bomba?"
   },
   "trampa-de-grasa-biodigestor": {
     "alt": "Sifón blanco y descarga de la bacha de acero bajo la mesada de una cocina",
     "keyword": "trampa de grasa para biodigestor",
-    "cta": "Consultar por la cocina"
+    "cta": "Consultar por la cocina",
+    "consult": "Para revisar el recorrido desde la cocina, indicá si el equipo ya recibe esa descarga o si estás evaluando conectarla por primera vez.",
+    "example": "Ej. El equipo recibe el baño y quiero conectar la cocina."
   }
 }

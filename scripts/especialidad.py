@@ -48,7 +48,7 @@ class Especialidad:
         </header>'''
 
 
-    def footer(self, prefix,topic):
+    def footer(self, prefix,topic,question=None):
         return f'''<footer id="main-footer" class="footer"><div class="wrap">
           <strong>WEC Construcciones · {self.label}</strong>
           <nav aria-label="Al pie"><a href="{prefix}{self.path}/">{self.label}</a>
@@ -66,7 +66,7 @@ class Especialidad:
           <form id="consulta-form" method="dialog">
             <h2 id="consulta-titulo">{self.dialog_title}</h2><p id="tema"></p>
             {location_fields(self.path,fees=False)}
-            <label>Contanos qué pasa <small>(opcional)</small><textarea name="detalle" maxlength="600" rows="3" placeholder="{self.example}"></textarea></label>
+            <label>Contanos qué pasa <small>(opcional)</small><textarea name="detalle" maxlength="600" rows="3" placeholder="{esc(question or self.example)}"></textarea></label>
             <button class="button whatsapp" type="submit">{icon('wa')}Continuar en WhatsApp</button>
             <p class="note">Podés revisar el mensaje y adjuntar fotos en WhatsApp. La web usa tus datos para preparar la consulta en tu dispositivo.</p>
           </form>

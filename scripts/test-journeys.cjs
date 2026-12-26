@@ -126,6 +126,14 @@ async function check(browser,width) {
   await goto('guias/pozo-de-bombeo-cloacal/');
   await field('main .wa-link').click();
   assert(await field('#consulta-form .inline-link').isHidden());
+  const description=field('#consulta-form [name=detalle]');
+  const example=await description.getAttribute('placeholder');
+  assert(example && await description.inputValue()==='');
+  assert(await description.evaluate(t=>t.scrollHeight<=t.clientHeight+2));
+  await field('#consulta-form [name=zona]').selectOption(caba);
+  await field('#consulta-form [name=localidad]').fill('Caballito');
+  const message=await preview();
+  assert(message.includes(await field('h1').textContent()) && !message.includes(example));
   await pick('servicios/camaras-septicas/','Villa Devoto');
   await field('main .wa-link').click();
   await visit('#consulta-form .inline-link','#calcular-camara');

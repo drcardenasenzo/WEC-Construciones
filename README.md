@@ -53,6 +53,7 @@ En obras sanitarias se estima la mano de obra en pesos, en efectivo. La referenc
 
 ## Contenido
 
+- En `content/covers.json`, `consult` es el cierre de cada guía sanitaria y `example` es el ejemplo del formulario. En piscinas y albañilería se usa la pregunta `ask` de cada guía. Los textos de ayuda quedan fuera del mensaje de WhatsApp.
 - `content/articles.py`: 61 artículos, cada uno con una intención principal, secciones propias y datos para iniciar una consulta.
 - `content/editorial-map.json`: mapa de URLs e intenciones generado; revisar antes de agregar artículos para evitar solapamientos.
 - `content/gallery.json`: galería compartida por inicio, servicios, artículos y trabajos. Agregar allí nuevas fotos y sus descripciones, poner el archivo optimizado en `assets/` y regenerar. No inventar localidad, fecha, cliente o solución de una obra.
