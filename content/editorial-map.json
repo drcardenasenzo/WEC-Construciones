@@ -121,8 +121,8 @@
   },
   {
     "url": "guias/cuanto-cuesta-pozo-ciego/",
-    "intencion": "¿Cuánto sale hacer un pozo ciego en Buenos Aires?",
-    "consulta": "cuánto sale hacer un pozo ciego",
+    "intencion": "¿Cuánto sale hacer un pozo ciego de 4 o 6 metros en Buenos Aires?",
+    "consulta": "precio de pozo ciego por metro",
     "grupo": "Precios y obra",
     "servicio": "pozos-ciegos",
     "relacionados": [
@@ -163,7 +163,7 @@
     "servicio": "pozos-ciegos",
     "relacionados": [
       "cuanto-cuesta-pozo-ciego",
-      "comparar-presupuestos-pozo-ciego",
+      "pozo-ciego-aros-o-ladrillos",
       "cuanto-tarda-hacer-pozo-ciego"
     ]
   },
@@ -259,14 +259,14 @@
     "servicio": "camaras-septicas",
     "relacionados": [
       "camara-septica-y-pozo-diferencias",
-      "camara-septica-pvc-o-cemento",
+      "camara-inspeccion-cloacal-rota",
       "separar-pluviales-pozo-ciego"
     ]
   },
   {
     "url": "guias/pozo-ciego-pozo-absorbente-pozo-negro/",
-    "intencion": "Pozo ciego, pozo negro y pozo absorbente, ¿son lo mismo?",
-    "consulta": "qué es un pozo ciego",
+    "intencion": "Pozo cloacal, ciego, negro o absorbente, ¿son lo mismo?",
+    "consulta": "pozo cloacal",
     "grupo": "Sistemas sanitarios",
     "servicio": "pozos-ciegos",
     "relacionados": [
@@ -301,7 +301,7 @@
   },
   {
     "url": "guias/precio-instalacion-biodigestor/",
-    "intencion": "¿Cuánto sale instalar un biodigestor en Buenos Aires?",
+    "intencion": "¿Cuánto cuesta un biodigestor instalado en Buenos Aires?",
     "consulta": "precio de instalación de biodigestor",
     "grupo": "Biodigestores",
     "servicio": "biodigestores",
@@ -366,7 +366,7 @@
     "grupo": "Biodigestores",
     "servicio": "biodigestores",
     "relacionados": [
-      "terreno-no-absorbe-efluentes",
+      "lecho-nitrificante-o-pozo-absorbente",
       "napa-alta-pozo-biodigestor",
       "biodigestor-rebalsa"
     ]
@@ -669,6 +669,42 @@
       "pozo-ciego-no-absorbe",
       "pozo-ciego-se-llena-rapido",
       "pozo-ciego-o-caneria-tapada"
+    ]
+  },
+  {
+    "url": "guias/camara-inspeccion-cloacal-rota/",
+    "intencion": "Se rompió la cámara de inspección cloacal, ¿se puede reparar?",
+    "consulta": "cámara de inspección cloacal rota",
+    "grupo": "Problemas",
+    "servicio": "camaras-septicas",
+    "relacionados": [
+      "camara-inspeccion-camara-septica",
+      "olor-pozo-ciego-patio",
+      "pozo-ciego-o-caneria-tapada"
+    ]
+  },
+  {
+    "url": "guias/lecho-nitrificante-o-pozo-absorbente/",
+    "intencion": "¿Lecho nitrificante o pozo absorbente para el biodigestor?",
+    "consulta": "biodigestor con lecho nitrificante",
+    "grupo": "Biodigestores",
+    "servicio": "biodigestores",
+    "relacionados": [
+      "precio-instalacion-biodigestor",
+      "terreno-no-absorbe-efluentes",
+      "salida-efluente-biodigestor"
+    ]
+  },
+  {
+    "url": "guias/pozo-ciego-aros-o-ladrillos/",
+    "intencion": "Pozo ciego con aros de cemento o ladrillos, ¿cuál cuesta menos?",
+    "consulta": "aros de cemento para pozo ciego",
+    "grupo": "Precios y obra",
+    "servicio": "pozos-ciegos",
+    "relacionados": [
+      "materiales-pozo-ciego",
+      "cuanto-cuesta-pozo-ciego",
+      "pozo-ciego-sin-acceso-maquina"
     ]
   }
 ]

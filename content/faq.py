@@ -94,8 +94,8 @@ FAQ = {
     ),
     # Sistemas sanitarios
     'pozo-ciego-pozo-absorbente-pozo-negro': (
-        '¿Qué escribo si no sé cómo se llama la instalación?',
-        'Un mensaje como “Vivo en un PH de San Miguel. En el patio hay dos tapas y cada vez que llueve vuelve agua por la rejilla del lavadero. No sé si compartimos el desagüe con la otra unidad” alcanza para iniciar la consulta. Adaptalo a lo que sabés de tu casa.',
+        'Necesito un pozo nuevo, ¿qué datos mando para pedir precio?',
+        '“Estamos terminando una casa en San Miguel para cuatro personas. Todavía no llega la red y tenemos libre el fondo. ¿Qué hay que evaluar para cotizar la obra?” Un mensaje así alcanza para empezar. Si ya tenés una propuesta, agregá si incluye el tratamiento previo y las conexiones. Esos trabajos influyen en el [precio de un pozo ciego](cuanto-cuesta-pozo-ciego).',
     ),
     'terreno-no-absorbe-efluentes': (
         '¿Alcanza con que el patio se seque rápido después de llover?',
@@ -107,8 +107,8 @@ FAQ = {
     ),
     # Biodigestores
     'precio-instalacion-biodigestor': (
-        '¿La calculadora de pozos sirve para estimar un biodigestor?',
-        'Para un biodigestor pedinos una propuesta específica. Si ya te ofrecieron un equipo, compartí por WhatsApp la ficha del modelo y el listado de accesorios. Contanos si te lo entregan en la vivienda y si tenés que retirar una instalación anterior. Esos datos ayudan a separar lo que aporta el vendedor de lo que falta cotizar en obra.',
+        '¿Puedo pedir un presupuesto antes de comprar el biodigestor?',
+        'Sí. Indicá por WhatsApp en qué localidad está la obra, cuántas personas usarán la vivienda y si se trata de una casa de uso diario o de fin de semana. Si tenés un modelo en vista, mandanos la ficha. Podemos ayudarte a [revisar la compra](comprar-biodigestor-antes-instalar) y a definir qué hace falta verificar en el terreno antes de cerrar el precio.',
     ),
     'reemplazar-pozo-por-biodigestor': (
         '¿Cómo sé qué caños se pueden aprovechar?',
@@ -234,5 +234,17 @@ FAQ = {
     'reactivador-pozo-ciego': (
         'El nivel bajó durante unos días, ¿cómo sé si fue por el producto?',
         'Si al mismo tiempo dejó de llover, se hizo un desagote o hubo menos personas en la casa, también cambió el balance de agua. Lo importante es saber qué pasa con el uso habitual y si vuelven los síntomas. Para eso sirven las fechas de los episodios, sin necesidad de abrir el pozo.',
+    ),
+    'camara-inspeccion-cloacal-rota': (
+        '¿Qué hago si comparto la cámara con otra vivienda?',
+        'Avisales a los vecinos que usan ese paso. Acordá con el instalador qué desagües deberán quedar fuera de uso y durante cuánto tiempo. Para iniciar la consulta alcanza con describir lo ocurrido y mencionar si hay más de una vivienda afectada. Si tenés un plano, puede ayudar a [identificar el tipo de cámara](camara-inspeccion-camara-septica).',
+    ),
+    'lecho-nitrificante-o-pozo-absorbente': (
+        '¿Sirve el mismo lecho si sumo otra vivienda al fondo?',
+        'Otra vivienda puede aumentar el caudal diario y ocupar parte de la superficie destinada a la infiltración. Si pensás ampliar, contanos cuántas personas usarían el sistema y dónde se construiría. Hay que revisar tanto la [capacidad del biodigestor](capacidad-biodigestor-vivienda) como el espacio que quedaría para recibir el líquido.',
+    ),
+    'pozo-ciego-aros-o-ladrillos': (
+        '¿Puedo aprovechar una oferta del corralón antes de elegir al instalador?',
+        'Pedí una cotización escrita con la vigencia del precio y las condiciones de entrega. Antes de señar, confirmá con quien proyecta la obra que esas piezas sirven para el terreno y que hay dónde descargarlas. Si se trata de un reemplazo, incluí en el [presupuesto del pozo nuevo](cuanto-cuesta-pozo-ciego) qué se hará con el anterior.',
     ),
 }

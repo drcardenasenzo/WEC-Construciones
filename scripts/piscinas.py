@@ -19,8 +19,12 @@ PHOTOS = {
     'pintura-suelta': (1000,667,'Pintura celeste ampollada y descascarada en una pared de la pileta'),
     'fisura': (1000,667,'Fisura en una pared de la pileta junto a la escalera'),
     'venecitas': (1600,900,'Piscina revestida con venecitas turquesas y escalones sumergidos'),
+    'renovar-solarium': (864,576,'Baldosas atérmicas claras y desagüe lineal junto al borde de una pileta'),
+    'color-venecitas': (864,576,'Muestras de venecitas blancas, azules y verdes al lado del agua'),
+    'cambio-pintura': (864,576,'Pintura azul gastada sobre una capa celeste en una pileta de material'),
 }
-GENERATED = {'solarium','sarro','skimmer','venecitas','venecitas-sueltas','pintura-suelta','fisura'}
+GENERATED = {'solarium','sarro','skimmer','venecitas','venecitas-sueltas','pintura-suelta','fisura',
+             'renovar-solarium','color-venecitas','cambio-pintura'}
 TILES = ['Nature Bali','Aqua','Blanco','Arena','Gris','Verde tornasol','Celeste claro','Niebla celeste',
          'Mix blanco, celeste y azul','Mix celeste y azul','Verde aguamarina','Niebla azul','Piedra Bali']
 EDGES = ['Blanco','Marfil','París','Gris','Perla']
@@ -40,9 +44,9 @@ class Piscinas(Especialidad):
     dialog_title = 'Consultá por tu pileta'
     example = 'Por ejemplo, se levantó la pintura de los escalones.'
     contact_title = 'Pedí un presupuesto de reparación'
-    contact_copy = 'Contanos de qué material es tu pileta y qué cambió. Podés adjuntar fotos en WhatsApp.'
-    home_title = 'Reparación de piscinas en CABA y Gran Buenos Aires'
-    description = 'Arreglo de piletas de material en Capital Federal y el conurbano. Venecitas, pintura, bordes, fisuras y pérdidas de agua. Pedí presupuesto por WhatsApp.'
+    contact_copy = 'Indicá la localidad, las medidas aproximadas y si la pileta está pintada o tiene venecitas. En WhatsApp podés sumar una foto general y otra del sector a reparar.'
+    home_title = 'Reparación de piletas de material en CABA y GBA'
+    description = 'Arreglo de piscinas en Capital Federal y Gran Buenos Aires. Consultá por pérdidas de agua, grietas, pintura, venecitas y bordes. Pedí presupuesto por WhatsApp.'
     search_title = 'Arreglos de piletas y revestimientos en Buenos Aires'
     search_description = 'Consultá las guías de reparación de piscinas de WEC. Encontrá tu problema, conocé qué revisa un profesional y pedí un presupuesto en CABA o GBA.'
     library_title = 'Guías para reparar tu piscina'
@@ -58,7 +62,7 @@ class Piscinas(Especialidad):
         ('venecitas','Venecitas y<br>revestimientos','Reponemos paños sueltos y renovamos piletas pintadas. Probá colores y bordes en el muestrario.',
          'Ver el muestrario','#muestras','Revestimiento de piscina con venecitas'),
         ('pintada','Pintura para<br>piletas de material','¿Se descascaró la pintura? Antes de repintar, revisamos qué capas se pueden conservar y qué necesita la superficie.',
-         'Ver guía de pintura','guias/pintar-pileta-de-material/','Repintado de una pileta de material'),
+         'Ver qué incluye el pintado','guias/precio-pintar-pileta/','Repintado de una pileta de material'),
     ]
 
 
@@ -120,10 +124,10 @@ def home():
     for pic,caption in [('escalones','Escalones integrados'),('pared','Paredes de la pileta'),('pintada','Terminación azul'),('borde','Borde perimetral')]:
         gallery += f'''<figure><a class="gallery-link" data-caption="{caption} · Foto de referencia" href="../assets/piscinas/{pic}.webp">
           {site.photo(pic,'../',thumb=True)}</a><figcaption>{caption}</figcaption></figure>'''
-    more = ['pileta-pierde-agua','de-pintura-a-venecitas','precio-reparacion-piscina']
+    more = ['precio-reparacion-piscina','elegir-color-venecitas-pileta','precio-renovar-solarium-pileta']
     return f'''{site.hero()}
     <section class="section wrap" id="reparaciones">
-      {head('¿Qué le pasa a tu pileta?','Reparación y renovación de piscinas de material en CABA y el conurbano bonaerense.')}
+      {head('¿Qué le pasa a tu pileta?','Arreglo de piletas de material en Capital Federal y el conurbano bonaerense. Elegí el problema para ver qué se revisa antes de presupuestar.')}
       <div class="services-grid">{issues}</div>
       <p class="custom-quote">¿Baja el nivel del agua? <a class="inline-link" href="guias/pileta-pierde-agua/">Ver posibles causas de una pérdida</a></p>
     </section>
@@ -139,6 +143,10 @@ def home():
     </div></section>
     <section class="section faq"><div class="wrap">
       {head('Consultas sobre la reparación')}
+      <details><summary>¿Cómo pido presupuesto si mi pileta pierde agua?</summary>
+        <p>Contanos desde cuándo baja el nivel y si notaste algún cambio cuando funciona el filtro. Si la pérdida coincide con el filtrado, conviene <a href="guias/pierde-agua-al-filtrar/">evaluar el circuito de agua</a> antes de presupuestar un arreglo del revestimiento.</p></details>
+      <details><summary>¿Se puede renovar una pileta pintada con venecitas?</summary>
+        <p>Depende del estado de la base. Para comparar las opciones, podés consultar <a href="guias/precio-pintar-pileta/">qué incluye el precio del pintado</a> y <a href="guias/de-pintura-a-venecitas/">qué cambia al pasar a venecitas</a>. Con el muestrario podés elegir una combinación y enviarla junto con tu consulta.</p></details>
       <details><summary>¿Tengo que vaciar la pileta para pedir un presupuesto?</summary>
         <p>Podés consultar con la pileta como está. Si hace falta bajar el nivel o vaciarla, el profesional debe evaluar el terreno, el estado de la estructura y la presencia de agua en el suelo antes de decidirlo.</p></details>
       <details><summary>¿Se puede reparar una parte del revestimiento?</summary>

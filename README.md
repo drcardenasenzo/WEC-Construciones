@@ -19,7 +19,7 @@ En `scripts/especialidad.py` se generan la navegación, las tarjetas, la galerí
 
 ### Albañilería general
 
-La portada de `albanileria/` se configura en `scripts/albanileria.py`. Las 21 guías y sus fuentes se mantienen en `content/guias_albanileria.py`. Los estilos y el cálculo de superficies están en `assets/albanileria/`.
+La portada de `albanileria/` se configura en `scripts/albanileria.py`. Las 27 guías y sus fuentes se mantienen en `content/guias_albanileria.py`. Los estilos y el cálculo de superficies están en `assets/albanileria/`.
 
 En `albanileria/#medidas` se calcula el área bruta de una cara rectangular con dos medidas en metros. Se admite coma o punto y hasta dos decimales. Las medidas válidas y el tipo de trabajo se incorporan al mensaje de WhatsApp. También se puede consultar sin medidas. El precio queda sujeto a evaluación.
 
@@ -29,7 +29,7 @@ En `albanileria/#medidas` se calcula el área bruta de una cara rectangular con 
 
 Desde Servicios se puede entrar a `piscinas/`. La portada, el buscador de `piscinas/guias/` y las páginas individuales se generan con los comandos anteriores. Las consultas de piscinas usan el teléfono de WEC y las zonas configuradas. La persona puede indicar el problema o elegir una combinación de materiales. El valor se solicita por WhatsApp, sin aplicar los precios ni el traslado de las obras sanitarias.
 
-- En `content/guias_piscinas.py` se mantienen las 30 guías, consultas de búsqueda, textos, palabras clave y fuentes. Cada guía necesita una clave y una ruta únicas. Las referencias en el texto usan `[texto](ruta-de-la-guia)` y las tres guías relacionadas usan claves cortas.
+- En `content/guias_piscinas.py` se mantienen las 33 guías, consultas de búsqueda, textos, palabras clave y fuentes. Cada guía necesita una clave y una ruta únicas. Las referencias en el texto usan `[texto](ruta-de-la-guia)` y las tres guías relacionadas usan claves cortas.
 - En `scripts/piscinas.py` se definen las páginas, las imágenes, los modelos y los nombres de los materiales. Al incorporar imágenes ilustrativas, agregarlas a `GENERATED` para identificarlas también en las tarjetas.
 - En el muestrario se pueden comparar la pileta completa y el detalle del borde con la misma combinación. Ambas vistas aplican las texturas de `assets/piscinas/muestras/` al dibujo de `templates/piscina.svg`. Los revestimientos siguen el orden de `TILES` y las piezas de borde el de `EDGES`. El estilo y la interacción están en `assets/piscinas/`. [Origen de las fotos y de las ilustraciones](content/piscinas-imagenes.md).
 
@@ -41,7 +41,7 @@ El campo `prueba` controla el aviso de valores de prueba, tanto en la web como e
 
 ## Contenido
 
-- `content/articles.py`: 56 artículos, cada uno con una intención principal, secciones propias y datos para iniciar una consulta.
+- `content/articles.py`: 59 artículos, cada uno con una intención principal, secciones propias y datos para iniciar una consulta.
 - `content/editorial-map.json`: mapa de URLs e intenciones generado; revisar antes de agregar artículos para evitar solapamientos.
 - `content/gallery.json`: galería compartida por inicio, servicios, artículos y trabajos. Agregar allí nuevas fotos y sus descripciones, poner el archivo optimizado en `assets/` y regenerar. No inventar localidad, fecha, cliente o solución de una obra.
 - `content/search.py`, `content/decisions.py`, `content/faq.py` y `content/related.py` mantienen los títulos y descripciones de búsqueda, ejemplos prácticos, preguntas y relaciones editoriales de las guías.
@@ -75,4 +75,4 @@ Los temas afines se conectan por enlaces; no se crean páginas clonadas por loca
 Se conservó sin modificar la carpeta preexistente del generador de presupuestos. No forma parte del sitemap ni de la navegación comercial.
 
 
-Cada nueva guía lleva su propia fecha de publicación en `published`, portada, frase principal, título, descripción y enlaces. Las 50 originales conservan sus rutas y fecha base. Los enlaces dentro de los párrafos se escriben como `[nombre del tema](slug-de-la-guia)`. El generador solo admite destinos de otras guías registradas. Antes de publicar, actualizá la fecha de revisión y ejecutá el generador y las pruebas. Las expresiones de búsqueda adicionales en `search.py` se usan en el buscador interno.
+Cada nueva guía lleva su propia fecha de publicación en `published`, portada, frase principal, título, descripción y enlaces. Las 50 originales conservan sus rutas y fecha base. Los enlaces dentro de los párrafos se escriben como `[nombre del tema](slug-de-la-guia)`. El generador valida los enlaces a otras guías de la sección. En Piscinas y Albañilería también admite el enlace a la herramienta propia con `[texto](#muestras)` o `[texto](#medidas)`, respectivamente. Al revisar una guía, indicá su fecha en `modified` y conservá `published`. Para las demás páginas, usá la ruta relativa en `page_modified` de `site_config.json`. La fecha general `modified_date` corresponde a la revisión histórica del conjunto. El generador toma la fecha de cada URL para el sitemap y los datos estructurados. Ejecutá el generador y las pruebas antes de publicar. Las expresiones de búsqueda adicionales en `search.py` se usan en el buscador interno.

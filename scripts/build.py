@@ -14,7 +14,7 @@ from faq import FAQ
 from related import RELATIONS
 from search import SEARCH
 from services import SERVICES
-from components import guide_links, C, PRICES, TRAVEL, money, icon, wa, estimate_link, header, footer, gallery, contact
+from components import guide_links, date_label, C, PRICES, TRAVEL, money, icon, wa, estimate_link, header, footer, gallery, contact
 from estudio import carousel, contact_card
 from home import home, service_cards, SERVICE_PHOTOS
 import piscinas, albanileria
@@ -23,16 +23,19 @@ SITES = {s.path:s for s in (piscinas.site, albanileria.site)}
 
 BASE = C['base_url'].rstrip('/') + '/'
 BY = {a['slug']:a for a in ARTICLES}
-PAGES = []
+PAGES = {}
 COVERS = json.loads((ROOT/'content/covers.json').read_text())
-MODIFIED = '13 de diciembre de 2026'
 COUNT = len(ARTICLES)
 
-def layout(path, title, description, body, kind='WebPage', article=None, topic='', image='pozos', crumbs=None):
+def review_date(article):
+    return article.get('modified') or max(article.get('published') or C['publication_date'], C['modified_date'])
+
+def layout(path, title, description, body, kind='WebPage', article=None, topic='', image='pozos', crumbs=None, guides=None):
     prefix = '../' * path.count('/')
     url = BASE + path
     site = SITES.get(path.partition('/')[0])
     is404 = path == '404/'
+    modified = review_date(article) if article else C['page_modified'].get(path, C['modified_date'])
     if article:
         topic = article['title']
     photo = BASE + 'assets/' + image + '.webp'
@@ -40,7 +43,7 @@ def layout(path, title, description, body, kind='WebPage', article=None, topic='
         'url':BASE,'telephone':'+'+C['phone'],'image':BASE+'assets/pozo-interior.webp',
         'logo':BASE+'assets/wec.webp','areaServed':['Ciudad Autónoma de Buenos Aires','Gran Buenos Aires','La Plata','Exaltación de la Cruz']}
     page = {'@type':kind,'@id':url+'#page','url':url,'name':title,'description':description,
-        'inLanguage':'es-AR','publisher':{'@id':BASE+'#business'},'image':photo,'dateModified':C['modified_date']}
+        'inLanguage':'es-AR','publisher':{'@id':BASE+'#business'},'image':photo,'dateModified':modified}
     graph = [business,page]
     extra = ''
     study_assets = ''
@@ -50,11 +53,11 @@ def layout(path, title, description, body, kind='WebPage', article=None, topic='
             graph.append({'@type':'Service','@id':url+'#servicio','name':title,'url':url,
                           'serviceType':site.service,
                           'provider':{'@id':BASE+'#business'},'areaServed':business['areaServed']})
-        elif path == site.path+'/guias/':
-            page['mainEntity'] = {'@type':'ItemList','numberOfItems':len(site.guides),
-                'itemListElement':[{'@type':'ListItem','position':n,'name':a['title'],'url':url+a['slug']+'/'}
-                                   for n,a in enumerate(site.guides,1)]}
         extra = f'<meta property="og:image:alt" content="{esc(site.photos[image.split("/")[-1]][2])}">'
+    if guides is not None:
+        page['mainEntity'] = {'@type':'ItemList','numberOfItems':len(guides),
+            'itemListElement':[{'@type':'ListItem','position':n,'name':a['title'] if site else SEARCH[a['slug']][0],
+                                'url':url+a['slug']+'/'} for n,a in enumerate(guides,1)]}
     if article:
         study_assets = f'''
 <link rel="stylesheet" href="{prefix}assets/estudio/avisos.css?v=1">
@@ -71,7 +74,7 @@ def layout(path, title, description, body, kind='WebPage', article=None, topic='
 <meta property="article:tag" content="{esc(cover['keyword'])}">
 <meta property="article:section" content="{esc(article['category'])}">
 <meta property="article:published_time" content="{published}">
-<meta property="article:modified_time" content="{C['modified_date']}">
+<meta property="article:modified_time" content="{modified}">
 <meta property="og:image:width" content="{width}"><meta property="og:image:height" content="{height}">
 <meta property="og:image:alt" content="{esc(cover['alt'])}">
 <meta name="twitter:image" content="{photo}">
@@ -137,7 +140,7 @@ def layout(path, title, description, body, kind='WebPage', article=None, topic='
     if is404:
         (ROOT/'404.html').write_text(doc.replace('../',BASE))
     else:
-        PAGES.append(path)
+        PAGES[path] = modified
 
 def cover_img(slug, prefix, main=False):
     src = prefix+'assets/guias/'+slug
@@ -194,7 +197,8 @@ def library_card(a):
 featured = ['pozo-ciego-se-llena-rapido','pozo-ciego-desmoronado','cuanto-cuesta-pozo-ciego',
             'camara-septica-pvc-o-cemento','capacidad-biodigestor-vivienda','precio-camara-septica',
             'camara-septica-llena','pozo-ciego-para-bano','anular-pozo-ciego']
-allcards = ''.join(library_card(BY[slug]) for slug in dict.fromkeys([*featured, *BY]))
+library_guides = [BY[slug] for slug in dict.fromkeys([*featured, *BY])]
+allcards = ''.join(library_card(a) for a in library_guides)
 body = f"""<div class="wrap">
 {intro('Guías de pozos ciegos, cámaras sépticas y biodigestores',f'{COUNT} respuestas para tu vivienda en Capital Federal, el conurbano bonaerense y alrededores.')}
 <section class="guide-library" aria-label="Biblioteca de guías">
@@ -206,7 +210,7 @@ body = f"""<div class="wrap">
 </section>{contact('../')}</div>"""
 layout('guias/','Guías sobre pozos ciegos, cámaras sépticas y biodigestores',
        'Consultas sobre derrumbes, pozos llenos, cámaras sépticas, precios y biodigestores. Consultanos por tu casa en Capital Federal y el conurbano.',
-       body,'CollectionPage',crumbs=[('Artículos','guias/')])
+       body,'CollectionPage',crumbs=[('Artículos','guias/')],guides=library_guides)
 
 SOURCES = {
     'casa-sin-cloacas':[('Factibilidad técnica de AySA','https://www.aysa.com.ar/portal/no-follow/tramites/Factibilidad_tecnica')],
@@ -222,9 +226,9 @@ def references(slugs, label, url):
 
 references('pozo-ciego-desmoronado piso-hundido-cerca-pozo tapa-pozo-ciego-rota biodigestor-mal-olor construir-sobre-pozo-ciego pozo-antiguo-durante-obra olor-pozo-ciego-patio',
     'Emergencias 911', 'https://www.argentina.gob.ar/seguridad/911emergencias')
-references('pozo-ciego-desmoronado pozo-antiguo-durante-obra anular-pozo-ciego olor-pozo-ciego-patio localizar-pozo-ciego',
+references('pozo-ciego-desmoronado pozo-antiguo-durante-obra anular-pozo-ciego olor-pozo-ciego-patio localizar-pozo-ciego camara-inspeccion-cloacal-rota',
     'Espacios confinados, SRT (PDF)', 'https://www.argentina.gob.ar/sites/default/files/ft_espacios_confinados_ago2021.pdf')
-references('piso-hundido-cerca-pozo tapa-pozo-ciego-rota construir-sobre-pozo-ciego pozo-ciego-sin-acceso-maquina reparar-o-hacer-pozo-nuevo',
+references('piso-hundido-cerca-pozo tapa-pozo-ciego-rota construir-sobre-pozo-ciego pozo-ciego-sin-acceso-maquina reparar-o-hacer-pozo-nuevo pozo-ciego-aros-o-ladrillos',
     'Prevención en obra, SRT', 'https://www.argentina.gob.ar/srt/prevencion/programas/construccion')
 references('productos-limpieza-biodigestor reactivador-pozo-ciego', 'Centro Nacional de Intoxicaciones', 'https://www.argentina.gob.ar/node/145981')
 references('pozo-ciego-rebalsa-cuando-llueve', 'Recomendaciones ante inundaciones', 'https://www.argentina.gob.ar/sinagir/riesgos-frecuentes/inundacion/que-hacer')
@@ -244,6 +248,7 @@ references('''profundidad-pozo-ciego ubicacion-pozo-ciego-terreno camara-septica
     pozo-ciego-para-bano camara-septica-pvc-o-cemento precio-camara-septica camara-septica-llena
     pozo-ciego-no-absorbe camara-inspeccion-camara-septica casa-sin-cloacas biodigestor-o-camara-septica
     cada-cuanto-desagotar-pozo-ciego agregar-bano-pozo-ciego reemplazar-pozo-por-biodigestor
+    camara-inspeccion-cloacal-rota lecho-nitrificante-o-pozo-absorbente pozo-ciego-aros-o-ladrillos cuanto-cuesta-pozo-ciego
     salida-efluente-biodigestor separar-pluviales-pozo-ciego materiales-pozo-ciego como-funciona-biodigestor-domiciliario''',
     'Guía de instalaciones sanitarias domiciliarias (PDF)', 'https://www.argentina.gob.ar/sites/default/files/if-2023-141050544-apn-dnapysmop-guia.pdf')
 
@@ -254,7 +259,9 @@ def paragraph(body, slug):
 def article_actions(a, placement):
     cover = COVERS[a['slug']]
     chat = wa(cover['cta'] if placement == 'intro' else 'Consultar por WhatsApp', a['title'], placement)
-    if a['service']=='biodigestores' or a['slug']=='cada-cuanto-desagotar-pozo-ciego':
+    if a['service']=='biodigestores' or a['slug'] in ('cada-cuanto-desagotar-pozo-ciego','camara-inspeccion-cloacal-rota'):
+        return chat
+    if a['slug']=='cuanto-cuesta-pozo-ciego' and PRICES['prueba']:
         return chat
     if a['service']=='evaluacion-de-pozos' or a['slug'] in ('raices-canerias-pozo-ciego','separar-pluviales-pozo-ciego','camara-septica-llena'):
         # Los trabajos a medida requieren consulta. El cotizador sirve si hay obra nueva.
@@ -264,6 +271,7 @@ def article_actions(a, placement):
 (ROOT/'assets/estudio/contacto.vcf').write_bytes(contact_card().encode('utf-8'))
 for i,a in enumerate(ARTICLES):
     slug, service = a['slug'], a['service']
+    modified = review_date(a)
     path = 'guias/'+slug+'/'
     title,desc,_ = SEARCH[slug]
     topics = [*a['sections'],DECISIONS[slug],FAQ[slug]]
@@ -290,6 +298,10 @@ for i,a in enumerate(ARTICLES):
         eligibility = 'Si los desagotes duran cada vez menos, consultanos para evaluar si hace falta reparar la instalación.'
     if slug=='casa-fin-semana-sistema-sanitario':
         eligibility = 'Contanos en qué localidad está la quinta y qué sistema usa hoy.'
+    if slug=='cuanto-cuesta-pozo-ciego' and PRICES['prueba']:
+        eligibility = 'Pedí una cotización para tu localidad. Si ya recibiste un presupuesto, indicá qué trabajos incluye para comparar el mismo alcance.'
+    if slug=='camara-inspeccion-cloacal-rota':
+        eligibility = 'Indicá tu localidad y describí la rotura desde un lugar seguro. Dejá la cámara cerrada y mantené el sector libre de circulación.'
     body = f"""<div class="wrap reading">
     <article>
       <header class="article-header">
@@ -306,7 +318,7 @@ for i,a in enumerate(ARTICLES):
       </header>
       <div class="article-layout">
         <div class="article-body">
-          <p class="meta">Actualizado el <time datetime="{C['modified_date']}">{MODIFIED}</time> · Capital Federal y Gran Buenos Aires</p>
+          <p class="meta">Actualizado el <time datetime="{modified}">{date_label(modified)}</time> · Capital Federal y Gran Buenos Aires</p>
           {''.join(sections)}
           <section class="article-checklist"><h2>{esc(COVERS[slug]["cta"])}</h2>
             <p>{eligibility}</p><ul>{checks}</ul>
@@ -354,7 +366,7 @@ def original_clause(number):
     part=re.search(fr'<h3[^>]*>{number}\. [^<]*</h3>(.*?)(?=<h3|<p class="mt-8)',source,re.S)[1]
     return re.sub(r' class="[^"]+"','',part.strip())
 
-info = f"""<div class="wrap">{intro('Servicio y privacidad','Términos y condiciones de WEC Construcciones · '+MODIFIED)}
+info = f"""<div class="wrap">{intro('Servicio y privacidad','Términos y condiciones de WEC Construcciones · '+date_label(C['modified_date']))}
     <div class="article-body info-body">
     <h2>Alcance del servicio</h2>
     <p>WEC Construcciones es una empresa familiar de Enzo Javier Cárdenas, CUIT 20-44055102-6. Trabajamos en Capital Federal, el conurbano y alrededores. La disponibilidad depende de la ubicación y del trabajo. La coordinación de un contrato puede llevar hasta 10 días hábiles.</p>
@@ -376,7 +388,7 @@ layout('404/','Página no encontrada','Buscá la guía que necesitás.',f'<secti
 
 piscinas.site.build(layout, piscinas.home())
 albanileria.site.build(layout, albanileria.home())
-urls = ''.join(f'<url><loc>{BASE+p}</loc><lastmod>{C["modified_date"]}</lastmod></url>\n' for p in PAGES)
+urls = ''.join(f'<url><loc>{BASE+p}</loc><lastmod>{modified}</lastmod></url>\n' for p,modified in PAGES.items())
 (ROOT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls+'</urlset>\n')
 (ROOT/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+BASE+'sitemap.xml\n')
 editorial = [{'url':'guias/'+a['slug']+'/','intencion':a['title'],'consulta':COVERS[a['slug']]['keyword'],'grupo':a['category'],'servicio':a['service'],

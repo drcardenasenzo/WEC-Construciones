@@ -54,9 +54,9 @@ SEARCH = {
     ),
     # Precios y obra
     'cuanto-cuesta-pozo-ciego': (
-        '¿Cuánto sale hacer un pozo ciego en Buenos Aires?',
-        'Cómo calcular el precio de un pozo ciego de 4 o 6 metros en Buenos Aires y sumar cámara, caños y traslado. Estimá la mano de obra con tus medidas.',
-        'precio precios cuesta vale valor costo cotización cotizar cobran pesos presupuesto cotizador calculadora calcular caños pocero poceros pozero pozeros construir excavación metro lineal 4m 6m mts zona oeste norte sur por construcción pozos ciegos provincia capital federal gba caba buenos aires',
+        'Precio de pozo ciego por metro en Buenos Aires',
+        '¿Cuánto sale hacer un pozo ciego de 4 o 6 metros? Qué cambia el costo de la mano de obra, la cámara, las conexiones y el traslado en CABA y GBA.',
+        'cuánto sale hacer un pozo ciego cuesta vale valor precios cotización cotizar cobran pesos presupuesto cotizador calculadora calcular caños pocero poceros pozero pozeros construir excavación metro lineal 4m 6m mts zona oeste norte sur construcción provincia capital federal gba caba buenos aires',
     ),
     'comparar-presupuestos-pozo-ciego': (
         'Cómo comparar dos presupuestos de pozo ciego',
@@ -116,9 +116,9 @@ SEARCH = {
     ),
     # Sistemas sanitarios
     'pozo-ciego-pozo-absorbente-pozo-negro': (
-        'Pozo ciego, negro, cloacal o absorbente, ¿qué cambia?',
-        'Qué es un pozo cloacal, cómo funciona un pozo absorbente y por qué algunas instalaciones necesitan retiros periódicos aunque no estén averiadas.',
-        'nombre nombres llaman mismo significa diferencia absorbente absorvente absorción negro ciego séptico tipos significado pozo cloacal rectangular cuadrado redondo premoldeado estanco qué es un pozo ciego qué es un pozo negro para qué sirve',
+        '¿Pozo cloacal, ciego, negro o absorbente? Diferencias',
+        'Qué es un pozo cloacal, cuándo funciona por infiltración y qué preguntar si una casa se vende con pozo negro en un barrio con red de cloacas.',
+        'nombre nombres llaman mismo significa diferencia absorbente absorvente absorción negro ciego séptico tipos significado pozo cloacal rectangular cuadrado redondo premoldeado estanco qué es un pozo ciego qué es un pozo negro para qué sirve depósito',
     ),
     'terreno-no-absorbe-efluentes': (
         'Qué hacer si el suelo del lote no absorbe agua',
@@ -132,9 +132,9 @@ SEARCH = {
     ),
     # Biodigestores
     'precio-instalacion-biodigestor': (
-        '¿Cuánto cuesta instalar un biodigestor en Buenos Aires?',
-        'Precio del biodigestor, colocación, conexiones y campo de infiltración. Qué incluye la instalación completa y cómo cotizarla en el Gran Buenos Aires.',
-        'precios valor sale cuánto cobran costo cotización cotizar instalado instalador colocación colocar mano de obra completo biodigestor precio instalación presupuesto precio instalar',
+        'Precio del biodigestor instalado en Buenos Aires',
+        'Cuánto cuesta instalar un biodigestor en CABA o GBA y qué incluye el precio. Cómo cotizar la colocación y la salida si ya compraste el equipo.',
+        'precios valor sale cuánto cobran costo cotización cotizar instalado instalador colocación colocar mano de obra completo biodigestor precio instalación presupuesto precio instalar accesorios equipo',
     ),
     'reemplazar-pozo-por-biodigestor': (
         '¿Puedo cambiar mi pozo ciego por un biodigestor?',
@@ -290,5 +290,20 @@ SEARCH = {
         'Reactivador de pozo ciego, ¿sirve si ya no absorbe?',
         'Qué se sabe de los productos para pozos ciegos llenos y cómo se distingue una obstrucción de una pérdida de absorción antes de decidir una obra.',
         'activador reactivador productos pozos ciegos llenos solución bacterias enzimas químicos destapar recuperar no chupa agua',
+    ),
+    'camara-inspeccion-cloacal-rota': (
+        'Cámara de inspección cloacal rota, ¿reparar o cambiar?',
+        'Se partió la tapa, hay olor a cloaca o cedió el piso del patio. Qué debe revisar el instalador y qué incluye el presupuesto de reparación.',
+        'cámara de inspección cloacal rota tapa quebrada rompió marco hundimiento patio registro caja cloaca reparación cambiar reemplazar reconstruir costo precio arreglar instalar instalación pérdida pierde contratapa',
+    ),
+    'lecho-nitrificante-o-pozo-absorbente': (
+        'Biodigestor con lecho nitrificante o pozo absorbente',
+        'Qué incluye un lecho nitrificante y cómo comparar su costo con el de un pozo absorbente según el terreno, la napa y el espacio disponible.',
+        'lecho nitrificante biodigestor con lecho nitrificante campo de infiltración zanjas drenes drenaje caños perforados ramales pozo absorbente diferencias precio comparar presupuesto costo cuánto cuesta conviene',
+    ),
+    'pozo-ciego-aros-o-ladrillos': (
+        'Pozo ciego con aros de cemento o ladrillos, ¿qué conviene?',
+        'Cómo comparar el precio de los aros de cemento para pozo ciego con el costo de revestirlo con ladrillos. Qué sumar por flete, acceso y colocación.',
+        'aros de cemento para pozo ciego precio de aros de cemento para pozo ciego premoldeados anillos hormigón calce calzar ladrillos pared materiales presupuesto costo cuánto sale cuesta comparar colocación flete traslado',
     ),
 }

@@ -13,7 +13,7 @@ RELATIONS={
     10: [11, 13, 51],  # cuanto-cuesta-pozo-ciego
     11: [10, 18, 25],  # comparar-presupuestos-pozo-ciego
     12: [13, 14, 15],  # cuanto-tarda-hacer-pozo-ciego
-    13: [10, 11, 12],  # materiales-pozo-ciego
+    13: [10, 58, 12],  # materiales-pozo-ciego
     14: [15, 10, 12],  # retiro-tierra-pozo-ciego
     15: [14, 17, 12],  # pozo-ciego-sin-acceso-maquina
     16: [24, 23, 53],  # profundidad-pozo-ciego
@@ -21,7 +21,7 @@ RELATIONS={
     18: [3, 10, 26],  # reparar-o-hacer-pozo-nuevo
     19: [53, 22, 49],  # casa-sin-cloacas
     20: [21, 52, 51],  # camara-septica-y-pozo-diferencias
-    21: [20, 50, 48],  # camara-inspeccion-camara-septica
+    21: [20, 56, 48],  # camara-inspeccion-camara-septica
     22: [20, 19, 53],  # pozo-ciego-pozo-absorbente-pozo-negro
     23: [3, 24, 30],  # terreno-no-absorbe-efluentes
     24: [23, 16, 30],  # napa-alta-pozo-biodigestor
@@ -30,7 +30,7 @@ RELATIONS={
     27: [50, 28, 25],  # biodigestor-o-camara-septica
     28: [46, 47, 38],  # capacidad-biodigestor-vivienda
     29: [30, 32, 27],  # como-funciona-biodigestor-domiciliario
-    30: [23, 24, 34],  # salida-efluente-biodigestor
+    30: [57, 24, 34],  # salida-efluente-biodigestor
     31: [32, 39, 35],  # mantenimiento-biodigestor
     32: [31, 38, 29],  # biodigestor-autolimpiable
     33: [34, 31, 5],  # biodigestor-mal-olor
@@ -56,4 +56,7 @@ RELATIONS={
     53: [19, 20, 46],  # pozo-ciego-para-bano
     54: [1, 2, 52],  # cada-cuanto-desagotar-pozo-ciego
     55: [3, 1, 9],  # reactivador-pozo-ciego
+    56: [21, 5, 9],  # camara-inspeccion-cloacal-rota
+    57: [25, 23, 30],  # lecho-nitrificante-o-pozo-absorbente
+    58: [13, 10, 15],  # pozo-ciego-aros-o-ladrillos
 }

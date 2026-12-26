@@ -45,7 +45,7 @@ DECISIONS = {
     # Precios y obra
     'cuanto-cuesta-pozo-ciego': (
         'Traslado y forma de pago en Buenos Aires',
-        'Si la obra está en Paso del Rey, por ejemplo, en el formulario corresponde elegir Provincia de Buenos Aires y el partido de Moreno. Si está en Capital Federal, indicá el barrio. El pago en efectivo se divide en dos partes iguales sobre el importe acordado, una al empezar y otra al terminar.',
+        'Decinos en qué localidad está la obra para confirmar si corresponde un adicional por traslado. Si la casa queda en Paso del Rey, por ejemplo, indicá también el partido de Moreno. En Capital Federal alcanza con el barrio para iniciar la consulta. WEC cobra la mano de obra en efectivo, la mitad al empezar y la otra mitad al terminar.',
     ),
     'comparar-presupuestos-pozo-ciego': (
         '¿Qué pasa si ambos presupuestos dicen “conexión incluida”?',
@@ -94,8 +94,8 @@ DECISIONS = {
     ),
     # Sistemas sanitarios
     'pozo-ciego-pozo-absorbente-pozo-negro': (
-        'Me ofrecieron un “pozo nuevo”, ¿qué tendría que preguntar?',
-        'Preguntá qué va a pasar con el líquido que llega al pozo. ¿Se va a almacenar para que lo retire un camión o se prevé que se infiltre en el terreno? Si la propuesta es de almacenamiento, te interesa saber cómo se organizarían los retiros. Si prevé infiltración, preguntá qué evaluación respalda esa opción para tu lote. Podés pedir estas aclaraciones aunque el anuncio diga simplemente “pozos negros”.',
+        'Ya tengo un pozo cloacal y se llena seguido',
+        'Si el depósito es estanco, los retiros periódicos son parte de su funcionamiento. Si se esperaba que el terreno absorbiera el líquido y ahora el [pozo se llena cada vez más rápido](pozo-ciego-se-llena-rapido), contanos desde cuándo cambió la frecuencia y si coincidió con lluvias o una reforma. Si conservás los remitos del camión, los volúmenes retirados ayudan a evaluar el caso.',
     ),
     'terreno-no-absorbe-efluentes': (
         '¿Sirve el estudio de suelo que encargué para construir la casa?',
@@ -107,8 +107,8 @@ DECISIONS = {
     ),
     # Biodigestores
     'precio-instalacion-biodigestor': (
-        '¿Qué pieza puede faltar aunque compres el kit completo?',
-        'En el manual del biodigestor autolimpiable de Rotoplas, por ejemplo, la cámara que recibe los barros de la extracción figura como un componente que se resuelve aparte. Si ese es el modelo que estás cotizando, preguntá si el proveedor agrega la cámara, si la construye el instalador o si tenés que comprarla por tu cuenta. Tené en cuenta ese importe al comparar el kit con una obra completa.',
+        '¿La cámara de barros viene incluida?',
+        'En el manual del biodigestor autolimpiable de Rotoplas, la cámara que recibe los barros de la extracción figura como un componente aparte. Si es el modelo que estás cotizando, preguntá si el vendedor la suma al pedido o si el instalador prevé construirla. Conviene saber qué incluye cada oferta antes de comparar el total.',
     ),
     'reemplazar-pozo-por-biodigestor': (
         '¿Puedo hacer el cambio en dos etapas?',
@@ -234,5 +234,17 @@ DECISIONS = {
     'reactivador-pozo-ciego': (
         'Qué hacer si ya usaste un producto',
         'Avisá al prestador antes de la visita. Si ya tenés el envase a mano, basta con el nombre y la fecha aproximada de uso. Evitá combinar productos o agregar otras sustancias. Ante una posible exposición, el Centro Nacional de Intoxicaciones atiende en el 0800 333 0160.',
+    ),
+    'camara-inspeccion-cloacal-rota': (
+        'Cuánto puede abarcar el arreglo de la cámara',
+        'Si te ofrecen cambiar la tapa, preguntá si el precio incluye el marco, la contratapa y la terminación alrededor. Si proponen reemplazar la cámara de inspección completa, pedí que identifiquen el daño que lo justifica. Al comparar presupuestos, fijate si contemplan retirar la cámara anterior, reconectar los ramales, comprobar el desagüe y reponer el piso.',
+    ),
+    'lecho-nitrificante-o-pozo-absorbente': (
+        'Me cotizaron el mismo biodigestor con dos salidas distintas',
+        'Supongamos que una propuesta incluye el campo de infiltración terminado y la otra cuenta con reutilizar un pozo que se llena cada vez más rápido. Antes de elegir la segunda por precio, preguntá qué evaluación respalda el uso de ese pozo y cuánto cambiaría el [presupuesto de instalación](precio-instalacion-biodigestor) si hubiera que reemplazarlo.',
+    ),
+    'pozo-ciego-aros-o-ladrillos': (
+        '¿Qué material ayuda a que el pozo absorba mejor?',
+        'La absorción depende de las capas permeables del terreno y de la superficie que el diseño deja disponible para infiltrar el efluente tratado. Si el suelo admite poca agua o la napa está alta, cambiar el material de la pared difícilmente resuelva esa limitación. El profesional debe comprobar la viabilidad del sistema y cómo sostener las paredes de forma segura.',
     ),
 }

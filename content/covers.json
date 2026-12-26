@@ -51,8 +51,8 @@
   },
   "cuanto-cuesta-pozo-ciego": {
     "alt": "Plano de vivienda, cinta métrica y calculadora sobre la mesa de obra",
-    "keyword": "cuánto sale hacer un pozo ciego",
-    "cta": "Pedir una cotización"
+    "keyword": "precio de pozo ciego por metro",
+    "cta": "Cotizar mi pozo ciego"
   },
   "comparar-presupuestos-pozo-ciego": {
     "alt": "Comparación de dos presupuestos para una misma vivienda",
@@ -111,8 +111,8 @@
   },
   "pozo-ciego-pozo-absorbente-pozo-negro": {
     "alt": "Interior de un pozo revestido con ladrillos y entrada de cañería",
-    "keyword": "qué es un pozo ciego",
-    "cta": "Consultar por el tipo de pozo"
+    "keyword": "pozo cloacal",
+    "cta": "Consultar por mi instalación"
   },
   "terreno-no-absorbe-efluentes": {
     "alt": "Charco en una depresión de tierra junto al césped",
@@ -127,7 +127,7 @@
   "precio-instalacion-biodigestor": {
     "alt": "Presupuesto de instalación con accesorios y biodigestor al fondo",
     "keyword": "precio de instalación de biodigestor",
-    "cta": "Pedir una cotización"
+    "cta": "Cotizar la instalación"
   },
   "reemplazar-pozo-por-biodigestor": {
     "alt": "Biodigestor nuevo junto al cierre de un pozo antiguo",
@@ -278,5 +278,20 @@
     "alt": "Envase cerrado y tapa de un pozo en el jardín",
     "keyword": "reactivador de pozo ciego",
     "cta": "Consultar por falta de absorción"
+  },
+  "camara-inspeccion-cloacal-rota": {
+    "alt": "Tapa cuadrada agrietada en el piso del patio",
+    "keyword": "cámara de inspección cloacal rota",
+    "cta": "Consultar por la cámara rota"
+  },
+  "lecho-nitrificante-o-pozo-absorbente": {
+    "alt": "Biodigestor junto a un campo de infiltración con grava y cañerías",
+    "keyword": "biodigestor con lecho nitrificante",
+    "cta": "Consultar por la salida"
+  },
+  "pozo-ciego-aros-o-ladrillos": {
+    "alt": "Aros de hormigón y ladrillos acopiados en el terreno de la obra",
+    "keyword": "aros de cemento para pozo ciego",
+    "cta": "Cotizar la obra completa"
   }
 }

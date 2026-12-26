@@ -13,6 +13,12 @@ PHOTOS = {
     'bano': (1536,1024,'Ducha con mampara, piso cerámico y revestimiento de pared verde'),
     'terraza': (1080,720,'Charco junto al desagüe en una terraza de baldosas rojas'),
     'marco': (1080,720,'Vano de una puerta con el borde de ladrillo a la vista'),
+    'terraza-presupuesto': (612,408,'Baldosas rojas y agua acumulada cerca de una rejilla en una terraza transitable'),
+    'revoque-metro': (612,408,'Revoque grueso y terminación fina junto a ladrillos a la vista'),
+    'ceramicos-retiro': (612,408,'Piso de un living con parte de los cerámicos retirados y restos de adhesivo'),
+    'contrapiso-patio': (612,408,'Carpeta de cemento en un patio con rejilla y regla de albañil'),
+    'pared-medianera': (612,408,'Mancha de humedad que baja desde la parte superior de la medianera de un patio'),
+    'moho-esquina': (612,408,'Manchas oscuras en el encuentro de dos paredes con el techo de un dormitorio'),
 }
 
 
@@ -29,9 +35,9 @@ class Albanileria(Especialidad):
     dialog_title = 'Consultá por tu obra'
     example = 'Por ejemplo, hay humedad en el comedor y se desprendió el revoque.'
     contact_title = 'Pedí un presupuesto de albañilería'
-    contact_copy = 'Contanos qué querés reparar o renovar. En WhatsApp podés sumar una foto del ambiente y otra del detalle.'
-    home_title = 'Albañilería general en Capital Federal y Gran Buenos Aires'
-    description = 'Albañiles para arreglos y reformas en CABA y el conurbano bonaerense. Revoques, paredes, pisos, patios y baños. Consultá por tu obra en WhatsApp.'
+    contact_copy = 'Indicá el barrio o la localidad, qué necesitás hacer y las medidas, si las conocés. En WhatsApp podés sumar fotos del ambiente y del detalle.'
+    home_title = 'Albañil en Zona Oeste, CABA y Gran Buenos Aires'
+    description = 'Albañilería en Moreno, Zona Oeste, Capital Federal y Gran Buenos Aires. Revoques, pisos, humedad y reformas de baños. Pedí presupuesto por WhatsApp.'
     search_title = 'Guías de albañilería, arreglos y reformas en Buenos Aires'
     search_description = 'Humedad, grietas, pisos sueltos y otras consultas de albañilería en Capital Federal y Provincia de Buenos Aires. Qué revisar antes de pedir un presupuesto.'
     library_title = 'Guías de albañilería y reformas'
@@ -87,22 +93,22 @@ def home():
     services = [
       ('humedad','Humedad en paredes','Manchas junto al zócalo, pintura que se infla o revoque que se desprende.','humedad-en-la-pared'),
       ('grieta','Grietas y fisuras','Qué revisar si una rajadura cruza la pared o vuelve a abrirse cerca de una ventana.','grietas-en-paredes'),
-      ('piso','Pisos y revestimientos','Reposición de piezas, reparación de carpetas y colocación de cerámicos o porcelanato.','cambiar-piso-ceramico'),
+      ('piso','Pisos y revestimientos','Qué incluye la colocación de cerámicos y cuánto influye retirar el piso anterior.','precio-colocacion-ceramicos'),
       ('marco','Paredes y aberturas','Divisiones interiores, cierre de puertas y terminaciones después de una reforma.','levantar-pared-interior'),
-      ('terraza','Patios y terrazas','Pendientes, juntas y encuentros con las rejillas cuando el agua se acumula.','agua-estancada-patio'),
+      ('terraza','Patios y terrazas','Qué revisar antes de pedir un presupuesto para impermeabilizar una terraza transitable.','precio-impermeabilizar-terraza'),
       ('bano','Baños y duchas','Qué conviene definir antes de cambiar los revestimientos o reemplazar la bañera.','reformar-bano'),
     ]
     cards = ''.join(f'''<a class="service-card" href="guias/{slug}/">
       <div class="cover">{site.photo(pic,'../',thumb=True)}<small class="photo-note">{site.credit(pic)}</small></div>
       <div class="card-copy"><h3>{title}</h3><p>{text}</p><span class="inline-link">Ver el caso</span></div>
     </a>''' for pic,title,text,slug in services)
-    topics = ['precio-albanil','revoque-se-desprende','ceramicos-levantados']
+    topics = ['precio-albanil','precio-revoque-por-metro-cuadrado','precio-contrapiso-y-carpeta']
     gallery = ''.join(f'''<figure><a class="gallery-link" data-caption="{title} · Imagen ilustrativa · IA" href="../assets/albanileria/{pic}.webp">
         {site.photo(pic,'../',thumb=True)}</a><figcaption>{title}</figcaption></figure>'''
         for pic,title in [('ladrillos','Mampostería'),('revoque','Revoques'),('bano','Duchas'),('patio','Pisos de exterior')])
     return f'''{site.hero()}
     <section id="reparaciones" class="section wrap">
-      {head('¿Qué necesitás arreglar o renovar?', 'Trabajos de albañilería en casas, departamentos y PH de Capital Federal y el conurbano bonaerense.')}
+      {head('¿Qué necesitás arreglar o renovar?', 'Trabajos de albañilería en casas, departamentos y PH de Moreno, Zona Oeste, Capital Federal y el resto del Gran Buenos Aires.')}
       <div class="services-grid">{cards}</div>
       <div class="actions work-contact">{site.chat('Consultar por otro trabajo',site.topic,'trabajos')}</div>
     </section>
@@ -124,6 +130,8 @@ def home():
         <p>Podés consultar sin medidas. Si ya conocés el ancho y el alto de una pared o el largo y el ancho del piso, la <a href="#medidas">calculadora de superficie</a> te permite incluirlos en el mensaje.</p></details>
       <details><summary>¿Qué debería incluir el presupuesto?</summary>
         <p>Conviene distinguir la mano de obra, los materiales, la protección de los ambientes y el retiro de escombros. Si hay que coordinar con otros oficios, acordá qué parte toma cada uno y en qué estado se entrega el sector.</p></details>
-      <details><summary>¿En qué zonas trabajan?</summary>
-        <p>En Capital Federal y Provincia de Buenos Aires, con foco en el Gran Buenos Aires y alrededores. Elegí Capital o Provincia en el formulario y agregá tu barrio o localidad para consultar disponibilidad.</p></details>
+      <details><summary>¿Cómo pido una visita de un albañil en Zona Oeste?</summary>
+        <p>Si la obra está en Moreno, Merlo, Ituzaingó o Morón, elegí Provincia de Buenos Aires y tu partido. En el mensaje, agregá la localidad y contanos si hay que pasar materiales por una escalera, un pasillo o un ambiente habitado. Con esos datos podemos evaluar el acceso y coordinar la visita según disponibilidad.</p></details>
+      <details><summary>¿Puedo consultar desde Capital Federal u otra zona del conurbano?</summary>
+        <p>Sí. En CABA indicá el barrio y, si es un edificio, los horarios de obra y las condiciones de ingreso. Para otras localidades bonaerenses, elegí el partido y consultá por la cobertura antes de coordinar.</p></details>
     </div></section>{site.contact()}'''

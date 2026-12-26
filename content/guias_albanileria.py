@@ -19,31 +19,37 @@ SOURCES = {
     'base': ('Sika, nivelación de carpetas interiores', 'https://arg.sika.com/es/hogar/cocina/sikafloor-200-level.html'),
     'bano': ('Sika, humedad en baños', 'https://arg.sika.com/es/hogar/bano.html'),
     'terraza': ('Sika, impermeabilización bajo baldosas (PDF)', 'https://arg.sika.com/content/dam/dms/ar01/t/sikalastic-612.pdf'),
+    'adhesivo': ('Sika, condiciones de la base para colocar cerámicos', 'https://arg.sika.com/es/construccion/adhesivos-de-ceramicos/44858/sikaceram-flexible.html'),
+    'contrapiso': ('Ciudad de Buenos Aires, ejemplo de pliego de contrapisos (PDF, p. 61)', 'https://documentosboletinoficial.buenosaires.gob.ar/publico/PE-RES-MDEPGC-SSABI-39-22-ANX-1.pdf#page=61'),
+    'muros': ('EPA, control de la humedad en muros y cubiertas (PDF, p. 48)', 'https://espanol.epa.gov/sites/default/files/2016-07/documents/moisture_control_guidance_spanish_april_2016_508_final.pdf#page=48'),
+    'condensacion': ('Gobierno Vasco, humedades por condensación', 'https://www.euskadi.eus/gobierno-vasco/-/inquilino/humedades-por-condensacion/'),
+    'moho': ('EPA, moho y humedad en interiores', 'https://espanol.epa.gov/cai/diez-cosas-que-debe-saber-acerca-del-moho'),
 }
 
 GUIDES = []
-def guide(key,slug,category,photo,seo,title,keyword,terms,summary,intro,sections,cta,ask,details,sources,related,notice):
+def guide(key,slug,category,photo,seo,title,keyword,terms,summary,intro,sections,cta,ask,details,sources,related,notice,
+          *,published='2026-12-13',modified=None):
     GUIDES.append(dict(key=key,slug=slug,category=category,photo=photo,seo=seo,title=title,keyword=keyword,terms=terms,
                        summary=summary,description=summary+' Consultá a WEC en CABA y Gran Buenos Aires.',
                        intro=intro,sections=sections,cta=cta,ask=ask,details=details,sources=sources.split(),
-                       related=related.split(),notice=notice,published='2026-12-13'))
+                       related=related.split(),notice=notice,published=published,modified=modified or published))
 
 guide('humedad','humedad-en-la-pared','Humedad','humedad',
-'Humedad en la parte baja de la pared y el zócalo',
-'¿Por qué se infla la pintura al pie de la pared?',
-'humedad de cimientos en paredes','humedad en la pared zócalos pared húmeda capilaridad humedad ascendente cimientos piso pintura se sale descascara abajo se infla globos ampollas',
-'Cómo distinguir la humedad de cimientos de una pérdida cercana o una filtración desde el patio.',
-'Si la pintura se infla a pocos centímetros del piso, puede haber humedad que asciende por los poros de la pared. La altura de la mancha por sí sola no permite distinguirla de una pérdida de agua o de una filtración lateral.',[
-('La forma de la mancha importa',
-'En una casa en planta baja, si la mancha recorre varias habitaciones a la altura del zócalo, conviene revisar la capa aisladora que frena el paso del agua del suelo al muro. Si se concentra detrás de una canilla o de una ducha, el plomero puede comprobar si hay una pérdida.'),
+'Humedad de cimientos o pérdida de agua en la pared',
+'Se infla la pintura sobre el zócalo, ¿es humedad de cimientos?',
+'humedad de cimientos en paredes','humedad en la pared zócalos pared húmeda capilaridad humedad ascendente cimientos piso pintura se sale descascara abajo se infla globos ampollas solución',
+'Qué señales de humedad ascendente revisar antes de picar la pared y cuándo sospechar de un caño o del patio.',
+'La humedad de cimientos aparece cuando el agua del suelo sube por los poros de la mampostería. Se llama capilaridad. Una franja de pintura inflada al ras del piso puede tener ese origen, pero una pérdida oculta puede dejar una marca muy parecida.',[
+('La misma altura, dos pistas distintas',
+'Imaginá una franja de unos 30 cm de alto que empezó en el comedor y, con los meses, apareció también en el pasillo. En una casa en planta baja conviene revisar la continuidad de la capa aisladora, la barrera que frena el agua del suelo. Esos 30 cm sirven para describir la mancha. No hay una altura que por sí sola confirme el diagnóstico.\nSi la marca de igual altura se concentra detrás de la ducha y crece con el uso del baño, un plomero puede descartar una pérdida antes de que se pique toda la pared.'),
 ('Qué cambió del otro lado de la pared',
-'¿La mancha apareció después de renovar el patio? Al subir el nivel del piso exterior, la humedad puede pasar al muro por encima de la capa aisladora. El albañil revisa esa diferencia de altura y si el agua se acumula contra la pared cuando llueve.'),
+'¿La mancha apareció después de renovar el patio? Al subir el nivel del piso exterior, la humedad puede pasar al muro por encima de la capa aisladora. El albañil revisa esa diferencia de altura y dónde se acumula el agua. Si la marca crece solo después de las tormentas, también conviene evaluar una [filtración por la medianera](humedad-pared-medianera).'),
 ('Por qué vuelve a saltar la pintura',
 'La superficie puede secarse antes que el interior del muro. También pueden quedar [sales en el revoque](salitre-en-paredes). Una terminación nueva sobre una capa que perdió consistencia corre el riesgo de desprenderse con ella.'),
-('Qué puede incluir la reparación',
-'Según el origen, puede hacer falta resolver una pérdida, corregir el encuentro con el patio o restablecer la barrera contra la humedad del suelo. Pedí que te aclaren qué parte del revoque se repone y cómo se comprueba si la pared está seca antes de pintar.')],
-'Consultar por humedad','¿En qué ambiente aparece?','Indicá si estás en planta baja, qué hay del otro lado y si la mancha cambia con la lluvia. Una foto que incluya el zócalo ayuda a ubicarla.',
-'humedad pared','salitre ventana ducha','contacto')
+('Qué parte del arreglo te están cotizando',
+'Si se confirma el ascenso de agua, el profesional evalúa cómo restablecer la barrera según el material y el espesor del muro. Preguntá cuántos metros de pared abarca el tratamiento y cuántos metros cuadrados de revoque se reponen, de qué lado y con qué terminación. Acordá también quién repone los zócalos y cómo se comprueba el secado antes de pintar.')],
+'Consultar por humedad','¿Dónde empezó la mancha?','Mandanos una foto amplia que muestre el zócalo y otra del sector afectado. Contanos el barrio, en qué planta está el ambiente, qué hay del otro lado y si la marca avanzó desde que la viste.',
+'humedad pared','salitre medianera ducha','contacto',modified='2026-12-26')
 
 guide('grieta','grietas-en-paredes','Paredes','grieta',
 'Grietas en la pared que vuelven a abrirse',
@@ -80,21 +86,21 @@ guide('piso','ceramicos-levantados','Pisos','ceramicos',
 'placas suelos','carpeta colocacion encima','contacto')
 
 guide('precio','precio-albanil','Presupuestos','ladrillos',
-'Cómo comparar precios de albañilería en CABA y GBA',
+'Precios de albañilería por m², por día y por trabajo',
 '¿Me conviene contratar un albañil por día, por m² o por trabajo?',
-'precio de albañil por día o por metro cuadrado','precio albañil presupuesto albañilería cuánto cuesta sale cuánto cobra un albañil mano de obra jornal valor metro m2 precio jornada trabajo chico arreglos',
-'Cómo comparar presupuestos por jornada, superficie o trabajo terminado con ejemplos de arreglos chicos.',
-'Para comparar dos precios de albañilería, empezá por definir cómo tiene que quedar el lugar. “Cerrar una pared” puede significar completar los ladrillos, dejarla revocada de ambos lados o entregarla lista para pintar.',[
-('El precio por metro cuadrado de revoque',
-'Para comparar dos precios por m² de revoque, fijate cuántas caras incluye cada uno. Una pared de 4 m de largo por 2,50 m de alto tiene 10 m² por cara. Revocar los dos lados suma 20 m² brutos. Si hay puertas o ventanas, preguntá qué superficie se descuenta y cómo se cobran los bordes.'),
-('Qué cambia si se cobra por día',
-'Preguntá si la tarifa diaria cubre a un albañil o a toda la cuadrilla y cuántos días estiman trabajar. Si al abrir una pared aparece un daño oculto, ¿cómo te van a informar el costo adicional antes de seguir?'),
+'precio de albañil por día o por metro cuadrado','lista de precios de albañilería por metro cuadrado precio albañil presupuesto cuánto cuesta sale cuánto cobra un albañil mano de obra jornal valor metro m2 jornada trabajo chico arreglos',
+'Cómo comparar la mano de obra por metro cuadrado, la jornada de una cuadrilla y un arreglo con precio cerrado.',
+'Una lista de precios de albañilería por metro cuadrado sirve para comparar tareas repetidas, como revocar una pared larga. Para un arreglo chico con varias visitas suele ser más claro pedir un total por el trabajo terminado. Si todavía se desconoce cuánto hay que retirar, puede convenir acordar una primera jornada de evaluación y retiro.',[
+('Qué se mide por metro cuadrado',
+'En una pared importa si se presupuesta una cara o las dos y si el [precio del revoque](precio-revoque-por-metro-cuadrado) incluye el fino. Para renovar un piso, fijate si el valor cubre la [colocación de cerámicos con retiro](precio-colocacion-ceramicos) o si parte de una carpeta lista.\nSi te pasaron un total por 25 m², pedí que te separen el importe de la mano de obra. Dividí ese importe por 25 para comparar la tarifa. Después sumá el flete, el volquete y los materiales que necesite tu obra para comparar el gasto final.'),
+('¿El jornal cubre a una persona o a la cuadrilla?',
+'Tres días de un albañil y un ayudante suman tres jornales de cada uno. Si el valor que te pasaron es por la cuadrilla completa, se computan tres jornadas de equipo. Preguntá qué horario contempla la jornada y cuándo se revisará la estimación si al abrir aparece un daño oculto.'),
 ('Un arreglo chico puede llevar dos visitas',
 'Al [cerrar una canaleta después de cambiar un caño](tapar-canaleta-plomeria) quizá haya que volver para terminar el revoque. El traslado, la protección de los muebles y la limpieza pueden pesar más que la superficie. Un precio por trabajo permite contemplar ese conjunto.'),
 ('Qué debería quedar por escrito',
-'Pedí un detalle de las tareas, el costo de materiales y mano de obra, los plazos, la vigencia de la oferta y las condiciones de garantía. En un departamento de Capital o del conurbano también conviene acordar quién sube los materiales y quién retira los escombros.')],
-'Pedir un presupuesto','¿Qué querés que quede terminado?','Contanos el tipo de trabajo, el barrio o partido, cómo se accede y si querés incluir la compra de materiales. Si conocés las medidas, sumalas al mensaje.',
-'presupuesto','canaleta precioPiso pared','obra')
+'Pedí el detalle de tareas, materiales, mano de obra, plazos, vigencia de la oferta y condiciones de garantía. Acordá cómo se informan y aprueban los adicionales. En un departamento de Capital o del conurbano también conviene precisar quién sube los materiales y quién retira los escombros.')],
+'Pedir un presupuesto','¿Qué querés que quede terminado?','Contanos qué hay que hacer, el barrio o partido, cómo se accede y si necesitás incluir los materiales. Si son varias tareas, mandanos una foto y las medidas aproximadas de cada ambiente para poder separarlas en el presupuesto.',
+'presupuesto','precioRevoque precioCeramicos precioContrapiso','obra',modified='2026-12-26')
 
 guide('revoque','revoque-se-desprende','Paredes','revoque',
 'Revoque hueco, flojo o que se cae de la pared',
@@ -111,7 +117,7 @@ guide('revoque','revoque-se-desprende','Paredes','revoque',
 ('El acabado también se presupuesta',
 'Un parche firme puede quedar marcado por el espesor o la textura. Pedí que se distinga entre reponer la base, emparejar el fino y pintar el paño completo. En un frente, también influye cómo le pega la luz de costado.')],
 'Consultar por el revoque','¿Qué parte se desprendió?','Contanos si es interior o exterior, si se ve el ladrillo y si el daño está sobre una zona de paso. No hace falta retirar material para pedir una evaluación.',
-'pared revoque','humedad grieta canaleta','institucional')
+'pared revoque','humedad grieta precioRevoque','institucional')
 
 guide('patio','agua-estancada-patio','Exteriores','terraza',
 'Agua estancada en el patio aunque haya rejilla',
@@ -179,7 +185,7 @@ guide('colocacion','cambiar-piso-ceramico','Pisos','piso',
 ('Cómo evitar una compra incompleta',
 'Pedí un cálculo que incluya cortes, zócalos y piezas de reserva de la misma partida. El sobrante de un corte a veces sirve para completar otra fila. Con piezas que tienen vetas o un dibujo continuo, esa posibilidad cambia. Por eso dos ambientes de igual superficie pueden requerir distinta cantidad de cajas.')],
 'Consultar por colocación','¿Ya elegiste el piso?','Mandanos las medidas del ambiente, el tipo de piso actual y, si ya compraste, una foto de la etiqueta con el tamaño de las piezas.',
-'ceramica suelos','encima precioPiso carpeta','institucional')
+'ceramica suelos','precioCeramicos precioPiso carpeta','institucional')
 
 guide('banera','cambiar-banera-por-ducha','Baños','bano',
 'Cambiar la bañera por ducha en un baño existente',
@@ -264,7 +270,7 @@ guide('terraza','filtracion-en-terraza','Exteriores','terraza',
 ('La terraza tiene que seguir siendo utilizable',
 'Un techo de acceso ocasional y una terraza que se usa todos los días requieren distintas prestaciones. Pedí que figure cómo se protege el sistema del tránsito previsto y cómo se comprobará el trabajo antes de cerrar la terminación.')],
 'Consultar por una terraza','¿Qué se moja debajo?','Contanos la posición de la gotera respecto de los muros, qué piso hay arriba y cuándo fue el último arreglo. Usá imágenes que ya tengas, sin subir durante la lluvia.',
-'pendiente terraza','patio ventana encima','institucional')
+'pendiente terraza','patio precioTerraza moho','institucional')
 
 guide('carpeta','carpeta-o-contrapiso','Pisos','piso',
 'Carpeta o contrapiso, qué hay que reparar si el piso cede',
@@ -281,7 +287,7 @@ guide('carpeta','carpeta-o-contrapiso','Pisos','piso',
 ('Qué debería especificar el presupuesto',
 'Preguntá qué capas se retiran y cuáles se recuperan. Si se trata de un patio o un baño, además de una base firme se necesitan las pendientes previstas hacia los desagües. Una superficie perfectamente horizontal puede ser inadecuada para ese uso.')],
 'Consultar por el desnivel','¿El piso siempre estuvo así?','Indicá si es planta baja o un piso alto, la superficie afectada y si hubo una pérdida de agua o una obra reciente.',
-'base inti','piso colocacion patio','contacto')
+'base inti','piso precioContrapiso patio','contacto')
 
 guide('encima','piso-sobre-piso','Pisos','piso',
 '¿Se puede colocar porcelanato sobre cerámicos viejos?',
@@ -384,6 +390,108 @@ guide('azulejos','azulejos-flojos-bano','Baños','bano',
 'Preguntá qué incluye la preparación del soporte, cómo se resuelve la estanqueidad del sector y quién vuelve a instalar los accesorios. Si hay una mampara, hay que considerar si será necesario retirarla y colocarla nuevamente.')],
 'Consultar por azulejos','¿Hay piezas de repuesto?','Decinos si el daño se concentra cerca de la grifería, de una esquina o de una guarda. Si tenés cajas guardadas, una foto de la etiqueta ayuda a identificar el modelo.',
 'bano placas','ducha banera revoque','contacto')
+
+guide('precioTerraza','precio-impermeabilizar-terraza','Presupuestos','terraza-presupuesto',
+'Impermeabilización de terrazas transitables por m²',
+'¿Cuánto cuesta impermeabilizar una terraza transitable por m²?',
+'precio de impermeabilización de terrazas transitables por m²','impermeabilizar terraza m2 precio costo valor metro cuadrado presupuesto mano de obra levantar baldosas membrana losa techo filtraciones',
+'Dos terrazas de 24 m² pueden requerir obras distintas. Qué cambia si hay que levantar las baldosas.',
+'El precio por m² depende de qué parte del piso se puede conservar y de cómo va a quedar la terraza para volver a usarla. En una terraza donde se come o se tiende ropa a diario, el presupuesto debe contemplar una terminación que admita ese uso.',[
+('Dos presupuestos para una terraza de 4 por 6 metros',
+'Supongamos que te cotizan 24 m² de impermeabilización. Una propuesta incluye preparar la superficie existente y aplicar un sistema apto para esa base y ese tránsito. La otra contempla levantar las baldosas, corregir las pendientes, impermeabilizar y colocar un piso nuevo.\nPara saber si se justifica el segundo trabajo, pedí que te muestren qué sectores están flojos o retienen agua y por qué no se podrían conservar. Si el motivo de la consulta es una [gotera en el ambiente de abajo](filtracion-en-terraza), primero hay que ubicar por dónde entra el agua.'),
+('Los metros que quedan fuera de la cuenta',
+'La terraza del ejemplo tiene 20 metros lineales de perímetro. Si está rodeada de paredes, el profesional debe resolver cómo continúa la impermeabilización al subir por ellas. También cuentan los desagües, las juntas y las bases de equipos. Preguntá si esos encuentros están dentro del precio por m² o se cobran aparte.'),
+('¿Qué pasa si se conserva el piso?',
+'En la visita se revisa si las baldosas están firmes, si hay humedad bajo el revestimiento y si el sistema propuesto se adhiere a esa superficie. Aun con una base firme, sumar espesor puede reducir el desnivel que protege la puerta del agua de lluvia. Esa medida puede cambiar la propuesta.'),
+('Cómo comparar el total',
+'En un PH con acceso por escalera, bajar escombros y subir baldosas puede llevar varias jornadas. Pedí que se incluyan esos movimientos, el retiro de residuos, la revisión final y el plazo antes de volver a caminar por el lugar. Dividir el total por los 24 m² da el costo por metro de esa obra con todos esos rubros incluidos.')],
+'Cotizar la terraza','¿Qué uso le das a la terraza?','Decinos el barrio o partido, la superficie aproximada, qué piso hay y cómo se llega hasta arriba. Si ya tenés una foto general y otra del lugar donde aparece agua, podés adjuntarlas en WhatsApp.',
+'terraza pendiente presupuesto','terraza patio medianera','obra',published='2026-12-26')
+
+guide('precioRevoque','precio-revoque-por-metro-cuadrado','Presupuestos','revoque-metro',
+'Precio del revoque grueso y fino por m² de pared',
+'¿Cuánto sale el revoque grueso y fino por metro cuadrado?',
+'precio de revoque por m²','revoques grueso fino m2 precio por metro cuadrado mano de obra valor cuánto sale revocar pared interior exterior picar ladrillos materiales',
+'Cómo contar las caras de la pared, descontar aberturas y comparar mano de obra y materiales de revoque.',
+'Para estimar el costo de revocar una pared, hace falta saber cuántos metros cuadrados se van a cubrir y qué capas hay que hacer. El grueso empareja la mampostería. El fino da la terminación. Si uno de los dos ya existe y está firme, vale la pena preguntar cuál se puede conservar.',[
+('Una pared de 4 metros con una ventana',
+'Con 4 m de largo y 2,50 m de alto hay 10 m² brutos por cara. Si la ventana mide 1,20 m por 1 m, el hueco ocupa 1,20 m². Quedan 8,80 m² de superficie plana en ese lado y 17,60 m² si se revocan las dos caras iguales.\nEse cálculo deja afuera los bordes interiores del hueco, que también pueden exigir terminación. Algunos presupuestos compensan ese trabajo sin descontar toda la abertura. Antes de comparar tarifas, fijate qué criterio usó cada uno.'),
+('¿El valor incluye grueso y fino?',
+'Si los dos se cobran por separado sobre la misma cara, sumá las tarifas por m² del grueso y del fino. Multiplicá esa suma por los 8,80 m² de la pared. Si el precio por metro ya incluye ambas capas, usá directamente esa tarifa. En el exterior también interesa cómo se resuelve la protección frente a la lluvia.'),
+('Lo que cambia en una pared vieja',
+'Si [el revoque se desprende](revoque-se-desprende), el albañil debe comprobar hasta dónde sigue flojo. En comparación con una pared de ladrillo nuevo, hay tareas adicionales como picar esa parte, embolsar el material y emparejar el borde del parche. Si hay humedad, la reparación depende de su origen.'),
+('Qué significa entregar la pared terminada',
+'Pedí que la propuesta indique si incluye materiales, protección de pisos y aberturas, acceso en altura y limpieza. Para recibir la pared pintada, preguntá por separado por la preparación de la superficie y la pintura. Acordá en qué condiciones se puede empezar esa etapa.')],
+'Pedir precio de revoque','¿Una cara o las dos?','Contanos la localidad, el ancho y alto aproximados de la pared, si da al exterior y si se ve ladrillo o revoque viejo. Una foto de la pared entera permite ubicar puertas, ventanas y zonas altas.',
+'revoque pared presupuesto','revoque precio pared','obra',published='2026-12-26')
+
+guide('precioCeramicos','precio-colocacion-ceramicos','Presupuestos','ceramicos-retiro',
+'Colocación de cerámicos por m² con retiro del piso',
+'¿Cuánto cuesta colocar cerámicos por m² si hay que sacar el piso viejo?',
+'precio de colocación de cerámicos con retiro','colocacion ceramica precio m2 costo metro cuadrado mano de obra colocador sacar piso viejo retirar baldosas demoler picar cocina comedor escombros',
+'Qué se cobra por levantar el piso viejo, reparar la carpeta y colocar cerámicos en una cocina y un comedor.',
+'Para calcular el cambio completo de piso conviene separar tres costos. Primero, levantar y retirar el piso anterior. Después, dejar la base en condiciones. Por último, colocar y terminar el cerámico nuevo. Una tarifa de colocación por m² puede cubrir solo la última parte.',[
+('En la cocina hay que levantar el piso y en el comedor ya lo sacaron',
+'Si la cocina mide 3 por 3 m y el comedor 3 por 5 m, hay 24 m² para revestir. El retiro de baldosas corresponde a los 9 m² de cocina. En el comedor todavía puede haber restos de adhesivo, aunque ya se hayan llevado los escombros.\nUn presupuesto que separa los dos ambientes permite ver qué tarifa se aplica a los 9 m², cuál se aplica a los 24 m² y qué preparación quedó pendiente de verificar.'),
+('Qué se puede saber antes de levantar la cerámica',
+'El colocador puede revisar desniveles, piezas desplazadas y el encuentro con las puertas. El estado de la [carpeta debajo del piso](carpeta-o-contrapiso) puede quedar a la vista recién durante el retiro. Si se desprende una parte, acordá de antemano cómo se va a medir y cotizar la reparación antes de seguir.'),
+('Una diferencia de altura entre dos ambientes',
+'Si querés el mismo piso en toda la casa, interesa que las bases permitan llegar al nivel previsto a ambos lados de la puerta. Puede hacer falta regularizar uno de los ambientes o resolver el paso con un perfil. El espesor de la pieza elegida influye en esa decisión.'),
+('Lo que se paga por fuera del metro cuadrado',
+'Preguntá si se incluyen los zócalos, los cortes junto a los muebles de cocina, el adhesivo y la pastina. Confirmá también hasta dónde se llevan los escombros. En un edificio, embolsar el material, bajarlo a la calle y gestionar su retiro son tareas distintas.')],
+'Cotizar el cambio de piso','¿Qué piso hay en cada ambiente?','Contanos la localidad, los ambientes, las medidas aproximadas y si hay muebles fijos. Para orientar el presupuesto sirve una foto del paso entre ambientes y, si ya elegiste cerámicos, el tamaño de cada pieza.',
+'adhesivo presupuesto','colocacion carpeta encima','obra',published='2026-12-26')
+
+guide('precioContrapiso','precio-contrapiso-y-carpeta','Presupuestos','contrapiso-patio',
+'Precio de contrapiso y carpeta por m² en patios',
+'¿Cuánto sale hacer contrapiso y carpeta en un patio por m²?',
+'precio por m² de contrapiso y carpeta','contrapisos carpeta patio exterior metro cuadrado costo mano de obra materiales precio m2 espesor pendiente caída rejilla nivelación tierra contrapiso nuevo',
+'Cómo influyen el espesor, el nivel de la puerta y la distancia hasta la rejilla en el costo de un patio.',
+'Dos patios de la misma superficie pueden llevar cantidades muy distintas de material. En un presupuesto de contrapiso y carpeta por m², buscá qué espesor se tomó para cada capa, sobre qué base se trabaja y hasta qué altura debe llegar el piso terminado.',[
+('Qué representan dos centímetros en un patio de 20 m²',
+'En un patio de 4 por 5 m, una diferencia de 2 cm en el espesor promedio equivale a 0,40 m³ más o menos de volumen. La cuenta es 20 m² por 0,02 m. Es una forma de comparar dos presupuestos, sin fijar cuál debería ser el espesor de tu obra.\nSi una propuesta contempla más material, preguntá dónde está el desnivel que hay que compensar y si el precio incluye llevarlo desde la vereda hasta el fondo.'),
+('El nivel de la puerta y el de la rejilla',
+'En la visita se comparan las alturas de los umbrales y los desagües. También se reserva lugar para la carpeta, el adhesivo y el revestimiento elegido. Si queda poco margen para darle caída al agua, puede hacer falta retirar parte de la base existente o revisar la posición del desagüe.'),
+('¿Hay tierra o una losa debajo?',
+'Sobre terreno natural importa cómo se prepara el apoyo. En una losa sobre una cochera o una habitación, el profesional evalúa además el peso que admite la estructura y cómo se resuelve la [impermeabilización sobre un ambiente](precio-impermeabilizar-terraza). Si una parte del [piso ya se hundió](carpeta-o-contrapiso), hay que investigar qué cedió.'),
+('¿Hasta dónde llega el trabajo contratado?',
+'Una carpeta lista para recibir baldosas todavía requiere la colocación de esas piezas. Si querés usar el patio con una terminación de cemento a la vista, conviene decirlo desde el principio. Pedí que la cotización detalle la preparación del terreno, ambas capas, los ajustes de rejillas y la terminación acordada.')],
+'Cotizar el patio','¿Cómo se llega al patio?','Indicá localidad, largo y ancho aproximados, qué piso hay hoy y qué terminación querés. Si el único acceso es un pasillo o hay que atravesar la casa, sumá ese dato y una foto general.',
+'contrapiso pendiente presupuesto','carpeta patio precioCeramicos','institucional',published='2026-12-26')
+
+guide('medianera','humedad-pared-medianera','Humedad','pared-medianera',
+'Humedad en la pared medianera cuando llueve',
+'Se moja la medianera cuando llueve, ¿hay que rehacer el revoque?',
+'humedad en pared medianera','filtraciones de agua pared medianera lluvia llueve pared exterior se moja adentro humedad lateral terraza vecino revoque exterior pintar impermeabilizar tormenta viento',
+'Qué indica una mancha que aparece con la lluvia y cómo distinguir un arreglo exterior de uno interior.',
+'Si la medianera se moja con cada tormenta, el primer dato útil es dónde aparece la marca al empezar la lluvia. Puede entrar agua por el revoque exterior, por arriba del muro o por la unión con un techo. Rehacer el revoque de adentro sin ubicar esa entrada expone el arreglo a la próxima lluvia.',[
+('Cuando pasa solo si llueve con viento',
+'Una tormenta que pega de costado puede mojar una franja de pared que suele quedar protegida. Pensá en una habitación de planta alta junto a una casa más baja. La parte de la medianera que sobresale del techo vecino queda a la intemperie. Conviene saber si la mancha coincide con ese tramo o con el encuentro entre el muro y el techo.'),
+('Una línea cerca del cielorraso',
+'El profesional revisa el remate que protege la parte superior del muro y los encuentros con chapas, canaletas o terrazas. El agua puede desplazarse antes de hacerse visible. En planta baja, si la marca empieza junto al piso y persiste en semanas secas, también corresponde evaluar la [humedad de cimientos](humedad-en-la-pared) u otra fuente de agua.'),
+('Cuándo alcanza con reparar un sector',
+'Una unión abierta junto al techo puede necesitar un arreglo localizado si los materiales que la rodean siguen firmes. En una pared con [revoque flojo en varios sectores](revoque-se-desprende), el alcance cambia. La visita permite distinguir la superficie que perdió adherencia de la que solo quedó manchada.'),
+('Cómo organizar el acceso y la terminación',
+'Para cotizar el exterior importa desde dónde se puede trabajar. Si hace falta ingresar a otra propiedad, conviene coordinar el acceso antes de fijar una fecha. La intervención en altura requiere personal y equipos adecuados. Para el interior, pedí que se indique cómo se evaluará el secado y qué parte se revocará y pintará.')],
+'Consultar por la filtración','¿Cuánto tarda en aparecer la mancha?','Contanos tu localidad, el piso donde está el ambiente y si se moja durante la tormenta o varias horas después. Sirven dos fotos desde el mismo lugar del interior, una en seco y otra después de la lluvia.',
+'muros pared pendiente','humedad terraza revoque','contacto',published='2026-12-26')
+
+guide('moho','moho-en-el-techo','Humedad','moho-esquina',
+'Moho en el techo y las esquinas en invierno',
+'Moho en las esquinas del techo, ¿condensación o filtración?',
+'moho en el techo por condensación','humedades por condensación moho en paredes hongos manchas negras techo cielorraso habitación dormitorio esquinas invierno frío goteras humedad techo baño',
+'Por qué aparecen manchas en las esquinas frías, qué cambia si llueve y cuándo hace falta albañilería.',
+'Si aparecen puntitos oscuros en las esquinas del dormitorio durante el invierno, aun en días secos, puede haber condensación. Si una mancha crece después de cada lluvia, conviene buscar una filtración. El color de la marca por sí solo no permite diferenciar las causas.',[
+('¿Por qué siempre en el mismo rincón?',
+'El aire de una habitación lleva vapor de agua. Cuando toca una superficie suficientemente fría, parte de ese vapor puede convertirse en gotas. En la unión de una pared exterior con el techo puede haber una zona más fría que el resto del ambiente y con poca circulación de aire. Si permanece húmeda, el moho encuentra condiciones para crecer.'),
+('El vidrio empañado y la mancha del dormitorio',
+'Si en las mañanas frías se empañan los vidrios y aparecen marcas también detrás de un placard contra la pared exterior, vale la pena revisar la ventilación y la aislación térmica. Ayuda saber si el problema empezó después de cambiar las ventanas o cerrar una galería.'),
+('Qué hay encima de la habitación',
+'Si arriba hay una [terraza con antecedentes de goteras](filtracion-en-terraza), importa si la marca aumenta después de llover, incluso en verano. Si hay un baño, puede ser necesario revisar las instalaciones. A veces una entrada de agua y la condensación coinciden en el mismo sector.'),
+('Cuándo tiene sentido pedir un presupuesto de obra',
+'Si el principal problema es el exceso de vapor en el ambiente, puede alcanzar con mejorar la renovación del aire y controlar la fuente de humedad. Si hay una falla de aislación, una filtración o un cielorraso deteriorado, el profesional debe definir qué se puede conservar. Cubrir el moho con pintura deja pendiente la causa de la humedad.')],
+'Consultar por el cielorraso','¿En qué meses lo notás?','Mandanos tu barrio o partido, el ambiente, qué hay arriba y si la mancha coincide con el frío o la lluvia. Una foto tomada desde el piso que muestre la esquina y la ventana ayuda a orientar la consulta.',
+'moho condensacion','terraza medianera ventana','areas',published='2026-12-26')
 
 SLUGS = {a['key']:a['slug'] for a in GUIDES}
 for article in GUIDES:

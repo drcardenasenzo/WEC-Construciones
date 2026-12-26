@@ -12,7 +12,7 @@ SLIDES = [
 SERVICE_PHOTOS = {
     'pozos-ciegos': ('pozo-revestido','Pozo revestido con ladrillos','Construimos pozos nuevos y evaluamos si conviene reparar, reconstruir o sellar el que ya tenés.'),
     'biodigestores': ('biodigestores-sm','Biodigestor antes de instalarlo','Evaluamos el terreno, instalamos el equipo y planificamos la salida del agua tratada.'),
-    'camaras-septicas': ('camaras-sm','Cámara y cañería en un jardín','Hacemos cámaras sépticas y conectamos las cañerías de tu vivienda con el pozo.'),
+    'camaras-septicas': ('camaras-sm','Cámara y cañería en un jardín','Instalación y reemplazo de cámaras sépticas. Evaluamos los accesos y las conexiones de tu vivienda.'),
     'evaluacion-de-pozos': ('pozos-sm','Revestimiento de un pozo','Revisamos qué cambió y evaluamos cómo resolver el problema de tu pozo.')
 }
 

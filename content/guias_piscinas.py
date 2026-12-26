@@ -17,15 +17,19 @@ SOURCES = {
     'electrica': ('SRT, riesgo eléctrico en natatorios (PDF, p. 5)', 'https://www.argentina.gob.ar/sites/default/files/ft_natatorios_sept2023.pdf#page=5'),
     'agua': ('EPA, uso del agua en piscinas (PDF en inglés)','https://www.epa.gov/system/files/documents/2022-09/ws-outdoor-pool-guide.pdf'),
     'borde': ('Blangino, placas atérmicas (PDF)','https://www.blangino.com.ar/uploads/documentos/2024/COL_atermicas_0824.pdf'),
+    'tono': ('Hisbalit, el mosaico y el color del agua', 'https://hisbalit.es/configurador-color-agua/'),
+    'luz': ('ONIX, profundidad, luz y color de la piscina', 'https://onixmosaico.com/piscina-spa/color-agua-piscina/'),
+    'compatibilidad': ('Plavicon, consultas sobre cambios de pintura en piletas', 'https://www.poneleplavicon.com/web/bo/respuestas-preguntas-frecuentes?categoria=Piletas+de+Nataci%C3%B3n'),
     'napa': ('Salud Pública de Illinois, riesgo de vaciar con la napa alta (PDF en inglés, p. 20)', 'https://idph.illinois.gov/envhealth/pdf/course.pdf#page=20'),
 }
 
 GUIDES = []
-def guide(key,slug,category,photo,seo,title,keyword,terms,summary,intro,sections,cta,ask,details,sources,related,notice):
+def guide(key,slug,category,photo,seo,title,keyword,terms,summary,intro,sections,cta,ask,details,sources,related,notice,
+          *,published='2026-12-13',modified=None):
     GUIDES.append(dict(key=key,slug=slug,category=category,photo=photo,seo=seo,title=title,keyword=keyword,terms=terms,
                        summary=summary,description=summary+' Consultá a WEC en CABA y Gran Buenos Aires.',
                        intro=intro,sections=sections,cta=cta,ask=ask,details=details,sources=sources.split(),
-                       related=related.split(),notice=notice,published='2026-12-13'))
+                       related=related.split(),notice=notice,published=published,modified=modified or published))
 
 guide('sueltas','venecitas-despegadas','Venecitas','venecitas-sueltas',
 'Se caen las venecitas de la pileta, ¿qué hacer?',
@@ -45,21 +49,21 @@ guide('sueltas','venecitas-despegadas','Venecitas','venecitas-sueltas',
 'ven juntas','pastina color guarda','contacto')
 
 guide('pintar','pintar-pileta-de-material','Pintura','pintada',
-'Pintado de piletas de material en CABA y GBA',
-'Quiero pintar mi pileta de material, ¿por dónde empiezo?',
-'pintado de piscinas de material','pintar pileta pintado repintar pintor pintura caucho clorado acrílica piscina de cemento',
-'Qué se revisa antes de repintar una pileta de cemento y cómo influye el recubrimiento anterior.',
-'Para elegir la pintura de una pileta usada, conviene identificar el recubrimiento actual. Una superficie que perdió color y sigue firme admite opciones distintas de otra que deja capas sueltas cada vez que se limpia.',[
-('Qué pasa si no sabés con qué la pintaron',
-'Que dos productos sean celestes o se vendan para piletas no alcanza para confirmar que se puedan superponer. Una foto del envase, una factura con el nombre del producto o una consulta al pintor anterior pueden aclarar qué se usó. Aun si conocés el producto, el profesional debe comprobar que la pintura siga bien adherida y sea compatible con la nueva.'),
-('Cuándo un repintado incluye albañilería',
-'Una pared áspera puede tener pintura gastada, material desgranado o una reparación anterior mal nivelada. En un escalón suelen notarse primero los cambios de textura. Corregir esos defectos puede requerir reparar la base y esperar su curado antes de empezar con el color.'),
-('¿Alcanza con pintar para que deje de perder?',
-'Una pérdida que obliga a reponer agua merece una evaluación propia. El origen podría estar en el encuentro con una boquilla o en una cañería. En esos casos la pileta puede seguir perdiendo agua después de pintar.'),
-('Cómo organizar las fechas',
-'El repintado ocupa solo una parte del calendario. El presupuesto debería distinguir preparación, reparaciones, secado entre manos y [espera antes de llenar](cuando-llenar-piscina-reparada). El clima y la ficha del producto elegido condicionan esas fechas, especialmente en patios que reciben sombra buena parte del día.')],
-'Consultar por pintura','Para cotizar el pintado','Contanos las medidas aproximadas, el color actual y el año del último trabajo. Si la pintura se levanta, indicá en qué sectores sucede.',
-'pint amp','precio-pintura descascara llenar','obra')
+'Pintura para piletas de cemento, ¿cómo elegirla?',
+'Pintura para piletas de cemento, ¿cuál conviene para repintar?',
+'pintura para piletas de cemento','pintar pileta pintado repintar pintor pintura al agua caucho clorado acrílica piscina de material hormigón',
+'Qué pintura admite una pileta de material usada y cuándo hay que reparar la base antes de pintar.',
+'Si tu pileta de cemento ya está pintada, la pintura nueva tendrá que adherirse a la capa anterior. Antes de comprarla, importa saber qué producto se usó y si sigue firme. Un celeste desteñido, una pared con ampollas y un escalón que se desgrana requieren trabajos distintos.',[
+('¿Qué dato buscar en la lata anterior?',
+'Buscá el nombre completo de la línea en el envase o la factura. Una misma marca puede ofrecer pintura al agua y al solvente en el mismo color. La ficha del producto nuevo indica para qué superficies sirve y en qué condiciones admite un repintado. Si querés [pasar de caucho a pintura al agua](pasar-caucho-a-pintura-al-agua), conviene confirmar esa combinación antes de encargar los materiales.'),
+('La pintura se levanta en los escalones',
+'En una escalera, el desgaste puede dejar una franja opaca sobre cada peldaño. Si en cambio se ven [escamas de pintura](pintura-pileta-se-descascara) o queda un pozo áspero donde se desprendió material, el pintor tiene que identificar qué capa falló. Cuando se deshace el revoque, el presupuesto debe contemplar la reparación y el tiempo que necesita esa base antes de pintarla.'),
+('¿Y si además baja el nivel del agua?',
+'Comentá si tenés que reponer agua seguido o si el nivel se detiene siempre a la misma altura. Una [pérdida en la pileta](pileta-pierde-agua) puede deberse a una unión con una boquilla o a una cañería. Localizarla primero permite prever si habrá que abrir una parte de la pared que pensabas repintar.'),
+('Cuándo pedir un presupuesto de pintado',
+'Si desconocés el producto anterior o hay sectores descascarados, pedí que evalúen la superficie antes de calcular los litros. En el [presupuesto de pintado](precio-pintar-pileta) conviene separar la preparación, las reparaciones y las manos de pintura. Para organizar la temporada, consultá también cuánto hay que [esperar antes de llenar la pileta](cuando-llenar-piscina-reparada).')],
+'Cotizar el repintado','¿Se perdió el color o se levanta la pintura?','Contanos en qué localidad está la pileta, sus medidas aproximadas y cuándo la pintaron. Podés adjuntar en WhatsApp una foto de la zona afectada y otra del envase anterior si lo conservás.',
+'pint amp compatibilidad','precio-pintura descascara repintado','obra',modified='2026-12-26')
 
 guide('grieta','grietas-pileta-de-material','Grietas y pérdidas','fisura',
 'Grietas en la pileta de material, ¿cómo se reparan?',
@@ -195,24 +199,24 @@ guide('color','igualar-color-venecitas','Venecitas','venecitas-sueltas',
 ('Cuándo conviene reservar repuestos',
 'Si la partida sigue disponible, consultá por piezas adicionales del mismo lote y conservá su identificación. Antes de elegir, también hace falta revisar que el área alrededor del faltante esté firme para que el presupuesto contemple toda la zona dañada.')],
 'Consultar por un repuesto','¿Tenés una referencia del modelo?','Podés compartir por WhatsApp una foto del conjunto y otra de una plancha guardada. Si no tenés repuestos, indicá si aceptarías una guarda de otro tono.',
-'ven juntas','sueltas pastina metro','areas')
+'ven juntas','sueltas pastina tonos','areas')
 
 guide('precio-pintura','precio-pintar-pileta','Presupuestos','pared',
-'Cuánto cuesta pintar una pileta de material en Buenos Aires',
-'¿Cuánto sale pintar una pileta de material?',
-'precio de pintar una pileta de material','cuánto cuesta costo mano de obra pintado pileta presupuesto pintura piscina por m2',
-'Cómo comparar mano de obra, pintura y preparación cuando te pasan dos precios para repintar.',
-'El principal motivo para pedir un presupuesto desglosado es que la pintura final puede ser la parte más simple del trabajo. Un repintado sobre una capa firme y una renovación que exige llegar al revoque pueden terminar del mismo color y tener costos muy distintos.',[
-('Qué superficie toma el pintor',
-'Una pileta con banco, escalera de material y sector bajo tiene caras horizontales y verticales que no se ven en una medida de largo por ancho. También puede haber una franja de venecitas que se conserva. La propuesta debería indicar hasta qué altura y en qué sectores se pinta.'),
-('El precio por mano puede confundir',
-'Si un presupuesto dice “dos manos” y el otro “trabajo completo”, falta saber qué contempla cada uno. Compará si incluyen la preparación, el material, la protección de los accesorios y el tratamiento de parches. El rendimiento y [los litros de pintura necesarios](litros-pintura-para-pileta) dependen del producto y del estado de la superficie.'),
-('Un ejemplo de diferencia de alcance',
-'En un fondo con [pintura que se desprende por sectores](pintura-pileta-se-descascara), una propuesta puede contemplar solamente el retiro de partes mal adheridas. Otra puede incluir corrección de desniveles y regularización de áreas reparadas. Antes de elegir, pedí que te expliquen qué defectos quedarán visibles con cada opción.'),
-('Quién se ocupa del vaciado y el llenado',
-'La disponibilidad de agua, el acceso por la vivienda y el manejo del vaciado pueden cambiar la organización. Preguntá quién se ocupa de cada etapa y cuándo podría volver a llenarse la pileta según las condiciones reales de secado.')],
-'Pedir precio de pintura','¿Querés cotizar solo mano de obra o también materiales?','Contanos si hay una guarda que deba conservarse y si conocés el producto de la última temporada. No hace falta comprar pintura antes de consultar.',
-'pint amp','pintar pintura descascara','obra')
+'Pintores de piletas en CABA y GBA, ¿cuánto sale pintar?',
+'¿Cuánto sale contratar a un pintor de piletas de material?',
+'pintores de piletas','cuánto sale cuesta precio de pintar una pileta de material costo mano de obra pintado pileta presupuesto pintura piscina por m2',
+'Cómo comparar los precios de pintores de piletas según los m², la preparación y los materiales incluidos.',
+'Para saber cuánto sale pintar una pileta, pedí el precio por el trabajo completo con la superficie y la preparación detalladas. Si te cotizan por m², averiguá si ese valor cubre todas las manos y qué pasa si al preparar las paredes se desprende la pintura vieja.',[
+('¿Cuántos metros se pintan en una pileta de 6 × 3?',
+'En una pileta rectangular de fondo plano y 1,40 m de profundidad, el fondo mide 18 m². Las cuatro paredes suman 18 metros de perímetro por 1,40 m de altura, es decir, 25,2 m². En total son 43,2 m² por mano si se pinta hasta arriba. Un banco, una escalera de material o una guarda de venecitas que se conserva cambian esa cuenta.'),
+('Dos presupuestos para la misma pileta',
+'Supongamos que en el fondo hay [pintura que se descascara](pintura-pileta-se-descascara). Un pintor incluye retirar las partes flojas y repintar. El otro prevé además reparar el revoque debajo de esas partes. Preguntá qué vio cada uno y cómo se cotizaría una reparación que recién se detecte al retirar las escamas.'),
+('¿Qué incluye la mano de obra?',
+'Pedí que figuren la preparación de paredes y fondo, la protección de bordes y accesorios, la cantidad de manos y la limpieza al terminar. Si comprás vos los materiales, acordá primero la línea de pintura compatible y [cuántos litros se necesitan](litros-pintura-para-pileta). Una cotización con los materiales incluidos debería identificar el producto para que puedas compararla.'),
+('Cuándo coordinar el trabajo',
+'Si querés usar la pileta para una fecha concreta, mencioná ese día al pedir precio. El pintor tiene que prever el secado de las reparaciones y la [espera para volver a llenarla](cuando-llenar-piscina-reparada). Acordá quién se ocupa del vaciado y qué pasa con las fechas si llueve. Podés [pedir una evaluación con la pileta llena](vaciar-pileta-para-reparar).')],
+'Pedir presupuesto de pintado','¿Dónde está la pileta y cuánto mide?','Indicá el barrio de Capital Federal o la localidad del Gran Buenos Aires, largo, ancho y profundidades aproximadas. En WhatsApp podés adjuntar una vista general y una foto del sector más gastado. Aclará si buscás solo mano de obra o también materiales.',
+'pint amp','pintar pintura descascara','obra',modified='2026-12-26')
 
 guide('llenar','cuando-llenar-piscina-reparada','Pintura','agua',
 'Cuándo llenar la pileta después de pintar o revestir',
@@ -314,7 +318,7 @@ guide('borde','bordes-atermicos-flojos','Bordes','borde',
 ('Qué tiene que quedar incluido',
 'Preguntá si el precio corresponde al cambio de piezas o también contempla recomponer la base, resolver juntas y ajustar los encuentros con el piso existente. Si se propone cambiar una línea completa, pedí la cantidad de metros y las piezas especiales previstas.')],
 'Consultar por los bordes','¿Es una baldosa o todo un tramo?','Indicá si el sector afectado es recto o curvo y si también hay desnivel en la vereda. Podés elegir un borde de referencia en el muestrario y enviarnos la combinación.',
-'borde fuga','junta calor charco','areas')
+'borde fuga','junta calor solarium','areas')
 
 guide('elegir','pintura-o-venecitas','Venecitas','venecitas',
 '¿Pintura o venecitas para renovar una pileta usada?',
@@ -536,6 +540,57 @@ guide('rejilla','rejilla-fondo-pileta-rota','Reformas','material',
 'Si se conservan el manual del equipo o fotos de una reparación anterior, pueden ayudar a identificar la instalación. El técnico debe definir el acceso y si corresponde [modificar el nivel de agua](vaciar-pileta-para-reparar). La pileta tiene que permanecer fuera de uso hasta su verificación.')],
 'Consultar por una rejilla','¿Qué parte se dañó?','Indicá si la tapa falta o está quebrada y dónde se encuentra. Usá únicamente imágenes que ya tengas o que puedas tomar desde afuera.',
 'rejillas prevencion','vacia cambio filtro','contacto')
+
+guide('solarium','precio-renovar-solarium-pileta','Presupuestos','renovar-solarium',
+'Baldosas atérmicas para piletas, precio de colocación',
+'¿Cuánto cuesta renovar el solárium de la pileta con baldosas atérmicas?',
+'baldosas atérmicas para piletas','precio por m2 costo de colocación cambiar pisos atérmicos losetas vereda alrededor de la piscina renovar solárium borde pileta',
+'Cómo calcular los m² de piso y comparar precios de baldosas, retiro, colocación y bordes de la pileta.',
+'Si te pasaron un precio por m² de baldosas atérmicas, todavía falta saber cuánto va a costar la renovación del solárium. La diferencia suele estar debajo del piso viejo. Conservar la base y el borde de la pileta cambia tanto la cantidad de piezas como la mano de obra.',[
+('¿Cuántos metros de piso hay alrededor de la pileta?',
+'Imaginá una pileta rectangular de 6 × 3 m con un solárium de un metro de ancho en los cuatro lados. El rectángulo exterior mide 8 × 5 m. De sus 40 m², el agua ocupa 18 m² y quedan 22 m² de piso, incluido el borde. Si vas a conservar la primera hilera, hay que descontar la superficie que ocupa.\nLos 18 metros lineales que rodean el agua sirven para cotizar el borde por separado. Si el presupuesto ya incluye las piezas especiales en ese renglón, comprobá qué superficie se está cobrando como baldosa plana.'),
+('¿Se puede dejar la base que está puesta?',
+'Si las baldosas se gastaron de manera pareja y el patio desagota bien, vale la pena pedir que evalúen el apoyo existente. Si [quedan charcos en el solárium](charcos-solarium-pileta) o se hundió una fila, el albañil necesita revisar qué pasó con la base y la altura de la rejilla. Una baldosa nueva sobre la misma depresión puede volver a juntar agua.'),
+('El encuentro con el borde y la galería',
+'En un patio angosto, el piso nuevo tiene que coincidir con el borde de la pileta de un lado y con el umbral de la galería del otro. El espesor de la loseta influye en el espacio disponible para darle caída al piso. Las curvas, las esquinas y las tapas de inspección también pueden exigir cortes o piezas especiales. Si el resto está firme y solo se mueve una pieza, conviene evaluar [la reparación puntual del borde](bordes-atermicos-flojos).'),
+('Qué pedir en el precio de colocación',
+'Buscá en el presupuesto la superficie por renovar, los metros de borde y el detalle de las piezas especiales. Preguntá si contempla retirar el piso anterior, sacar los escombros, corregir la base y resolver desagües y juntas. Si los materiales tienen que pasar por el interior de la casa, conviene acordar cómo se va a proteger ese recorrido.')],
+'Cotizar el solárium','¿Vas a cambiar también el borde?','Mandanos tu localidad y una foto general del patio donde se vean la pileta y la galería. Si no conocés los m², sirven las medidas aproximadas de la pileta y el ancho de la vereda en cada lado.',
+'borde','borde charco junta','obra',published='2026-12-26')
+
+guide('tonos','elegir-color-venecitas-pileta','Venecitas','color-venecitas',
+'Venecitas para piletas y color del agua, ¿cuál elegir?',
+'¿Cómo elegir el color de las venecitas para renovar toda la pileta?',
+'color de las venecitas para piletas','color de piletas mosaico revestimiento agua turquesa celeste azul blanco arena verde aguamarina muestrario combinar borde piscina',
+'Cómo se ven las venecitas claras, azules y verdes bajo el agua. Probá combinaciones con el borde de tu pileta.',
+'Si te gustó el agua turquesa de una pileta y querés ese efecto en la tuya, vale la pena mirar también las venecitas que quedan fuera del agua. Podrían ser de color arena. La luz del patio y la profundidad cambian mucho el aspecto del mosaico una vez sumergido.',[
+('Blanco, arena, azul o verde',
+'El blanco y el celeste claro suelen dar un aspecto luminoso. Con arena, el agua puede tomar un matiz turquesa. Una mezcla con más piezas azules suele intensificar el color, mientras que los verdes pueden acercarlo al tono de la vegetación del jardín.\nSi dudás entre una mezcla y un color liso, mirá una plancha entera con las juntas terminadas. De cerca se distingue cada cuadradito. Desde la galería, lo que más pesa es la proporción de cada tono en el conjunto.'),
+('¿Por qué la escalera se ve más clara que el fondo?',
+'Sobre el primer escalón hay poca agua y se distingue mejor el mosaico. A mayor profundidad, el tono puede verse más oscuro. En una pileta que recibe sol por la mañana y queda a la sombra de la casa a la tarde, una misma combinación puede cambiar bastante en unas horas. Si vas a conservar una [playa húmeda](agregar-playa-humeda), tené en cuenta cómo se va a ver junto al sector profundo.'),
+('Cómo probar dos opciones con el mismo borde',
+'En el [muestrario de venecitas y bordes](#muestras), elegí el borde más parecido al tuyo. Con ese borde fijo, alterná entre Arena, Niebla azul y Verde aguamarina. La vista de pileta completa permite comparar el conjunto. En el detalle del borde se ve mejor el contraste con el piso.\nLa simulación es orientativa. Antes de comprar, pedí una muestra física y mirala con luz natural junto al solárium. Si conservás parte del mosaico original, hay otros detalles que revisar para [igualar el color de las venecitas viejas](igualar-color-venecitas).'),
+('Qué cambia en el presupuesto al elegir el diseño',
+'Una mezcla que ya viene armada en planchas puede tener un costo de colocación distinto al de una guarda hecha a medida para que coincida con las esquinas y los escalones. Para comparar el [precio de revestir la pileta por m²](precio-venecitas-por-metro), pedí que detallen la preparación del interior, el modelo elegido, la pastina y los trabajos especiales.')],
+'Consultar por la colocación','¿Qué combinación te gustó?','Podés usar «Consultar esta combinación» en el muestrario para que el mensaje incluya los modelos elegidos. Sumá la localidad, las medidas aproximadas de la pileta y si hoy está pintada o revestida.',
+'tono luz ven','paso metro color','institucional',published='2026-12-26')
+
+guide('repintado','pasar-caucho-a-pintura-al-agua','Pintura','cambio-pintura',
+'¿Pintura al agua sobre caucho clorado en una pileta?',
+'¿Se puede pasar de pintura al caucho a pintura al agua en una pileta de cemento?',
+'pintura al agua sobre caucho clorado en piletas','cambiar pintura al caucho para piletas clorado acrílico pasar de solvente a base acuosa látex pintar sobre pintura vieja piscina',
+'Cuándo se puede conservar la pintura anterior de la pileta y qué puede encarecer el cambio a base acuosa.',
+'Antes de aplicar pintura al agua sobre caucho clorado hay que confirmar que el fabricante admita esa combinación y que la capa anterior esté firme. Si la pintura nueva exige retirar el caucho, conviene conocer el costo de esa preparación antes de comprar los litros para toda la pileta.',[
+('¿Qué quiere decir «pintura al caucho» en el envase?',
+'Puede referirse a caucho clorado o a caucho acrílico. Incluso la palabra «acrílico» puede confundir. Por ejemplo, para su línea Piscinas Caucho Acrílico, Tersuave indica un diluyente específico para piscinas. El nombre completo de la línea ayuda a identificar qué se aplicó y a buscar las indicaciones para repintar.'),
+('Si la pintura anterior está firme',
+'Que la pared se vea pareja es una buena referencia sobre su estado, pero la compatibilidad depende de los dos productos. Ante una consulta sobre una pileta de cemento con caucho clorado, Plavicon recomienda seguir con ese tipo de pintura por el riesgo de ampollas y falta de adherencia al cambiar de sistema.\nSi la idea es pasar al agua, pedí al pintor que confirme con el fabricante si el producto se adhiere al caucho existente y qué preparación exige. Que la lata diga «apto para cemento» deja abierta esa pregunta.'),
+('Si aparecen dos colores debajo de una escama',
+'Puede haber varias capas de distintas temporadas. Aunque la última parezca firme, una capa más antigua puede estar desprendiéndose del revoque. El profesional evalúa hasta dónde llega la falla y si corresponde retirar la pintura en algunos sectores o en toda la pileta. Si debajo también [se desprende el revoque](revoque-pileta-desprendido), hay que considerar el arreglo y su tiempo de curado.'),
+('Cómo comparar las alternativas de repintado',
+'Pedí que te indiquen cuánto costaría conservar el sistema actual, si todavía es viable, y qué trabajos adicionales requeriría pasar al agua. En el [presupuesto del pintor](precio-pintar-pileta) deberían quedar separados el retiro de capas, la reparación de la base y el pintado. Preguntá también cuánto tiempo habría que dejar la pileta sin uso en cada caso.')],
+'Evaluar el cambio de pintura','¿Conservás la lata o la factura?','Contanos en qué localidad está la pileta, cuándo se pintó y por qué querés cambiar el producto. En WhatsApp podés sumar una foto de la etiqueta o del sector que se levanta. No hace falta vaciar la pileta para consultar.',
+'compatibilidad acrilico','pintar descascara precio-pintura','contacto',published='2026-12-26')
 
 SLUGS = {g['key']:g['slug'] for g in GUIDES}
 for guide_data in GUIDES:

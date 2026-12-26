@@ -32,14 +32,21 @@ def icon(name):
 def money(value):
     return '$' + format(value, ',').replace(',', '.')
 
-def guide_links(body, slug, guides):
-    """Admite únicamente enlaces editoriales a otras guías registradas."""
+def guide_links(body, slug, guides, *, tool=None):
+    """Admite otras guías registradas y la herramienta de la especialidad."""
     def link(match):
         label, target = match.groups()
+        if target == tool:
+            return f'<a href="../../{tool}">{label}</a>'
         if target not in guides or target == slug:
             raise ValueError(f'Enlace inválido en {slug}: {target}')
         return f'<a href="../{target}/">{label}</a>'
-    return re.sub(r'\[([^\]]+)\]\(([a-z0-9-]+)\)', link, esc(body))
+    return re.sub(r'\[([^\]]+)\]\((#?[a-z0-9-]+)\)', link, esc(body))
+
+def date_label(value):
+    months = 'enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split()
+    year,month,day = map(int,value.split('-'))
+    return f'{day} de {months[month-1]} de {year}'
 
 def wa(label='Consultar por WhatsApp', context='', placement='content', style='whatsapp'):
     text = 'Hola, me contacto desde la página web de WEC. ' + ('Mi consulta es sobre «' + context + '».' if context else 'Me gustaría consultar por una obra.')

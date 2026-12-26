@@ -53,3 +53,11 @@ Close photograph of a real worn cream Argentine 'borde atérmico' concrete copin
 ### assets/albanileria/ceramicos.webp
 
 A close documentary photograph of two light beige ceramic floor tiles noticeably lifted in a slight tent shape at their common straight central seam in a normal residential room in Buenos Aires. A few broken bits of grout in the opening between the two tiles, staggered height of about 2 cm at the centre of the frame. The rest of the tiles flat and intact. Green wooden patio door in soft background, no people, no tools, no debris piles. Plausible subtle damage to be assessed.
+
+## Ilustraciones de las doce guías del 26 de diciembre de 2026
+
+Se generaron tres láminas de referencia con IA, una por especialidad, y se exportó cada escena en WebP con su miniatura `-sm.webp`. Las portadas se identifican como ilustrativas en las guías y quedan fuera de la galería de obras realizadas.
+
+- En `assets/albanileria/` se agregaron `terraza-presupuesto`, `revoque-metro`, `ceramicos-retiro`, `contrapiso-patio`, `pared-medianera` y `moho-esquina`. Miden 612 × 408 y 600 × 400 píxeles.
+- En `assets/piscinas/` se agregaron `renovar-solarium`, `color-venecitas` y `cambio-pintura`. Miden 864 × 576 y 600 × 400 píxeles.
+- En `assets/guias/` se agregaron `camara-inspeccion-cloacal-rota`, `lecho-nitrificante-o-pozo-absorbente` y `pozo-ciego-aros-o-ladrillos`. Miden 656 × 368 y 400 × 224 píxeles.

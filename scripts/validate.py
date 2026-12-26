@@ -22,7 +22,7 @@ covers=json.loads((ROOT/'content/covers.json').read_text())
 assert set(covers)==set(SEARCH)
 assert len({cover['keyword'].casefold() for cover in covers.values()})==len(ARTICLES)
 assert len({cover['alt'] for cover in covers.values()})==len(ARTICLES)
-assert len(ARTICLES)>=56
+assert len(ARTICLES)>=59 and len(pools.guides)>=33 and len(masonry.guides)>=27
 prices=json.loads((ROOT/'content/prices.json').read_text())
 districts=[name for area in prices['provincia'] for name in area['partidos']]
 assert len(districts)==len(set(districts)) and 'Bahía Blanca' not in districts
@@ -124,6 +124,10 @@ for p in gallery:assert (ROOT/'assets'/p['file']).exists()
 assert len({a['title'] for a in ARTICLES})==len(ARTICLES)
 library=(ROOT/'guias/index.html').read_text()
 assert f'{len(ARTICLES)} artículos' in library and f'Ver los {len(ARTICLES)} artículos' in home
+collection=next(x for x in read_doc(ROOT/'guias/index.html').schema[0]['@graph'] if x['@type']=='CollectionPage')
+items=collection['mainEntity']['itemListElement']
+assert len(items)==collection['mainEntity']['numberOfItems']==len(ARTICLES)
+assert [i['url'] for i in items]==[BASE+'/guias/'+s+'/' for s in re.findall(r'class="guide-card" href="../guias/([^/]+)/"',library)]
 def check_ads(text,article,prefix,doc):
  slug=article['slug']
  assert text.count('id="publicidad"')==1 and text.index('id="parte-2"') < text.index('id="publicidad"') < text.index('id="parte-3"'),slug
@@ -248,6 +252,15 @@ for section,site in sites.items():
 urls=ET.parse(ROOT/'sitemap.xml').getroot()
 assert len(urls)==len(files), (len(urls),len(files))
 assert {u[0].text for u in urls}=={BASE+'/'+f.relative_to(ROOT).as_posix().removesuffix('index.html') for f in files}
+for entry in urls:
+ url,modified=entry[0].text,entry[1].text
+ path=ROOT/url.removeprefix(BASE+'/')/'index.html'
+ page=next(x for x in read_doc(path).schema[0]['@graph'] if x.get('@id')==url+'#page')
+ assert modified==page['dateModified'],url
+ if page['@type']=='Article':
+  markup=path.read_text()
+  assert f'<meta property="article:modified_time" content="{modified}">' in markup,url
+  assert f'<time datetime="{modified}">' in markup,url
 words=[sum(len(t.split()) for t in [a['intro'],*[p for h,p in a['sections']],*a['check'],FAQ[a['slug']][1],DECISIONS[a['slug']][1]]) for a in ARTICLES]
 print(f'{len(files)} páginas; {len(article_files)} guías sanitarias y {len(pools.guides)} de piscinas y {len(masonry.guides)} de albañilería; {min(words)}–{max(words)} palabras propias por guía sanitaria, sin navegación ni galería.')
 if errors:

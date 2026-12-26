@@ -1,7 +1,7 @@
 """Componentes de las especialidades de WEC con presupuestos a consultar."""
 from html import escape as esc
 
-from components import guide_links, C, icon, wa, location_fields
+from components import guide_links, date_label, C, icon, wa, location_fields
 from estudio import carousel as ads
 
 
@@ -148,15 +148,15 @@ class Especialidad:
 
 
     def guide(self, a):
-        months = 'enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split()
-        year,month,day = map(int,a['published'].split('-'))
+        date = a.get('modified') or a['published']
+        date_prefix = 'Actualizado el ' if date != a['published'] else ''
         title = esc(a['title'])
         lead = esc(a['intro']).replace('al 103 ', 'al <a href="tel:103">103</a> ')
         prefix = '../../../'
         toc = sections = ''
         for n,(heading,text) in enumerate(a['sections'],1):
             toc += f'<a href="#parte-{n}">{esc(heading)}</a>'
-            paragraphs = ''.join(f"<p>{guide_links(p, a['slug'], self.index)}</p>" for p in text.split('\n'))
+            paragraphs = ''.join(f"<p>{guide_links(p, a['slug'], self.index, tool=self.tool)}</p>" for p in text.split('\n'))
             sections += f'<section id="parte-{n}"><h2>{esc(heading)}</h2>{paragraphs}</section>'
             if n == 2:
                 sections += ads(a, prefix)
@@ -173,7 +173,7 @@ class Especialidad:
           <figure class="article-image">{self.photo(a['photo'],prefix,main=True)}<figcaption>{self.credit(a['photo'])}</figcaption></figure></header>
           <div class="article-layout">
             <div class="article-body">
-              <p class="meta">Capital Federal y Provincia de Buenos Aires · <time datetime="{a['published']}">{day} de {months[month-1]} de {year}</time></p>
+              <p class="meta">Capital Federal y Provincia de Buenos Aires · {date_prefix}<time datetime="{date}">{date_label(date)}</time></p>
               {sections}
               <section class="article-checklist"><h2>{esc(a['ask'])}</h2><p>{esc(a['details'])}</p>
                 <div class="actions">{self.chat('Pedir presupuesto por WhatsApp',a['title'],'articulo')}</div>
@@ -198,7 +198,7 @@ class Especialidad:
         path = self.path+'/'
         layout(path, self.home_title, self.description, home, topic=self.topic, image=path+self.cover)
         layout(path+'guias/', self.search_title, self.search_description, self.library(), 'CollectionPage',
-               topic=self.topic, image=path+self.library_cover, crumbs=[('Artículos',path+'guias/')])
+               topic=self.topic, image=path+self.library_cover, crumbs=[('Artículos',path+'guias/')], guides=self.guides)
         for a in self.guides:
             article = dict(a, alt=self.photos[a['photo']][2])
             url = path+'guias/'+a['slug']+'/'
