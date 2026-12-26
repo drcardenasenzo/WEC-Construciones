@@ -527,10 +527,11 @@ if (typeof document !== 'undefined') (() => {
     .card-copy :is(h2,h3), .guide-card :is(h2,h3), .guide-card .inline-link, .footer nav`);
   if (bubble && controls.length) {
     let frame;
+    let nearby=controls;
     function clearControls() {
       frame = null;
       const b = bubble.getBoundingClientRect();
-      const overlap = controls.some(el => {
+      const overlap = nearby.some(el => {
         if (el.closest('[inert]')) return false;
         const r = el.getBoundingClientRect();
         return r.width && r.right > b.left - 4 && r.left < b.right + 4 && r.bottom > b.top - 4 && r.top < b.bottom + 4;
@@ -539,6 +540,19 @@ if (typeof document !== 'undefined') (() => {
     }
     function refresh() {
       if (!frame) frame = requestAnimationFrame(clearControls);
+    }
+    // En listados largos, revisar solo los controles cercanos al área visible.
+    if ('IntersectionObserver' in window && controls.length>24) {
+      const visible=new Set();
+      const proximity=new IntersectionObserver(entries=>{
+        for (const item of entries) {
+          if (item.isIntersecting) visible.add(item.target);
+          else visible.delete(item.target);
+        }
+        nearby=[...visible];
+        refresh();
+      },{rootMargin:'160px 0px'});
+      controls.forEach(control=>proximity.observe(control));
     }
     window.addEventListener('scroll',refresh,{passive:true});
     window.addEventListener('resize',refresh);

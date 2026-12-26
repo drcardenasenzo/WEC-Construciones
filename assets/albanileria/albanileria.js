@@ -40,6 +40,9 @@ if (typeof document !== 'undefined') (() => {
     const [img,alt] = examples[trabajo.selectedIndex];
     const path = '../assets/albanileria/'+img;
     if (photo.getAttribute('src') !== path+'.webp') {
+      const modern=photo.closest('picture')?.querySelector('source[type="image/avif"]');
+      const optimized='../assets/opt/albanileria/'+img;
+      if (modern) modern.srcset=optimized+'-600.avif 600w, '+optimized+'-960.avif 960w';
       photo.srcset = path+'-sm.webp 600w, '+path+'.webp '+(img==='piso'?1080:1536)+'w';
       photo.src = path+'.webp';
       photo.alt = alt;

@@ -14,7 +14,7 @@ from faq import FAQ
 from related import RELATIONS
 from search import SEARCH
 from services import SERVICES
-from components import guide_links, date_label, C, PRICES, price_sources, icon, wa, estimate_link, header, footer, gallery, contact
+from components import guide_links, date_label, C, PRICES, price_sources, icon, wa, estimate_link, header, footer, gallery, contact, reading_image
 from estudio import carousel, contact_card
 from home import home, service_cards, SERVICE_PHOTOS
 import piscinas, albanileria, zonas, presupuesto_piscina, oficios
@@ -118,7 +118,7 @@ def layout(path, title, description, body, kind='WebPage', article=None, topic='
 <link rel="stylesheet" href="{prefix}assets/{site.path}/{site.path}.css?v=4">'''
     if site and path == site.path+'/':
         study_assets += f'''
-<script defer src="{prefix}assets/{site.path}/{site.path}.js?v=5"></script>'''
+<script defer src="{prefix}assets/{site.path}/{site.path}.js?v=6"></script>'''
     if local or directory:
         study_assets += f'\n<link rel="stylesheet" href="{prefix}assets/zonas.css?v=2">'
     if local or (directory and with_ads):
@@ -173,10 +173,10 @@ def layout(path, title, description, body, kind='WebPage', article=None, topic='
 <link rel="icon" href="{prefix}assets/{site.favicon if site else 'favicon'}.png">
 <link rel="preload" href="{prefix}assets/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{prefix}assets/fonts/poppins-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{prefix}assets/site.css?v=8">{study_assets}
+<link rel="stylesheet" href="{prefix}assets/site.css?v=9">{study_assets}
 <script type="application/ld+json">{schema}</script>
 {analytics}
-<script defer src="{prefix}assets/site.js?v=11"></script>
+<script defer src="{prefix}assets/site.js?v=12"></script>
 </head><body data-phone="{C['phone']}">
 {site.header(prefix, topic) if site else header(prefix)}
 <main id="contenido">{body}</main>
@@ -196,7 +196,8 @@ def cover_img(slug, prefix, main=False):
     alt = esc(COVERS[slug]['alt'])
     priority = 'fetchpriority="high"' if main else 'loading="lazy" decoding="async"'
     sizes = '(max-width: 960px) min(90vw, 720px), 560px' if main else '(max-width: 700px) 90vw, 385px'
-    return f'<img src="{src}.webp" srcset="{src}-sm.webp 400w, {src}.webp 656w" sizes="{sizes}" width="656" height="368" alt="{alt}" {priority}>'
+    fallback=f'<img src="{src}.webp" srcset="{src}-sm.webp 400w, {src}.webp 656w" sizes="{sizes}" width="656" height="368" alt="{alt}" {priority}>'
+    return reading_image(prefix,'guias/'+slug,656,sizes,fallback)
 
 def cards(articles, prefix='',heading='h3'):
     return ''.join(f"""<a class="guide-card" href="{prefix}guias/{a['slug']}/">

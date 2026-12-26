@@ -15,7 +15,7 @@ Para probar los importes y las superficies con Node sin instalar paquetes, ejecu
 
 Para probar los recorridos por barrio, servicio y presupuesto con Chrome y Playwright, iniciar `python3 -m http.server 8381 --bind 127.0.0.1` y ejecutar `node scripts/test-journeys.cjs` en otra terminal. Las pruebas bloquean los dominios externos y capturan la vista previa de WhatsApp en el navegador. No envían consultas.
 
-Si se reemplazan fotos de portada, muestras o imágenes de las tarjetas de servicio, ejecutar también `node scripts/optimize-images.cjs` con `sharp` disponible en Node. El comando genera versiones livianas en `assets/opt/` a partir de los archivos originales. Conservar ambos juegos de archivos en Git. La galería sigue abriendo los originales.
+Al agregar o reemplazar fotos de portada, guías, muestras o servicios, ejecutar `node scripts/optimize-images.cjs` con `sharp` disponible en Node. Para actualizar solo imágenes de lectura y miniaturas de artículos, usar `node scripts/optimize-images.cjs --guides`. El comando genera versiones livianas en `assets/opt/` a partir de los archivos originales. Conservar ambos juegos de archivos en Git. La galería sigue abriendo los originales.
 
 ## Portadas y guías por especialidad
 

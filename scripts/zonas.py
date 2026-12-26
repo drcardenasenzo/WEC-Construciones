@@ -1,7 +1,7 @@
 """Cobertura local de WEC. La cartografía es estática y no solicita ubicación."""
 from html import escape as esc
 import json
-from components import ROOT, PHOTOS, icon, wa
+from components import ROOT, PHOTOS, icon, wa, reading_image
 from obras_locales import OBRAS
 from estudio import carousel
 from services import SERVICES
@@ -143,7 +143,9 @@ def photo(path, prefix, sites, covers):
             alt=next(p['alt'] for p in PHOTOS if p['file']==path+'.webp')
             w,h,credit=600,620,'Trabajo de WEC'
         img=f'<img src="{prefix}assets/{path}.webp" alt="{esc(alt)}" width="{w}" height="{h}" fetchpriority="high">'
-        if not name:
+        if name:
+            img=reading_image(prefix,path,w,'(max-width: 960px) 90vw, 560px',img)
+        else:
             img=f'<picture><source type="image/avif" media="(max-width: 700px)" srcset="{prefix}assets/opt/{path}-600.avif">{img}</picture>'
     return f'<figure class="local-photo">{img}<figcaption>{credit}</figcaption></figure>',alt
 

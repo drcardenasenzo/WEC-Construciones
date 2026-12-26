@@ -123,7 +123,8 @@ svg{flex:none;vertical-align:middle;display:inline-block}
 .service-card,.guide-card,.process-grid article,.receipt,.quote-items,.aside-card,.faq details{background:white;border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid #ebeae9}
 .service-card,.guide-card,.process-grid article{display:flex;flex-direction:column;overflow:hidden;transition:transform .38s var(--spring),box-shadow .3s,border-color .3s}
 .cover{overflow:hidden;aspect-ratio:1.8}
-.cover picture,.gallery-link picture{display:block;height:100%}
+.cover picture,.gallery-link picture,.card-image picture{display:block;height:100%}
+.local-photo picture,.article-image picture,.measure-photo picture{display:block}
 .cover img,.gallery-link img,.service-intro img{width:100%;height:100%;object-fit:cover;transition:transform .75s var(--spring)}
 .biodigestores img,.biodigestores .cover img{object-position:84% center}
 .camaras img,.camaras-septicas .cover img{object-position:27% center}

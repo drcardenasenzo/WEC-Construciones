@@ -1,7 +1,7 @@
 """Componentes de las especialidades de WEC con presupuestos a consultar."""
 from html import escape as esc
 
-from components import banner_source, guide_links, date_label, C, icon, wa, location_fields
+from components import banner_source, guide_links, date_label, C, icon, wa, location_fields, reading_image
 from estudio import carousel as ads
 from oficios import reference
 
@@ -79,8 +79,12 @@ class Especialidad:
         load = 'fetchpriority="high"' if main else 'loading="lazy" decoding="async"'
         sizes = '100vw' if hero else '(max-width: 960px) min(92vw, 720px), 560px' if main else '(max-width: 700px) 90vw, 385px'
         if thumb:
-            return f'<img src="{src}-sm.webp" width="{w}" height="{h}" alt="{esc(alt)}" {load}>'
-        return f'<img src="{src}.webp" srcset="{src}-sm.webp 600w, {src}.webp {w}w" sizes="{sizes}" width="{w}" height="{h}" alt="{esc(alt)}" {load}>'
+            img=f'<img src="{src}-sm.webp" width="{w}" height="{h}" alt="{esc(alt)}" {load}>'
+        else:
+            img=f'<img src="{src}.webp" srcset="{src}-sm.webp 600w, {src}.webp {w}w" sizes="{sizes}" width="{w}" height="{h}" alt="{esc(alt)}" {load}>'
+        if hero:
+            return img
+        return reading_image(prefix,self.path+'/'+name,w,sizes,img,thumb=thumb)
 
 
     def credit(self, name):

@@ -94,8 +94,8 @@ for f in files:
  if not d.schema:errors.append(f'{rel}: schema')
  if not {'consulta','consulta-form'}<=d.ids:errors.append(f'{rel}: form')
  section=rel.split('/')[0]
+ text=f.read_text()
  if section in sites:
-  text=f.read_text()
   assert not any(mark in text for mark in ('data-fee=', 'id="quote"', '5491151063817','noindex','data-price=')),rel
   assert 'assets/especialidad.css' in text and f'assets/{section}/{section}.css' in text,rel
   assert f'data-placement="{section}-flotante"' in text,rel
@@ -106,6 +106,9 @@ for f in files:
   assert any(link.endswith({'a':'#medidas','p':'#muestras','s':'#presupuesto'}[field]) for link in d.links),rel
  elif not any('presupuesto' in link for link in d.links):errors.append(f'{rel}: calculator')
  if not d.wa:errors.append(f'{rel}: WhatsApp missing')
+ if re.fullmatch(r'(?:(?:albanileria|piscinas)/)?guias/[^/]+/',rel):
+  figure=text.split('<figure class="article-image">',1)[1].split('</figure>')[0]
+  assert 'type="image/avif"' in figure and '.webp' in figure and 'fetchpriority="high"' in figure,rel
  if rel!=presupuesto_piscina.PATH and rel not in trade_paths and not re.fullmatch(r'zonas/[^/]+/',rel) and not re.fullmatch(r'guias/[^/]+/',rel.removeprefix(section+'/') if section in sites else rel):
   assert not d.notices and 'publicidad' not in d.ids and not any('assets/estudio/' in link for link in d.links), rel
  if d.image_alts:errors.append(f'{rel}: alt missing')

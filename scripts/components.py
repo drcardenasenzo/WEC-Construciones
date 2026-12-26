@@ -53,6 +53,16 @@ def banner_source(prefix, image):
     path = prefix+'assets/opt/'+image
     return f'<source type="image/avif" srcset="{path}-960.avif 960w, {path}-1536.avif 1536w" sizes="100vw">'
 
+def reading_image(prefix, image, width, sizes, fallback, *, thumb=False):
+    """Mantiene la foto original como alternativa para navegadores sin AVIF."""
+    small=400 if image.startswith('guias/') else 600
+    large=min(960,width)
+    path=prefix+'assets/opt/'+image
+    variants=f'{path}-{small}.avif {small}w'
+    if not thumb and large>small*1.1:
+        variants+=f', {path}-{large}.avif {large}w'
+    return f'<picture><source type="image/avif" srcset="{variants}" sizes="{sizes}">{fallback}</picture>'
+
 
 def estimate_link(prefix, label='Calcular presupuesto', style='primary', *, preset=None):
     target='calcular-'+preset if preset else 'presupuesto'
