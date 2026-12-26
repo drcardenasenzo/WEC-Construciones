@@ -1,15 +1,207 @@
 {
-  "prueba": true,
-  "pozo": {"4": 600000, "6": 1000000},
-  "camara": {"chica": 180000, "grande": 300000},
-  "metro": {"tierra": 40000, "cemento": 50000},
-  "capital": 65000,
+  "fecha": "2026-12-13",
+  "pozo": {
+    "base": 988000,
+    "volumen": 5,
+    "diametro": 1.2
+  },
+  "biodigestor": 900000,
+  "camara": {
+    "septica": 565000,
+    "cemento": 340000,
+    "plastica": 212000
+  },
+  "metro": {
+    "primaria": 69000,
+    "zanjeo": 17000,
+    "picado_m2": 7800,
+    "franja": 0.5
+  },
+  "movilidad_km": 2000,
+  "capital": 35,
   "provincia": [
-    {"traslado": 0, "partidos": ["Moreno", "José C. Paz", "San Miguel"]},
-    {"traslado": 30000, "partidos": ["General Rodríguez", "Hurlingham", "Ituzaingó", "Malvinas Argentinas", "Merlo", "Morón", "Pilar"]},
-    {"traslado": 50000, "partidos": ["Escobar", "General San Martín", "La Matanza", "Luján", "Marcos Paz", "San Fernando", "San Isidro", "Tigre", "Tres de Febrero", "Vicente López"]},
-    {"traslado": 80000, "partidos": ["Almirante Brown", "Avellaneda", "Cañuelas", "Esteban Echeverría", "Ezeiza", "General Las Heras", "Lanús", "Lomas de Zamora", "Presidente Perón", "Quilmes"]},
-    {"traslado": 110000, "partidos": ["Berazategui", "Campana", "Exaltación de la Cruz", "Florencio Varela", "San Vicente", "Zárate"]},
-    {"traslado": 150000, "partidos": ["Berisso", "Ensenada", "La Plata"]}
-  ]
+    {
+      "km": 0,
+      "partidos": [
+        "José C. Paz",
+        "Moreno",
+        "San Miguel"
+      ]
+    },
+    {
+      "km": 5,
+      "partidos": [
+        "Malvinas Argentinas",
+        "Merlo"
+      ]
+    },
+    {
+      "km": 10,
+      "partidos": [
+        "Ituzaingó"
+      ]
+    },
+    {
+      "km": 15,
+      "partidos": [
+        "General Rodríguez",
+        "Hurlingham",
+        "Marcos Paz",
+        "Morón",
+        "Pilar"
+      ]
+    },
+    {
+      "km": 20,
+      "partidos": [
+        "Escobar",
+        "General San Martín",
+        "La Matanza",
+        "San Fernando",
+        "Tigre",
+        "Tres de Febrero"
+      ]
+    },
+    {
+      "km": 25,
+      "partidos": [
+        "San Isidro",
+        "Vicente López"
+      ]
+    },
+    {
+      "km": 30,
+      "partidos": [
+        "Luján"
+      ]
+    },
+    {
+      "km": 35,
+      "partidos": [
+        "Esteban Echeverría",
+        "Ezeiza",
+        "General Las Heras",
+        "Lanús"
+      ]
+    },
+    {
+      "km": 40,
+      "partidos": [
+        "Almirante Brown",
+        "Avellaneda",
+        "Exaltación de la Cruz",
+        "Lomas de Zamora"
+      ]
+    },
+    {
+      "km": 45,
+      "partidos": [
+        "Campana",
+        "Cañuelas"
+      ]
+    },
+    {
+      "km": 50,
+      "partidos": [
+        "Florencio Varela",
+        "Presidente Perón",
+        "Quilmes"
+      ]
+    },
+    {
+      "km": 55,
+      "partidos": [
+        "Berazategui",
+        "San Vicente",
+        "Zárate"
+      ]
+    },
+    {
+      "km": 80,
+      "partidos": [
+        "La Plata"
+      ]
+    },
+    {
+      "km": 85,
+      "partidos": [
+        "Berisso",
+        "Ensenada"
+      ]
+    }
+  ],
+  "consultar": [
+    "Brandsen"
+  ],
+  "albanileria": {
+    "revoque": [
+      29600,
+      39900
+    ],
+    "ceramico": [
+      14000,
+      21000
+    ],
+    "porcelanato": [
+      18000,
+      28000
+    ],
+    "patio": [
+      21500,
+      28000
+    ]
+  },
+  "piscinas": {
+    "pintura": [
+      11000,
+      20000
+    ],
+    "venecitas": 30000
+  },
+  "fuentes": {
+    "sanitarios": [
+      "Plomeros ARG, planilla de diciembre de 2026",
+      "https://www.plomerosarg.com/listado-precios.html"
+    ],
+    "picado": [
+      "Todo Resuelto, retiro de solados y pisos exteriores",
+      "https://todoresuelto.com/blog/precio-vereda-por-m2-mano-obra-materiales-2026"
+    ],
+    "km": [
+      "Minifletes, referencia por kilómetro",
+      "https://minifletes.ar/precio-de-flete/"
+    ],
+    "georef": [
+      "Georef, localidades de Argentina",
+      "https://www.argentina.gob.ar/georef"
+    ],
+    "revoque": [
+      "Todo Resuelto, revoque grueso y fino",
+      "https://todoresuelto.com/blog/precio-revoque-grueso-m2-mano-obra-2026"
+    ],
+    "ceramico": [
+      "Todo Resuelto, cerámicos de pared en CABA",
+      "https://todoresuelto.com/cuanto-cuesta/colocar-ceramico/caba"
+    ],
+    "porcelanato": [
+      "AppMaestro, colocación de porcelanato en AMBA",
+      "https://appmaestro.com.ar/precios/albanileria/"
+    ],
+    "red": [
+      "Marco regulatorio de AySA, artículos 8 y 10",
+      "https://www.argentina.gob.ar/normativa/nacional/norma-125875/actualizacion"
+    ],
+    "pintura": [
+      "Servidos, pintura de piletas en CABA y GBA",
+      "https://servidos.ar/blog/cuanto-cuesta-pintar-pileta-natacion-buenos-aires"
+    ],
+    "venecitas": [
+      "Agui, colocación de venecitas para piscinas de hormigón",
+      "https://piscinasagui.com.ar/producto/mano-de-obra-colocacion-venecitas-m2/"
+    ],
+    "diametro": [
+      "CAEDE, medidas habituales de pozos absorbentes",
+      "https://caede.com.ar/costos-construccion/costo-pozo-absorbente/"
+    ]
+  }
 }

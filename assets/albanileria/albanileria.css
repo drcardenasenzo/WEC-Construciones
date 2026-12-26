@@ -62,3 +62,7 @@ input:focus,textarea:focus,select:focus{border-color:#357c6b;box-shadow:0 0 0 3p
   .surface-result{padding:12px 14px}
 }
 @media(max-width:360px){.brand{font-size:16.5px}.brand small{font-size:8.5px;letter-spacing:.05em}}
+.surface-cost{display:grid;gap:4px;color:var(--petroleo);font-size:14px;font-weight:600}
+.surface-cost strong{font:600 clamp(19px,2vw,24px)/1.25 var(--heading);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.surface-cost small{font-size:12px;line-height:1.55;color:#47605b;font-weight:500}
+.surface-cost a{text-decoration:underline;text-underline-offset:2px}

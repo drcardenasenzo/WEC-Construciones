@@ -14,10 +14,10 @@ from faq import FAQ
 from related import RELATIONS
 from search import SEARCH
 from services import SERVICES
-from components import guide_links, date_label, C, PRICES, TRAVEL, money, icon, wa, estimate_link, header, footer, gallery, contact
+from components import guide_links, date_label, C, PRICES, price_sources, icon, wa, estimate_link, header, footer, gallery, contact
 from estudio import carousel, contact_card
 from home import home, service_cards, SERVICE_PHOTOS
-import piscinas, albanileria
+import piscinas, albanileria, zonas, presupuesto_piscina, oficios
 
 SITES = {s.path:s for s in (piscinas.site, albanileria.site)}
 
@@ -30,16 +30,18 @@ COUNT = len(ARTICLES)
 def review_date(article):
     return article.get('modified') or max(article.get('published') or C['publication_date'], C['modified_date'])
 
-def layout(path, title, description, body, kind='WebPage', article=None, topic='', image='pozos', crumbs=None, guides=None):
+def layout(path, title, description, body, kind='WebPage', article=None, topic='', image='pozos', crumbs=None, guides=None, *,
+           service=None, scope=None, listing=None, local=False, with_ads=False,
+           modified_on=None, alt=None, theme=None, directory=False, search_title=None):
     prefix = '../' * path.count('/')
     url = BASE + path
-    site = SITES.get(path.partition('/')[0])
+    site = SITES.get(theme or path.partition('/')[0])
     is404 = path == '404/'
-    modified = review_date(article) if article else C['page_modified'].get(path, C['modified_date'])
+    modified = review_date(article) if article else modified_on or C['page_modified'].get(path, C['modified_date'])
     if article:
         topic = article['title']
     photo = BASE + 'assets/' + image + '.webp'
-    business = {'@type':'HomeAndConstructionBusiness','@id':BASE+'#business','name':C['brand'],
+    business = {'@type':'Organization','@id':BASE+'#business','name':C['brand'],
         'url':BASE,'telephone':'+'+C['phone'],'image':BASE+'assets/pozo-interior.webp',
         'logo':BASE+'assets/wec.webp','areaServed':['Ciudad Autónoma de Buenos Aires','Gran Buenos Aires','La Plata','Exaltación de la Cruz']}
     page = {'@type':kind,'@id':url+'#page','url':url,'name':title,'description':description,
@@ -54,14 +56,33 @@ def layout(path, title, description, body, kind='WebPage', article=None, topic='
                           'serviceType':site.service,
                           'provider':{'@id':BASE+'#business'},'areaServed':business['areaServed']})
         extra = f'<meta property="og:image:alt" content="{esc(site.photos[image.split("/")[-1]][2])}">'
+    if not path:
+        graph.append({'@type':'WebSite','@id':BASE+'#website','url':BASE,'name':C['brand'],'inLanguage':'es-AR',
+                      'publisher':{'@id':BASE+'#business'}})
+    page['isPartOf']={'@id':BASE+'#website'}
+    if service:
+        area=business['areaServed']
+        if scope:
+            area={'@type':'AdministrativeArea', 'name':'Ciudad Autónoma de Buenos Aires' if scope=='Capital Federal' else 'Partido de '+scope,
+                  'containedInPlace':{'@type':'Country','name':'Argentina'} if scope=='Capital Federal' else {'@type':'State','name':'Buenos Aires, Argentina'}}
+            page['spatialCoverage']=area
+        page['mainEntity']={'@id':url+'#servicio'}
+        graph.append({'@type':'Service','@id':url+'#servicio','name':title,'url':url,'image':photo,
+                      'serviceType':service,'description':description,
+                      'provider':{'@id':BASE+'#business'},'areaServed':area})
+    if listing is not None:
+        page['mainEntity']={'@type':'ItemList','numberOfItems':len(listing),
+                            'itemListElement':[{'@type':'ListItem','position':i,'name':name,'url':BASE+route}
+                                               for i,(name,route) in enumerate(listing,1)]}
     if guides is not None:
         page['mainEntity'] = {'@type':'ItemList','numberOfItems':len(guides),
             'itemListElement':[{'@type':'ListItem','position':n,'name':a['title'] if site else SEARCH[a['slug']][0],
                                 'url':url+a['slug']+'/'} for n,a in enumerate(guides,1)]}
-    if article:
+    if article or with_ads:
         study_assets = f'''
 <link rel="stylesheet" href="{prefix}assets/estudio/avisos.css?v=1">
 <script defer src="{prefix}assets/estudio/avisos.js?v=2"></script>'''
+    if article:
         cover = article if site else COVERS[article['slug']]
         published = article['published'] or C['publication_date']
         keywords = [cover['keyword'], site.service if site else SERVICES[article['service']]['short'], 'Capital Federal', 'Gran Buenos Aires']
@@ -81,8 +102,12 @@ def layout(path, title, description, body, kind='WebPage', article=None, topic='
 <meta name="twitter:image:alt" content="{esc(cover['alt'])}">'''
         page.update({'headline':topic,'datePublished':published,'articleSection':article['category'],
             'author':{'@type':'Organization','name':C['brand'],'url':BASE},'mainEntityOfPage':url})
+    elif not is404:
+        if alt:
+            extra=f'<meta property="og:image:alt" content="{esc(alt)}">'
+        extra+=f'<meta name="robots" content="max-image-preview:large"><meta name="twitter:image" content="{photo}">'
     if crumbs:
-        parts = ([(site.label,site.path+'/')] if site else [('Inicio','')])+crumbs
+        parts = ([(site.label,site.path+'/')] if site and not local else [('Inicio','')])+crumbs
         route = ''.join(f'<a href="{prefix}{p}">{esc(text)}</a><span aria-hidden="true">/</span>' for text,p in parts[:-1])
         body = f'<nav class="wrap breadcrumbs" aria-label="Ruta de navegación">{route}<span aria-current="page">{esc(parts[-1][0])}</span></nav>'+body
         graph.append({'@type':'BreadcrumbList','itemListElement':[
@@ -90,10 +115,18 @@ def layout(path, title, description, body, kind='WebPage', article=None, topic='
     if site:
         study_assets += f'''
 <link rel="stylesheet" href="{prefix}assets/especialidad.css?v=2">
-<link rel="stylesheet" href="{prefix}assets/{site.path}/{site.path}.css?v=3">'''
+<link rel="stylesheet" href="{prefix}assets/{site.path}/{site.path}.css?v=4">'''
     if site and path == site.path+'/':
         study_assets += f'''
-<script defer src="{prefix}assets/{site.path}/{site.path}.js?v=3"></script>'''
+<script defer src="{prefix}assets/{site.path}/{site.path}.js?v=4"></script>'''
+    if local or directory:
+        study_assets += f'\n<link rel="stylesheet" href="{prefix}assets/zonas.css?v=1">'
+    if local or (directory and with_ads):
+        study_assets += f'\n<script defer src="{prefix}assets/zonas.js?v=1"></script>'
+    if path==presupuesto_piscina.PATH:
+        study_assets += f'''
+<link rel="stylesheet" href="{prefix}assets/piscinas/calculadora.css?v=1">
+<script defer src="{prefix}assets/piscinas/calculadora.js?v=1"></script>'''
     schema = json.dumps({'@context':'https://schema.org','@graph':graph},ensure_ascii=False).replace('</','<\\/')
     analytics = f"""<script>
     if(location.hostname===new URL('{BASE}').hostname){{
@@ -112,7 +145,7 @@ def layout(path, title, description, body, kind='WebPage', article=None, topic='
 <html lang="es-AR"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 {'<meta name="robots" content="noindex">' if is404 else ''}
-<title>{esc(title)} | {'WEC' if article else C['brand']}</title>
+<title>{esc(search_title or title)} | {'WEC' if article or with_ads or service or len(title)>40 else C['brand']}</title>
 <meta name="description" content="{esc(description)}"><link rel="canonical" href="{url}">
 <meta name="theme-color" content="{site.color if site else '#ff6600'}">
 <meta property="og:type" content="{'article' if article else 'website'}">
@@ -124,10 +157,10 @@ def layout(path, title, description, body, kind='WebPage', article=None, topic='
 <link rel="icon" href="{prefix}assets/{site.favicon if site else 'favicon'}.png">
 <link rel="preload" href="{prefix}assets/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{prefix}assets/fonts/poppins-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{prefix}assets/site.css?v=6">{study_assets}
+<link rel="stylesheet" href="{prefix}assets/site.css?v=7">{study_assets}
 <script type="application/ld+json">{schema}</script>
 {analytics}
-<script defer src="{prefix}assets/site.js?v=8"></script>
+<script defer src="{prefix}assets/site.js?v=9"></script>
 </head><body data-phone="{C['phone']}">
 {site.header(prefix, topic) if site else header(prefix)}
 <main id="contenido">{body}</main>
@@ -165,13 +198,16 @@ layout('', 'Pozos ciegos y biodigestores en Capital Federal y GBA',
 layout('servicios/','Pozos, biodigestores y cámaras en CABA y GBA',
     'Obra nueva, reparación, sellado de pozos ciegos y conexiones sanitarias en Capital Federal y el Gran Buenos Aires. Consultá el alcance de cada trabajo.',
     f"""<div class="wrap">{intro('Nuestros servicios','Obras sanitarias en Capital Federal y el Gran Buenos Aires.')}{service_cards('../')}
+    <section class="work-extension"><h2>Conexiones y desagües</h2>{oficios.menu('s','../')}</section>
     <p class="custom-quote">Más servicios de WEC · <a class="inline-link" href="../piscinas/">Reparación de piscinas</a> · <a class="inline-link" href="../albanileria/">Albañilería general</a></p>
-    {contact('../')}</div>""",'CollectionPage',crumbs=[('Servicios','servicios/')])
+    {contact('../')}</div>""",'CollectionPage',crumbs=[('Servicios','servicios/')],directory=True,
+    listing=[(s['short'],'servicios/'+key+'/') for key,s in SERVICES.items()]+oficios.service_list('s'))
 for key,s in SERVICES.items():
     path='servicios/'+key+'/'
     items = ''.join(f'<article><h2>{esc(h)}</h2><p>{esc(p)}</p></article>' for h,p in s['items'])
     photo,alt,caption = SERVICE_PHOTOS[key]
-    cta = estimate_link('../../') if key in ['pozos-ciegos','camaras-septicas'] else ''
+    preset = {'biodigestores':'biodigestor','camaras-septicas':'camara'}.get(key)
+    cta = estimate_link('../../',preset=preset) if key!='evaluacion-de-pozos' else ''
     body = f"""<div class="wrap">
     <section class="service-intro"><div><p class="eyebrow">Capital Federal y Gran Buenos Aires</p>
       <h1>{s['title']}</h1><p>{s['intro']}</p><div class="actions">{wa('Consultar por WhatsApp',s['title'],'service')}{cta}</div>
@@ -181,7 +217,7 @@ for key,s in SERVICES.items():
     <section class="section"><div class="section-head"><h2>Guías relacionadas</h2></div>
     <div class="guide-grid four">{cards([BY[x] for x in s['slugs']],'../../')}</div></section>
     {contact('../../',s['title'])}</div>"""
-    layout(path,s['title']+' en CABA y GBA',caption+' Consultanos por tu obra en CABA y GBA.',body,topic=s['title'],image=photo,
+    layout(path,s['title']+' en CABA y GBA',caption+' Consultanos por tu obra en CABA y GBA.',body,topic=s['title'],image=photo,service=s['title'],alt='Ilustración de '+alt.lower(),
         crumbs=[('Servicios','servicios/'),(s['short'],path)])
 
 cats = list(dict.fromkeys(a['category'] for a in ARTICLES))
@@ -240,7 +276,7 @@ references('pozo-ciego-se-llena-rapido pozo-se-llena-despues-del-desagote pozo-c
     'Fallas en sistemas sépticos, EPA (inglés)', 'https://www.epa.gov/septic/resolving-septic-system-malfunctions')
 references('casa-sin-cloacas llego-cloaca-que-hacer-pozo pozo-ciego-para-bano anular-pozo-ciego comprar-casa-pozo-ciego camara-inspeccion-camara-septica',
     'Conexión a la red cloacal, AySA (PDF)', 'https://www.aysa.com.ar/media-library/usuarios/informacion_util/datos_utiles_para_el_usuario/la_red_de_desagues_cloacales.pdf')
-references('llego-cloaca-que-hacer-pozo casa-sin-cloacas', 'Marco regulatorio, art. 10', 'https://www.argentina.gob.ar/normativa/nacional/decreto-805-2025-420123/texto')
+references('llego-cloaca-que-hacer-pozo casa-sin-cloacas', 'Marco regulatorio, art. 10', 'https://www.argentina.gob.ar/normativa/nacional/norma-125875/actualizacion')
 references('biodigestor-debajo-entrada-autos', 'Cuidado de la zona de infiltración, EPA (inglés)', 'https://www.epa.gov/septic/how-care-your-septic-system')
 references('capacidad-biodigestor-vivienda', 'Tabla de capacidades de Rotoplas Argentina', 'https://rotoplas.com.ar/catalogo/biodigestor-autolimpiable/')
 references('''profundidad-pozo-ciego ubicacion-pozo-ciego-terreno camara-septica-y-pozo-diferencias
@@ -252,6 +288,8 @@ references('''profundidad-pozo-ciego ubicacion-pozo-ciego-terreno camara-septica
     salida-efluente-biodigestor separar-pluviales-pozo-ciego materiales-pozo-ciego como-funciona-biodigestor-domiciliario''',
     'Guía de instalaciones sanitarias domiciliarias (PDF)', 'https://www.argentina.gob.ar/sites/default/files/if-2023-141050544-apn-dnapysmop-guia.pdf')
 
+references('cuanto-cuesta-pozo-ciego precio-camara-septica precio-instalacion-biodigestor', *PRICES['fuentes']['sanitarios'])
+
 def paragraph(body, slug):
     html = guide_links(body, slug, BY)
     return html.replace('al 911', 'al <a href="tel:911">911</a>').replace('0800 333 0160', '<a href="tel:08003330160">0800 333 0160</a>')
@@ -259,9 +297,9 @@ def paragraph(body, slug):
 def article_actions(a, placement):
     cover = COVERS[a['slug']]
     chat = wa(cover['cta'] if placement == 'intro' else 'Consultar por WhatsApp', a['title'], placement)
+    if a['slug'] in ('precio-instalacion-biodigestor','precio-camara-septica'):
+        return chat + estimate_link('../../','Estimar instalación','secondary',preset='biodigestor' if a['service']=='biodigestores' else 'camara')
     if a['service']=='biodigestores' or a['slug'] in ('cada-cuanto-desagotar-pozo-ciego','camara-inspeccion-cloacal-rota'):
-        return chat
-    if a['slug']=='cuanto-cuesta-pozo-ciego' and PRICES['prueba']:
         return chat
     if a['service']=='evaluacion-de-pozos' or a['slug'] in ('raices-canerias-pozo-ciego','separar-pluviales-pozo-ciego','camara-septica-llena'):
         # Los trabajos a medida requieren consulta. El cotizador sirve si hay obra nueva.
@@ -298,8 +336,6 @@ for i,a in enumerate(ARTICLES):
         eligibility = 'Si los desagotes duran cada vez menos, consultanos para evaluar si hace falta reparar la instalación.'
     if slug=='casa-fin-semana-sistema-sanitario':
         eligibility = 'Contanos en qué localidad está la quinta y qué sistema usa hoy.'
-    if slug=='cuanto-cuesta-pozo-ciego' and PRICES['prueba']:
-        eligibility = 'Pedí una cotización para tu localidad. Si ya recibiste un presupuesto, indicá qué trabajos incluye para comparar el mismo alcance.'
     if slug=='camara-inspeccion-cloacal-rota':
         eligibility = 'Indicá tu localidad y describí la rotura desde un lugar seguro. Dejá la cámara cerrada y mantené el sector libre de circulación.'
     body = f"""<div class="wrap reading">
@@ -330,7 +366,7 @@ for i,a in enumerate(ARTICLES):
         <aside class="article-aside">
           <div class="aside-card">
             <details class="toc" open><summary>En este artículo</summary><nav>{toc}</nav></details>
-            <a class="service-reference" href="../../servicios/{service}/"><small>Servicio relacionado</small>{SERVICES[service]['short']}</a>
+            {oficios.reference(slug,service)}
             {wa('Consultar por WhatsApp',a['title'],'aside')}
           </div>
         </aside>
@@ -349,16 +385,8 @@ layout('trabajos/','Fotos de trabajos de pozos ciegos y cámaras',
     f"""<div class="wrap">{intro('Galería de obras','Ampliá las fotos para ver los detalles de las distintas etapas.')}
     {gallery('../')}{contact('../')}</div>""",'CollectionPage',image='pozo-interior',crumbs=[('Trabajos','trabajos/')])
 
-zones = ', '.join(sorted(TRAVEL))
-layout('zonas/','Zonas de atención en Capital Federal y Buenos Aires',
-    'Consultá la cobertura y el traslado desde la zona de Moreno y José C. Paz para construir, reparar o sellar tu pozo e instalar biodigestores.',
-    f"""<div class="wrap">{intro('Zonas de atención','Trabajamos en Capital Federal, el conurbano y alrededores. Confirmamos la cobertura de cada domicilio antes de coordinar la obra.')}
-    <section class="info-body"><h2>Traslado estimado por obra</h2>
-    <p>{'Valores de prueba. ' if PRICES['prueba'] else ''}La calculadora usa el partido de la obra para estimar el viaje desde la zona de Moreno y José C. Paz. El acceso y la dirección exacta pueden cambiar el importe.</p>
-    <h2>Capital Federal</h2><p>Para una obra en CABA, indicá el barrio donde se hará el trabajo.</p>
-    <h2>Partidos de la provincia de Buenos Aires</h2><p>{zones}.</p>
-    <p>Si tu localidad no aparece, no tenemos una tarifa de traslado para esa zona. Podés consultar la cobertura al <a href="tel:+{C['phone']}">{C['display_phone']}</a>.</p>
-    </section>{contact('../','cobertura para mi localidad')}</div>""",crumbs=[('Zonas de atención','zonas/')])
+zonas.build(layout,BASE,SITES,COVERS,SEARCH)
+oficios.build(layout,SITES,COVERS,SEARCH)
 
 terms=(ROOT/'templates/home-original.txt').read_text()
 def original_clause(number):
@@ -366,12 +394,29 @@ def original_clause(number):
     part=re.search(fr'<h3[^>]*>{number}\. [^<]*</h3>(.*?)(?=<h3|<p class="mt-8)',source,re.S)[1]
     return re.sub(r' class="[^"]+"','',part.strip())
 
-info = f"""<div class="wrap">{intro('Servicio y privacidad','Términos y condiciones de WEC Construcciones · '+date_label(C['modified_date']))}
+info = f"""<div class="wrap">{intro('Servicio y privacidad','Términos y condiciones de WEC Construcciones · '+date_label(C['page_modified']['informacion/']))}
     <div class="article-body info-body">
     <h2>Alcance del servicio</h2>
     <p>WEC Construcciones es una empresa familiar de Enzo Javier Cárdenas, CUIT 20-44055102-6. Trabajamos en Capital Federal, el conurbano y alrededores. La disponibilidad depende de la ubicación y del trabajo. La coordinación de un contrato puede llevar hasta 10 días hábiles.</p>
+    <h2 id="precios">Cómo se calcula la estimación</h2>
+    <p>Revisamos las referencias el 26 de diciembre de 2026. Son importes orientativos en pesos argentinos por mano de obra. El cálculo sirve para preparar una consulta. El precio final depende de la evaluación del trabajo y del presupuesto escrito.</p>
+    <h3>Pozo, cámaras y biodigestor</h3>
+    <p>La planilla de Plomeros ARG del {date_label(PRICES['fecha'])} da un valor inicial para un pozo calzado con tapa de {PRICES['pozo']['volumen']} m³. Para estimar el volumen de un pozo cilíndrico usamos el diámetro y la profundidad de proyecto. Si falta el diámetro, simulamos {str(PRICES['pozo']['diametro']).replace('.',',')} m. Hasta el volumen de referencia conservamos ese importe inicial. Por encima, lo proyectamos de manera proporcional y redondeamos a miles de pesos. Esta aproximación de WEC sirve para comparar presupuestos. La profundidad y el diámetro los define el profesional según el terreno.</p>
+    <p>La herramienta admite, solo para estimar, profundidades de 3 a 6 m, diámetros de 1 a 1,5 m y un máximo de 10 m³. Una excavación con agua, suelo inestable o acceso difícil necesita evaluación particular. Para un lote con red cloacal hay que verificar primero la conexión con la prestadora.</p>
+    <p>Para la cámara séptica usamos la construcción rectangular en obra. Las cámaras de inspección cotizan por separado según el material. La instalación del biodigestor toma como referencia la cámara de lodos, la base y los muros de contención. Se evalúan el equipo, las conexiones y la disposición del efluente según el proyecto.</p>
+    <h3>Caños y traslado</h3>
+    <p>Sumamos instalación de cañería primaria y zanjeo simple. Para un piso duro usamos el valor inferior de picado de solado por una franja estimada de medio metro de ancho. El ancho real, las interferencias y la reposición se revisan en obra. Para tendidos de más de 100 m pedimos evaluar el recorrido.</p>
+    <p>La movilidad se estima una sola vez por obra sanitaria. Se usa como referencia el importe por kilómetro de Minifletes y una distancia en línea recta desde Moreno o José C. Paz al punto de referencia del partido o de Capital, redondeada a 5 km. En Moreno, José C. Paz y San Miguel no sumamos adicional en el cálculo. Es una proyección para comparar zonas. No calcula la ruta de un vehículo ni aplica los mínimos comerciales de una mudanza. El domicilio, el acceso y los peajes pueden cambiar el valor. Para Brandsen, islas y accesos por agua primero confirmamos la cobertura y el traslado.</p>
+    <p class="note">Fuentes de consulta · {price_sources('sanitarios','diametro','picado','km','georef','red')}</p>
+    <h3 id="precios-albanileria">Superficies de albañilería</h3>
+    <p>La <a href="../albanileria/#medidas">calculadora de albañilería</a> multiplica la superficie bruta por los extremos del rango publicado para cada tarea en diciembre de 2026. Considera un paño rectangular y una base apta. No descuenta aberturas ni suma recortes, retiros, reparación de la base, materiales, viáticos ni mínimos por visita. Si la obra es pequeña, el costo de una jornada puede pesar más que los metros.</p>
+    <p class="note">Fuentes de consulta · {price_sources('revoque','ceramico','porcelanato','picado')}</p>
+    <h3 id="precios-piscinas">Pintura y venecitas</h3>
+    <p>La <a href="../piscinas/calculadora/">calculadora de piletas</a> usa las caras interiores de una piscina rectangular de hormigón, con fondo plano o con una sola pendiente en el sentido del largo. Las medidas no incluyen escalones ni playas. Para otros diseños hace falta un relevamiento.</p>
+    <p>Para estimar la pintura usamos la referencia de mano de obra de Servidos para CABA y GBA, de diciembre de 2026, con preparación habitual y dos manos. La colocación de venecitas sobre base apta toma un valor publicado por Agui, consultado el 26 de diciembre. Cada alternativa se calcula sobre la superficie interior sin redondear y se expresa al peso más cercano. No incluye materiales, traslado, vaciado, retiro de pintura dañada, reparaciones ni llenado.</p>
+    <p class="note">Fuentes de consulta · {price_sources('pintura','venecitas')}</p>
     <h2>Presupuesto y pago</h2>
-    <p>{'Los valores publicados en la calculadora son de prueba. ' if PRICES['prueba'] else ''}La estimación es provisoria y está sujeta a evaluación de la obra. Incluye la mano de obra seleccionada y el traslado indicado en pesos argentinos. Los materiales se abonan aparte. El cliente coordina la compra para el inicio de la obra. Volquetes, retiro de tierra y reposición de pisos se acuerdan expresamente.</p>
+    <p>La estimación es provisoria y está sujeta a evaluación de la obra. Incluye la mano de obra seleccionada y el traslado indicado en pesos argentinos. Los materiales se abonan aparte. El cliente coordina la compra para el inicio de la obra. Volquetes, retiro de tierra y reposición de pisos se acuerdan expresamente.</p>
     <p>El pago en efectivo se divide en un 50 % al comenzar y un 50 % al terminar. Para obras habituales de pozo ciego estimamos hasta cinco días hábiles de ejecución, según el terreno, el acceso y las condiciones del trabajo. El presupuesto definitivo especifica tareas, materiales, plazos y garantías.</p>
     <h2 id="garantia">Garantía y responsabilidad</h2>{original_clause(4)}
     <h2>Imágenes</h2><p>Las portadas, los servicios y las guías combinan fotos de referencia e imágenes ilustrativas generadas con inteligencia artificial. El muestrario de piscinas simula los revestimientos y bordes a partir de fotografías del catálogo. La galería de trabajos realizados muestra fotos reales de WEC. Su reproducción requiere autorización.</p>
@@ -387,6 +432,7 @@ layout('informacion/','Términos de servicio y privacidad','Alcance de las estim
 layout('404/','Página no encontrada','Buscá la guía que necesitás.',f'<section class="page-intro wrap"><h1>Página no encontrada</h1><a class="button primary" href="{BASE}guias/">Explorar las guías</a></section>')
 
 piscinas.site.build(layout, piscinas.home())
+presupuesto_piscina.build(layout, piscinas.site)
 albanileria.site.build(layout, albanileria.home())
 urls = ''.join(f'<url><loc>{BASE+p}</loc><lastmod>{modified}</lastmod></url>\n' for p,modified in PAGES.items())
 (ROOT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls+'</urlset>\n')

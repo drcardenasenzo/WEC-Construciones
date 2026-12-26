@@ -78,6 +78,7 @@ def home(cards, guide_count):
         <div class="section-head"><h2>Conocé nuestros servicios</h2></div>
         {service_cards(home=True)}
         <p class="custom-quote">¿Tu pozo se llena seguido o se hundió el piso? <a class="inline-link" href="servicios/evaluacion-de-pozos/">Ver reparación y sellado</a></p>
+        <div class="actions work-choices"><a class="button secondary" href="servicios/">Ver todos los servicios sanitarios</a></div>
     </div></section>
     {calculator()}
     <section id="como-trabajamos" class="section wrap">
@@ -98,7 +99,7 @@ def home(cards, guide_count):
     <div class="wrap">
         <section id="sobre-nosotros" class="about"><img src="assets/wec.webp" alt="WEC Construcciones" width="440" height="412" loading="lazy">
           <div><h2>Somos WEC Construcciones</h2>
-          <p>Somos una empresa familiar con más de 10 años de experiencia en construcción. Trabajamos en Capital Federal y el Gran Buenos Aires, con base de atención en la zona de Moreno y José C. Paz.</p>
+          <p>Somos una empresa familiar con más de 10 años de experiencia en construcción. Trabajamos en Capital Federal y el Gran Buenos Aires, con base de atención en la zona de Moreno y José C. Paz. <a class="inline-link" href="zonas/">Buscá tu barrio o localidad</a>.</p>
           <p>Antes de iniciar la obra acordamos con vos qué incluye el trabajo, qué materiales vas a necesitar y cuánto tiempo va a llevar.</p></div>
           <div class="map">{map_frame}</div>
         </section>

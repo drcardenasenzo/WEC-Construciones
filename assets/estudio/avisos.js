@@ -1,4 +1,4 @@
-// Solo en las guías. Los enlaces del estudio no pasan por el formulario de WEC.
+// Los enlaces del estudio no pasan por el formulario de WEC.
 (() => {
   const panel = document.querySelector('.cya');
   if (!panel) return;

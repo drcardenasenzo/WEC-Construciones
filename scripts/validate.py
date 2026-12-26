@@ -3,7 +3,8 @@
 from pathlib import Path
 from functools import lru_cache
 from html.parser import HTMLParser
-from urllib.parse import urlparse,unquote,parse_qs
+from urllib.parse import urlparse,unquote,parse_qs,urljoin
+from collections import deque
 import json,sys,re,xml.etree.ElementTree as ET
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'content'))
@@ -11,6 +12,9 @@ from articles import ARTICLES
 from piscinas import site as pools, TILES, EDGES
 from albanileria import site as masonry
 sites={site.path:site for site in (pools,masonry)}
+from zonas import ZONAS, OBRAS, MAPA, district_art
+from oficios import TRABAJOS, BY_GUIDE, path_for, study, SANIDAD
+import presupuesto_piscina
 from faq import FAQ
 from related import RELATIONS
 from search import SEARCH
@@ -24,9 +28,9 @@ assert len({cover['keyword'].casefold() for cover in covers.values()})==len(ARTI
 assert len({cover['alt'] for cover in covers.values()})==len(ARTICLES)
 assert len(ARTICLES)>=59 and len(pools.guides)>=33 and len(masonry.guides)>=27
 prices=json.loads((ROOT/'content/prices.json').read_text())
-districts=[name for area in prices['provincia'] for name in area['partidos']]
+districts=[name for area in prices['provincia'] for name in area['partidos']]+prices['consultar']
 assert len(districts)==len(set(districts)) and 'Bahía Blanca' not in districts
-assert all(isinstance(t,int) and t>=0 for t in [prices['capital']]+[a['traslado'] for a in prices['provincia']])
+assert all(isinstance(t,int) and t>=0 for t in [prices['capital']]+[a['km'] for a in prices['provincia']])
 phone=json.loads((ROOT/'site_config.json').read_text())['phone']
 assert PHONE!=phone
 assert 'TEL;TYPE=CELL,VOICE:+'+PHONE in (ROOT/'assets/estudio/contacto.vcf').read_text()
@@ -42,13 +46,16 @@ errors=[]
 class Doc(HTMLParser):
  def __init__(self,text):
   super().__init__(); self.links=[];self.ids=set();self.headings=0;self.canonical=[];self.image_alts=[];self.wa=0;self.schema=[];self.in_schema=False
-  self.divs=[];self.notices=[];self.study_links=[];self.feed(text)
+  self.anchors=[];self.divs=[];self.notices=[];self.study_links=[];self.feed(text)
  def handle_starttag(self,tag,attrs):
   a=dict(attrs)
   if tag=='div':
    self.divs.append(a)
    if 'data-notice' in a:self.notices.append(a)
-  if a.get('id'):self.ids.add(a['id'])
+  if a.get('id'):
+   assert a['id'] not in self.ids,'Identificador repetido '+a['id']
+   self.ids.add(a['id'])
+  if tag=='a' and 'href' in a:self.anchors.append(a['href'])
   if tag=='h1':self.headings+=1
   if tag in ['a','link','script','img','image']:
    val=a.get('href') if tag in ['a','link','image'] else a.get('src')
@@ -71,8 +78,9 @@ class Doc(HTMLParser):
 @lru_cache(None)
 def read_doc(f):
  return Doc(f.read_text())
+trade_paths={path_for(key):key for key in TRABAJOS}
 site_files=[f for name in sites for f in ROOT.glob(name+'/**/index.html')]
-files=[*site_files,ROOT/'index.html',*ROOT.glob('guias/**/index.html'),*ROOT.glob('servicios/**/index.html'),ROOT/'trabajos/index.html',ROOT/'zonas/index.html',ROOT/'informacion/index.html']
+files=[*site_files,ROOT/'index.html',*ROOT.glob('guias/**/index.html'),*ROOT.glob('servicios/**/index.html'),ROOT/'trabajos/index.html',*ROOT.glob('zonas/**/index.html'),ROOT/'informacion/index.html']
 for f in files:
  try:d=read_doc(f)
  except Exception as e:errors.append(f'{f}: HTML/schema {e}');continue
@@ -89,9 +97,12 @@ for f in files:
   assert f'data-placement="{section}-flotante"' in text,rel
   assert (f'assets/{section}/{section}.js' in text)==(rel==section+'/'),rel
   assert {'Capital Federal','Provincia de Buenos Aires',*districts} <= set(re.findall(r'<option value="([^"]+)"',text)),rel
+ elif section=='zonas' and rel.count('/')==2:
+  field=OBRAS[f.parent.name]['links'][0][0]
+  assert any(link.endswith({'a':'#medidas','p':'#muestras','s':'#presupuesto'}[field]) for link in d.links),rel
  elif not any('presupuesto' in link for link in d.links):errors.append(f'{rel}: calculator')
  if not d.wa:errors.append(f'{rel}: WhatsApp missing')
- if not re.fullmatch(r'guias/[^/]+/',rel.removeprefix(section+'/') if section in sites else rel):
+ if rel!=presupuesto_piscina.PATH and rel not in trade_paths and not re.fullmatch(r'zonas/[^/]+/',rel) and not re.fullmatch(r'guias/[^/]+/',rel.removeprefix(section+'/') if section in sites else rel):
   assert not d.notices and 'publicidad' not in d.ids and not any('assets/estudio/' in link for link in d.links), rel
  if d.image_alts:errors.append(f'{rel}: alt missing')
  for link in d.links:
@@ -117,9 +128,20 @@ assert 'id="quote"' in home
 from html import escape, unescape
 assert json.loads(unescape(home.split('data-wells="')[1].split('"')[0]))==prices['pozo']
 assert '$' not in home.split('<form id="quote"')[1].split('</form>')[0]
-for price in [*prices['camara'].values(),*prices['metro'].values()]:
+meter=prices['metro']
+earth=meter['primaria']+meter['zanjeo']
+assert 'valores de prueba' not in home.lower() and 'data-demo=' not in home
+assert 'id="precios"' in (ROOT/'informacion/index.html').read_text()
+for source,link in prices['fuentes'].values():
+ assert link in (ROOT/'informacion/index.html').read_text()
+for price in [*prices['camara'].values(),prices['biodigestor'],earth,round(earth+meter['picado_m2']*meter['franja'])]:
  assert f'data-price="{price}"' in home
 for place in districts:assert f'value="{place}"' in home
+assert home.count('data-fee=')==len(districts)-len(prices['consultar'])+1
+for item in prices['consultar']:
+ assert f'value="{item}" data-fee=' not in home
+for low,high in prices['albanileria'].values():
+ assert f'data-range="{low},{high}"' in (ROOT/'albanileria/index.html').read_text()
 for p in gallery:assert (ROOT/'assets'/p['file']).exists()
 assert len({a['title'] for a in ARTICLES})==len(ARTICLES)
 library=(ROOT/'guias/index.html').read_text()
@@ -155,6 +177,53 @@ def check_ads(text,article,prefix,doc):
    if a['class']=='cya-area':areas.add(url.path.lstrip('/'))
  assert chats==list(NOTICES) and areas==set(AREAS.values()),slug
 
+assert set(OBRAS)==set(ZONAS)==set(MAPA)-{'brandsen'}
+assert {d['name'] for d in ZONAS.values()}=={'Capital Federal',*districts}-set(prices['consultar'])
+assert len(ZONAS['caba']['towns'])==48
+assert set((ROOT/'zonas').glob('*/index.html'))=={ROOT/'zonas'/x/'index.html' for x in ZONAS}
+area_page=(ROOT/'zonas/index.html').read_text()
+for field in ['title','desc','lead','heading','scope','check','context']:
+ assert len(set(item[field] for item in OBRAS.values()))==len(ZONAS)
+for slug,d in ZONAS.items():
+ view=ROOT/'zonas'/slug/'index.html'
+ markup=view.read_text()
+ data=read_doc(view)
+ assert f'href="{slug}/"' in area_page
+ assert 'data-district="'+escape(d['name'])+'"' in markup and d['source'] in markup
+ assert len(OBRAS[slug]['tasks'])==3 and len(OBRAS[slug]['links'])==3
+ assert 'id="pedido"' in markup and 'noindex' not in markup and 'assets/zonas.js' in markup
+ service=next(node for node in data.schema[0]['@graph'] if node['@type']=='Service')
+ assert service['areaServed']['name']==('Ciudad Autónoma de Buenos Aires' if slug=='caba' else 'Partido de '+d['name'])
+ check_ads(markup,district_art(slug),'../../',data)
+
+for field in ['title','short','desc','summary','lead','question','review','case','price','detail']:
+ assert len(set(item[field] for item in TRABAJOS.values()))==len(TRABAJOS),field
+assert set(BY_GUIDE)<=(set(SEARCH)|set(pools.index)|set(masonry.index))
+for route,job in trade_paths.items():
+ item=TRABAJOS[job]
+ htmlpath=ROOT/route/'index.html'
+ doc=read_doc(htmlpath)
+ text=htmlpath.read_text()
+ assert item['title'] in text and item['desc'] in text
+ assert len(item['tasks'])==3 and len(item['guides'])>=2 and len(item['refs'])>=2
+ assert all(escape(v) in text for v in item['tasks'])
+ assert 'assets/zonas.js' in text and 'id="pedido"' in text and 'noindex' not in text
+ assert any(node['@type']=='Service' and node['name']==item['title'] for node in doc.schema[0]['@graph'])
+ assert all('guias/'+slug+'/' in text for slug in item['guides'])
+ assert job+'/' in (htmlpath.parent.parent/'index.html').read_text()
+ check_ads(text,study(job),'../'*route.count('/'),doc)
+for site in [pools,masonry]:
+ for slug in site.index:
+  assert slug in BY_GUIDE,slug
+  key=BY_GUIDE[slug]
+  assert path_for(key).startswith(site.path+'/')
+  assert 'href="../../servicios/'+key+'/"' in (ROOT/site.path/'guias'/slug/'index.html').read_text()
+pool_calculator=ROOT/presupuesto_piscina.PATH/'index.html'
+pool_markup=pool_calculator.read_text()
+check_ads(pool_markup,presupuesto_piscina.AD,'../../',read_doc(pool_calculator))
+assert 'id="pool-quote"' in pool_markup and 'piscinas/calculadora.js' in pool_markup
+assert '$' not in pool_markup.split('id="pool-quote"')[1].split('</form>')[0]
+assert 'data-costs="'+','.join(map(str,prices['piscinas']['pintura']+[prices['piscinas']['venecitas']]))+'"' in pool_markup
 records={a['slug']:a for a in ARTICLES}
 for f in article_files:
  text=f.read_text()
@@ -197,7 +266,9 @@ for section,site in sites.items():
  slugs={a['slug'] for a in site.guides}
  for key in ('key','slug','title','seo','keyword','description'):
   assert len({a[key].casefold() for a in site.guides})==len(site.guides),key
- assert set(root.rglob('index.html'))=={root/'index.html',root/'guias/index.html'} | {
+ trade_files={ROOT/path/'index.html' for path in trade_paths if path.startswith(section+'/')}
+ if site is pools: trade_files.add(ROOT/presupuesto_piscina.PATH/'index.html')
+ assert set(root.rglob('index.html'))==trade_files | {root/'index.html',root/'guias/index.html',root/'servicios/index.html'} | {
   root/'guias'/slug/'index.html' for slug in slugs}
  assert f'href="../{section}/"' in (ROOT/'servicios/index.html').read_text()
  assert {s for a in site.guides for s in a['related']}==slugs
@@ -252,6 +323,32 @@ for section,site in sites.items():
 urls=ET.parse(ROOT/'sitemap.xml').getroot()
 assert len(urls)==len(files), (len(urls),len(files))
 assert {u[0].text for u in urls}=={BASE+'/'+f.relative_to(ROOT).as_posix().removesuffix('index.html') for f in files}
+# Solo enlaces HTML visibles para el rastreador. No cuentan el sitemap ni el JSON-LD.
+paths={BASE+'/'+f.relative_to(ROOT).as_posix().removesuffix('index.html'):f for f in files}
+unique={'título':set(),'descripción':set(),'H1':set()}
+edges={}
+for url,source in paths.items():
+ raw=source.read_text()
+ assert 'noindex' not in raw.lower(),url
+ for name,pattern in [('título',r'<title>([^<]+)</title>'),('descripción',r'<meta name="description" content="([^"]+)">'),('H1',r'<h1[^>]*>(.+?)</h1>')]:
+  matched=re.search(pattern,raw,re.DOTALL)
+  assert matched,(url,name)
+  text=' '.join(unescape(re.sub('<[^>]*>',' ',matched[1])).casefold().split())
+  assert text and text not in unique[name],(name,url,text)
+  unique[name].add(text)
+ edges[url]={urljoin(url,link.split('#')[0]) for link in read_doc(source).anchors if not link.startswith(('http:', 'https:', 'tel:'))}&paths.keys()
+ assert url+'/index.html' not in edges[url]
+depths={BASE+'/':0}
+pending=deque(depths)
+while pending:
+ here=pending.popleft()
+ for url in edges[here]:
+  if url in depths:continue
+  depths[url]=depths[here]+1
+  pending.append(url)
+assert paths.keys()==depths.keys(),paths.keys()-depths.keys()
+assert max(depths.values())<=3,[url for url,n in depths.items() if n>3]
+print(f'{len(depths)} títulos, descripciones y H1 únicos. Todas las páginas a un máximo de {max(depths.values())} enlaces de la portada.')
 for entry in urls:
  url,modified=entry[0].text,entry[1].text
  path=ROOT/url.removeprefix(BASE+'/')/'index.html'
@@ -265,4 +362,4 @@ words=[sum(len(t.split()) for t in [a['intro'],*[p for h,p in a['sections']],*a[
 print(f'{len(files)} páginas; {len(article_files)} guías sanitarias y {len(pools.guides)} de piscinas y {len(masonry.guides)} de albañilería; {min(words)}–{max(words)} palabras propias por guía sanitaria, sin navegación ni galería.')
 if errors:
  print('\n'.join(errors));sys.exit(1)
-print(f'OK: rutas, anclas, canónicas, JSON-LD, H1, galería, contacto de WEC y {(len(article_files)+sum(len(site.guides) for site in sites.values()))*len(NOTICES)} avisos con WhatsApp del estudio.')
+print(f'OK: rutas, anclas, canónicas, JSON-LD, H1, galería, contacto de WEC y {(len(article_files)+sum(len(site.guides) for site in sites.values())+len(ZONAS)+len(TRABAJOS)+1)*len(NOTICES)} avisos con WhatsApp del estudio.')

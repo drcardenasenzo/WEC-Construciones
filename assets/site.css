@@ -200,6 +200,8 @@ fieldset+fieldset legend{padding-top:24px}
 .location label small,#consulta-form label small{font-weight:400}
 .location :is(input,select),#consulta-form textarea{margin-top:6px;font-weight:450}
 .person{grid-template-columns:1fr 1fr}
+.location label.river-access{display:flex;align-items:baseline;gap:9px;line-height:1.5;cursor:pointer}
+.river-access input[type=checkbox]{accent-color:var(--deep);height:17px;width:17px;flex:none;align-self:flex-start;margin:2px 0 0}
 #customer .button,.receipt .button{width:100%;padding-inline:10px}
 #customer .button+.note,#consulta-form .note{text-align:center;font-size:12px}
 dialog{border:0;padding:34px;border-radius:18px;box-shadow:0 24px 68px #0004;max-width:min(94vw,520px);width:100%;max-height:90dvh;color:inherit;overscroll-behavior:contain}
@@ -263,6 +265,7 @@ body:has(dialog[open]){overflow:hidden}
 .reference-note{font-size:13px;margin-top:20px}
 .info-body{max-width:820px;margin:auto}
 .info-body p+p{margin-top:15px}
+.info-body h3{margin:1.4em 0 .5em;line-height:1.35;font-size:20px}
 .zones{padding:0}
 .zones li{display:grid;grid-template-columns:155px 1fr;border-top:1px solid var(--line);gap:8px;padding:15px 0}
 
@@ -565,3 +568,28 @@ body:has(dialog[open]){overflow:hidden}
 @media(max-width:960px){.reading .toc summary{padding-right:48px}}
 @media(min-width:961px) and (max-width:1350px){.reading .article-layout{padding-right:32px}}
 @media(prefers-reduced-motion:reduce){.ticker>span>span:after{display:none}}
+
+/* Medidas de proyecto y referencia de mano de obra */
+.well-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.well-fields label,.work-picker{font-size:14px;font-weight:600;min-width:0}
+.well-fields small{font-weight:450}
+.well-fields .dimension,.work-picker,.work-picker select{display:block}
+.work-picker select{margin-top:7px;font-weight:450}
+#quote .depth .omit{margin:0}
+#quote #chamber-info{margin:9px 0 0}
+.price-date{margin-top:20px;padding-top:14px;border-top:1px solid var(--line)}
+#scope:not(:empty){margin-top:10px}
+#lines strong,#total{font-variant-numeric:tabular-nums}
+#lines span{min-width:0;overflow-wrap:anywhere}
+#quote>*{min-width:0}
+#quote .receipt:has(#quote-output:not([hidden])){position:static}
+@media(max-width:510px){
+  .well-fields{gap:9px}
+  .well-fields label{display:flex;flex-direction:column;justify-content:end}
+  .well-fields small{display:block}
+  #lines,.work-picker select{font-size:13px}
+  #quote #compute{white-space:normal}
+}
+.quote-anchor{display:block;scroll-margin-top:12px}
+.work-choices{margin-top:28px}
+@media(max-width:580px){.work-choices .button{font-size:14px;width:100%}}

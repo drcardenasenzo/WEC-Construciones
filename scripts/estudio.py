@@ -1,4 +1,4 @@
-"""Publicidad propia de Cárdenas & Asociados, exclusiva de las guías."""
+"""Publicidad propia de Cárdenas & Asociados, para las guías y las páginas de consulta."""
 from html import escape
 from urllib.parse import quote, urlencode
 
@@ -59,13 +59,18 @@ def contact_card():
 
 
 def notice(article, key, current, prefix):
+    campaign = 'articulos'
+    if article['slug'].startswith('zonas-'): campaign = 'zonas'
+    if article['slug'].startswith('servicio-'): campaign = 'servicios'
+    if article['slug']=='piscinas-calculadora': campaign = 'calculadoras'
+    origin = 'el artículo' if campaign=='articulos' else 'la página'
     query = escape(urlencode(dict(utm_source='wec', utm_medium='referral',
-                                  utm_campaign='articulos', utm_content=key+'_'+article['slug'])))
+                                  utm_campaign=campaign, utm_content=key+'_'+article['slug'])))
 
     def link(label, style, path=''):
         return f'<a class="cya-{style}" href="https://{DOMAIN}/{path}?{query}" {EXTERNAL}>{label}</a>'
 
-    message = (f'Hola, me contacto con {NAME} por la publicidad «{NOTICES[key]}» que vi en el artículo '
+    message = (f'Hola, me contacto con {NAME} por la publicidad «{NOTICES[key]}» que vi en {origin} '
                f'«{article["title"]}» de WEC Construcciones. Quisiera hacer una consulta jurídica.')
     chat = (f'<a class="cya-chat" href="https://wa.me/{PHONE}?text={quote(message, safe="")}" {EXTERNAL} '
             f'aria-label="WhatsApp de {escape(NAME)} al {DISPLAY_PHONE}">{icon("wa")}{DISPLAY_PHONE}</a>')

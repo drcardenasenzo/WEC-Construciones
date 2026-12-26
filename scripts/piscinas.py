@@ -102,7 +102,7 @@ def studio():
         <div class="selector">
           {options('v',TILES,2)}{options('b',EDGES,1)}
           {site.chat('Consultar esta combinación','Revestimiento de piscina con venecitas Aqua y borde blanco','muestras')}
-          <p class="note">Modelos sujetos a disponibilidad.</p>
+          <p class="note">Modelos sujetos a disponibilidad. <a class="inline-link" href="calculadora/">Calcular pintura y venecitas</a></p>
         </div>
       </div>
       <noscript><p>Para cambiar la vista de la pileta, activá JavaScript. Podés consultar por cualquier muestra por WhatsApp.</p></noscript>
@@ -129,6 +129,10 @@ def home():
     <section class="section wrap" id="reparaciones">
       {head('¿Qué le pasa a tu pileta?','Arreglo de piletas de material en Capital Federal y el conurbano bonaerense. Elegí el problema para ver qué se revisa antes de presupuestar.')}
       <div class="services-grid">{issues}</div>
+      <div class="actions work-choices">
+        <a class="button secondary" href="servicios/">Ver todas las reparaciones</a>
+        <a class="button primary" href="calculadora/">Calcular pintura y venecitas</a>
+      </div>
       <p class="custom-quote">¿Baja el nivel del agua? <a class="inline-link" href="guias/pileta-pierde-agua/">Ver posibles causas de una pérdida</a></p>
     </section>
     {studio()}

@@ -14,3 +14,11 @@ for (const value of ['', ' ', '0', '00,00', '-2', '+1', '2,', '1.2.3', '1,234', 
   assert.equal(surface('1',value),null);
 }
 console.log('OK: superficies, coma y punto decimal, límites y medidas incompletas.');
+const {laborRange}=surface;
+for (const range of Object.values(require('../content/prices.json').albanileria)) {
+  assert.deepEqual(laborRange(10,range),range.map(v=>10*v));
+  for (const area of [NaN,Infinity,0,-1,0.001,501]) assert.equal(laborRange(area,range),null);
+}
+for (const values of [[10,1],[0,5],[1,NaN],[],undefined]) assert.equal(laborRange(40,values),null);
+assert.deepEqual(laborRange(9.1,[29600,39900]),[269360,363090]);
+console.log('OK: rangos de mano de obra de albañilería.');

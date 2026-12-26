@@ -1,0 +1,935 @@
+{
+  "caba": {
+    "name": "Capital Federal",
+    "area": "caba",
+    "towns": [
+      "Agronomía",
+      "Almagro",
+      "Balvanera",
+      "Barracas",
+      "Belgrano",
+      "Boedo",
+      "Caballito",
+      "Chacarita",
+      "Coghlan",
+      "Colegiales",
+      "Constitución",
+      "Flores",
+      "Floresta",
+      "La Boca",
+      "La Paternal",
+      "Liniers",
+      "Mataderos",
+      "Monserrat",
+      "Monte Castro",
+      "Nueva Pompeya",
+      "Núñez",
+      "Palermo",
+      "Parque Avellaneda",
+      "Parque Chacabuco",
+      "Parque Chas",
+      "Parque Patricios",
+      "Puerto Madero",
+      "Recoleta",
+      "Retiro",
+      "Saavedra",
+      "San Cristóbal",
+      "San Nicolás",
+      "San Telmo",
+      "Vélez Sarsfield",
+      "Versalles",
+      "Villa Crespo",
+      "Villa del Parque",
+      "Villa Devoto",
+      "Villa General Mitre",
+      "Villa Lugano",
+      "Villa Luro",
+      "Villa Ortúzar",
+      "Villa Pueyrredón",
+      "Villa Real",
+      "Villa Riachuelo",
+      "Villa Santa Rita",
+      "Villa Soldati",
+      "Villa Urquiza"
+    ],
+    "aliases": [
+      "capital",
+      "capital federal",
+      "Buenos Aires",
+      "ciudad de buenos aires",
+      "ciudad autonoma de buenos aires",
+      "congreso",
+      "once",
+      "abasto",
+      "barrio norte",
+      "microcentro",
+      "Palermo Hollywood",
+      "Palermo Soho",
+      "Parque Centenario",
+      "Montserrat",
+      "CABA",
+      "C.A.B.A."
+    ],
+    "source": "https://buenosaires.gob.ar/tramites/aviso-de-obra",
+    "center": [
+      495.4,
+      377.4
+    ]
+  },
+  "moreno": {
+    "name": "Moreno",
+    "area": "oeste",
+    "towns": [
+      "Cuartel V",
+      "Francisco Álvarez",
+      "La Reja",
+      "Moreno",
+      "Paso del Rey",
+      "Trujui"
+    ],
+    "aliases": [
+      "Trujuy",
+      "Cuartel 5",
+      "Cuartel Quinto",
+      "Fco Alvarez"
+    ],
+    "source": "https://iduar.moreno.gob.ar/obras-particulares/",
+    "center": [
+      365.4,
+      392.0
+    ]
+  },
+  "general-rodriguez": {
+    "name": "General Rodríguez",
+    "area": "oeste",
+    "towns": [
+      "Barrio Morabo",
+      "Barrio Ruta 24 Kilómetro 10",
+      "General Rodríguez"
+    ],
+    "aliases": [
+      "Gral Rodríguez"
+    ],
+    "source": "https://generalrodriguez.gob.ar/tramites/obras-particulares",
+    "center": [
+      314.8,
+      377.3
+    ]
+  },
+  "merlo": {
+    "name": "Merlo",
+    "area": "oeste",
+    "towns": [
+      "Libertad",
+      "Mariano Acosta",
+      "Merlo",
+      "Pontevedra",
+      "San Antonio de Padua"
+    ],
+    "aliases": [
+      "Padua"
+    ],
+    "source": "https://www.merlo.gob.ar/contacto/",
+    "center": [
+      384.4,
+      399.5
+    ]
+  },
+  "moron": {
+    "name": "Morón",
+    "area": "oeste",
+    "towns": [
+      "Castelar",
+      "El Palomar",
+      "Haedo",
+      "Morón",
+      "Villa Sarmiento"
+    ],
+    "aliases": [],
+    "source": "https://www.moron.gob.ar/aviso-de-obra/",
+    "center": [
+      417.5,
+      392.2
+    ]
+  },
+  "ituzaingo": {
+    "name": "Ituzaingó",
+    "area": "oeste",
+    "towns": [
+      "Ituzaingó",
+      "Ituzaingó Centro",
+      "Ituzaingó Sur",
+      "Villa Udaondo"
+    ],
+    "aliases": [
+      "Parque Leloir",
+      "Udaondo"
+    ],
+    "source": "https://miituzaingo.gov.ar/es/portal-ciudadano",
+    "center": [
+      403.7,
+      397.0
+    ]
+  },
+  "hurlingham": {
+    "name": "Hurlingham",
+    "area": "oeste",
+    "towns": [
+      "Hurlingham",
+      "Villa Santos Tesei",
+      "William C. Morris"
+    ],
+    "aliases": [
+      "Tesei",
+      "Morris",
+      "Villa Tesei"
+    ],
+    "source": "https://www.hurlingham.gob.ar/",
+    "center": [
+      412.6,
+      370.4
+    ]
+  },
+  "la-matanza": {
+    "name": "La Matanza",
+    "area": "oeste",
+    "towns": [
+      "20 de Junio",
+      "Aldo Bonzi",
+      "Ciudad Evita",
+      "González Catán",
+      "Gregorio de Laferrere",
+      "Isidro Casanova",
+      "La Tablada",
+      "Lomas del Mirador",
+      "Rafael Castillo",
+      "Ramos Mejía",
+      "San Justo",
+      "Tapiales",
+      "Villa Eduardo Madero",
+      "Villa Luzuriaga",
+      "Virrey del Pino"
+    ],
+    "aliases": [
+      "Laferrere",
+      "Madero",
+      "Veinte de Junio",
+      "Villa Madero"
+    ],
+    "source": "https://lamatanza.gov.ar/planeamientourbano/fiscalizacion",
+    "center": [
+      436.5,
+      403.6
+    ]
+  },
+  "tres-de-febrero": {
+    "name": "Tres de Febrero",
+    "area": "oeste",
+    "towns": [
+      "11 de Septiembre",
+      "Caseros",
+      "Churruca",
+      "Ciudad Jardín Lomas del Palomar",
+      "Ciudadela",
+      "El Libertador",
+      "José Ingenieros",
+      "Loma Hermosa",
+      "Martín Coronado",
+      "Pablo Podestá",
+      "Remedios de Escalada",
+      "Sáenz Peña",
+      "Santos Lugares",
+      "Villa Bosch",
+      "Villa Raffo"
+    ],
+    "aliases": [
+      "3 de Febrero",
+      "Once de Septiembre",
+      "Ciudad Jardín"
+    ],
+    "source": "https://guia.tresdefebrero.gob.ar/tramites/tema/11",
+    "center": [
+      435.8,
+      375.6
+    ]
+  },
+  "marcos-paz": {
+    "name": "Marcos Paz",
+    "area": "oeste",
+    "towns": [
+      "Barrio Lisandro de la Torre y Santa Marta",
+      "Barrio Santa Rosa",
+      "Marcos Paz"
+    ],
+    "aliases": [],
+    "source": "https://www.aguasbonaerenses.com.ar/usuarios/tramites-comerciales/",
+    "center": [
+      350.9,
+      443.9
+    ]
+  },
+  "lujan": {
+    "name": "Luján",
+    "area": "oeste",
+    "towns": [
+      "Barrio Las Casuarinas",
+      "Carlos Keen",
+      "Cortines",
+      "Lezica y Torrezuri",
+      "Luján",
+      "Olivera",
+      "Open Door",
+      "Torres",
+      "Villa Flandria Norte",
+      "Villa Flandria Sur"
+    ],
+    "aliases": [
+      "Jauregui",
+      "Villa Flandria"
+    ],
+    "source": "https://www.lujan.gob.ar/tramites.php",
+    "center": [
+      263.8,
+      361.7
+    ]
+  },
+  "general-las-heras": {
+    "name": "General Las Heras",
+    "area": "oeste",
+    "towns": [
+      "General Las Heras",
+      "La Choza",
+      "Plomer",
+      "Villars"
+    ],
+    "aliases": [
+      "Gral Las Heras"
+    ],
+    "source": "https://gobiernodelasheras.com/",
+    "center": [
+      316.1,
+      497.8
+    ]
+  },
+  "jose-c-paz": {
+    "name": "José C. Paz",
+    "area": "norte",
+    "towns": [
+      "Del Viso",
+      "José C. Paz",
+      "Tortuguitas"
+    ],
+    "aliases": [
+      "Josecpaz",
+      "JCP",
+      "José Paz",
+      "Jose C Paz"
+    ],
+    "source": "https://josecpaz.gob.ar/contacto/",
+    "center": [
+      375.8,
+      344.6
+    ]
+  },
+  "san-miguel": {
+    "name": "San Miguel",
+    "area": "norte",
+    "towns": [
+      "Bella Vista",
+      "Muñiz",
+      "San Miguel"
+    ],
+    "aliases": [
+      "Bella Vista San Miguel"
+    ],
+    "source": "https://www.msm.gov.ar/obras-particulares-y-desarrollo-urbano/",
+    "center": [
+      390.2,
+      352.7
+    ]
+  },
+  "malvinas-argentinas": {
+    "name": "Malvinas Argentinas",
+    "area": "norte",
+    "towns": [
+      "Adolfo Sourdeaux",
+      "Grand Bourg",
+      "Los Polvorines",
+      "Malvinas Argentinas",
+      "Pablo Nogués",
+      "Tortuguitas",
+      "Villa de Mayo"
+    ],
+    "aliases": [
+      "Polvorines",
+      "Pablo Nogues"
+    ],
+    "source": "https://www.malvinasargentinas.gob.ar/contactosobras",
+    "center": [
+      393.2,
+      334.4
+    ]
+  },
+  "general-san-martin": {
+    "name": "General San Martín",
+    "area": "norte",
+    "towns": [
+      "Barrio Parque General San Martín",
+      "Billinghurst",
+      "Ciudad Jardín El Libertador",
+      "General San Martín",
+      "José León Suárez",
+      "San Andrés",
+      "San Martín",
+      "Villa Ayacucho",
+      "Villa Ballester",
+      "Villa Bernardo Monteagudo",
+      "Villa Chacabuco",
+      "Villa Coronel José M. Zapiola",
+      "Villa General Antonio J. de Sucre",
+      "Villa General Eugenio Necochea",
+      "Villa General José Tomás Guido",
+      "Villa General Juan G. Las Heras",
+      "Villa Godoy Cruz",
+      "Villa Granaderos de San Martín",
+      "Villa Gregoria Matorras",
+      "Villa Juan Martín de Pueyrredón",
+      "Villa Libertad",
+      "Villa Lynch",
+      "Villa Maipú",
+      "Villa María Irene de los Remedios Escalada",
+      "Villa Marqués Alejandro María de Aguado",
+      "Villa Parque Presidente Figueroa Alcorta",
+      "Villa Parque San Lorenzo",
+      "Villa Yapeyú"
+    ],
+    "aliases": [
+      "Ballester",
+      "Gral San Martín"
+    ],
+    "source": "https://www.sanmartin.gob.ar/portal-de-obras-particulares",
+    "center": [
+      443.5,
+      365.9
+    ]
+  },
+  "vicente-lopez": {
+    "name": "Vicente López",
+    "area": "norte",
+    "towns": [
+      "Carapachay",
+      "Florida",
+      "Florida Oeste",
+      "La Lucila",
+      "Munro",
+      "Olivos",
+      "Vicente López",
+      "Villa Adelina",
+      "Villa Martelli"
+    ],
+    "aliases": [],
+    "source": "https://www.vicentelopez.gov.ar/gestion-del-inmueble/",
+    "center": [
+      463.6,
+      346.1
+    ]
+  },
+  "san-isidro": {
+    "name": "San Isidro",
+    "area": "norte",
+    "towns": [
+      "Acasusso",
+      "Béccar",
+      "Boulogne Sur Mer",
+      "Martínez",
+      "San Isidro",
+      "Villa Adelina"
+    ],
+    "aliases": [
+      "Boulogne"
+    ],
+    "source": "https://www.sanisidro.gob.ar/tramites/obras-catastros-vivienda/aviso-obra",
+    "center": [
+      452.0,
+      325.0
+    ]
+  },
+  "san-fernando": {
+    "name": "San Fernando",
+    "area": "norte",
+    "towns": [
+      "San Fernando",
+      "Victoria",
+      "Virreyes"
+    ],
+    "aliases": [
+      "Delta",
+      "Islas del Delta"
+    ],
+    "source": "https://www.sanfernando.gob.ar/municipio/secretarias/secretaria-de-obras-publicas/Area-de-aprobacion-y-control-de-obras-particulares",
+    "center": [
+      437.2,
+      315.1
+    ]
+  },
+  "tigre": {
+    "name": "Tigre",
+    "area": "norte",
+    "towns": [
+      "Benavídez",
+      "Dique Luján",
+      "Don Torcuato Este",
+      "Don Torcuato Oeste",
+      "El Talar",
+      "General Pacheco",
+      "Ricardo Rojas",
+      "Rincón de Milberg",
+      "Tigre",
+      "Troncos del Talar"
+    ],
+    "aliases": [
+      "Don Torcuato",
+      "Pacheco",
+      "Nordelta",
+      "Delta",
+      "Islas del Delta"
+    ],
+    "source": "https://www.tigre.gob.ar/tramites/consulta_de_obra",
+    "center": [
+      432.0,
+      308.0
+    ]
+  },
+  "pilar": {
+    "name": "Pilar",
+    "area": "norte",
+    "towns": [
+      "Del Viso",
+      "Fátima",
+      "La Lonja",
+      "Los Cachorros",
+      "Manzanares",
+      "Manzone",
+      "Maquinista F. Savio Oeste",
+      "Pilar",
+      "Presidente Derqui",
+      "Roberto de Vicenzo",
+      "Santa Teresa",
+      "Tortuguitas",
+      "Villa Astolfi",
+      "Villa Rosa",
+      "Zelaya"
+    ],
+    "aliases": [
+      "Derqui",
+      "Maquinista Savio",
+      "Villa Astolfi"
+    ],
+    "source": "https://pilar.gov.ar/tramites/obras-particulares/",
+    "center": [
+      326.4,
+      320.2
+    ]
+  },
+  "escobar": {
+    "name": "Escobar",
+    "area": "norte",
+    "towns": [
+      "Belén de Escobar",
+      "El Cazador",
+      "Escobar",
+      "Garín",
+      "Ingeniero Maschwitz",
+      "Loma Verde",
+      "Maquinista F. Savio Este",
+      "Matheu"
+    ],
+    "aliases": [
+      "Maschwitz",
+      "Maquinista Savio",
+      "Ing Maschwitz"
+    ],
+    "source": "https://escobar.gob.ar/tramites/guia/aprobacion-de-planos/",
+    "center": [
+      363.7,
+      278.2
+    ]
+  },
+  "exaltacion-de-la-cruz": {
+    "name": "Exaltación de la Cruz",
+    "area": "norte",
+    "towns": [
+      "Capilla del Señor",
+      "Diego Gaynor",
+      "El Remanso",
+      "Los Cardales",
+      "Parada Robles",
+      "Pavón"
+    ],
+    "aliases": [
+      "Capilla"
+    ],
+    "source": "https://www.exaltaciondelacruz.gob.ar/?page_id=568",
+    "center": [
+      268.5,
+      258.6
+    ]
+  },
+  "campana": {
+    "name": "Campana",
+    "area": "norte",
+    "towns": [
+      "Barrio Los Pioneros (Barrio Tavella)",
+      "Campana"
+    ],
+    "aliases": [],
+    "source": "https://www.campana.gob.ar/obras-particulares/",
+    "center": [
+      312.2,
+      209.1
+    ]
+  },
+  "zarate": {
+    "name": "Zárate",
+    "area": "norte",
+    "towns": [
+      "Barrio Saavedra",
+      "Lima",
+      "Zárate"
+    ],
+    "aliases": [],
+    "source": "https://zarate.gob.ar/obras-particulares/",
+    "center": [
+      290.3,
+      184.8
+    ]
+  },
+  "avellaneda": {
+    "name": "Avellaneda",
+    "area": "sur",
+    "towns": [
+      "Avellaneda",
+      "Crucesita",
+      "Dock Sud",
+      "Gerli",
+      "Piñeyro",
+      "Sarandí",
+      "Villa Domínico",
+      "Wilde"
+    ],
+    "aliases": [],
+    "source": "https://www.mda.gob.ar/tramites/obras-particulares-planeamiento/obras-particulares/",
+    "center": [
+      498.3,
+      398.3
+    ]
+  },
+  "lanus": {
+    "name": "Lanús",
+    "area": "sur",
+    "towns": [
+      "Gerli",
+      "Lanús",
+      "Lanús Este",
+      "Lanús Oeste",
+      "Monte Chingolo",
+      "Remedios de Escalada",
+      "Valentín Alsina"
+    ],
+    "aliases": [
+      "Remedios de Escalada de San Martín"
+    ],
+    "source": "https://tramitesweb.lanus.gob.ar/tramites/por-tema",
+    "center": [
+      489.5,
+      414.9
+    ]
+  },
+  "lomas-de-zamora": {
+    "name": "Lomas de Zamora",
+    "area": "sur",
+    "towns": [
+      "Banfield",
+      "Llavallol",
+      "Lomas de Zamora",
+      "Temperley",
+      "Turdera",
+      "Villa Centenario",
+      "Villa Fiorito"
+    ],
+    "aliases": [],
+    "source": "https://lomasdezamora.gov.ar/tramites/obras-particulares",
+    "center": [
+      486.9,
+      434.6
+    ]
+  },
+  "quilmes": {
+    "name": "Quilmes",
+    "area": "sur",
+    "towns": [
+      "Bernal",
+      "Bernal Oeste",
+      "Don Bosco",
+      "Ezpeleta",
+      "Ezpeleta Oeste",
+      "Quilmes",
+      "Quilmes Oeste",
+      "San Francisco Solano",
+      "Villa La Florida"
+    ],
+    "aliases": [],
+    "source": "https://mi.quilmes.gov.ar/tramites/69/aviso-de-obra",
+    "center": [
+      532.2,
+      419.6
+    ]
+  },
+  "berazategui": {
+    "name": "Berazategui",
+    "area": "sur",
+    "towns": [
+      "Berazategui",
+      "Berazategui Oeste",
+      "Carlos Tomás Sourigues",
+      "El Pato",
+      "Hudson",
+      "Juan María Gutiérrez",
+      "Pereyra",
+      "Plátanos",
+      "Ranelagh",
+      "Villa España"
+    ],
+    "aliases": [
+      "Guillermo Enrique Hudson"
+    ],
+    "source": "https://berazategui.gob.ar/servicios-sanitarios-2/",
+    "center": [
+      545.3,
+      435.8
+    ]
+  },
+  "florencio-varela": {
+    "name": "Florencio Varela",
+    "area": "sur",
+    "towns": [
+      "Bosques",
+      "El Tropezón",
+      "Estanislao Severo Zeballos",
+      "Florencio Varela",
+      "Gobernador Julio A. Costa",
+      "Ingeniero Juan Allan",
+      "La Capilla",
+      "San Juan Bautista",
+      "Villa Brown",
+      "Villa San Luis",
+      "Villa Santa Rosa",
+      "Villa Vatteone"
+    ],
+    "aliases": [],
+    "source": "https://varela.gob.ar/tramites/obrasparticulares.aspx",
+    "center": [
+      524.4,
+      451.5
+    ]
+  },
+  "almirante-brown": {
+    "name": "Almirante Brown",
+    "area": "sur",
+    "towns": [
+      "Adrogué",
+      "Burzaco",
+      "Claypole",
+      "Don Orione",
+      "Glew",
+      "José Mármol",
+      "Longchamps",
+      "Malvinas Argentinas",
+      "Ministro Rivadavia",
+      "Rafael Calzada",
+      "San Francisco Solano",
+      "San José"
+    ],
+    "aliases": [],
+    "source": "https://geoportal.brown.gob.ar/",
+    "center": [
+      491.6,
+      449.1
+    ]
+  },
+  "esteban-echeverria": {
+    "name": "Esteban Echeverría",
+    "area": "sur",
+    "towns": [
+      "9 de Abril",
+      "Canning",
+      "El Jagüel",
+      "Luis Guillón",
+      "Monte Grande"
+    ],
+    "aliases": [
+      "Nueve de Abril"
+    ],
+    "source": "https://www.estebanecheverria.gob.ar/obras-particulares-y-planeamiento/",
+    "center": [
+      466.2,
+      457.1
+    ]
+  },
+  "ezeiza": {
+    "name": "Ezeiza",
+    "area": "sur",
+    "towns": [
+      "Canning",
+      "Carlos Spegazzini",
+      "Ezeiza",
+      "José María Ezeiza",
+      "La Unión",
+      "Tristán Suárez"
+    ],
+    "aliases": [],
+    "source": "https://ezeiza.gob.ar/areas_de_gobierno-planeamiento_catastro_y_obras_particulares.php",
+    "center": [
+      447.8,
+      470.4
+    ]
+  },
+  "presidente-peron": {
+    "name": "Presidente Perón",
+    "area": "sur",
+    "towns": [
+      "Barrio América Unida",
+      "Guernica"
+    ],
+    "aliases": [
+      "Pte. Perón"
+    ],
+    "source": "https://presidenteperon.gob.ar/obras-particulares/",
+    "center": [
+      493.2,
+      494.3
+    ]
+  },
+  "san-vicente": {
+    "name": "San Vicente",
+    "area": "sur",
+    "towns": [
+      "Alejandro Korn",
+      "Domselaar",
+      "San Vicente"
+    ],
+    "aliases": [],
+    "source": "https://sanvicente.gob.ar/mi-san-vicente/mi-san-vicente.html",
+    "center": [
+      479.7,
+      535.2
+    ]
+  },
+  "canuelas": {
+    "name": "Cañuelas",
+    "area": "sur",
+    "towns": [
+      "Barrio Belgrano",
+      "Barrio El Taladro",
+      "Cañuelas",
+      "Gobernador Udaondo",
+      "Máximo Paz",
+      "Santa Rosa",
+      "Uribelarrea"
+    ],
+    "aliases": [],
+    "source": "https://canuelas.gob.ar/gobierno/normativa/normas-urbanisticas",
+    "center": [
+      373.8,
+      545.8
+    ]
+  },
+  "la-plata": {
+    "name": "La Plata",
+    "area": "plata",
+    "towns": [
+      "Abasto",
+      "Ángel Etcheverry",
+      "Arana",
+      "Arturo Seguí",
+      "Barrio El Carmen Oeste",
+      "Barrio Gambier",
+      "Barrio Las Malvinas",
+      "Barrio Las Quintas",
+      "City Bell",
+      "El Retiro",
+      "Joaquín Gorina",
+      "José Hernández",
+      "José Melchor Romero",
+      "La Cumbre",
+      "La Plata",
+      "Lisandro Olmos",
+      "Los Hornos",
+      "Manuel B. Gonnet",
+      "Ringuelet",
+      "Rufino de Elizalde",
+      "Tolosa",
+      "Transradio",
+      "Villa Elisa",
+      "Villa Elvira",
+      "Villa Garibaldi",
+      "Villa Montoro",
+      "Villa Parque Sicardi"
+    ],
+    "aliases": [
+      "Gonnet",
+      "Melchor Romero",
+      "Gorina",
+      "Olmos",
+      "Hernandez",
+      "casco urbano"
+    ],
+    "source": "https://www.aguasbonaerenses.com.ar/usuarios/tramites-comerciales/",
+    "center": [
+      627.7,
+      493.5
+    ]
+  },
+  "berisso": {
+    "name": "Berisso",
+    "area": "plata",
+    "towns": [
+      "Barrio Banco Provincia",
+      "Barrio El Carmen Este",
+      "Barrio Universitario",
+      "Berisso",
+      "Los Talas",
+      "Villa Argüello",
+      "Villa Dolores",
+      "Villa Independencia",
+      "Villa Nueva",
+      "Villa Porteña",
+      "Villa Progreso",
+      "Villa San Carlos",
+      "Villa Zula"
+    ],
+    "aliases": [],
+    "source": "https://berisso.gob.ar/pagina/timbrados-para-obras",
+    "center": [
+      647.9,
+      476.4
+    ]
+  },
+  "ensenada": {
+    "name": "Ensenada",
+    "area": "plata",
+    "towns": [
+      "Dique N.º 1",
+      "Ensenada",
+      "Isla Santiago",
+      "Punta Lara",
+      "Villa Catela"
+    ],
+    "aliases": [],
+    "source": "https://www.ensenada.gov.ar/obra-a-construir/",
+    "center": [
+      639.9,
+      473.4
+    ]
+  }
+}

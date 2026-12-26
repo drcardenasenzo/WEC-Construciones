@@ -3,6 +3,7 @@ from html import escape as esc
 
 from components import guide_links, date_label, C, icon, wa, location_fields
 from estudio import carousel as ads
+from oficios import reference, POOL_ESTIMATE
 
 
 def head(title,desc=''):
@@ -49,8 +50,9 @@ class Especialidad:
         return f'''<footer id="main-footer" class="footer"><div class="wrap">
           <strong>WEC Construcciones · {self.label}</strong>
           <nav aria-label="Al pie"><a href="{prefix}{self.path}/">{self.label}</a>
-            <a href="{prefix}{self.path}/{self.tool}">{self.tool_name}</a><a href="{prefix}{self.path}/guias/">Artículos</a>
-            <a href="{prefix}{self.path}/#contacto">Contacto</a><a href="{prefix}">Pozos y biodigestores</a>
+            <a href="{prefix}{self.path}/servicios/">Servicios</a>
+            <a href="{prefix}{self.path}/{self.tool}">{self.tool_name}</a>{'<a href="'+prefix+'piscinas/calculadora/">Calculadora</a>' if self.path=='piscinas' else ''}<a href="{prefix}{self.path}/guias/">Artículos</a>
+            <a href="{prefix}zonas/">Zonas de atención</a><a href="{prefix}{self.path}/#contacto">Contacto</a><a href="{prefix}">Pozos y biodigestores</a>
             <a href="{prefix}{self.other[0]}/">{self.other[1]}</a>
           </nav><p>© 2026 WEC Construcciones · Capital Federal y Provincia de Buenos Aires</p>
         </div></footer>
@@ -116,11 +118,11 @@ class Especialidad:
         return result
 
 
-    def contact(self, topic=''):
+    def contact(self, topic='', prefix='../'):
         return f'''<section id="contacto" class="wrap contact-section">
           <div><h2>{self.contact_title}</h2>
           <p>Trabajamos en Capital Federal y en la Provincia de Buenos Aires, principalmente en el conurbano y alrededores. {self.contact_copy}</p>
-          <p class="note">El alcance y el precio dependen de la evaluación del lugar.</p></div>
+          <p class="note">El alcance y el precio dependen de la evaluación del lugar. <a class="inline-link" href="{prefix}zonas/">Buscá tu barrio o localidad</a>.</p></div>
           <div class="actions">{self.chat('Consultar por WhatsApp',topic,'contacto')}
           <a class="phone" href="tel:+{C['phone']}">{icon('phone')}{C['display_phone']}</a></div>
         </section>'''
@@ -144,7 +146,7 @@ class Especialidad:
             <p class="result-count" aria-live="polite">{len(self.guides)} artículos</p>
             <div class="guide-grid library-grid">{grid}</div>
             <p class="empty-results" hidden>Probá con otra palabra o <a class="inline-link" href="#contacto">consultanos por WhatsApp</a>.</p>
-          </section></div>{self.contact()}'''
+          </section></div>{self.contact(prefix='../../')}'''
 
 
     def guide(self, a):
@@ -162,6 +164,7 @@ class Especialidad:
                 sections += ads(a, prefix)
         source_links = ' · '.join(f'<a href="{esc(self.sources[key][1])}" target="_blank" rel="noopener noreferrer">{esc(self.sources[key][0])}</a>' for key in a['sources'])
         more = self.cards(a['related'],prefix)
+        calculator = '<a class="button secondary" href="../../calculadora/">Estimar pintura y venecitas</a>' if a['slug'] in POOL_ESTIMATE else ''
         return f'''<div class="wrap reading">
         <article>
           <header class="article-header"><div class="summary">
@@ -176,14 +179,14 @@ class Especialidad:
               <p class="meta">Capital Federal y Provincia de Buenos Aires · {date_prefix}<time datetime="{date}">{date_label(date)}</time></p>
               {sections}
               <section class="article-checklist"><h2>{esc(a['ask'])}</h2><p>{esc(a['details'])}</p>
-                <div class="actions">{self.chat('Pedir presupuesto por WhatsApp',a['title'],'articulo')}</div>
+                <div class="actions">{self.chat('Pedir presupuesto por WhatsApp',a['title'],'articulo')}{calculator}</div>
               </section>
               <p class="reference-note">Para saber más · {source_links}</p>
-              <p class="reference-note"><a href="../../">{self.service} en CABA y GBA</a></p>
+              <p class="reference-note"><a href="../../">{self.service} en CABA y GBA</a> · <a href="../../../zonas/">Buscá tu barrio o localidad</a></p>
             </div>
             <aside class="article-aside"><div class="aside-card">
               <details class="toc" open><summary>En este artículo</summary><nav>{toc}</nav></details>
-              <a class="service-reference" href="../../#reparaciones"><small>Servicio relacionado</small>{self.service}</a>
+              {reference(a['slug'])}
               {self.chat('Consultar por WhatsApp',a['title'],'lateral')}
             </div></aside>
           </div>

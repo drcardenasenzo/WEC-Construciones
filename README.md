@@ -11,7 +11,7 @@ python3 scripts/validate.py
 
 No necesita Node, dependencias web, base de datos ni un compilador CSS. Los HTML generados se versionan para GitHub Pages.
 
-Para probar los importes y las superficies con Node sin instalar paquetes, ejecutar `node scripts/test-quote.js` y `node scripts/test-surface.js`.
+Para probar los importes y las superficies con Node sin instalar paquetes, ejecutar `node scripts/test-quote.js`, `node scripts/test-surface.js` y `node scripts/test-pool.js`.
 
 ## Portadas y guías por especialidad
 
@@ -21,23 +21,30 @@ En `scripts/especialidad.py` se generan la navegación, las tarjetas, la galerí
 
 La portada de `albanileria/` se configura en `scripts/albanileria.py`. Las 27 guías y sus fuentes se mantienen en `content/guias_albanileria.py`. Los estilos y el cálculo de superficies están en `assets/albanileria/`.
 
-En `albanileria/#medidas` se calcula el área bruta de una cara rectangular con dos medidas en metros. Se admite coma o punto y hasta dos decimales. Las medidas válidas y el tipo de trabajo se incorporan al mensaje de WhatsApp. También se puede consultar sin medidas. El precio queda sujeto a evaluación.
+En `albanileria/#medidas` se calcula el área bruta de una cara rectangular con dos medidas en metros. Se admite coma o punto y hasta dos decimales. Las medidas válidas y el tipo de trabajo se incorporan al mensaje de WhatsApp. También se puede consultar sin medidas. El precio queda sujeto a evaluación. Las cuatro referencias de mano de obra están en `content/prices.json`. Los enlaces `#medir-revoque`, `#medir-ceramico`, `#medir-porcelanato` y `#medir-patio` preseleccionan el trabajo.
 
 [Imágenes de albañilería y de las nuevas guías de piscinas](content/imagenes-albanileria.md). Las ilustraciones están rotuladas en las páginas. Si se agregan fotos de obra, indicar su procedencia y mantener en el conjunto de imágenes generadas solo las que corresponda.
 
 ### Reparación de piscinas
 
-Desde Servicios se puede entrar a `piscinas/`. La portada, el buscador de `piscinas/guias/` y las páginas individuales se generan con los comandos anteriores. Las consultas de piscinas usan el teléfono de WEC y las zonas configuradas. La persona puede indicar el problema o elegir una combinación de materiales. El valor se solicita por WhatsApp, sin aplicar los precios ni el traslado de las obras sanitarias.
+Desde Servicios se puede entrar a `piscinas/`. La portada, el buscador de `piscinas/guias/` y las páginas individuales se generan con los comandos anteriores. Las consultas de piscinas usan el teléfono de WEC y las zonas configuradas. La persona puede indicar el problema o elegir una combinación de materiales. En `/piscinas/calculadora/` se comparan pintura y venecitas sobre el interior de una pileta rectangular. Para pendientes uniformes se calcula el largo inclinado y se promedian las alturas de ambos extremos. El cálculo está en `assets/piscinas/calculadora.js`. Los precios y los traslados de obras sanitarias se mantienen separados.
 
 - En `content/guias_piscinas.py` se mantienen las 33 guías, consultas de búsqueda, textos, palabras clave y fuentes. Cada guía necesita una clave y una ruta únicas. Las referencias en el texto usan `[texto](ruta-de-la-guia)` y las tres guías relacionadas usan claves cortas.
 - En `scripts/piscinas.py` se definen las páginas, las imágenes, los modelos y los nombres de los materiales. Al incorporar imágenes ilustrativas, agregarlas a `GENERATED` para identificarlas también en las tarjetas.
 - En el muestrario se pueden comparar la pileta completa y el detalle del borde con la misma combinación. Ambas vistas aplican las texturas de `assets/piscinas/muestras/` al dibujo de `templates/piscina.svg`. Los revestimientos siguen el orden de `TILES` y las piezas de borde el de `EDGES`. El estilo y la interacción están en `assets/piscinas/`. [Origen de las fotos y de las ilustraciones](content/piscinas-imagenes.md).
 
-## Presupuestos y cobertura de obras sanitarias
+## Precios de referencia
 
-Editar `content/prices.json` y volver a generar y validar. Los importes son pesos argentinos en efectivo por mano de obra. La cámara chica mide 0,5 × 0,5 m y la grande 1 × 1 m. Las longitudes sobre tierra y sobre los otros pisos se suman en renglones separados. El traslado se aplica una sola vez por obra según el partido o el importe de Capital Federal. Se trata de zonas de prueba, sin geolocalización ni kilometraje automático. Las localidades fuera de los partidos configurados no se cotizan.
+Actualizar las cifras, la fecha y las fuentes en `content/prices.json`. Los criterios, inclusiones y exclusiones se publican en [Información](https://www.wecconstrucciones.com.ar/informacion/#precios) desde `scripts/build.py`. Las referencias son de diciembre de 2026. Antes de actualizar, cotejar la unidad de cada ítem y revisar las fechas visibles, incluidas las de las herramientas de albañilería y piscinas. Regenerar el sitio y ejecutar las pruebas.
 
-El campo `prueba` controla el aviso de valores de prueba, tanto en la web como en el mensaje de presupuesto. Cambiar a `false` cuando las tarifas y la cobertura estén confirmadas. La estimación seguirá siendo provisoria. Las medidas se ingresan sin precios visibles. Solo se estima el pozo cuando existe una tarifa para la profundidad exacta. Si falta, se ofrece enviar las medidas por WhatsApp.
+En obras sanitarias se estima la mano de obra en pesos, en efectivo. La referencia de pozo calzado con tapa corresponde a un **volumen**. En `assets/site.js`, `wellReference` aplica un mínimo, proyecta sobre ese volumen y ofrece consultar fuera del intervalo modelado. Se distingue entre cámara séptica, cámara de inspección e instalación de biodigestor. Los metros de caño sobre tierra y bajo piso se computan por separado. Se muestran importes recién al calcular. El traslado se agrega una vez con una referencia de kilómetros por partido. El acceso por agua y Brandsen requieren confirmar cobertura. Materiales y equipos se cotizan aparte.
+
+## Servicios y zonas
+
+- `content/trabajos.py` contiene los 22 nuevos servicios. `scripts/oficios.py` arma los directorios, la relación con las guías y los accesos a las herramientas. Los cuatro servicios sanitarios originales se mantienen en `content/services.py`.
+- `content/obras_locales.py` contiene 40 consultas locales con su tema, alcance, fuente local y enlaces. `content/zonas.json` mantiene los 48 barrios porteños y las localidades de 39 partidos. El mapa estático simplificado usa datos del IGN vía Georef en `content/mapa-amba.json`. Las fuentes se enlazan en `/zonas/`. No se pide geolocalización.
+- `scripts/zonas.py` genera las páginas y el buscador. `assets/zonas.js` filtra el listado y prepara la consulta. Localidades homónimas conservan las distintas alternativas. Los barrios y las localidades seleccionados usan un fragmento de la URL, sin crear nuevas páginas para cada término.
+- El sitemap reúne 198 páginas, incluidas 119 guías. La validación controla títulos, descripciones y H1 únicos, destinos internos y acceso desde la portada. El registro privado de Search Console queda fuera del repositorio.
 
 ## Contenido
 
@@ -50,13 +57,13 @@ El campo `prueba` controla el aviso de valores de prueba, tanto en la web como e
 - `assets/site.css` y `assets/site.js`: diseño, filtros, galería ampliable y consultas por WhatsApp.
 - `site_config.json`: teléfono, dominio canónico y etiquetas de medición.
 
-## Publicidad en las guías
+## Publicidad del estudio
 
-Cada artículo incluye un solo espacio después de la segunda sección. En `scripts/estudio.py` se mantienen los cuatro avisos, el orden, la selección inicial por tema y los datos del estudio. Al regenerar se actualiza también la ficha `assets/estudio/contacto.vcf`. El logo y la vista de Puerto Madero provienen del sitio de Cárdenas & Asociados.
+Cada artículo incluye un solo espacio después de la segunda sección. Las nuevas páginas de zona y servicio y la calculadora de piscinas comparten ese formato. En `scripts/estudio.py` se mantienen los cuatro avisos, el orden, la selección inicial por tema y los datos del estudio. Al regenerar se actualiza también la ficha `assets/estudio/contacto.vcf`. El logo y la vista de Puerto Madero provienen del sitio de Cárdenas & Asociados.
 
 El diseño y la rotación viven en `assets/estudio/avisos.css` y `assets/estudio/avisos.js`. Los avisos cambian cada seis segundos desde que carga la guía, incluso cuando quedan fuera de pantalla al leer. Al elegir un aviso manualmente empieza un nuevo intervalo. El carrusel respeta la pausa manual, la interacción con el anuncio y la preferencia de movimiento reducido. Para comprobar un aviso se puede agregar `#publicidad` a la URL de una guía.
 
-Los enlaces al sitio del estudio llevan el aviso y la guía en `utm_content`. El botón del estudio prepara su propio mensaje de WhatsApp con ambos nombres. El formulario y las conversiones de obra siguen reservados para los contactos de WEC.
+Los enlaces al sitio del estudio llevan el aviso y la página de origen en `utm_content`. El botón del estudio prepara su propio mensaje de WhatsApp con ambos nombres. El formulario y las conversiones de obra siguen reservados para los contactos de WEC.
 
 ## Dominio y publicación
 

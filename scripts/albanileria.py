@@ -1,4 +1,5 @@
 """Portada de albañilería y calculadora de superficies."""
+from components import PRICES
 from especialidad import Especialidad, head
 from guias_albanileria import GUIDES, SOURCES
 
@@ -62,8 +63,12 @@ site = Albanileria(GUIDES,SOURCES,PHOTOS,set(PHOTOS))
 
 
 def measure():
+    kinds = [('revoque','Revoque grueso y fino a la cal'),('ceramico','Cerámicos de pared'),('porcelanato','Porcelanato en piso interior'),('patio','Piso exterior de hormigón')]
+    items = ''.join(f'<option data-trade="{key}" data-range="{low},{high}">{label}</option>'
+                    for key,label in kinds for low,high in [PRICES['albanileria'][key]])
     return f'''<section class="section pale" id="medidas"><div class="wrap">
-    {head('¿Cuántos metros cuadrados tiene tu obra?', 'Calculá la superficie de un sector rectangular y mandanos las medidas por WhatsApp.')}
+    {''.join(f'<span class="quote-anchor" id="medir-{key}"></span>' for key,label in kinds)}
+    {head('¿Cuántos metros cuadrados tiene tu obra?', 'Cargá las dos medidas para estimar el costo de la mano de obra. Podés pedir un presupuesto por WhatsApp.')}
     <div class="measure">
       <div class="measure-photo">
         {site.photo('revoque','../')}
@@ -71,7 +76,7 @@ def measure():
       </div>
       <form id="surface" hidden>
         <label>Trabajo a consultar
-          <select name="trabajo"><option>Revoque de pared</option><option>Revestimiento de pared</option><option>Piso interior</option><option>Piso de patio</option></select>
+          <select name="trabajo">{items}</select>
         </label>
         <div class="dimensions">
           <label>Ancho (m)<input name="ancho" id="ancho" inputmode="decimal" aria-describedby="measure-hint" placeholder="Ej. 3,5" maxlength="8" autocomplete="off"></label>
@@ -81,8 +86,12 @@ def measure():
           <span>Superficie aproximada</span>
           <output for="ancho segunda" aria-live="polite">— m²</output>
         </div>
+        <div class="surface-cost" hidden aria-live="polite">
+          <span>Mano de obra estimada</span><strong></strong>
+          <small>Referencia de diciembre de 2026. Materiales, traslado, retiro y preparación aparte. Los trabajos chicos pueden tener un mínimo. <a href="../informacion/#precios-albanileria" target="_blank" rel="noopener">Ver fuentes</a></small>
+        </div>
         <p id="measure-hint" class="measure-hint" aria-live="polite"></p>
-        <p class="note">Es la superficie de una cara, sin descontar aberturas ni sumar recortes. El precio se define al evaluar el trabajo.</p>
+        <p class="note">Se toma una cara rectangular, sin descontar aberturas ni sumar recortes. Confirmamos el precio al evaluar la obra.</p>
         {site.chat('Consultar sin medidas',site.topic,'medidas')}
       </form>
       <noscript>Si tenés medidas aproximadas, podés incluirlas en tu consulta. {site.chat('Consultar por WhatsApp',site.topic,'medidas')}</noscript>
@@ -110,7 +119,7 @@ def home():
     <section id="reparaciones" class="section wrap">
       {head('¿Qué necesitás arreglar o renovar?', 'Trabajos de albañilería en casas, departamentos y PH de Moreno, Zona Oeste, Capital Federal y el resto del Gran Buenos Aires.')}
       <div class="services-grid">{cards}</div>
-      <div class="actions work-contact">{site.chat('Consultar por otro trabajo',site.topic,'trabajos')}</div>
+      <div class="actions work-contact"><a class="button secondary" href="servicios/">Ver todos los trabajos</a>{site.chat('Consultar por otro trabajo',site.topic,'trabajos')}</div>
     </section>
     {measure()}
     <section class="section wrap" id="articulos">
