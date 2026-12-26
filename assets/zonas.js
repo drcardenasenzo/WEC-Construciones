@@ -5,6 +5,7 @@
   const norm=text=>text.toLocaleLowerCase('es').normalize('NFD').replace(/[\u0300-\u036f]/g,'')
     .replace(/[^a-z\d]+/g,' ').replace(/\bgral\b/g,'general').trim();
   if (query) {
+    const work=document.getElementById('area-work');
     const panel=document.getElementById('area-matches');
     const results=panel.querySelector('.match-links');
     const message=panel.querySelector('[role=status]');
@@ -15,7 +16,8 @@
     const entries=[...document.querySelectorAll('.area-entry')].map(link=>{
       const names=link.dataset.locations.split('|');
       const [district]=names;
-      return {link,district,names,terms:names.map(norm),region:document.querySelector('[data-map="'+link.dataset.area+'"]')};
+      return {link,district,names,terms:names.map(norm),region:document.querySelector('[data-map="'+link.dataset.area+'"]'),
+        href:link.getAttribute('href'),subject:link.querySelector('span').textContent};
     });
     let chosen=[];
     const mark=(group=chosen)=> {
@@ -29,8 +31,23 @@
       entry.link.addEventListener('focus',highlight);
       entry.link.addEventListener('blur',()=>mark());
     }
+    const coverageLink=empty.querySelector('.wa-link');
+    const general=coverageLink.dataset.topic;
+    function chooseWork() {
+      const label=work.value ? work.selectedOptions[0].textContent : '';
+      coverageLink.dataset.topic=label ? label+' · consultar cobertura' : general;
+      for(const {link,region,href,subject} of entries) {
+        link.querySelector('span').textContent=label||subject;
+        for(const anchor of [link,region]) {
+          anchor.setAttribute('href',work.value||href);
+          if(work.value) anchor.dataset.district=link.dataset.partido;
+          else delete anchor.dataset.district;
+        }
+      }
+      update();
+    }
     // Si la zona no tiene página propia, conservar la búsqueda al consultar cobertura.
-    empty.querySelector('.wa-link').addEventListener('click',()=>{
+    coverageLink.addEventListener('click',()=>{
       const {zona,partido,localidad}=document.getElementById('consulta-form').elements;
       zona.value='Provincia de Buenos Aires';
       zona.dispatchEvent(new Event('input',{bubbles:true}));
@@ -39,6 +56,10 @@
       localidad.value=query.value.trim().slice(0,70);
     });
     function update() {
+      for(const {link,region} of chosen) {
+        delete link.dataset.town;
+        delete region.dataset.town;
+      }
       chosen=[];
       mark();
       results.replaceChildren();
@@ -69,10 +90,14 @@
         shown.length?'Encontramos esta zona.':'No hay una coincidencia exacta.';
       for (const {entry,hit} of shown){
         const a=document.createElement('a');
-        const city=hit>0 && hit<=Number(entry.link.dataset.towns) ? entry.names[hit] : '';
+        const towns=entry.names.slice(1,Number(entry.link.dataset.towns)+1);
+        const city=hit>0 ? towns[hit-1] || '' : towns.find(name=>norm(name)===term) || '';
         a.href=entry.link.href;
         a.textContent=city && norm(city)!==norm(entry.district)?city+' · '+entry.district:entry.district;
-        if(city && norm(city)!==norm(entry.district))a.hash='localidad='+encodeURIComponent(city);
+        if(work.value) {
+          a.dataset.district=entry.link.dataset.partido;
+          if(city) for(const anchor of [a,entry.region,entry.link]) anchor.dataset.town=city;
+        } else if(city) a.hash='localidad='+encodeURIComponent(city);
         results.append(a);
         chosen.push(entry);
       }
@@ -80,13 +105,14 @@
       if(!shown.length)map.classList.remove('filtered');
     }
     query.addEventListener('input',update);
+    work.addEventListener('change',chooseWork);
     query.addEventListener('keydown',e=>{
       if(e.key==='Enter' && !panel.hidden && results.children.length===1) {
         e.preventDefault(); results.firstElementChild.click();
       }
     });
-    window.addEventListener('pageshow',update);
-    update();
+    window.addEventListener('pageshow',chooseWork);
+    chooseWork();
   }
   if (!page) return;
   const district=page.dataset.district;
@@ -141,13 +167,12 @@
       ? 'Ej. Tengo fotos del sector y las medidas aproximadas.' : examples[trade];
     form.querySelector('h2').textContent=titles[trade];
     const calculator=form.querySelector('.inline-link');
-    if(calculator) {
-      calculator.hidden=trade!=='s';
-      const tool=page.querySelector('.other-work a[href*="#calcular-"],.local-story a[href*="#calcular-"]');
-      if (trade==='s' && tool) {
-        calculator.href=tool.href;
-        calculator.textContent=tool.textContent;
-      }
+    if (!calculator) return;
+    const tool=page.querySelector('.other-work a[href*="#calcular-"],.local-story a[href*="#calcular-"],.local-story a[href$="#presupuesto"]');
+    calculator.hidden=trade!=='s' || !tool;
+    if (!calculator.hidden) {
+      calculator.href=tool.href;
+      calculator.textContent=tool.textContent;
     }
   }));
   window.addEventListener('pageshow',()=>{if(!zona.value)selectDistrict();updateBrief()});

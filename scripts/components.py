@@ -236,10 +236,11 @@ def gallery(prefix=''):
     return f"""<section id="trabajos" class="section gallery-section"><div class="section-head"><h2>Trabajos realizados</h2>
         <p>Fotos reales de pozos y cámaras que construimos en WEC.</p></div><div class="gallery-grid">{photos}</div></section>"""
 
-def contact(prefix, context=''):
+def contact(prefix, context='', *, preset=None, estimate=True):
+    budget=estimate_link(prefix,'Estimar instalación' if preset else 'Calcular presupuesto','secondary',preset=preset) if estimate else ''
     return f"""<section id="contacto" class="contact-section">
       <div><h2>Contanos tu caso</h2>
       <p>Atendemos en Capital Federal, el conurbano bonaerense y alrededores. Indicá dónde es la obra y qué necesitás resolver.</p>
       <a href="tel:+{C['phone']}" class="phone">{icon('phone')}{C['display_phone']}</a></div>
-      <div class="actions">{wa('Escribinos por WhatsApp',context,'contact')}{estimate_link(prefix,'Calcular presupuesto','secondary')}</div>
+      <div class="actions">{wa('Escribinos por WhatsApp',context,'contact')}{budget}</div>
     </section>"""

@@ -7,7 +7,8 @@
 .area-search h1+p,.local-intro{font-size:clamp(16px,1.23vw,18px);line-height:1.75;margin-top:18px;text-wrap:pretty}
 .area-finder{margin-top:27px}
 .area-finder label,.town-picker{font-size:14px;font-weight:650;display:block;margin:0 0 8px}
-.area-finder input{border-color:#d3cec5}
+.area-finder input,#area-work{border-color:#d3cec5}
+#area-work{max-width:100%;min-width:0;margin-bottom:17px;text-overflow:ellipsis}
 .area-shortcuts,.area-neighbors nav{display:flex;flex-wrap:wrap;gap:10px 22px;font-weight:650;font-size:14px;margin-top:24px}
 .area-shortcuts a,.map-source a,.area-neighbors a,.local-office>a,.local-reads a{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .area-shortcuts a,.area-entry strong,.match-links a{color:#913c07}

@@ -13,6 +13,7 @@ from piscinas import site as pools, TILES, EDGES
 from albanileria import site as masonry
 sites={site.path:site for site in (pools,masonry)}
 from zonas import ZONAS, OBRAS, MAPA, district_art
+from services import SERVICES
 from oficios import TRABAJOS, BY_GUIDE, path_for, study, SANIDAD
 import presupuesto_piscina
 from faq import FAQ
@@ -185,6 +186,10 @@ assert {d['name'] for d in ZONAS.values()}=={'Capital Federal',*districts}-set(p
 assert len(ZONAS['caba']['towns'])==48
 assert set((ROOT/'zonas').glob('*/index.html'))=={ROOT/'zonas'/x/'index.html' for x in ZONAS}
 area_page=(ROOT/'zonas/index.html').read_text()
+work_select=area_page.split('id="area-work">')[1].split('</select>')[0]
+work_paths=re.findall(r'<option value="\.\./([^"]+)">',work_select)
+assert len(work_paths)==len(set(work_paths)) and set(work_paths)==set(trade_paths)|{'servicios/'+slug+'/' for slug in SERVICES}
+assert all((ROOT/p/'index.html').exists() for p in work_paths)
 for field in ['title','desc','lead','heading','scope','check','context']:
  assert len(set(item[field] for item in OBRAS.values()))==len(ZONAS)
 for slug,d in ZONAS.items():
@@ -192,6 +197,7 @@ for slug,d in ZONAS.items():
  markup=view.read_text()
  data=read_doc(view)
  assert f'href="{slug}/"' in area_page
+ assert 'data-partido="'+escape(d['name'])+'"' in area_page
  assert 'data-district="'+escape(d['name'])+'"' in markup and d['source'] in markup
  assert len(OBRAS[slug]['tasks'])==3 and len(OBRAS[slug]['links'])==3
  assert 'id="pedido"' in markup and 'noindex' not in markup and 'assets/zonas.js' in markup

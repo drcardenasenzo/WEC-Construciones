@@ -4,6 +4,8 @@ import json
 from components import ROOT, PHOTOS, icon, wa
 from obras_locales import OBRAS
 from estudio import carousel
+from services import SERVICES
+from trabajos import TRABAJOS
 
 ZONAS = json.loads((ROOT/'content/zonas.json').read_text())
 MAPA = json.loads((ROOT/'content/mapa-amba.json').read_text())
@@ -57,6 +59,23 @@ def map_panel():
     </figure>'''
 
 
+def work_options():
+    # Usamos los destinos publicados. La misma obra no necesita una URL por barrio.
+    options=['<option value="">Ver trabajos por zona</option>']
+    names={'camaras-septicas':'Cámaras sépticas','evaluacion-de-pozos':'Reparar o sellar un pozo',
+           'reparacion-venecitas-y-pastina':'Reparar venecitas y pastina','impermeabilizacion-piscinas':'Impermeabilizar la pileta',
+           'reformas-de-piletas':'Reformar la pileta','cambio-banera-por-ducha':'Cambiar bañera por ducha',
+           'revoques-interiores-exteriores':'Revoques','impermeabilizacion-de-terrazas':'Impermeabilizar la terraza'}
+    for key, title in RAMAS.items():
+        options.append(f'<optgroup label="{title}">')
+        for slug, job in {**SERVICES, **TRABAJOS}.items():
+            if job.get('trade','s')==key:
+                text=names.get(slug,job['short'])
+                options.append(f'<option value="../{CARPETAS[key]}servicios/{slug}/">{esc(text)}</option>')
+        options.append('</optgroup>')
+    return ''.join(options)
+
+
 def hub(layout, base):
     groups=''
     items=[]
@@ -69,7 +88,7 @@ def hub(layout, base):
                 continue
             name=d['name'] if slug!='caba' else 'Capital Federal (CABA)'
             search='|'.join([name,*d['towns'],slug,group,*d['aliases']])
-            parts+=f'''<a class="area-entry" href="{slug}/" data-area="{slug}" data-towns="{len(d["towns"])}" data-locations="{esc(search)}">
+            parts+=f'''<a class="area-entry" href="{slug}/" data-area="{slug}" data-partido="{esc(d['name'])}" data-towns="{len(d["towns"])}" data-locations="{esc(search)}">
                 <strong>{name}</strong><span>{esc(OBRAS[slug]['title'])}</span>
                 </a>'''
             items.append((name,'zonas/'+slug+'/'))
@@ -80,8 +99,10 @@ def hub(layout, base):
         <div class="area-search">
           <p class="eyebrow">Zonas de atención</p>
           <h1>¿Dónde es la obra?</h1>
-          <p>Buscá tu barrio de Capital Federal o tu localidad del AMBA. Consultá por obras sanitarias, reparación de piletas o albañilería.</p>
+          <p>Buscá tu barrio de Capital Federal o tu localidad del AMBA. Si ya sabés qué trabajo necesitás, elegilo para ir directo al servicio.</p>
           <div class="area-finder needs-js">
+            <label for="area-work">¿Qué necesitás?</label>
+            <select id="area-work">{work_options()}</select>
             <label for="area-query">Barrio, localidad o partido</label>
             <div class="search-box">{icon('search')}<input type="search" id="area-query" aria-controls="area-matches" autocomplete="off" placeholder="Ej. Villa Devoto o Paso del Rey"></div>
             <div id="area-matches" hidden>

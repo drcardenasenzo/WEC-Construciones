@@ -13,6 +13,8 @@ No necesita Node, dependencias web, base de datos ni un compilador CSS. Los HTML
 
 Para probar los importes y las superficies con Node sin instalar paquetes, ejecutar `node scripts/test-quote.js`, `node scripts/test-surface.js` y `node scripts/test-pool.js`.
 
+Para probar los recorridos por barrio, servicio y presupuesto con Chrome y Playwright, iniciar `python3 -m http.server 8381 --bind 127.0.0.1` y ejecutar `node scripts/test-journeys.cjs` en otra terminal. Las pruebas bloquean los dominios externos y capturan la vista previa de WhatsApp en el navegador. No envían consultas.
+
 Si se reemplazan fotos de portada, muestras o imágenes de las tarjetas de servicio, ejecutar también `node scripts/optimize-images.cjs` con `sharp` disponible en Node. El comando genera versiones livianas en `assets/opt/` a partir de los archivos originales. Conservar ambos juegos de archivos en Git. La galería sigue abriendo los originales.
 
 ## Portadas y guías por especialidad
@@ -45,7 +47,8 @@ En obras sanitarias se estima la mano de obra en pesos, en efectivo. La referenc
 
 - `content/trabajos.py` contiene los 22 nuevos servicios. `scripts/oficios.py` arma los directorios, la relación con las guías y los accesos a las herramientas. Los cuatro servicios sanitarios originales se mantienen en `content/services.py`.
 - `content/obras_locales.py` contiene 40 consultas locales con su tema, alcance, fuente local y enlaces. `content/zonas.json` mantiene los 48 barrios porteños y las localidades de 39 partidos. El mapa estático simplificado usa datos del IGN vía Georef en `content/mapa-amba.json`. Las fuentes se enlazan en `/zonas/`. No se pide geolocalización.
-- `scripts/zonas.py` genera las páginas y el buscador. `assets/zonas.js` filtra el listado y prepara la consulta. Localidades homónimas conservan las distintas alternativas. Los barrios y las localidades seleccionados usan un fragmento de la URL, sin crear nuevas páginas para cada término.
+- `scripts/zonas.py` genera las páginas y el buscador. `assets/zonas.js` filtra el listado y prepara la consulta. Localidades homónimas conservan las distintas alternativas. El recorrido por zona preselecciona la localidad mediante un fragmento de URL. Si se elige uno de los 26 servicios, el listado y el mapa enlazan directamente al trabajo.
+- Al navegar a un servicio o calculadora en la misma pestaña, `assets/site.js` pasa la zona del listado y el título de la guía por `sessionStorage`. Se consumen una vez con destino específico y vigencia de cinco minutos. Se excluyen los campos de texto libre y el contacto. Si se bloquea el almacenamiento, se puede completar la zona al consultar.
 - El sitemap reúne 204 páginas, incluidas 125 guías. La validación controla títulos, descripciones y H1 únicos, destinos internos y acceso desde la portada. El registro privado de Search Console queda fuera del repositorio.
 
 ## Contenido

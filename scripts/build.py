@@ -120,9 +120,9 @@ def layout(path, title, description, body, kind='WebPage', article=None, topic='
         study_assets += f'''
 <script defer src="{prefix}assets/{site.path}/{site.path}.js?v=5"></script>'''
     if local or directory:
-        study_assets += f'\n<link rel="stylesheet" href="{prefix}assets/zonas.css?v=1">'
+        study_assets += f'\n<link rel="stylesheet" href="{prefix}assets/zonas.css?v=2">'
     if local or (directory and with_ads):
-        study_assets += f'\n<script defer src="{prefix}assets/zonas.js?v=2"></script>'
+        study_assets += f'\n<script defer src="{prefix}assets/zonas.js?v=3"></script>'
     if path==presupuesto_piscina.PATH:
         study_assets += f'''
 <link rel="stylesheet" href="{prefix}assets/piscinas/calculadora.css?v=1">
@@ -176,7 +176,7 @@ def layout(path, title, description, body, kind='WebPage', article=None, topic='
 <link rel="stylesheet" href="{prefix}assets/site.css?v=8">{study_assets}
 <script type="application/ld+json">{schema}</script>
 {analytics}
-<script defer src="{prefix}assets/site.js?v=10"></script>
+<script defer src="{prefix}assets/site.js?v=11"></script>
 </head><body data-phone="{C['phone']}">
 {site.header(prefix, topic) if site else header(prefix)}
 <main id="contenido">{body}</main>
@@ -232,7 +232,7 @@ for key,s in SERVICES.items():
     {gallery('../../')}
     <section class="section"><div class="section-head"><h2>Guías relacionadas</h2></div>
     <div class="guide-grid four">{cards([BY[x] for x in s['slugs']],'../../')}</div></section>
-    {contact('../../',s['title'])}</div>"""
+    {contact('../../',s['title'],preset=preset,estimate=key!='evaluacion-de-pozos')}</div>"""
     layout(path,s['title']+' en CABA y GBA',caption+' Consultanos por tu obra en CABA y GBA.',body,topic=s['title'],image=photo,service=s['title'],alt='Ilustración de '+alt.lower(),
         crumbs=[('Servicios','servicios/'),(s['short'],path)])
 
@@ -446,6 +446,7 @@ info = f"""<div class="wrap">{intro('Servicio y privacidad','Términos y condici
     <h2 id="garantia">Garantía y responsabilidad</h2>{original_clause(4)}
     <h2>Imágenes</h2><p>Las portadas, los servicios y las guías combinan fotos de referencia e imágenes ilustrativas generadas con inteligencia artificial. El muestrario de piscinas simula los revestimientos y bordes a partir de fotografías del catálogo. La galería de trabajos realizados muestra fotos reales de WEC. Su reproducción requiere autorización.</p>
     <h2>Consultas por WhatsApp</h2>
+    <p>Cuando pasás de una guía o del buscador a un servicio o una calculadora, la pestaña puede conservar el título de la guía y la zona elegida del listado. La página de destino los toma una sola vez para preparar tu consulta. Si pasaron más de cinco minutos, los descarta. El nombre y el texto que escribas quedan fuera de ese traspaso.</p>
     <p>Los datos del formulario se usan en tu navegador para preparar la consulta. Al continuar, se abre WhatsApp con el texto que podés revisar antes de enviar. El sitio no guarda tus respuestas en una base de datos propia. WhatsApp aplica sus condiciones y su política de privacidad.</p>
     <h2>Medición del sitio</h2>
     <p>Usamos Google Analytics y Google Ads para medir visitas y clics. Nuestros eventos de contacto no incluyen el texto, el nombre ni la ubicación indicada. Un clic no acredita el envío de un mensaje ni la contratación del servicio.</p>

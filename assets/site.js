@@ -46,7 +46,7 @@ function money(value) {
   return '$' + number(value);
 }
 
-function message({name, place, description, topic, estimate, date, coverage, water}) {
+function message({name, place, description, topic, estimate, date, coverage, water, guide}) {
   const parts = ['Hola, me contacto desde la página web de WEC Construcciones.' + (name ? ' Soy ' + name + '.' : ''), 'La obra es en ' + place + '.'];
   if (water) parts.push('La obra es en una isla o requiere traslado por agua.');
   if (coverage) parts.push('Quisiera confirmar si llegan a mi localidad.');
@@ -60,6 +60,7 @@ function message({name, place, description, topic, estimate, date, coverage, wat
   } else if (topic) {
     parts.push('Consulto por «' + topic + '».');
   }
+  if (guide && !topic?.includes(guide)) parts.push('Llegué desde la guía «' + guide + '».');
   if (description) parts.push(description);
   parts.push('', 'Me gustaría conversar sobre mi caso, obtener más información y pedirles un presupuesto definitivo.');
   return parts.join('\n');
@@ -243,7 +244,8 @@ if (typeof document !== 'undefined') (() => {
     const estimate = form === quote ? offer() : null;
     if (form === quote && ((travel === null && !coverage) || !estimate?.labor)) return;
     const text = message({name:form.elements.nombre.value.trim(),place,
-      description:form.elements.detalle?.value.trim(), topic,estimate,date:form.dataset.date,coverage,water});
+      description:form.elements.detalle?.value.trim(), topic,estimate,date:form.dataset.date,coverage,water,
+      guide:context.guide});
     track(estimate ? 'calculator' : placement);
     window.open('https://wa.me/' + document.body.dataset.phone + '?text=' + encodeURIComponent(text), '_blank', 'noopener,noreferrer');
   }
@@ -271,7 +273,80 @@ if (typeof document !== 'undefined') (() => {
     form.addEventListener('change',refresh);
     form.addEventListener('submit',submit);
   }
+  // Al cambiar de página solo pasan nombres del listado y el título público de la guía.
+  // Se consumen una sola vez, en la pestaña y el destino elegidos por el visitante.
+  const context={};
+  const handoff='wec-consulta';
+  const areaPage=$('.local-page[data-district]');
+  const areaPicker=$('.town-picker input');
+  const article=$('.article-header h1');
+  const contextLine=$('.trade-page .local-hero .eyebrow,.service-intro .eyebrow,.basin-top .eyebrow');
+  const initialLine=contextLine?.cloneNode(true);
+  const estimateHead=$('#presupuesto .section-head,#medidas .section-head');
+  function showArea() {
+    const place=[context.town,context.district].filter((v,i,a)=>v && a.indexOf(v)===i).join(' · ');
+    if (contextLine) {
+      contextLine.replaceChildren(...initialLine.cloneNode(true).childNodes);
+      if (place) contextLine.lastChild.textContent=place;
+    }
+    if (estimateHead) {
+      $('.chosen-location',estimateHead)?.remove();
+      if (place) {
+        const note=document.createElement('p');
+        note.className='chosen-location note';
+        note.textContent='Obra en '+place+'. Podés cambiar la zona al consultar.';
+        estimateHead.append(note);
+      }
+    }
+  }
+  function receiveContext() {
+    let data;
+    try {
+      const raw=sessionStorage.getItem(handoff);
+      if (!raw) return;
+      sessionStorage.removeItem(handoff);
+      data=JSON.parse(raw);
+    } catch {return;}
+    if (data?.target!==location.pathname+location.hash || !(data.until>Date.now())) return;
+    if (typeof data.guide==='string') context.guide=data.guide.slice(0,180);
+    const capital=data.district==='Capital Federal';
+    if (!capital && (!data.district || ![...direct.elements.partido.options].some(o=>o.value===data.district))) return;
+    context.district=data.district;
+    context.town=typeof data.town==='string'?data.town.slice(0,70):'';
+    for (const form of [direct,quote].filter(Boolean)) {
+      const {zona,partido,localidad,isla}=form.elements;
+      zona.value=capital?data.district:'Provincia de Buenos Aires';
+      partido.value=capital?'':data.district;
+      localidad.value=context.town;
+      isla.checked=false;
+    }
+    showArea();
+  }
+  document.addEventListener('click',event=>{
+    if (event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const anchor=event.target.closest('a[href]');
+    if (!anchor || anchor.target==='_blank') return;
+    const url=new URL(anchor.getAttribute('href'),document.baseURI);
+    if (url.origin!==location.origin || url.pathname===location.pathname) return;
+    if (!/\/servicios\/[a-z0-9-]+\/$|\/piscinas\/calculadora\/$/.test(url.pathname) &&
+        !/^#(?:presupuesto|calcular-(?:camara|biodigestor|inspeccion|tendido)|medidas|medir-(?:revoque|ceramico|porcelanato|patio))$/.test(url.hash)) return;
+    const district=anchor.dataset.district || areaPage?.dataset.district || context.district;
+    const guide=article?.textContent.trim() || context.guide;
+    if (!district && !guide) return;
+    const town=areaPicker ? [...areaPicker.list.options].find(o=>o.value===areaPicker.value.trim())?.value :
+      anchor.dataset.town || context.town;
+    try {
+      sessionStorage.setItem(handoff,JSON.stringify({target:url.pathname+url.hash,until:Date.now()+300000,district,town,guide}));
+    } catch { /* La navegación también funciona si se bloquea el almacenamiento. */ }
+  });
+  document.addEventListener('input',event=>{
+    if (!context.district || !['zona','partido','localidad'].includes(event.target.name)) return;
+    if (event.target.name!=='localidad') delete context.district;
+    delete context.town;
+    showArea();
+  });
   window.addEventListener('pageshow', () => {
+    receiveContext();
     syncLocation(direct);
     if (quote) {
       syncItems();
@@ -314,6 +389,17 @@ if (typeof document !== 'undefined') (() => {
   }
 
   if (typeof modal.showModal === 'function') {
+    // El diálogo respeta el alcance y la opción del cotizador ofrecida en la página.
+    const alternate=$('.inline-link',modal);
+    const summary=$('.article-checklist,.service-intro');
+    if (alternate && summary) {
+      const budget=$('.actions a[href*="#calcular-"],.actions a[href$="#presupuesto"]',summary);
+      alternate.hidden=!budget;
+      if (budget) {
+        alternate.href=budget.href;
+        alternate.textContent=budget.textContent.trim();
+      }
+    }
     links.forEach(link => link.addEventListener('click', event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
@@ -330,7 +416,7 @@ if (typeof document !== 'undefined') (() => {
       const firstEmpty=$(':required:invalid',direct);
       (firstEmpty || direct.elements.detalle || direct.elements.zona).focus();
     }));
-    $('.inline-link',modal)?.addEventListener('click',() => modal.close());
+    alternate?.addEventListener('click',() => modal.close());
   }
 
   $$('dialog').forEach(dialog => {

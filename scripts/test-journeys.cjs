@@ -1,0 +1,163 @@
+// Verifica los recorridos de consulta en Chrome sin salir de WEC ni enviar mensajes.
+'use strict';
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+const areas=require('../content/zonas.json');
+const root=process.env.SITE || 'http://127.0.0.1:8381/';
+const origin=new URL(root).origin;
+const province='Provincia de Buenos Aires';
+const caba='Capital Federal';
+const paint='piscinas/servicios/pintura-de-piletas/';
+const finish='albanileria/servicios/colocacion-de-porcelanato/';
+const well='servicios/pozos-ciegos/';
+
+async function check(browser,width) {
+  const ctx=await browser.newContext({viewport:{width,height:825},isMobile:width<600,hasTouch:width<600,reducedMotion:'reduce'});
+  await ctx.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
+  await ctx.addInitScript(()=>{window.open=href=>window.preview=href;});
+  const p=await ctx.newPage();
+  const errors=[];
+  p.on('pageerror',error=>errors.push(error.message));
+  p.setDefaultTimeout(9000);
+  const field=s=>p.locator(s).first();
+  const goto=path=>p.goto(root+path);
+  const visit=async(sel,target)=>{
+    await field(sel).click();
+    await p.waitForURL(root+target);
+    await p.waitForLoadState('load');
+    assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),width,target);
+    assert.equal(await p.evaluate(()=>sessionStorage.getItem('wec-consulta')),null);
+  };
+  const checkPlace=async(district,town,form='#consulta-form')=>{
+    for(const [key,val] of Object.entries({zona:district===caba?caba:province,partido:district===caba?'':district,localidad:town})){
+      assert.equal(await field(form+' [name='+key+']').inputValue(),val,p.url()+' '+key);
+    }
+  };
+  const preview=async(form='#consulta-form')=>{
+    assert.equal(await p.evaluate(()=>window.preview),undefined);
+    await field(form+' [type=submit]').click();
+    const wa=new URL(await p.evaluate(()=>window.preview));
+    assert.equal(wa.origin+wa.pathname,'https://wa.me/5491126174075');
+    return wa.searchParams.get('text');
+  };
+  const pick=async(path,city)=>{
+    await goto('zonas/');
+    await field('#area-work').selectOption('../'+path);
+    await field('#area-query').fill(city);
+    await visit('.match-links a',path);
+  };
+  await goto('zonas/');
+  const services=await p.locator('#area-work optgroup option').evaluateAll(options=>options.map(o=>o.value.slice(3)));
+  assert.equal(services.length,26);
+  if(width===390) {
+    for (const path of services) {
+      await pick(path,'Villa Devoto');
+      await checkPlace(caba,'Villa Devoto');
+      assert.match(await field('.local-hero .eyebrow, .service-intro .eyebrow').innerText(),/villa devoto/i);
+      await field('main .wa-link').click();
+      assert.match(await preview(),/Villa Devoto, Capital Federal/);
+    }
+    await goto('zonas/');
+    await field('#area-work').selectOption('../'+well);
+    const failed=await p.evaluate(areas=>{
+      const bad=[],q=document.querySelector('#area-query');
+      for(const area of Object.values(areas)){
+        for(const town of area.towns) {
+          q.value=town;q.dispatchEvent(new Event('input',{bubbles:true}));
+          const links=Array.from(document.querySelectorAll('.match-links a'));
+          if (!links.some(a=>a.dataset.district===area.name && a.dataset.town===town)) bad.push([town,area.name]);
+        }
+      }
+      return bad;
+    },areas);
+    assert.deepEqual(failed,[]);
+  }
+  await goto('zonas/');
+  await field('#area-query').fill('Villa Adelina');
+  await field('#area-work').selectOption('../'+paint);
+  assert.equal(await p.locator('.match-links a').count(),2);
+  await visit('.match-links [data-district="San Isidro"]',paint);
+  await checkPlace('San Isidro','Villa Adelina');
+  await visit('main a[href$="piscinas/calculadora/"]','piscinas/calculadora/');
+  await checkPlace('San Isidro','Villa Adelina');
+  for(const [key,val] of Object.entries({largo:'8',ancho:'4',bajo:'1,5'})) await field('#pool-quote [name='+key+']').fill(val);
+  await field('#pool-quote .wa-link').click();
+  const pool=await preview();
+  assert(pool.includes('Villa Adelina, San Isidro') && pool.includes('68 m²'));
+  await pick(finish,'Paso del Rey');
+  await visit('main a[href$="#medir-porcelanato"]','albanileria/#medir-porcelanato');
+  await checkPlace('Moreno','Paso del Rey');
+  assert.equal(await field('#surface option:checked').getAttribute('data-trade'),'porcelanato');
+  await field('#ancho').fill('4');
+  await field('#segunda').fill('3');
+  await field('#surface .wa-link').click();
+  const rooms=await preview();
+  assert(rooms.includes('Paso del Rey, Moreno') && rooms.includes('12 m²'));
+  await pick(well,'City Bell');
+  await visit('main a[href$="#presupuesto"]','#presupuesto');
+  await checkPlace('La Plata','City Bell','#quote');
+  assert.equal(await field('#total').textContent(),'');
+  await field('#depth').fill('4');
+  await field('#compute').click();
+  assert.equal(await field('#total').innerText(),'$1.148.000');
+  const sanitary=await preview('#quote');
+  assert(sanitary.includes('City Bell, La Plata') && sanitary.includes('$1.148.000'));
+  await field('#quote [name=zona]').selectOption(caba);
+  assert.equal(await field('#quote [name=localidad]').inputValue(),'');
+  assert.equal(await p.locator('.chosen-location').count(),0);
+  await goto('zonas/');
+  await field('#area-work').selectOption('../'+well);
+  await visit('[data-area="tigre"]',well);
+  await checkPlace('Tigre','');
+  await goto('zonas/');
+  await field('#area-work').selectOption('../'+paint);
+  await field('#area-query').fill('Paso del Rey');
+  await visit('[data-map="moreno"] path',paint);
+  await checkPlace('Moreno','Paso del Rey');
+  await goto('zonas/la-plata/#localidad=City%20Bell');
+  await visit('main a[href$="#calcular-tendido"]','#calcular-tendido');
+  await checkPlace('La Plata','City Bell','#quote');
+  await goto('zonas/moreno/');
+  await field('.town-picker input').fill('Texto no incluido en el listado');
+  await visit('main a[href$="servicios/evaluacion-de-pozos/"]','servicios/evaluacion-de-pozos/');
+  await checkPlace('Moreno','');
+  await field('main .wa-link').click();
+  assert(await field('#consulta-form .inline-link').isHidden());
+  await goto('guias/pozo-de-bombeo-cloacal/');
+  await field('main .wa-link').click();
+  assert(await field('#consulta-form .inline-link').isHidden());
+  await pick('servicios/camaras-septicas/','Villa Devoto');
+  await field('main .wa-link').click();
+  await visit('#consulta-form .inline-link','#calcular-camara');
+  await checkPlace(caba,'Villa Devoto','#quote');
+  assert.equal(await field('#quote [name=camara]').inputValue(),'septica');
+  await goto('guias/cuanto-cuesta-pozo-ciego/');
+  const title=await field('h1').textContent();
+  await visit('.article-header a[href$="#presupuesto"]','#presupuesto');
+  await field('#depth').fill('4');await field('#compute').click();
+  await field('#quote [name=zona]').selectOption(caba);
+  await field('#quote [name=localidad]').fill('Belgrano');
+  assert((await preview('#quote')).includes(title));
+  await goto('zonas/');
+  await field('#area-work').selectOption('../'+paint);
+  await field('#area-query').fill('Villa Devoto');
+  await field('#area-work').selectOption('');
+  await visit('.match-links a','zonas/caba/#localidad=Villa%20Devoto');
+  await checkPlace(caba,'Villa Devoto');
+  await p.addInitScript(()=>{Object.defineProperty(window,'sessionStorage',{get(){throw new Error('almacenamiento bloqueado');}})});
+  await goto('zonas/');
+  await field('#area-work').selectOption('../'+paint);
+  await field('#area-query').fill('Devoto');
+  await field('#area-query').press('Enter');
+  await p.waitForURL(root+paint);
+  await field('main .wa-link').click();
+  assert.equal(await field('#consulta [name=zona]').inputValue(),'');
+  assert.deepEqual(errors,[]);
+  await ctx.close();
+  console.log(width+' px · recorridos verificados');
+}
+(async()=>{
+  const browser=await chromium.launch({channel:'chrome',headless:true});
+  try {for (const width of [390,320,1366]) await check(browser,width);}
+  finally {await browser.close();}
+})().catch(error=>{console.error(error);process.exitCode=1;});
