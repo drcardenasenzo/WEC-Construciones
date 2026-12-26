@@ -61,3 +61,11 @@ Se generaron tres láminas de referencia con IA, una por especialidad, y se expo
 - En `assets/albanileria/` se agregaron `terraza-presupuesto`, `revoque-metro`, `ceramicos-retiro`, `contrapiso-patio`, `pared-medianera` y `moho-esquina`. Miden 612 × 408 y 600 × 400 píxeles.
 - En `assets/piscinas/` se agregaron `renovar-solarium`, `color-venecitas` y `cambio-pintura`. Miden 864 × 576 y 600 × 400 píxeles.
 - En `assets/guias/` se agregaron `camara-inspeccion-cloacal-rota`, `lecho-nitrificante-o-pozo-absorbente` y `pozo-ciego-aros-o-ladrillos`. Miden 656 × 368 y 400 × 224 píxeles.
+
+## Seis guías complementarias del 26 de diciembre de 2026
+
+Cada escena se generó por separado con la herramienta de imágenes de ChatGPT. Las seis llevan la leyenda «Imagen ilustrativa · IA» en el artículo. Quedan fuera de la galería de trabajos realizados.
+
+- En `assets/guias/`, `pozo-de-bombeo-cloacal` muestra el desagüe de un subsuelo. `trampa-de-grasa-biodigestor` ilustra un sifón bajo la mesada para distinguirlo del interceptor de grasa. Se exportaron en 656 × 368 y 400 × 225.
+- En `assets/albanileria/`, `pintura-humedad` muestra ampollas junto al zócalo. `bano-cuatro` ilustra la elección de revestimientos antes de una reforma.
+- En `assets/piscinas/`, `pastina-piscina` muestra las juntas del mosaico. `pileta-arena` ilustra los cambios de color con la profundidad. Para piscinas y albañilería se exportaron en 960 × 538 y 600 × 336.

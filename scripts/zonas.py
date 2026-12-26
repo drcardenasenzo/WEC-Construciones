@@ -45,7 +45,7 @@ def map_panel():
         cx,cy=ZONAS[key]['center']
         notes+=f'<circle cx="{cx}" cy="{cy}" r="3.6"/><text x="{x}" y="{y}">{label(key)}</text>'
     return f'''<figure class="region-map">
-        <svg viewBox="138 53 604 665" role="img" aria-label="Mapa de consulta del AMBA. Cada partido tiene un enlace en la lista." xmlns="http://www.w3.org/2000/svg">
+        <svg viewBox="138 53 604 665" role="group" aria-label="Mapa de consulta del AMBA. Cada partido tiene un enlace en la lista." xmlns="http://www.w3.org/2000/svg">
           <defs><pattern id="map-grid" patternUnits="userSpaceOnUse" width="44" height="44"><path d="M44 0H0V44" stroke="#b4bcbb" fill="none" opacity=".22"/></pattern></defs>
           <rect x="138" y="53" width="604" height="665" fill="url(#map-grid)"/>
           <g class="map-areas">{paths}</g>
@@ -81,7 +81,7 @@ def hub(layout, base):
           <p class="eyebrow">Zonas de atención</p>
           <h1>¿Dónde es la obra?</h1>
           <p>Buscá tu barrio de Capital Federal o tu localidad del AMBA. Consultá por obras sanitarias, reparación de piletas o albañilería.</p>
-          <div class="area-finder" hidden>
+          <div class="area-finder needs-js">
             <label for="area-query">Barrio, localidad o partido</label>
             <div class="search-box">{icon('search')}<input type="search" id="area-query" aria-controls="area-matches" autocomplete="off" placeholder="Ej. Villa Devoto o Paso del Rey"></div>
             <div id="area-matches" hidden>
@@ -122,6 +122,8 @@ def photo(path, prefix, sites, covers):
             alt=next(p['alt'] for p in PHOTOS if p['file']==path+'.webp')
             w,h,credit=600,620,'Trabajo de WEC'
         img=f'<img src="{prefix}assets/{path}.webp" alt="{esc(alt)}" width="{w}" height="{h}" fetchpriority="high">'
+        if not name:
+            img=f'<picture><source type="image/avif" media="(max-width: 700px)" srcset="{prefix}assets/opt/{path}-600.avif">{img}</picture>'
     return f'<figure class="local-photo">{img}<figcaption>{credit}</figcaption></figure>',alt
 
 

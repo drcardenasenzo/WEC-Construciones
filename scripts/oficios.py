@@ -64,7 +64,7 @@ BY_GUIDE.update({
     'pozo-ciego-rebalsa-cuando-llueve':'evaluacion-de-pozos',
     'pozo-ciego-para-bano':'pozos-ciegos'
 })
-POOL_ESTIMATE={'precio-pintar-pileta','precio-venecitas-por-metro','litros-pintura-para-pileta',
+POOL_ESTIMATE={'precio-pintar-pileta','precio-venecitas-por-metro','litros-pintura-para-pileta','pintura-para-piletas-color-arena',
                'pintar-pileta-de-material','pintura-o-venecitas','de-pintura-a-venecitas'}
 
 

@@ -72,5 +72,4 @@ if (typeof document!=='undefined') (() => {
   form.addEventListener('submit',e=>{e.preventDefault();update();link.focus()});
   window.addEventListener('pageshow',update);
   update();
-  form.hidden=false;
 })();

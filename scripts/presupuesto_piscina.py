@@ -51,7 +51,7 @@ def build(layout,site):
         </div>
         <div class="basin-content" id="parte-1">
           {diagram()}
-          <form id="pool-quote" data-costs="{minimum},{maximum},{tiles}" hidden>
+          <form id="pool-quote" class="needs-js" data-costs="{minimum},{maximum},{tiles}">
             <fieldset><legend>Medidas interiores</legend>
               <p>Para una pileta rectangular de fondo plano o con pendiente pareja. Si la profundidad es uniforme, completá solo la menor.</p>
               <div class="pool-fields">{fields}</div>

@@ -247,4 +247,12 @@ FAQ = {
         '¿Puedo aprovechar una oferta del corralón antes de elegir al instalador?',
         'Pedí una cotización escrita con la vigencia del precio y las condiciones de entrega. Antes de señar, confirmá con quien proyecta la obra que esas piezas sirven para el terreno y que hay dónde descargarlas. Si se trata de un reemplazo, incluí en el [presupuesto del pozo nuevo](cuanto-cuesta-pozo-ciego) qué se hará con el anterior.',
     ),
+    'pozo-de-bombeo-cloacal': (
+        '¿La bomba de reserva mantiene el baño en uso si se corta la luz?',
+        'Si las dos dependen del mismo suministro, un corte puede dejar ambas fuera de servicio. Consultá qué respaldo y aviso de falla tiene previsto el proyecto. Si el pozo dejó de evacuar, suspendé el uso de los artefactos conectados y pedí asistencia sin abrir la tapa ni tocar el tablero.',
+    ),
+    'trampa-de-grasa-biodigestor': (
+        '¿Cada cuánto hay que limpiar la trampa de grasa?',
+        'La frecuencia depende del tamaño del interceptor y del uso real de la cocina. Una casa de fin de semana y una vivienda donde se cocina para varias personas todos los días pueden requerir intervalos distintos. Pedí al instalador la pauta de mantenimiento del modelo y qué servicio se ocupará del retiro. El calendario de purga del biodigestor se define por separado.',
+    ),
 }

@@ -1,5 +1,6 @@
 """Portada y guías de reparación de piletas."""
 from components import ROOT
+from oficios import POOL_ESTIMATE
 from especialidad import Especialidad, head
 from guias_piscinas import GUIDES, SOURCES
 
@@ -21,10 +22,12 @@ PHOTOS = {
     'venecitas': (1600,900,'Piscina revestida con venecitas turquesas y escalones sumergidos'),
     'renovar-solarium': (864,576,'Baldosas atérmicas claras y desagüe lineal junto al borde de una pileta'),
     'color-venecitas': (864,576,'Muestras de venecitas blancas, azules y verdes al lado del agua'),
+    'pastina-piscina': (960,538,'Juntas claras entre venecitas azules en la curva del fondo de una piscina'),
+    'pileta-arena': (960,538,'Escalones pintados de color arena en una pileta con agua turquesa'),
     'cambio-pintura': (864,576,'Pintura azul gastada sobre una capa celeste en una pileta de material'),
 }
 GENERATED = {'solarium','sarro','skimmer','venecitas','venecitas-sueltas','pintura-suelta','fisura',
-             'renovar-solarium','color-venecitas','cambio-pintura'}
+             'renovar-solarium','color-venecitas','cambio-pintura','pastina-piscina','pileta-arena'}
 TILES = ['Nature Bali','Aqua','Blanco','Arena','Gris','Verde tornasol','Celeste claro','Niebla celeste',
          'Mix blanco, celeste y azul','Mix celeste y azul','Verde aguamarina','Niebla azul','Piedra Bali']
 EDGES = ['Blanco','Marfil','París','Gris','Perla']
@@ -40,6 +43,7 @@ class Piscinas(Especialidad):
     topic = 'Reparación de piscinas de material'
     labels = 'Pintura, venecitas y bordes'
     tool, tool_name, tool_link = '#muestras', 'Muestrario', 'Probar venecitas y bordes'
+    guide_tools = dict.fromkeys(POOL_ESTIMATE, ('calculadora/', 'Estimar mano de obra'))
     other = ('albanileria','Albañilería')
     dialog_title = 'Consultá por tu pileta'
     example = 'Por ejemplo, se levantó la pintura de los escalones.'
@@ -76,7 +80,7 @@ def options(code, labels, selected):
     for i,label in enumerate(labels,1):
         name = 'Venecitas '+label if tile and label!='Piedra Bali' else label
         rows += f'''<button type="button" data-name="{name}" aria-label="{name}" title="{name}" aria-pressed="{str(i==selected).lower()}" tabindex="{0 if i==selected else -1}">
-          <img src="../assets/piscinas/muestras/{code}{i}.webp" loading="lazy" alt="" width="120" height="120"><span>{label}</span>
+          <img src="../assets/opt/muestras/{code}{i}.webp" data-texture="../assets/piscinas/muestras/{code}{i}.webp" loading="lazy" alt="" width="144" height="144"><span>{label}</span>
         </button>'''
     return f'''<div class="samples" data-choice="{kind}">
       <div class="sample-head"><h3 id="{kind}">{'Revestimiento' if tile else 'Borde atérmico'}</h3>

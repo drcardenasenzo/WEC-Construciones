@@ -13,13 +13,15 @@ No necesita Node, dependencias web, base de datos ni un compilador CSS. Los HTML
 
 Para probar los importes y las superficies con Node sin instalar paquetes, ejecutar `node scripts/test-quote.js`, `node scripts/test-surface.js` y `node scripts/test-pool.js`.
 
+Si se reemplazan fotos de portada, muestras o imágenes de las tarjetas de servicio, ejecutar también `node scripts/optimize-images.cjs` con `sharp` disponible en Node. El comando genera versiones livianas en `assets/opt/` a partir de los archivos originales. Conservar ambos juegos de archivos en Git. La galería sigue abriendo los originales.
+
 ## Portadas y guías por especialidad
 
 En `scripts/especialidad.py` se generan la navegación, las tarjetas, la galería de portada, las guías con publicidad y el formulario compartido. Las entradas están enlazadas desde Servicios y en los pies de ambas especialidades. Cada publicación tiene URL propia, metadatos, datos estructurados y entrada en el sitemap.
 
 ### Albañilería general
 
-La portada de `albanileria/` se configura en `scripts/albanileria.py`. Las 27 guías y sus fuentes se mantienen en `content/guias_albanileria.py`. Los estilos y el cálculo de superficies están en `assets/albanileria/`.
+La portada de `albanileria/` se configura en `scripts/albanileria.py`. Las 29 guías y sus fuentes se mantienen en `content/guias_albanileria.py`. Los estilos y el cálculo de superficies están en `assets/albanileria/`.
 
 En `albanileria/#medidas` se calcula el área bruta de una cara rectangular con dos medidas en metros. Se admite coma o punto y hasta dos decimales. Las medidas válidas y el tipo de trabajo se incorporan al mensaje de WhatsApp. También se puede consultar sin medidas. El precio queda sujeto a evaluación. Las cuatro referencias de mano de obra están en `content/prices.json`. Los enlaces `#medir-revoque`, `#medir-ceramico`, `#medir-porcelanato` y `#medir-patio` preseleccionan el trabajo.
 
@@ -29,7 +31,7 @@ En `albanileria/#medidas` se calcula el área bruta de una cara rectangular con 
 
 Desde Servicios se puede entrar a `piscinas/`. La portada, el buscador de `piscinas/guias/` y las páginas individuales se generan con los comandos anteriores. Las consultas de piscinas usan el teléfono de WEC y las zonas configuradas. La persona puede indicar el problema o elegir una combinación de materiales. En `/piscinas/calculadora/` se comparan pintura y venecitas sobre el interior de una pileta rectangular. Para pendientes uniformes se calcula el largo inclinado y se promedian las alturas de ambos extremos. El cálculo está en `assets/piscinas/calculadora.js`. Los precios y los traslados de obras sanitarias se mantienen separados.
 
-- En `content/guias_piscinas.py` se mantienen las 33 guías, consultas de búsqueda, textos, palabras clave y fuentes. Cada guía necesita una clave y una ruta únicas. Las referencias en el texto usan `[texto](ruta-de-la-guia)` y las tres guías relacionadas usan claves cortas.
+- En `content/guias_piscinas.py` se mantienen las 35 guías, consultas de búsqueda, textos, palabras clave y fuentes. Cada guía necesita una clave y una ruta únicas. Las referencias en el texto usan `[texto](ruta-de-la-guia)` y las tres guías relacionadas usan claves cortas.
 - En `scripts/piscinas.py` se definen las páginas, las imágenes, los modelos y los nombres de los materiales. Al incorporar imágenes ilustrativas, agregarlas a `GENERATED` para identificarlas también en las tarjetas.
 - En el muestrario se pueden comparar la pileta completa y el detalle del borde con la misma combinación. Ambas vistas aplican las texturas de `assets/piscinas/muestras/` al dibujo de `templates/piscina.svg`. Los revestimientos siguen el orden de `TILES` y las piezas de borde el de `EDGES`. El estilo y la interacción están en `assets/piscinas/`. [Origen de las fotos y de las ilustraciones](content/piscinas-imagenes.md).
 
@@ -44,11 +46,11 @@ En obras sanitarias se estima la mano de obra en pesos, en efectivo. La referenc
 - `content/trabajos.py` contiene los 22 nuevos servicios. `scripts/oficios.py` arma los directorios, la relación con las guías y los accesos a las herramientas. Los cuatro servicios sanitarios originales se mantienen en `content/services.py`.
 - `content/obras_locales.py` contiene 40 consultas locales con su tema, alcance, fuente local y enlaces. `content/zonas.json` mantiene los 48 barrios porteños y las localidades de 39 partidos. El mapa estático simplificado usa datos del IGN vía Georef en `content/mapa-amba.json`. Las fuentes se enlazan en `/zonas/`. No se pide geolocalización.
 - `scripts/zonas.py` genera las páginas y el buscador. `assets/zonas.js` filtra el listado y prepara la consulta. Localidades homónimas conservan las distintas alternativas. Los barrios y las localidades seleccionados usan un fragmento de la URL, sin crear nuevas páginas para cada término.
-- El sitemap reúne 198 páginas, incluidas 119 guías. La validación controla títulos, descripciones y H1 únicos, destinos internos y acceso desde la portada. El registro privado de Search Console queda fuera del repositorio.
+- El sitemap reúne 204 páginas, incluidas 125 guías. La validación controla títulos, descripciones y H1 únicos, destinos internos y acceso desde la portada. El registro privado de Search Console queda fuera del repositorio.
 
 ## Contenido
 
-- `content/articles.py`: 59 artículos, cada uno con una intención principal, secciones propias y datos para iniciar una consulta.
+- `content/articles.py`: 61 artículos, cada uno con una intención principal, secciones propias y datos para iniciar una consulta.
 - `content/editorial-map.json`: mapa de URLs e intenciones generado; revisar antes de agregar artículos para evitar solapamientos.
 - `content/gallery.json`: galería compartida por inicio, servicios, artículos y trabajos. Agregar allí nuevas fotos y sus descripciones, poner el archivo optimizado en `assets/` y regenerar. No inventar localidad, fecha, cliente o solución de una obra.
 - `content/search.py`, `content/decisions.py`, `content/faq.py` y `content/related.py` mantienen los títulos y descripciones de búsqueda, ejemplos prácticos, preguntas y relaciones editoriales de las guías.

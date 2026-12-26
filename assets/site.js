@@ -365,7 +365,7 @@ if (typeof document !== 'undefined') (() => {
     const grid = $('.library-grid');
     const items = $$('.filter-item').map((el,index) => ({
       el, index, terms:normalize(el.dataset.search), query:normalize(el.dataset.query),
-      title:normalize($('h3', el).textContent)
+      title:normalize($('h2,h3', el).textContent)
     }));
     const filters = $$('.filter-button');
     const update = () => {
@@ -435,7 +435,10 @@ if (typeof document !== 'undefined') (() => {
     .local-hero .actions, .local-brief > .wa-link, .other-local, .other-work, .local-brief input,
     .brief-controls fieldset, .local-reads, .local-end, .works-menu a, .works-extra .actions,
     .basin-notes nav, .region-map, .area-finder, .area-shortcuts, .map-source a, .work-sources,
-    .local-office a, .area-neighbors nav, #pool-quote, .local-story .button, .area-coverage .button`);
+    .local-office a, .area-neighbors nav, #pool-quote, .local-story .button, .area-coverage .button,
+    .section-head, .page-intro h1, .local-hero h1, .service-intro h1, .local-intro,
+    .reading .summary h1, .article-lead, .toc a, .work-choices, .custom-quote,
+    .card-copy :is(h2,h3), .guide-card :is(h2,h3), .guide-card .inline-link, .footer nav`);
   if (bubble && controls.length) {
     let frame;
     function clearControls() {

@@ -26,7 +26,7 @@ covers=json.loads((ROOT/'content/covers.json').read_text())
 assert set(covers)==set(SEARCH)
 assert len({cover['keyword'].casefold() for cover in covers.values()})==len(ARTICLES)
 assert len({cover['alt'] for cover in covers.values()})==len(ARTICLES)
-assert len(ARTICLES)>=59 and len(pools.guides)>=33 and len(masonry.guides)>=27
+assert len(ARTICLES)>=61 and len(pools.guides)>=35 and len(masonry.guides)>=29
 prices=json.loads((ROOT/'content/prices.json').read_text())
 districts=[name for area in prices['provincia'] for name in area['partidos']]+prices['consultar']
 assert len(districts)==len(set(districts)) and 'Bahía Blanca' not in districts
@@ -57,6 +57,9 @@ class Doc(HTMLParser):
    self.ids.add(a['id'])
   if tag=='a' and 'href' in a:self.anchors.append(a['href'])
   if tag=='h1':self.headings+=1
+  if tag in ['source','img'] and a.get('srcset'):
+   self.links.extend(item.strip().split()[0] for item in a['srcset'].split(','))
+  if a.get('data-texture'):self.links.append(a['data-texture'])
   if tag in ['a','link','script','img','image']:
    val=a.get('href') if tag in ['a','link','image'] else a.get('src')
    if val is not None:self.links.append(val)
@@ -285,7 +288,7 @@ for section,site in sites.items():
   for code,names,chosen in [('v', TILES,2),('b', EDGES,1)]:
    for i,label in enumerate(names,1):
     sample=f'../assets/piscinas/muestras/{code}{i}.webp'
-    assert f'src="{sample}"' in cover and f'<span>{label}</span>' in cover,sample
+    assert f'data-texture="{sample}"' in cover and f'src="../assets/opt/muestras/{code}{i}.webp"' in cover and f'<span>{label}</span>' in cover,sample
    assert f'href="../assets/piscinas/muestras/{code}{chosen}.webp"' in cover
   assert 'class="sample-controls"' not in cover
   assert all(m in cover for m in ('id="muestras"','id="tile-image"','id="edge-image"'))
@@ -301,7 +304,8 @@ for section,site in sites.items():
   text=f.read_text()
   doc=read_doc(f)
   check_ads(text,a,'../../../',doc)
-  assert f'href="../../{site.tool}"' in text and text.count('class="guide-card"')==3,slug
+  tool=site.guide_tools.get(slug,(site.tool,site.tool_link))[0]
+  assert f'href="../../{tool}"' in text and text.count('class="guide-card"')==3,slug
   assert '](' not in text and re.search(r'<a href="\.\./[a-z0-9-]+/">', text.split('<div class="article-body">')[1].split('<aside')[0]),slug
   assert f'href="../../{section}/guias/{slug}/"' in guides_page,slug
   assert len(set(a['related']))==3 and slug not in a['related'],slug
@@ -337,7 +341,7 @@ for url,source in paths.items():
   assert text and text not in unique[name],(name,url,text)
   unique[name].add(text)
  edges[url]={urljoin(url,link.split('#')[0]) for link in read_doc(source).anchors if not link.startswith(('http:', 'https:', 'tel:'))}&paths.keys()
- assert url+'/index.html' not in edges[url]
+ assert 'index.html' not in ''.join(read_doc(source).canonical)
 depths={BASE+'/':0}
 pending=deque(depths)
 while pending:

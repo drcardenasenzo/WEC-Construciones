@@ -114,19 +114,19 @@ def layout(path, title, description, body, kind='WebPage', article=None, topic='
             {'@type':'ListItem','position':i,'name':label,'item':BASE+p} for i,(label,p) in enumerate(parts,1)]})
     if site:
         study_assets += f'''
-<link rel="stylesheet" href="{prefix}assets/especialidad.css?v=2">
+<link rel="stylesheet" href="{prefix}assets/especialidad.css?v=3">
 <link rel="stylesheet" href="{prefix}assets/{site.path}/{site.path}.css?v=4">'''
     if site and path == site.path+'/':
         study_assets += f'''
-<script defer src="{prefix}assets/{site.path}/{site.path}.js?v=4"></script>'''
+<script defer src="{prefix}assets/{site.path}/{site.path}.js?v=5"></script>'''
     if local or directory:
         study_assets += f'\n<link rel="stylesheet" href="{prefix}assets/zonas.css?v=1">'
     if local or (directory and with_ads):
-        study_assets += f'\n<script defer src="{prefix}assets/zonas.js?v=1"></script>'
+        study_assets += f'\n<script defer src="{prefix}assets/zonas.js?v=2"></script>'
     if path==presupuesto_piscina.PATH:
         study_assets += f'''
 <link rel="stylesheet" href="{prefix}assets/piscinas/calculadora.css?v=1">
-<script defer src="{prefix}assets/piscinas/calculadora.js?v=1"></script>'''
+<script defer src="{prefix}assets/piscinas/calculadora.js?v=2"></script>'''
     schema = json.dumps({'@context':'https://schema.org','@graph':graph},ensure_ascii=False).replace('</','<\\/')
     analytics = f"""<script>
     if(location.hostname===new URL('{BASE}').hostname){{
@@ -136,9 +136,24 @@ def layout(path, title, description, body, kind='WebPage', article=None, topic='
       gtag('config','{C['ga_id']}');
       gtag('config','{C['ads_id']}');
       window.wecConversion='{C['ads_conversion']}';
-      const tag=document.createElement('script');
-      tag.async=true;tag.src='https://www.googletagmanager.com/gtag/js?id={C['ga_id']}';
-      document.head.append(tag);
+      // La cola registra desde el inicio. El contenido y los controles cargan primero.
+      let loaded=false;
+      function loadTag(){{
+        if(loaded)return;
+        loaded=true;
+        const tag=document.createElement('script');
+        tag.async=true;tag.fetchPriority='low';
+        tag.src='https://www.googletagmanager.com/gtag/js?id={C['ga_id']}';
+        document.head.append(tag);
+      }}
+      window.addEventListener('load',()=>{{
+        if(window.requestIdleCallback) requestIdleCallback(loadTag,{{timeout:1000}});
+        else loadTag();
+      }},{{once:true}});
+      for(const type of ['pointerdown','keydown','pagehide']){{
+        window.addEventListener(type,loadTag,{{once:true,passive:true}});
+      }}
+      setTimeout(loadTag,2500);
     }}
     </script>"""
     doc = f"""<!doctype html>
@@ -154,13 +169,14 @@ def layout(path, title, description, body, kind='WebPage', article=None, topic='
 <meta property="og:url" content="{url}"><meta property="og:image" content="{photo}">
 <meta name="twitter:card" content="summary_large_image">
 {extra}
+<noscript><style>.needs-js{{display:none!important}}</style></noscript>
 <link rel="icon" href="{prefix}assets/{site.favicon if site else 'favicon'}.png">
 <link rel="preload" href="{prefix}assets/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{prefix}assets/fonts/poppins-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{prefix}assets/site.css?v=7">{study_assets}
+<link rel="stylesheet" href="{prefix}assets/site.css?v=8">{study_assets}
 <script type="application/ld+json">{schema}</script>
 {analytics}
-<script defer src="{prefix}assets/site.js?v=9"></script>
+<script defer src="{prefix}assets/site.js?v=10"></script>
 </head><body data-phone="{C['phone']}">
 {site.header(prefix, topic) if site else header(prefix)}
 <main id="contenido">{body}</main>
@@ -182,10 +198,10 @@ def cover_img(slug, prefix, main=False):
     sizes = '(max-width: 960px) min(90vw, 720px), 560px' if main else '(max-width: 700px) 90vw, 385px'
     return f'<img src="{src}.webp" srcset="{src}-sm.webp 400w, {src}.webp 656w" sizes="{sizes}" width="656" height="368" alt="{alt}" {priority}>'
 
-def cards(articles, prefix=''):
+def cards(articles, prefix='',heading='h3'):
     return ''.join(f"""<a class="guide-card" href="{prefix}guias/{a['slug']}/">
         <span class="card-image">{cover_img(a['slug'],prefix)}</span>
-        <span class="tag">{a['category']}</span><h3>{esc(SEARCH[a['slug']][0])}</h3>
+        <span class="tag">{a['category']}</span><{heading}>{esc(SEARCH[a['slug']][0])}</{heading}>
         <p>{esc(SEARCH[a['slug']][1])}</p><span class="inline-link">Leer artículo</span></a>""" for a in articles)
 
 def intro(title, desc):
@@ -227,7 +243,7 @@ def library_card(a):
     headings = [h for h,_ in a['sections']]
     query = COVERS[slug]['keyword']
     terms = ' '.join([a['title'], a['intro'], query, *SEARCH[slug], *headings])
-    return f'<div class="filter-item" data-category="{a["category"]}" data-query="{esc(query)}" data-search="{esc(terms)}">{cards([a],"../")}</div>'
+    return f'<div class="filter-item" data-category="{a["category"]}" data-query="{esc(query)}" data-search="{esc(terms)}">{cards([a],"../","h2")}</div>'
 
 # Intercalar dudas frecuentes de distintos servicios sin alterar los índices editoriales.
 featured = ['pozo-ciego-se-llena-rapido','pozo-ciego-desmoronado','cuanto-cuesta-pozo-ciego',
@@ -290,6 +306,13 @@ references('''profundidad-pozo-ciego ubicacion-pozo-ciego-terreno camara-septica
 
 references('cuanto-cuesta-pozo-ciego precio-camara-septica precio-instalacion-biodigestor', *PRICES['fuentes']['sanitarios'])
 
+references('pozo-de-bombeo-cloacal', 'AySA, instalación de pozo de bombeo cloacal (PDF, p. 104)',
+    'https://www.aysa.com.ar/media-library/usuarios/tramites_online/Guia_para_ejecucion_de_instalaciones_sanitarias_domiciliarias.pdf#page=104')
+references('pozo-de-bombeo-cloacal', 'Resolución 641/2023, guía de instalaciones, apartado 3.14.2',
+    'https://www.argentina.gob.ar/normativa/nacional/resoluci%C3%B3n-641-2023-396748/texto')
+references('trampa-de-grasa-biodigestor', 'Rotoplas Argentina, conexión de la pileta de cocina (PDF, p. 7)',
+    'https://rotoplas.com.ar/rtp_resources/fichas-tecnicas/Manual-Biodigestor-A5.pdf#page=7')
+
 def paragraph(body, slug):
     html = guide_links(body, slug, BY)
     return html.replace('al 911', 'al <a href="tel:911">911</a>').replace('0800 333 0160', '<a href="tel:08003330160">0800 333 0160</a>')
@@ -299,7 +322,7 @@ def article_actions(a, placement):
     chat = wa(cover['cta'] if placement == 'intro' else 'Consultar por WhatsApp', a['title'], placement)
     if a['slug'] in ('precio-instalacion-biodigestor','precio-camara-septica'):
         return chat + estimate_link('../../','Estimar instalación','secondary',preset='biodigestor' if a['service']=='biodigestores' else 'camara')
-    if a['service']=='biodigestores' or a['slug'] in ('cada-cuanto-desagotar-pozo-ciego','camara-inspeccion-cloacal-rota'):
+    if a['service']=='biodigestores' or a['slug'] in ('cada-cuanto-desagotar-pozo-ciego','camara-inspeccion-cloacal-rota','pozo-de-bombeo-cloacal'):
         return chat
     if a['service']=='evaluacion-de-pozos' or a['slug'] in ('raices-canerias-pozo-ciego','separar-pluviales-pozo-ciego','camara-septica-llena'):
         # Los trabajos a medida requieren consulta. El cotizador sirve si hay obra nueva.
@@ -318,7 +341,7 @@ for i,a in enumerate(ARTICLES):
     toc = ''.join(f'<a href="#parte-{j}">{esc(h)}</a>' for j,(h,p) in enumerate(topics,1))
     checks = ''.join('<li>'+esc(t)+'</li>' for t in a['check'])
     refs = SOURCES.get(slug,[])[:]
-    if service=='biodigestores':
+    if service=='biodigestores' and slug!='trampa-de-grasa-biodigestor':
         refs.append(('Manual de instalación y mantenimiento de Rotoplas (PDF)','https://rotoplas.com.ar/rtp_resources/fichas-tecnicas/Manual-Biodigestor.pdf'))
     sources = ' · '.join(f'<a href="{url}" target="_blank" rel="noopener noreferrer">{label}</a>' for label,url in refs)
     related = cards([ARTICLES[n] for n in RELATIONS[i]],'../../')
@@ -336,6 +359,8 @@ for i,a in enumerate(ARTICLES):
         eligibility = 'Si los desagotes duran cada vez menos, consultanos para evaluar si hace falta reparar la instalación.'
     if slug=='casa-fin-semana-sistema-sanitario':
         eligibility = 'Contanos en qué localidad está la quinta y qué sistema usa hoy.'
+    if slug=='pozo-de-bombeo-cloacal':
+        eligibility = 'Para consultar por la obra sanitaria, contanos dónde está el subsuelo y si se trata de una reforma o de un baño nuevo.'
     if slug=='camara-inspeccion-cloacal-rota':
         eligibility = 'Indicá tu localidad y describí la rotura desde un lugar seguro. Dejá la cámara cerrada y mantené el sector libre de circulación.'
     body = f"""<div class="wrap reading">

@@ -1,9 +1,9 @@
 """Componentes de las especialidades de WEC con presupuestos a consultar."""
 from html import escape as esc
 
-from components import guide_links, date_label, C, icon, wa, location_fields
+from components import banner_source, guide_links, date_label, C, icon, wa, location_fields
 from estudio import carousel as ads
-from oficios import reference, POOL_ESTIMATE
+from oficios import reference
 
 
 def head(title,desc=''):
@@ -11,6 +11,8 @@ def head(title,desc=''):
 
 
 class Especialidad:
+    guide_tools = {}
+
     def __init__(self, guides, sources, photos, generated):
         self.guides = guides
         self.sources = sources
@@ -25,13 +27,13 @@ class Especialidad:
     def header(self, prefix,topic):
         items = [('pin','Capital Federal y Gran Buenos Aires'), ('tools',self.service),
                  ('receipt','Presupuestos por WhatsApp'),('tools',self.labels)]
-        line = ''.join(f'<span>{icon(symbol)}{label}</span>' for symbol,label in items)
+        line = ''.join(f'<span>{icon(symbol)}{label}</span> ' for symbol,label in items)
         links = ''.join(f'<a href="{prefix}{self.path}/{url}">{label}</a>' for label,url in self.nav)
         links += self.chat('Presupuesto',topic,'menu','primary header-cta')
         return f'''<a class="skip-link" href="#contenido">Saltar al contenido</a>
-        <div class="announcement-bar">
-          <a class="offers" href="{prefix}{self.path}/#contacto" aria-label="Consultar por {self.label.lower()} en Capital Federal y Provincia de Buenos Aires">
-            <span class="ticker" aria-hidden="true"><span>{line}{line}</span><span>{line}{line}</span></span>
+        <div class="announcement-bar" role="region" aria-label="Avisos y teléfono">
+          <a class="offers" href="{prefix}{self.path}/#contacto">
+            <span class="ticker"><span>{line}{line.replace('<span>', '<span aria-hidden="true">')}</span><span aria-hidden="true">{line}{line}</span></span>
           </a>
           <button class="pause-strip" type="button" aria-label="Pausar avisos">Pausar</button>
           <a class="bar-phone" href="tel:+{C['phone']}">{icon('phone')}{C['display_phone']}</a>
@@ -55,8 +57,7 @@ class Especialidad:
             <a href="{prefix}zonas/">Zonas de atención</a><a href="{prefix}{self.path}/#contacto">Contacto</a><a href="{prefix}">Pozos y biodigestores</a>
             <a href="{prefix}{self.other[0]}/">{self.other[1]}</a>
           </nav><p>© 2026 WEC Construcciones · Capital Federal y Provincia de Buenos Aires</p>
-        </div></footer>
-        {self.chat('', topic, 'flotante', 'floating')}
+        </div>{self.chat('', topic, 'flotante', 'floating')}</footer>
         <dialog class="lightbox" aria-label="Vista ampliada"><button type="button" class="close" aria-label="Cerrar foto">{icon('close')}</button>
           <figure><img alt=""><figcaption></figcaption></figure>
         </dialog>
@@ -91,7 +92,7 @@ class Especialidad:
         for i,(name,title,copy,label,target,topic) in enumerate(self.slides):
             tag = 'h2' if i else 'h1'
             html += f'''<div class="swiper-slide {'current' if not i else ''}" role="group" aria-label="{i+1} de {len(self.slides)}" {'inert' if i else ''}>
-                <picture>{self.photo(name,'../',main=not i,hero=True)}</picture>
+                <picture>{banner_source('../',self.path+'/'+name)}{self.photo(name,'../',main=not i,hero=True)}</picture>
                 <div class="slide-content">
                   <p class="location-title">{icon('pin')}Capital Federal y Gran Buenos Aires</p>
                   <{tag}>{title}</{tag}><p class="hero-sub">{copy}</p>
@@ -107,13 +108,13 @@ class Especialidad:
           </section>'''
 
 
-    def cards(self, slugs, prefix):
+    def cards(self, slugs, prefix, heading='h3'):
         result = ''
         for slug in slugs:
             a = self.index[slug]
             result += f'''<a class="guide-card" href="{prefix}{self.path}/guias/{slug}/">
               <span class="card-image">{self.photo(a['photo'],prefix,thumb=True)}<small class="photo-note">{self.credit(a['photo'])}</small></span>
-              <span class="tag">{a['category']}</span><h3>{esc(a['title'])}</h3>
+              <span class="tag">{a['category']}</span><{heading}>{esc(a['title'])}</{heading}>
               <p>{esc(a['summary'])}</p><span class="inline-link">Leer artículo</span></a>'''
         return result
 
@@ -136,7 +137,7 @@ class Especialidad:
         for a in self.guides:
             terms = ' '.join([self.terms, 'capital federal provincia de buenos aires caba gba zona norte oeste sur conurbano',a['title'],a['seo'],a['summary'],a['intro'],a['keyword'],a['terms'],*(k for k,_ in a['sections'])])
             grid += f'''<div class="filter-item" data-category="{a['category']}" data-query="{esc(self.queries.get(a['key'],a['keyword']))}" data-search="{esc(terms)}">
-              {self.cards([a['slug']],'../../')}</div>'''
+              {self.cards([a['slug']],'../../','h2')}</div>'''
         return f'''<div class="wrap">
           <header class="page-intro"><h1>{self.library_title}</h1>
             <p>{self.library_intro}</p></header>
@@ -155,23 +156,24 @@ class Especialidad:
         title = esc(a['title'])
         lead = esc(a['intro']).replace('al 103 ', 'al <a href="tel:103">103</a> ')
         prefix = '../../../'
+        tool, label = self.guide_tools.get(a['slug'], (self.tool, self.tool_link))
         toc = sections = ''
         for n,(heading,text) in enumerate(a['sections'],1):
             toc += f'<a href="#parte-{n}">{esc(heading)}</a>'
-            paragraphs = ''.join(f"<p>{guide_links(p, a['slug'], self.index, tool=self.tool)}</p>" for p in text.split('\n'))
+            paragraphs = ''.join(f"<p>{guide_links(p, a['slug'], self.index, tool=tool)}</p>" for p in text.split('\n'))
             sections += f'<section id="parte-{n}"><h2>{esc(heading)}</h2>{paragraphs}</section>'
             if n == 2:
                 sections += ads(a, prefix)
         source_links = ' · '.join(f'<a href="{esc(self.sources[key][1])}" target="_blank" rel="noopener noreferrer">{esc(self.sources[key][0])}</a>' for key in a['sources'])
         more = self.cards(a['related'],prefix)
-        calculator = '<a class="button secondary" href="../../calculadora/">Estimar pintura y venecitas</a>' if a['slug'] in POOL_ESTIMATE else ''
+        calculator = f'<a class="button secondary" href="../../{tool}">{label}</a>' if a['slug'] in self.guide_tools else ''
         return f'''<div class="wrap reading">
         <article>
           <header class="article-header"><div class="summary">
             <div class="byline"><span class="tag">{a['category']}</span><span>WEC Construcciones · {self.label}</span></div>
             <h1>{title}</h1><p class="article-lead">{lead}</p>
             <div class="actions">{self.chat(a['cta'],a['title'],'intro')}
-              <a class="button secondary" href="../../{self.tool}">{self.tool_link}</a></div>
+              <a class="button secondary" href="../../{tool}">{label}</a></div>
           </div>
           <figure class="article-image">{self.photo(a['photo'],prefix,main=True)}<figcaption>{self.credit(a['photo'])}</figcaption></figure></header>
           <div class="article-layout">

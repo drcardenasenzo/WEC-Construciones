@@ -1,5 +1,5 @@
 """Portada WEC. Carrusel, tarjetas, proceso y galería original."""
-from components import C, ROOT, icon, wa, estimate_link, calculator, gallery, contact
+from components import C, ROOT, banner_source, icon, wa, estimate_link, calculator, gallery, contact
 from services import SERVICES
 import re
 
@@ -20,10 +20,11 @@ def carousel():
     slides, dots = '', ''
     for i, (image, title, desc, cta, topic) in enumerate(SLIDES):
         tag = 'h2' if i else 'h1'
-        mobile = '<source media="(max-width: 700px)" srcset="assets/pozos-vertical.webp">' if not i else ''
+        mobile = ('<source media="(max-width: 700px)" type="image/avif" srcset="assets/opt/pozos-vertical-760.avif">'
+                  '<source media="(max-width: 700px)" srcset="assets/pozos-vertical.webp">') if not i else ''
         slides += f"""
         <div class="swiper-slide {image} {'current' if not i else ''}" role="group" aria-label="{i+1} de 3" {'inert' if i else ''}>
-            <picture>{mobile}<img src="assets/{image}.webp" srcset="assets/{image}-sm.webp 960w, assets/{image}.webp 1881w" sizes="100vw" alt="" width="1881" height="836" fetchpriority="{'low' if i else 'high'}"></picture>
+            <picture>{mobile}{banner_source("",image)}<img src="assets/{image}.webp" srcset="assets/{image}-sm.webp 960w, assets/{image}.webp 1881w" sizes="100vw" alt="" width="1881" height="836" fetchpriority="{'low' if i else 'high'}"></picture>
             <div class="slide-content">
               <p class="location-title">{icon('pin')}Capital Federal y Gran Buenos Aires</p>
               <{tag}>{title}</{tag}>
@@ -45,12 +46,14 @@ PROJECT_IDS = {'pozos-ciegos':2, 'biodigestores':1, 'camaras-septicas':3, 'evalu
 
 def service_cards(prefix='', home=False):
     result = ''
+    heading = 'h3' if home else 'h2'
     for key, (image, alt, caption) in SERVICE_PHOTOS.items():
         if home and key=='evaluacion-de-pozos':
             continue
         result += f"""<a class="service-card {key}" id="project-{PROJECT_IDS[key]}" href="{prefix}servicios/{key}/">
-          <div class="cover"><img width="720" height="450" src="{prefix}assets/{image}.webp" alt="Ilustración de {alt.lower()}" loading="lazy"></div>
-          <div class="card-copy"><h3>{SERVICES[key]['short']}</h3><p>{caption}</p><span class="inline-link">Ver servicio</span></div>
+          <div class="cover"><picture><source type="image/avif" srcset="{prefix}assets/opt/{image.removesuffix('-sm')}-600.avif">
+          <img width="720" height="450" src="{prefix}assets/{image}.webp" alt="Ilustración de {alt.lower()}" loading="lazy" decoding="async"></picture></div>
+          <div class="card-copy"><{heading}>{SERVICES[key]['short']}</{heading}><p>{caption}</p><span class="inline-link">Ver servicio</span></div>
         </a>"""
     return f'<div class="services-grid {"four" if not home else ""}">{result}</div>'
 

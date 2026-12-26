@@ -10,7 +10,10 @@ SOURCES = {
     'juntas': ('Sinteplast, mosaicos y juntas para piscinas (PDF, p. 47)', 'https://sinteplastconstruccion.com.ar/descargas/Cat%C3%A1logoProductosSinteplast_202609.pdf#page=47'),
     'imper': ('Sika Argentina, impermeabilización de piletas (PDF)', 'https://arg.sika.com/dam/dms/ar01/q/sikatop_seal-107flex.pdf'),
     'pint': ('Sinteplast, recubrimiento para piscinas (PDF)','https://www.sinteplast.com.ar/admin/uploaded/fichas-tecnicas/producto-sinteplast-ficha-tecnica-446-20260130114551.pdf'),
-    'amp': ('Tersuave, causas del ampollado','https://tersuave.com.ar/asistente-virtual/ampollado/'),
+    'arena': ('Sherwin-Williams, colores y condiciones para repintar piscinas (PDF)', 'https://www.sherwin.com.ar/wp-content/uploads/2021/11/FICHA-REC-ESP-PISCINAS.pdf'),
+    'epoxi': ('Mapei, mortero epoxi para juntas de mosaico vítreo (PDF)', 'https://cdnmedia.mapei.com/docs/librariesprovider47/products-documents/1_09001_kerapoxy-easy-design_es-es_02c44e82995546a4b62a6ef02e888fb6.pdf?sfvrsn=e722cf10_0'),
+    'cementicia': ('Cementos Avellaneda, pastina multipropósito para piletas (PDF)', 'https://www.cementosavellaneda.com.ar/file_productos/pastinamultipropositopdf_16.pdf'),
+    'amp': ('Tersuave, causas del ampollado','https://tersuave.com.ar/asistente/ampollado/'),
     'horm': ('Sika Argentina, reparación de hormigón (PDF)','https://arg.sika.com/dam/dms/ar01/m/GuiaSolucionesReparacionRefuerzo.pdf'),
     'fuga': ('Ciudad de Chandler, indicios de pérdida (en inglés)', 'https://www.chandleraz.gov/residents/water/water-conservation/education-and-resources/for-residents/outdoor-water-savings/pool-care'),
     'filtros': ('Vulcano, filtros residenciales y circulación (PDF)', 'https://vulcano-sa.com.ar/wp-content/uploads/2024/08/manual_filtros_residenciales-2.pdf'),
@@ -165,7 +168,7 @@ guide('pastina','renovar-pastina-venecitas','Venecitas','venecitas',
 ('¿Repastinar sirve para frenar una pérdida?',
 'Las juntas visibles forman parte de la terminación. Si además baja el agua, hay que revisar [la estanqueidad del conjunto](impermeabilizar-piscina-de-material), incluidas las conexiones. Pedí que la propuesta distinga la renovación estética de la investigación de una posible fuga.')],
 'Consultar por las juntas','¿Dónde falta pastina?','Indicá si falta material en juntas aisladas o en franjas completas y si ya se desprendió algún mosaico. Una foto tomada desde afuera ayuda a ubicar el paño.',
-'juntas imper','sueltas imper color','institucional')
+'juntas imper','sueltas imper tipoPastina','institucional',modified='2026-12-26')
 
 guide('metro','precio-venecitas-por-metro','Presupuestos','venecitas',
 'Precio de colocar venecitas por m² en una pileta',
@@ -590,7 +593,41 @@ guide('repintado','pasar-caucho-a-pintura-al-agua','Pintura','cambio-pintura',
 ('Cómo comparar las alternativas de repintado',
 'Pedí que te indiquen cuánto costaría conservar el sistema actual, si todavía es viable, y qué trabajos adicionales requeriría pasar al agua. En el [presupuesto del pintor](precio-pintar-pileta) deberían quedar separados el retiro de capas, la reparación de la base y el pintado. Preguntá también cuánto tiempo habría que dejar la pileta sin uso en cada caso.')],
 'Evaluar el cambio de pintura','¿Conservás la lata o la factura?','Contanos en qué localidad está la pileta, cuándo se pintó y por qué querés cambiar el producto. En WhatsApp podés sumar una foto de la etiqueta o del sector que se levanta. No hace falta vaciar la pileta para consultar.',
-'compatibilidad acrilico','pintar descascara precio-pintura','contacto',published='2026-12-26')
+'compatibilidad acrilico','arena descascara precio-pintura','contacto',published='2026-12-26')
+
+guide('tipoPastina','pastina-para-pileta-epoxi-o-cementicia','Venecitas','pastina-piscina',
+'Pastina para pileta con venecitas, ¿epoxi o cementicia?',
+'¿Qué pastina conviene para una pileta con venecitas?',
+'pastina para pileta con venecitas','pastina epoxi para piscinas cementicia piletas de natación pastinado de vidrio mosaico veneciano junta sumergida rejunte material para empastinar',
+'Qué cambia entre pastina epoxi y cementicia, cómo influye el ancho de junta y qué comparar en dos ofertas.',
+'Una pastina puede aguantar el agua de una ducha y quedar fuera de las opciones para una pileta. Antes de elegir entre epoxi y cementicia, el colocador tiene que confirmar que el producto admita el uso sumergido, el tipo de venecita y el ancho de las juntas que ya tenés.',[
+('Me ofrecieron una pastina impermeable',
+'Fijate qué uso figura en la ficha del producto exacto. Dentro de una misma marca hay líneas para baños, otras que admiten piscinas y algunas con restricciones para determinados revestimientos. Si el presupuesto solo dice «pastina blanca», pedí el nombre completo. El color puede coincidir y las aplicaciones ser distintas.'),
+('Qué diferencia hay entre las dos propuestas',
+'La cementicia lleva cemento como ligante. En una epoxi intervienen resina y endurecedor. Hay formulaciones de ambos tipos previstas para piscinas. Una epoxi puede interesar por su resistencia a las manchas o a determinados agentes de limpieza. La preparación de las juntas y la limpieza de la cara del vidrio durante la colocación también pesan en el costo.'),
+('Por qué importa el tamaño de la venecita',
+'En una franja de un metro entran muchas más uniones si los mosaicos miden unos 2 cm que si miden 5 cm. A igual superficie, ancho y profundidad de junta, eso cambia la cantidad de material. Además, si un producto exige un mínimo de 2 mm y las tuyas son más angostas, el profesional tendrá que buscar otra opción compatible.'),
+('Una junta vacía o una plancha que se mueve',
+'Si las piezas siguen firmes, se puede evaluar [renovar la pastina](renovar-pastina-venecitas). Si varias venecitas se mueven juntas, conviene revisar la adherencia antes de elegir el relleno. Pedí precio por separado para reponer piezas y tratar las juntas deterioradas. Consultá [cuándo se podrá volver a llenar](cuando-llenar-piscina-reparada) la pileta.')],
+'Consultar por las juntas','¿Dónde se perdió la pastina?','Decinos si se ve en la línea de agua, en los escalones o en el fondo. Si tenés una foto del mosaico o el nombre del producto ofrecido, podés enviarlos en el chat sin vaciar la pileta.',
+'cementicia epoxi juntas','pastina sueltas metro','institucional',published='2026-12-26')
+
+guide('arena','pintura-para-piletas-color-arena','Pintura','pileta-arena',
+'Pintura color arena para piletas, ¿cómo se ve el agua?',
+'Mi pileta es azul, ¿se puede pintar de color arena?',
+'pintura para piletas color arena','pintura pileta arena color del agua piscina turquesa repintar azul celeste a beige blanco claro pileta de material cambio color',
+'Cómo cambia el tono entre los escalones y el fondo, y qué revisar antes de cubrir una pintura azul.',
+'Se puede evaluar el cambio a color arena en una pileta de material. La pintura vieja tiene que estar firme y admitir el recubrimiento nuevo. Con la pileta llena, es habitual que el tono arena se distinga en los escalones y que hacia lo profundo predominen reflejos verdes o azules.',[
+('¿Va a quedar turquesa como en la foto?',
+'En una misma pileta, el primer escalón recibe pocos centímetros de agua y el fondo puede tener más de un metro encima. También influyen la sombra de una medianera, la orientación y los reflejos del jardín. Una foto tomada al mediodía en un patio abierto sirve de referencia limitada para una pileta que queda a la sombra buena parte de la tarde.'),
+('Cuando el azul de abajo todavía se nota',
+'Un parche claro sobre una base azul intensa puede dejar ver diferencias entre sectores reparados y pintura antigua. Por eso, al cotizar se evalúan el estado del fondo, el poder cubritivo del producto y la preparación necesaria para uniformar la base. El [rendimiento por litro](litros-pintura-para-pileta) de la etiqueta necesita ese contexto.'),
+('Cambiar de tono o cambiar de pintura',
+'Si sabés qué producto se usó la última vez, buscá la línea además de la marca. Pasar de azul a arena dentro de un sistema compatible puede ser distinto de [pasar de caucho a una pintura al agua](pasar-caucho-a-pintura-al-agua). Si hay ampollas, la prioridad es entender por qué se levantaron esas capas.'),
+('Qué muestra pedir antes de decidir',
+'Pedí una muestra seca del producto real junto a una pieza del borde o una foto de tu solárium. Así podés comparar el tono que quedará visible por encima del agua. Para la parte sumergida, buscá una referencia de profundidad y luz parecidas. La decisión de vaciar la pileta para trabajar requiere revisar antes las condiciones del terreno.')],
+'Consultar por un cambio de color','¿Qué color y qué pintura tiene hoy?','Mandanos localidad, largo y ancho aproximados, una vista general y, si la tenés, una foto del envase anterior. Aclará si querés cambiar solo el color o también reparar sectores descascarados.',
+'arena luz compatibilidad','repintado precio-pintura tonos','contacto',published='2026-12-26')
 
 SLUGS = {g['key']:g['slug'] for g in GUIDES}
 for guide_data in GUIDES:

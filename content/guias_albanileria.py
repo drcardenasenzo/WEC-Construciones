@@ -20,7 +20,9 @@ SOURCES = {
     'bano': ('Sika, humedad en baños', 'https://arg.sika.com/es/hogar/bano.html'),
     'terraza': ('Sika, impermeabilización bajo baldosas (PDF)', 'https://arg.sika.com/content/dam/dms/ar01/t/sikalastic-612.pdf'),
     'adhesivo': ('Sika, condiciones de la base para colocar cerámicos', 'https://arg.sika.com/es/construccion/adhesivos-de-ceramicos/44858/sikaceram-flexible.html'),
-    'contrapiso': ('Ciudad de Buenos Aires, ejemplo de pliego de contrapisos (PDF, p. 61)', 'https://documentosboletinoficial.buenosaires.gob.ar/publico/PE-RES-MDEPGC-SSABI-39-22-ANX-1.pdf#page=61'),
+    'contrapiso': ('Ministerio de Ambiente, ejemplo de pliego de contrapisos y carpetas (PDF, p. 197)', 'https://www.argentina.gob.ar/sites/default/files/plieg-2020-66178146-apn-mad.pdf#page=197'),
+    'pintura': ('Tersuave, usos del bloqueador antihumedad', 'https://tersuave.com.ar/productos/antihumedad-bloqueador/'),
+    'aviso': ('Ciudad de Buenos Aires, aviso de obra', 'https://buenosaires.gob.ar/tramites/aviso-de-obra'),
     'muros': ('EPA, control de la humedad en muros y cubiertas (PDF, p. 48)', 'https://espanol.epa.gov/sites/default/files/2016-07/documents/moisture_control_guidance_spanish_april_2016_508_final.pdf#page=48'),
     'condensacion': ('Gobierno Vasco, humedades por condensación', 'https://www.euskadi.eus/gobierno-vasco/-/inquilino/humedades-por-condensacion/'),
     'moho': ('EPA, moho y humedad en interiores', 'https://espanol.epa.gov/cai/diez-cosas-que-debe-saber-acerca-del-moho'),
@@ -49,7 +51,7 @@ guide('humedad','humedad-en-la-pared','Humedad','humedad',
 ('Qué parte del arreglo te están cotizando',
 'Si se confirma el ascenso de agua, el profesional evalúa cómo restablecer la barrera según el material y el espesor del muro. Preguntá cuántos metros de pared abarca el tratamiento y cuántos metros cuadrados de revoque se reponen, de qué lado y con qué terminación. Acordá también quién repone los zócalos y cómo se comprueba el secado antes de pintar.')],
 'Consultar por humedad','¿Dónde empezó la mancha?','Mandanos una foto amplia que muestre el zócalo y otra del sector afectado. Contanos el barrio, en qué planta está el ambiente, qué hay del otro lado y si la marca avanzó desde que la viste.',
-'humedad pared','salitre medianera ducha','contacto',modified='2026-12-26')
+'humedad pared','salitre medianera pinturaHumedad','contacto',modified='2026-12-26')
 
 guide('grieta','grietas-en-paredes','Paredes','grieta',
 'Grietas en la pared que vuelven a abrirse',
@@ -151,7 +153,7 @@ guide('baño','reformar-bano','Baños','bano',
 ('Si es el único baño de la casa',
 'Pedí un cronograma que diferencie los días de obra de los momentos en que se podrá usar el inodoro y la ducha. Aunque el baño parezca terminado, algunos materiales necesitan tiempo de secado antes de mojarse.')],
 'Consultar por mi baño','¿Qué te gustaría conservar?','Aclarar qué artefactos quedan, si hay una pérdida activa y si es el único baño permite organizar mejor la visita.',
-'bano obra','banera ducha azulejos','obra')
+'bano obra','banera costoBano azulejos','obra',modified='2026-12-26')
 
 guide('pared','levantar-pared-interior','Paredes','ladrillos',
 'Levantar una pared de ladrillos para dividir un ambiente',
@@ -492,6 +494,40 @@ guide('moho','moho-en-el-techo','Humedad','moho-esquina',
 'Si el principal problema es el exceso de vapor en el ambiente, puede alcanzar con mejorar la renovación del aire y controlar la fuente de humedad. Si hay una falla de aislación, una filtración o un cielorraso deteriorado, el profesional debe definir qué se puede conservar. Cubrir el moho con pintura deja pendiente la causa de la humedad.')],
 'Consultar por el cielorraso','¿En qué meses lo notás?','Mandanos tu barrio o partido, el ambiente, qué hay arriba y si la mancha coincide con el frío o la lluvia. Una foto tomada desde el piso que muestre la esquina y la ventana ayuda a orientar la consulta.',
 'moho condensacion','terraza medianera ventana','areas',published='2026-12-26')
+
+guide('pinturaHumedad','pintura-antihumedad-interior','Humedad','pintura-humedad',
+'Pintura antihumedad interior, ¿sirve si se infla la pared?',
+'Pinté con antihumedad y volvieron las ampollas, ¿qué pasó?',
+'pintura antihumedad interior','pinturas antihumedad para pared bloqueador de humedad pintura para paredes húmedas ampollas se descascara pared inflada revoque se cae salitre interior pintar de nuevo',
+'Cómo distinguir una falla de la pintura de un revoque dañado y qué revisar antes de volver a pintar.',
+'Una pintura antihumedad puede servir sobre una pared firme si el producto admite ese tipo de humedad. Si la pintura nueva se levanta junto con la capa vieja o deja a la vista un revoque que se desgrana, la próxima compra puede esperar. Primero hay que averiguar qué se está desprendiendo y por dónde llega el agua.',[
+('Qué quedó a la vista debajo de la ampolla',
+'En una foto de un sector que ya se descascaró se pueden ver varias capas. Si quedó el color anterior entero, el pintor revisará la adherencia entre manos y la preparación de la superficie. Si hay arena suelta o se ve el ladrillo, conviene que un albañil evalúe cuánto [revoque se desprendió](revoque-se-desprende).'),
+('La mancha volvió en el mismo lugar',
+'En un departamento, la franja detrás del placard se oscurece cada invierno. En otro, la pared del pasillo se infla en cuanto vuelven a usar la ducha. El primer caso orienta a revisar condensación y circulación de aire. El segundo justifica mirar las conexiones y la [pared del otro lado del baño](humedad-detras-ducha) antes de pagar otra mano de pintura.'),
+('Bloqueador, antihongos y pintura lavable',
+'Un bloqueador puede estar indicado para ciertos muros con humedad. Un látex antihongos se elige por la protección de su película y una pintura lavable por su resistencia a la limpieza. Ninguna de esas etiquetas dice si el revoque todavía está firme. Incluso entre bloqueadores cambian los soportes admitidos y las condiciones de aplicación.'),
+('¿Hace falta picar toda la pared?',
+'En una pared de cuatro metros puede haber una zona suelta de apenas medio metro. Pedí que te detallen por separado la reparación del origen, la parte de revoque que habría que renovar y la superficie que se pintaría para emparejar el color. Si aparecen [sales blancas junto al zócalo](salitre-en-paredes), mencioná también si reaparecen después de cada arreglo.')],
+'Consultar por la pared','¿Qué volvió a aparecer?','Contanos en qué barrio estás, cuánto duró la última pintura y qué hay del otro lado de la pared. Si conservás una foto anterior al arreglo, sirve para comparar la extensión de la mancha.',
+'pintura pared moho','humedad revoque moho','contacto',published='2026-12-26')
+
+guide('costoBano','precio-reforma-bano-4-m2','Presupuestos','bano-cuatro',
+'¿Cuánto cuesta reformar un baño de 4 m² en Buenos Aires?',
+'¿Cuánto sale renovar un baño de 2 por 2 metros?',
+'presupuesto de reforma de baño de 4 m²','cuanto cuesta refaccionar baño chico 2x2 4m2 remodelar precio mano de obra costo reforma baño completo 4 metros cuadrados refacción renovar baño presupuesto azulejos revestimiento piso',
+'Un ejemplo de medidas para calcular el revestimiento y comparar qué incluye el precio de una reforma.',
+'Un baño de 2 por 2 tiene 4 m² de piso. Si querés cambiar también los azulejos de las cuatro paredes hasta 2,10 m, hay otros 16,8 m² antes de descontar las aberturas. Con esos datos ya podés estimar la colocación. Para calcular la reforma completa falta saber qué se retira, qué instalaciones se conservan y cómo se entrega el baño.',[
+('Cuántos metros entran en la cuenta',
+'Las cuatro paredes suman 8 metros de largo. Al multiplicar por 2,10 m de alto dan 16,8 m². Si la única abertura es una puerta de 0,80 por 2 m, se descuentan 1,6 m². Quedan 15,2 m² de pared y 4 de piso. Esos 19,2 m² son superficie neta. Al pedir las cajas habrá que contemplar cortes, formato y repuestos.'),
+('Otro baño de 4 m² puede llevar más azulejos',
+'Un baño angosto de 1 por 4 tiene 10 metros de perímetro. A la misma altura de revestimiento, son 21 m² de pared antes de descontar la puerta. La diferencia de 4,2 m² explica una parte del precio aunque los dos tengan idéntica superficie de piso. También cambia la cantidad de cortes si hay un nicho o una ventana.'),
+('Qué podés estimar por metro cuadrado',
+'Con la [calculadora de cerámicos de pared](#medir-ceramico) podés estimar la mano de obra de un paño sin aberturas. Para una pared de este baño, por ejemplo, ingresá 2 de ancho y 2,10 de alto. El piso se cotiza aparte. El [precio de colocar cerámicos](precio-colocacion-ceramicos) sobre una base lista deja afuera la demolición, el retiro de escombros y las reparaciones que aparezcan al sacar los azulejos.'),
+('Cuándo pedir dos presupuestos para el mismo baño',
+'Si estás entre conservar la distribución y [cambiar la bañera por una ducha](cambiar-banera-por-ducha), pedí ambas opciones con los mismos materiales. Separá plomería, impermeabilización, albañilería y montaje de sanitarios. En CABA revisá el aviso de obra según la intervención. En el conurbano consultá al municipio y, si es un edificio, coordiná los horarios de retiro con la administración.')],
+'Cotizar la reforma del baño','¿Querés renovar todo o solo los revestimientos?','Para pedir un presupuesto indicá localidad, ancho, largo, hasta dónde querés revestir y si los artefactos van a quedar donde están. Si hay una pérdida, contanos dónde se ve.',
+'presupuesto aviso bano','baño banera precioCeramicos','obra',published='2026-12-26')
 
 SLUGS = {a['key']:a['slug'] for a in GUIDES}
 for article in GUIDES:

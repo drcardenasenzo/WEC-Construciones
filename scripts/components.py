@@ -49,20 +49,25 @@ def wa(label='Consultar por WhatsApp', context='', placement='content', style='w
     text = 'Hola, me contacto desde la página web de WEC. ' + ('Mi consulta es sobre «' + context + '».' if context else 'Me gustaría consultar por una obra.')
     return f'<a class="button {style} wa-link" data-placement="{placement}" data-topic="{esc(context)}" aria-label="{esc(label or "Consultar por WhatsApp")}" href="https://wa.me/{C["phone"]}?text={quote(text, safe="")}" rel="noopener noreferrer" target="_blank">{icon("wa")}{esc(label)}</a>'
 
+def banner_source(prefix, image):
+    path = prefix+'assets/opt/'+image
+    return f'<source type="image/avif" srcset="{path}-960.avif 960w, {path}-1536.avif 1536w" sizes="100vw">'
+
+
 def estimate_link(prefix, label='Calcular presupuesto', style='primary', *, preset=None):
     target='calcular-'+preset if preset else 'presupuesto'
     return f'<a class="button {style}" href="{prefix}#{target}">{icon("calculator")}{label}</a>'
 
 def header(prefix):
     messages = [('receipt','Presupuestos sin cargo'),('pin','Capital Federal y Gran Buenos Aires'),('tools','Pozos ciegos y biodigestores'),('shield','Más de 10 años en construcción')]
-    strip = ''.join(f'<span>{icon(symbol)}{label}</span>' for symbol,label in messages)
+    strip = ''.join(f'<span>{icon(symbol)}{label}</span> ' for symbol,label in messages)
     links = [('Inicio','#inicio'), ('Servicios','#proyectos'), ('Cómo trabajamos','#como-trabajamos'), ('Artículos','guias/'), ('Contacto','#contacto')]
     nav = ''.join(f'<a href="{prefix}{path}">{label}</a>' for label,path in links) + estimate_link(prefix,'Presupuesto','primary header-cta')
     return f"""
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
-    <div class="announcement-bar">
-      <a href="{prefix}#presupuesto" class="offers" aria-label="Presupuestos sin cargo en Capital Federal y Gran Buenos Aires">
-        <span class="ticker" aria-hidden="true"><span>{strip}{strip}</span><span>{strip}{strip}</span></span>
+    <div class="announcement-bar" role="region" aria-label="Avisos y teléfono">
+      <a href="{prefix}#presupuesto" class="offers">
+        <span class="ticker"><span>{strip}{strip.replace('<span>', '<span aria-hidden="true">')}</span><span aria-hidden="true">{strip}{strip}</span></span>
       </a>
       <button type="button" class="pause-strip" aria-label="Pausar avisos">Pausar</button>
       <a class="bar-phone" href="tel:+{C['phone']}">{icon('phone')}{C['display_phone']}</a>
@@ -85,8 +90,7 @@ def footer(prefix, context):
       <a href="{prefix}zonas/">Zonas de atención</a><a href="{prefix}guias/">Guías</a>
       <a href="{prefix}piscinas/">Reparación de piscinas</a><a href="{prefix}albanileria/">Albañilería</a><a href="{prefix}informacion/">Términos y privacidad</a></nav>
       <p>© 2026 WEC Construcciones. Todos los derechos reservados.</p>
-    </div></footer>
-    {wa('', context,'floating','floating')}
+    </div>{wa('', context,'floating','floating')}</footer>
     <dialog class="lightbox" aria-label="Foto de trabajo realizado">
       <button type="button" class="close" aria-label="Cerrar foto">{icon('close')}</button>
       <figure><img alt=""><figcaption></figcaption></figure>
@@ -226,7 +230,8 @@ def calculator():
 
 def gallery(prefix=''):
     photos = ''.join(f"""<figure><a class="gallery-link" href="{prefix}assets/{p['file']}" data-caption="{esc(p['caption'])}" aria-label="Ampliar foto de {esc(p['caption'].lower())}">
-        <img src="{prefix}assets/{p['file']}" alt="{esc(p['alt'])}" width="600" height="620" loading="lazy" decoding="async"></a>
+        <picture><source type="image/avif" srcset="{prefix}assets/opt/{p['file'].removesuffix('.webp')}-600.avif">
+        <img src="{prefix}assets/{p['file']}" alt="{esc(p['alt'])}" width="600" height="620" loading="lazy" decoding="async"></picture></a>
         <figcaption>{esc(p['caption'])}</figcaption></figure>""" for p in PHOTOS)
     return f"""<section id="trabajos" class="section gallery-section"><div class="section-head"><h2>Trabajos realizados</h2>
         <p>Fotos reales de pozos y cámaras que construimos en WEC.</p></div><div class="gallery-grid">{photos}</div></section>"""

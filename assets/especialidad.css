@@ -4,13 +4,13 @@
   --orange:var(--celeste);--deep:#0864a8;--ink:#0d314e;--text:#354e61;
   --gray:#f2f9fd;--line:#d7e9f4;--shadow:0 8px 30px #0a528313;
 }
-.announcement-bar{background:linear-gradient(108deg,#0566ac,#007da8 58%,#0965b4)}
+.announcement-bar{background:linear-gradient(108deg,#0566ac,#007499 58%,#0965b4)}
 .ticker>span>span:after{background:#86e4ff}
 .header{box-shadow:0 2px 9px #0b3d520e}
 .brand{color:#0d7ad6;display:flex;align-items:center;gap:13px;font-size:clamp(21px,2.05vw,30px)}
 .brand small{color:#075b95;padding:5px 0 5px 13px;border-left:1px solid #bee3f6;letter-spacing:.13em;font:700 12px/1.15 Montserrat,Arial,sans-serif;text-transform:uppercase}
 .desktop-nav{gap:clamp(16px,1.55vw,30px);color:#234864}
-.primary{background:linear-gradient(116deg,#0873d6,#0067bc);box-shadow:0 4px 17px #004da12b}
+.primary{background:linear-gradient(116deg,#056bc7,#0061b4);box-shadow:0 4px 17px #004da12b}
 .primary:hover{background:#045899}
 .secondary{border-color:#7ec9ee;color:#005e98}
 .secondary:hover{background:#effaff}
@@ -25,7 +25,7 @@
 .slide-content .primary{background:#0973d3;box-shadow:0 6px 25px #003b6547}
 .slide-content .primary:hover{background:#0060ad}
 .slide-nav button[aria-pressed=true]::before{background:var(--celeste)}
-.slide-nav .rotation{background:#082e4647}
+.slide-nav .rotation{background:#082e46aa}
 .photo-note{position:absolute;bottom:11px;right:11px;color:white;font-size:10px;font-weight:550;background:#012033a6;padding:4px 8px;border-radius:5px;line-height:1.35;backdrop-filter:blur(5px)}
 .swiper-slide .photo-note{bottom:24px;left:4%;right:auto}
 .pale{background:linear-gradient(145deg,#edf9ff,#f5fbfe)}
@@ -83,7 +83,7 @@ input:focus,textarea:focus,select:focus{border-color:#1185df;box-shadow:0 0 0 3p
   .slide-control.next{right:5%}
   .slide-nav{left:calc(50% - 37px)}
   .slide-nav .rotation{font-size:10px;left:100%;padding-inline:4px}
-  .slide-nav button{padding-inline:5px}
+  .slide-nav button[data-index]{padding:0}
   .slide-nav button[aria-pressed=true]::before{width:23px}
   .article-checklist .button{white-space:normal}
 }

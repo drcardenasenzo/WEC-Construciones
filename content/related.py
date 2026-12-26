@@ -36,7 +36,7 @@ RELATIONS={
     33: [34, 31, 5],  # biodigestor-mal-olor
     34: [30, 33, 36],  # biodigestor-rebalsa
     35: [31, 33, 36],  # productos-limpieza-biodigestor
-    36: [28, 35, 34],  # lavarropas-biodigestor
+    36: [28, 60, 34],  # lavarropas-biodigestor
     37: [17, 44, 38],  # biodigestor-debajo-entrada-autos
     38: [25, 28, 37],  # comprar-biodigestor-antes-instalar
     39: [31, 32, 29],  # puesta-en-marcha-biodigestor
@@ -46,7 +46,7 @@ RELATIONS={
     43: [41, 18, 49],  # comprar-casa-pozo-ciego
     44: [40, 7, 37],  # construir-sobre-pozo-ciego
     45: [9, 21, 18],  # raices-canerias-pozo-ciego
-    46: [28, 53, 21],  # agregar-bano-pozo-ciego
+    46: [28, 53, 59],  # agregar-bano-pozo-ciego
     47: [28, 31, 19],  # casa-fin-semana-sistema-sanitario
     48: [4, 21, 19],  # separar-pluviales-pozo-ciego
     49: [40, 19, 21],  # llego-cloaca-que-hacer-pozo
@@ -59,4 +59,6 @@ RELATIONS={
     56: [21, 5, 9],  # camara-inspeccion-cloacal-rota
     57: [25, 23, 30],  # lecho-nitrificante-o-pozo-absorbente
     58: [13, 10, 15],  # pozo-ciego-aros-o-ladrillos
+    59: [46, 49, 6],  # pozo-de-bombeo-cloacal
+    60: [28, 31, 36],  # trampa-de-grasa-biodigestor
 }

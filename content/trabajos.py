@@ -27,7 +27,7 @@ trabajo('s','conexion-cloacal-domiciliaria','Conexión cloacal domiciliaria',
     'Podemos cotizar la cañería dentro de la propiedad, los registros y la reposición del paso. La habilitación y los trabajos sobre la red pública se gestionan con la prestadora. El pozo que quede en desuso se evalúa para su anulación una vez resuelta la descarga. Si todavía no conocés el recorrido, pedí primero una revisión.',
     '¿Qué querés presupuestar?',
     ['Revisar el recorrido hasta el frente','Instalar cañerías y cámaras de inspección','Evaluar el cierre del pozo en desuso'],
-    'llego-cloaca-que-hacer-pozo anular-pozo-ciego casa-sin-cloacas','conexion absa marco','tendido')
+    'llego-cloaca-que-hacer-pozo anular-pozo-ciego casa-sin-cloacas pozo-de-bombeo-cloacal','conexion absa marco','tendido')
 
 trabajo('s','camara-de-inspeccion-cloacal','Cámaras de inspección',
     'Colocación y reparación de cámaras de inspección cloacal',
@@ -99,7 +99,7 @@ trabajo('p','pintura-de-piletas','Pintura de piletas',
     'Pedí que la propuesta separe la preparación habitual del retiro intensivo y de las reparaciones de revoque. Además de la fecha prevista para la última mano, preguntá a partir de cuándo se podría llenar según el producto y el clima. No hace falta vaciar la pileta para hacer la primera consulta.',
     '¿Qué estás viendo?',
     ['Pintura opaca o gastada','Ampollas o capas que se desprenden','Quiero cambiar de tipo de pintura'],
-    'precio-pintar-pileta pintura-pileta-se-descascara pasar-caucho-a-pintura-al-agua pintar-pileta-de-material litros-pintura-para-pileta cuando-llenar-piscina-reparada','pint compatibilidad','pileta')
+    'precio-pintar-pileta pintura-pileta-se-descascara pasar-caucho-a-pintura-al-agua pintar-pileta-de-material litros-pintura-para-pileta cuando-llenar-piscina-reparada pintura-para-piletas-color-arena','pint compatibilidad','pileta')
 
 trabajo('p','colocacion-de-venecitas','Colocación de venecitas',
     'Revestimiento de piletas con venecitas',
@@ -127,7 +127,7 @@ trabajo('p','reparacion-venecitas-y-pastina','Reposición de venecitas y pastina
     'Indicá si el daño está en la línea de agua, en una esquina o en el fondo. Si hay partes cortantes, evitá el uso hasta la revisión. La propuesta debe aclarar cómo se resolverán los bordes del paño, si se incluye el material de junta y qué espera indica el producto antes de volver a llenar.',
     '¿Qué necesitás recuperar?',
     ['Un sector con piezas faltantes','Juntas gastadas o vacías','Una franja que cambió de color'],
-    'venecitas-despegadas renovar-pastina-venecitas igualar-color-venecitas manchas-blancas-venecitas','ven sarro','muestras')
+    'venecitas-despegadas renovar-pastina-venecitas igualar-color-venecitas manchas-blancas-venecitas pastina-para-pileta-epoxi-o-cementicia','ven sarro','muestras')
 
 trabajo('p','perdidas-de-agua','Pérdidas de agua',
     'Revisión de pérdidas de agua en piscinas de material',
@@ -213,7 +213,7 @@ trabajo('a','reformas-de-banos','Reformas de baños',
     'Acordá si la propuesta incluye retiro de sanitarios, reparación de paredes, impermeabilización, revestimiento, pastina y reinstalación. La plomería, la electricidad y la mampara deben tener un responsable definido. Pedí un cronograma que identifique los cortes de servicio y los tiempos de espera antes de usar la ducha.',
     '¿Qué parte pensás renovar?',
     ['Piso y revestimiento de paredes','Distribución del baño','Zona de ducha y desagüe'],
-    'reformar-bano azulejos-flojos-bano humedad-detras-ducha','bano obra','ceramico')
+    'reformar-bano azulejos-flojos-bano humedad-detras-ducha precio-reforma-bano-4-m2','bano obra','ceramico')
 
 trabajo('a','cambio-banera-por-ducha','Reemplazo de bañera por ducha',
     'Cambio de bañera por ducha en CABA y conurbano',
@@ -297,7 +297,7 @@ trabajo('a','humedad-en-paredes','Reparaciones por humedad',
     'El pedido puede dividirse en identificar el aporte de agua, intervenir en el punto de entrada y recuperar los materiales deteriorados. La terminación depende del estado del soporte y del tiempo de secado. Si hiciste una reparación previa, contanos qué se cambió y hace cuánto antes de decidir si hay que retirar más revoque.',
     '¿Dónde empieza la marca?',
     ['Junto al piso de planta baja','En el lado de la medianera','Cerca del baño o en una esquina alta'],
-    'humedad-en-la-pared salitre-en-paredes humedad-pared-medianera moho-en-el-techo entra-agua-ventana','humedad muros')
+    'humedad-en-la-pared salitre-en-paredes humedad-pared-medianera moho-en-el-techo entra-agua-ventana pintura-antihumedad-interior','humedad muros')
 
 trabajo('a','impermeabilizacion-de-terrazas','Impermeabilización de terrazas',
     'Impermeabilización de terrazas transitables en CABA y GBA',

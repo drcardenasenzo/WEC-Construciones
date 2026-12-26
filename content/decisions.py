@@ -247,4 +247,12 @@ DECISIONS = {
         '¿Qué material ayuda a que el pozo absorba mejor?',
         'La absorción depende de las capas permeables del terreno y de la superficie que el diseño deja disponible para infiltrar el efluente tratado. Si el suelo admite poca agua o la napa está alta, cambiar el material de la pared difícilmente resuelva esa limitación. El profesional debe comprobar la viabilidad del sistema y cómo sostener las paredes de forma segura.',
     ),
+    'pozo-de-bombeo-cloacal': (
+        '¿Por qué un presupuesto incluye dos bombas?',
+        'Para el bombeo cloacal la guía que publica AySA contempla un mínimo de dos bombas automáticas, una de reserva. Compará si ambas propuestas incluyen el depósito, las protecciones eléctricas, las válvulas, la ventilación, las pruebas y los trabajos de albañilería. Un precio por una bomba suelta deja sin definir buena parte de la obra.',
+    ),
+    'trampa-de-grasa-biodigestor': (
+        'El presupuesto incluye una cámara, ¿qué cámara es?',
+        'En un plano podés encontrar una cámara de inspección para acceder a la cañería y otra destinada a los lodos del biodigestor. Cumplen funciones diferentes de la desengrasadora. Pedí que te señalen cuál recibiría el agua de la cocina y cómo se accedería a ella si más adelante se construye una galería.',
+    ),
 }

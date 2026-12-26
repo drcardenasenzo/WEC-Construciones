@@ -306,4 +306,14 @@ SEARCH = {
         'Cómo comparar el precio de los aros de cemento para pozo ciego con el costo de revestirlo con ladrillos. Qué sumar por flete, acceso y colocación.',
         'aros de cemento para pozo ciego precio de aros de cemento para pozo ciego premoldeados anillos hormigón calce calzar ladrillos pared materiales presupuesto costo cuánto sale cuesta comparar colocación flete traslado',
     ),
+    'pozo-de-bombeo-cloacal': (
+        'Pozo de bombeo cloacal para un baño en el subsuelo',
+        'Cuándo hace falta bombear los desagües de un sótano, qué alturas revisar y cómo comparar una propuesta de obra sanitaria en CABA y Gran Buenos Aires.',
+        'pozo de bombeo cloacal baño sótano subsuelo bajo nivel de vereda cloaca bomba elevadora cloacal desagüe por gravedad retorno inodoro cámara de bombeo presupuesto',
+    ),
+    'trampa-de-grasa-biodigestor': (
+        'Trampa de grasa para biodigestor y desagüe de cocina',
+        'Cómo saber si la cocina necesita una cámara desengrasadora antes del biodigestor y qué revisar si la bacha desagota lento pero el baño funciona.',
+        'trampa de grasa para biodigestor desagüe pileta cocina bacha cámara desengrasadora grasera interceptor de grasas instalar cañería pileta tapada aguas grises',
+    ),
 }

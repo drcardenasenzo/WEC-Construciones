@@ -19,6 +19,8 @@ PHOTOS = {
     'ceramicos-retiro': (612,408,'Piso de un living con parte de los cerámicos retirados y restos de adhesivo'),
     'contrapiso-patio': (612,408,'Carpeta de cemento en un patio con rejilla y regla de albañil'),
     'pared-medianera': (612,408,'Mancha de humedad que baja desde la parte superior de la medianera de un patio'),
+    'pintura-humedad': (960,538,'Pintura verde con ampollas y desprendimientos sobre un zócalo de madera'),
+    'bano-cuatro': (960,538,'Muestras de cerámicos y cinta métrica en un baño con azulejos celestes'),
     'moho-esquina': (612,408,'Manchas oscuras en el encuentro de dos paredes con el techo de un dormitorio'),
 }
 
@@ -32,6 +34,13 @@ class Albanileria(Especialidad):
     service = topic = 'Albañilería general'
     labels = 'Paredes, pisos y reformas'
     tool, tool_name, tool_link = '#medidas', 'Medidas', 'Calcular superficie'
+    guide_tools = {
+        **dict.fromkeys(('reformar-bano','precio-reforma-bano-4-m2','azulejos-flojos-bano'),
+                        ('#medir-ceramico','Estimar cerámicos de pared')),
+        **dict.fromkeys(('precio-revoque-por-metro-cuadrado','revoque-se-desprende','tapar-canaleta-plomeria'),
+                        ('#medir-revoque','Estimar revoque')),
+        'precio-colocacion-porcelanato': ('#medir-porcelanato','Estimar porcelanato'),
+    }
     other = ('piscinas','Piscinas')
     dialog_title = 'Consultá por tu obra'
     example = 'Por ejemplo, hay humedad en el comedor y se desprendió el revoque.'

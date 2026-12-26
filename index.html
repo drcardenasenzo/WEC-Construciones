@@ -11,10 +11,11 @@
 <meta property="og:url" content="https://www.wecconstrucciones.com.ar/"><meta property="og:image" content="https://www.wecconstrucciones.com.ar/assets/pozos.webp">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="max-image-preview:large"><meta name="twitter:image" content="https://www.wecconstrucciones.com.ar/assets/pozos.webp">
+<noscript><style>.needs-js{display:none!important}</style></noscript>
 <link rel="icon" href="assets/favicon.png">
 <link rel="preload" href="assets/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/poppins-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=7">
+<link rel="stylesheet" href="assets/site.css?v=8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://www.wecconstrucciones.com.ar/#business", "name": "WEC Construcciones", "url": "https://www.wecconstrucciones.com.ar/", "telephone": "+5491126174075", "image": "https://www.wecconstrucciones.com.ar/assets/pozo-interior.webp", "logo": "https://www.wecconstrucciones.com.ar/assets/wec.webp", "areaServed": ["Ciudad Autónoma de Buenos Aires", "Gran Buenos Aires", "La Plata", "Exaltación de la Cruz"]}, {"@type": "WebPage", "@id": "https://www.wecconstrucciones.com.ar/#page", "url": "https://www.wecconstrucciones.com.ar/", "name": "Pozos ciegos y biodigestores en Capital Federal y GBA", "description": "Construcción, reparación y sellado de pozos ciegos, cámaras e instalación de biodigestores. Calculá la mano de obra y consultá por WhatsApp en CABA y provincia.", "inLanguage": "es-AR", "publisher": {"@id": "https://www.wecconstrucciones.com.ar/#business"}, "image": "https://www.wecconstrucciones.com.ar/assets/pozos.webp", "dateModified": "2026-12-26", "isPartOf": {"@id": "https://www.wecconstrucciones.com.ar/#website"}}, {"@type": "WebSite", "@id": "https://www.wecconstrucciones.com.ar/#website", "url": "https://www.wecconstrucciones.com.ar/", "name": "WEC Construcciones", "inLanguage": "es-AR", "publisher": {"@id": "https://www.wecconstrucciones.com.ar/#business"}}]}</script>
 <script>
     if(location.hostname===new URL('https://www.wecconstrucciones.com.ar/').hostname){
@@ -24,18 +25,33 @@
       gtag('config','G-8CEZJR5Z7N');
       gtag('config','AW-17160847773');
       window.wecConversion='AW-17160847773/aAC8CirqtoEJ2D9Y';
-      const tag=document.createElement('script');
-      tag.async=true;tag.src='https://www.googletagmanager.com/gtag/js?id=G-8CEZJR5Z7N';
-      document.head.append(tag);
+      // La cola registra desde el inicio. El contenido y los controles cargan primero.
+      let loaded=false;
+      function loadTag(){
+        if(loaded)return;
+        loaded=true;
+        const tag=document.createElement('script');
+        tag.async=true;tag.fetchPriority='low';
+        tag.src='https://www.googletagmanager.com/gtag/js?id=G-8CEZJR5Z7N';
+        document.head.append(tag);
+      }
+      window.addEventListener('load',()=>{
+        if(window.requestIdleCallback) requestIdleCallback(loadTag,{timeout:1000});
+        else loadTag();
+      },{once:true});
+      for(const type of ['pointerdown','keydown','pagehide']){
+        window.addEventListener(type,loadTag,{once:true,passive:true});
+      }
+      setTimeout(loadTag,2500);
     }
     </script>
-<script defer src="assets/site.js?v=9"></script>
+<script defer src="assets/site.js?v=10"></script>
 </head><body data-phone="5491126174075">
 
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
-    <div class="announcement-bar">
-      <a href="#presupuesto" class="offers" aria-label="Presupuestos sin cargo en Capital Federal y Gran Buenos Aires">
-        <span class="ticker" aria-hidden="true"><span><span><svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H5a1 1 0 0 0-1 1v15a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-4M9 3h6v4H9zM8 11h8M8 15h8M8 18h4"/></svg>Presupuestos sin cargo</span><span><svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5.8-8 12-8 12S4 15.8 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z"/></svg>Capital Federal y Gran Buenos Aires</span><span><svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5a6 6 0 0 0-8-4l4 4-4 4-4-4a6 6 0 0 0 7.4 8L17 21.6a3.2 3.2 0 0 0 4.6-4.5l-7.2-7.2a6 6 0 0 0 .1-3.4Z"/></svg>Pozos ciegos y biodigestores</span><span><svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3.5 5v6q0 7.5 8.5 11 8.5-3.5 8.5-11V5L12 2ZM8 12l2.7 2.7 5.3-5.4"/></svg>Más de 10 años en construcción</span><span><svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H5a1 1 0 0 0-1 1v15a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-4M9 3h6v4H9zM8 11h8M8 15h8M8 18h4"/></svg>Presupuestos sin cargo</span><span><svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5.8-8 12-8 12S4 15.8 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z"/></svg>Capital Federal y Gran Buenos Aires</span><span><svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5a6 6 0 0 0-8-4l4 4-4 4-4-4a6 6 0 0 0 7.4 8L17 21.6a3.2 3.2 0 0 0 4.6-4.5l-7.2-7.2a6 6 0 0 0 .1-3.4Z"/></svg>Pozos ciegos y biodigestores</span><span><svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3.5 5v6q0 7.5 8.5 11 8.5-3.5 8.5-11V5L12 2ZM8 12l2.7 2.7 5.3-5.4"/></svg>Más de 10 años en construcción</span></span><span><span><svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H5a1 1 0 0 0-1 1v15a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-4M9 3h6v4H9zM8 11h8M8 15h8M8 18h4"/></svg>Presupuestos sin cargo</span><span><svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5.8-8 12-8 12S4 15.8 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z"/></svg>Capital Federal y Gran Buenos Aires</span><span><svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5a6 6 0 0 0-8-4l4 4-4 4-4-4a6 6 0 0 0 7.4 8L17 21.6a3.2 3.2 0 0 0 4.6-4.5l-7.2-7.2a6 6 0 0 0 .1-3.4Z"/></svg>Pozos ciegos y biodigestores</span><span><svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3.5 5v6q0 7.5 8.5 11 8.5-3.5 8.5-11V5L12 2ZM8 12l2.7 2.7 5.3-5.4"/></svg>Más de 10 años en construcción</span><span><svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H5a1 1 0 0 0-1 1v15a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-4M9 3h6v4H9zM8 11h8M8 15h8M8 18h4"/></svg>Presupuestos sin cargo</span><span><svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5.8-8 12-8 12S4 15.8 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z"/></svg>Capital Federal y Gran Buenos Aires</span><span><svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5a6 6 0 0 0-8-4l4 4-4 4-4-4a6 6 0 0 0 7.4 8L17 21.6a3.2 3.2 0 0 0 4.6-4.5l-7.2-7.2a6 6 0 0 0 .1-3.4Z"/></svg>Pozos ciegos y biodigestores</span><span><svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3.5 5v6q0 7.5 8.5 11 8.5-3.5 8.5-11V5L12 2ZM8 12l2.7 2.7 5.3-5.4"/></svg>Más de 10 años en construcción</span></span></span>
+    <div class="announcement-bar" role="region" aria-label="Avisos y teléfono">
+      <a href="#presupuesto" class="offers">
+        <span class="ticker"><span><span><svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H5a1 1 0 0 0-1 1v15a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-4M9 3h6v4H9zM8 11h8M8 15h8M8 18h4"/></svg>Presupuestos sin cargo</span> <span><svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5.8-8 12-8 12S4 15.8 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z"/></svg>Capital Federal y Gran Buenos Aires</span> <span><svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5a6 6 0 0 0-8-4l4 4-4 4-4-4a6 6 0 0 0 7.4 8L17 21.6a3.2 3.2 0 0 0 4.6-4.5l-7.2-7.2a6 6 0 0 0 .1-3.4Z"/></svg>Pozos ciegos y biodigestores</span> <span><svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3.5 5v6q0 7.5 8.5 11 8.5-3.5 8.5-11V5L12 2ZM8 12l2.7 2.7 5.3-5.4"/></svg>Más de 10 años en construcción</span> <span aria-hidden="true"><svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H5a1 1 0 0 0-1 1v15a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-4M9 3h6v4H9zM8 11h8M8 15h8M8 18h4"/></svg>Presupuestos sin cargo</span> <span aria-hidden="true"><svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5.8-8 12-8 12S4 15.8 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z"/></svg>Capital Federal y Gran Buenos Aires</span> <span aria-hidden="true"><svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5a6 6 0 0 0-8-4l4 4-4 4-4-4a6 6 0 0 0 7.4 8L17 21.6a3.2 3.2 0 0 0 4.6-4.5l-7.2-7.2a6 6 0 0 0 .1-3.4Z"/></svg>Pozos ciegos y biodigestores</span> <span aria-hidden="true"><svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3.5 5v6q0 7.5 8.5 11 8.5-3.5 8.5-11V5L12 2ZM8 12l2.7 2.7 5.3-5.4"/></svg>Más de 10 años en construcción</span> </span><span aria-hidden="true"><span><svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H5a1 1 0 0 0-1 1v15a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-4M9 3h6v4H9zM8 11h8M8 15h8M8 18h4"/></svg>Presupuestos sin cargo</span> <span><svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5.8-8 12-8 12S4 15.8 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z"/></svg>Capital Federal y Gran Buenos Aires</span> <span><svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5a6 6 0 0 0-8-4l4 4-4 4-4-4a6 6 0 0 0 7.4 8L17 21.6a3.2 3.2 0 0 0 4.6-4.5l-7.2-7.2a6 6 0 0 0 .1-3.4Z"/></svg>Pozos ciegos y biodigestores</span> <span><svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3.5 5v6q0 7.5 8.5 11 8.5-3.5 8.5-11V5L12 2ZM8 12l2.7 2.7 5.3-5.4"/></svg>Más de 10 años en construcción</span> <span><svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H5a1 1 0 0 0-1 1v15a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-4M9 3h6v4H9zM8 11h8M8 15h8M8 18h4"/></svg>Presupuestos sin cargo</span> <span><svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5.8-8 12-8 12S4 15.8 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z"/></svg>Capital Federal y Gran Buenos Aires</span> <span><svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5a6 6 0 0 0-8-4l4 4-4 4-4-4a6 6 0 0 0 7.4 8L17 21.6a3.2 3.2 0 0 0 4.6-4.5l-7.2-7.2a6 6 0 0 0 .1-3.4Z"/></svg>Pozos ciegos y biodigestores</span> <span><svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3.5 5v6q0 7.5 8.5 11 8.5-3.5 8.5-11V5L12 2ZM8 12l2.7 2.7 5.3-5.4"/></svg>Más de 10 años en construcción</span> </span></span>
       </a>
       <button type="button" class="pause-strip" aria-label="Pausar avisos">Pausar</button>
       <a class="bar-phone" href="tel:+5491126174075"><svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.7 2.8 9 7.4q.45 1-.35 1.65L7 10.5q2.15 4.5 6.55 6.55l1.5-1.65q.7-.8 1.65-.35l4.5 2.15q.85.4.7 1.35c-.45 2.1-2.6 3.55-5 3.15C9.4 20.5 3.55 14.8 2.2 7.4c-.48-2.8 1.2-4.95 3.3-5.3q.85-.15 1.2.7Z"/></svg>11 2617-4075</a>
@@ -54,7 +70,7 @@
     <section id="inicio" class="swiper-container-hero" aria-label="Servicios destacados" aria-roledescription="carrusel">
 
         <div class="swiper-slide pozos current" role="group" aria-label="1 de 3" >
-            <picture><source media="(max-width: 700px)" srcset="assets/pozos-vertical.webp"><img src="assets/pozos.webp" srcset="assets/pozos-sm.webp 960w, assets/pozos.webp 1881w" sizes="100vw" alt="" width="1881" height="836" fetchpriority="high"></picture>
+            <picture><source media="(max-width: 700px)" type="image/avif" srcset="assets/opt/pozos-vertical-760.avif"><source media="(max-width: 700px)" srcset="assets/pozos-vertical.webp"><source type="image/avif" srcset="assets/opt/pozos-960.avif 960w, assets/opt/pozos-1536.avif 1536w" sizes="100vw"><img src="assets/pozos.webp" srcset="assets/pozos-sm.webp 960w, assets/pozos.webp 1881w" sizes="100vw" alt="" width="1881" height="836" fetchpriority="high"></picture>
             <div class="slide-content">
               <p class="location-title"><svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5.8-8 12-8 12S4 15.8 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z"/></svg>Capital Federal y Gran Buenos Aires</p>
               <h1>Pozos ciegos y<br>biodigestores</h1>
@@ -63,7 +79,7 @@
             </div>
         </div>
         <div class="swiper-slide biodigestores " role="group" aria-label="2 de 3" inert>
-            <picture><img src="assets/biodigestores.webp" srcset="assets/biodigestores-sm.webp 960w, assets/biodigestores.webp 1881w" sizes="100vw" alt="" width="1881" height="836" fetchpriority="low"></picture>
+            <picture><source type="image/avif" srcset="assets/opt/biodigestores-960.avif 960w, assets/opt/biodigestores-1536.avif 1536w" sizes="100vw"><img src="assets/biodigestores.webp" srcset="assets/biodigestores-sm.webp 960w, assets/biodigestores.webp 1881w" sizes="100vw" alt="" width="1881" height="836" fetchpriority="low"></picture>
             <div class="slide-content">
               <p class="location-title"><svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5.8-8 12-8 12S4 15.8 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z"/></svg>Capital Federal y Gran Buenos Aires</p>
               <h2>Instalación de<br>biodigestores</h2>
@@ -72,7 +88,7 @@
             </div>
         </div>
         <div class="swiper-slide camaras " role="group" aria-label="3 de 3" inert>
-            <picture><img src="assets/camaras.webp" srcset="assets/camaras-sm.webp 960w, assets/camaras.webp 1881w" sizes="100vw" alt="" width="1881" height="836" fetchpriority="low"></picture>
+            <picture><source type="image/avif" srcset="assets/opt/camaras-960.avif 960w, assets/opt/camaras-1536.avif 1536w" sizes="100vw"><img src="assets/camaras.webp" srcset="assets/camaras-sm.webp 960w, assets/camaras.webp 1881w" sizes="100vw" alt="" width="1881" height="836" fetchpriority="low"></picture>
             <div class="slide-content">
               <p class="location-title"><svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5.8-8 12-8 12S4 15.8 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z"/></svg>Capital Federal y Gran Buenos Aires</p>
               <h2>Cámaras sépticas<br>y conexiones</h2>
@@ -87,13 +103,16 @@
     <section id="proyectos" class="section"><div class="wrap">
         <div class="section-head"><h2>Conocé nuestros servicios</h2></div>
         <div class="services-grid "><a class="service-card pozos-ciegos" id="project-2" href="servicios/pozos-ciegos/">
-          <div class="cover"><img width="720" height="450" src="assets/pozo-revestido.webp" alt="Ilustración de pozo revestido con ladrillos" loading="lazy"></div>
+          <div class="cover"><picture><source type="image/avif" srcset="assets/opt/pozo-revestido-600.avif">
+          <img width="720" height="450" src="assets/pozo-revestido.webp" alt="Ilustración de pozo revestido con ladrillos" loading="lazy" decoding="async"></picture></div>
           <div class="card-copy"><h3>Pozos ciegos</h3><p>Construimos pozos nuevos y evaluamos si conviene reparar, reconstruir o sellar el que ya tenés.</p><span class="inline-link">Ver servicio</span></div>
         </a><a class="service-card biodigestores" id="project-1" href="servicios/biodigestores/">
-          <div class="cover"><img width="720" height="450" src="assets/biodigestores-sm.webp" alt="Ilustración de biodigestor antes de instalarlo" loading="lazy"></div>
+          <div class="cover"><picture><source type="image/avif" srcset="assets/opt/biodigestores-600.avif">
+          <img width="720" height="450" src="assets/biodigestores-sm.webp" alt="Ilustración de biodigestor antes de instalarlo" loading="lazy" decoding="async"></picture></div>
           <div class="card-copy"><h3>Biodigestores</h3><p>Evaluamos el terreno, instalamos el equipo y planificamos la salida del agua tratada.</p><span class="inline-link">Ver servicio</span></div>
         </a><a class="service-card camaras-septicas" id="project-3" href="servicios/camaras-septicas/">
-          <div class="cover"><img width="720" height="450" src="assets/camaras-sm.webp" alt="Ilustración de cámara y cañería en un jardín" loading="lazy"></div>
+          <div class="cover"><picture><source type="image/avif" srcset="assets/opt/camaras-600.avif">
+          <img width="720" height="450" src="assets/camaras-sm.webp" alt="Ilustración de cámara y cañería en un jardín" loading="lazy" decoding="async"></picture></div>
           <div class="card-copy"><h3>Cámaras y conexiones</h3><p>Instalación y reemplazo de cámaras sépticas. Evaluamos los accesos y las conexiones de tu vivienda.</p><span class="inline-link">Ver servicio</span></div>
         </a></div>
         <p class="custom-quote">¿Tu pozo se llena seguido o se hundió el piso? <a class="inline-link" href="servicios/evaluacion-de-pozos/">Ver reparación y sellado</a></p>
@@ -194,13 +213,17 @@
     </section>
     <div class="pale"><div class="wrap"><section id="trabajos" class="section gallery-section"><div class="section-head"><h2>Trabajos realizados</h2>
         <p>Fotos reales de pozos y cámaras que construimos en WEC.</p></div><div class="gallery-grid"><figure><a class="gallery-link" href="assets/pozo-interior.webp" data-caption="Interior del pozo" aria-label="Ampliar foto de interior del pozo">
-        <img src="assets/pozo-interior.webp" alt="Vista del interior de un pozo ciego revestido" width="600" height="620" loading="lazy" decoding="async"></a>
+        <picture><source type="image/avif" srcset="assets/opt/pozo-interior-600.avif">
+        <img src="assets/pozo-interior.webp" alt="Vista del interior de un pozo ciego revestido" width="600" height="620" loading="lazy" decoding="async"></picture></a>
         <figcaption>Interior del pozo</figcaption></figure><figure><a class="gallery-link" href="assets/pozo-obra.webp" data-caption="Etapa de obra" aria-label="Ampliar foto de etapa de obra">
-        <img src="assets/pozo-obra.webp" alt="Boca de un pozo ciego durante el trabajo" width="600" height="620" loading="lazy" decoding="async"></a>
+        <picture><source type="image/avif" srcset="assets/opt/pozo-obra-600.avif">
+        <img src="assets/pozo-obra.webp" alt="Boca de un pozo ciego durante el trabajo" width="600" height="620" loading="lazy" decoding="async"></picture></a>
         <figcaption>Etapa de obra</figcaption></figure><figure><a class="gallery-link" href="assets/pozo-cierre.webp" data-caption="Cierre y conexiones" aria-label="Ampliar foto de cierre y conexiones">
-        <img src="assets/pozo-cierre.webp" alt="Cierre de un pozo con conexiones visibles" width="600" height="620" loading="lazy" decoding="async"></a>
+        <picture><source type="image/avif" srcset="assets/opt/pozo-cierre-600.avif">
+        <img src="assets/pozo-cierre.webp" alt="Cierre de un pozo con conexiones visibles" width="600" height="620" loading="lazy" decoding="async"></picture></a>
         <figcaption>Cierre y conexiones</figcaption></figure><figure><a class="gallery-link" href="assets/camara.webp" data-caption="Cámara y terminación" aria-label="Ampliar foto de cámara y terminación">
-        <img src="assets/camara.webp" alt="Cámara sanitaria con tapa y conexión" width="600" height="620" loading="lazy" decoding="async"></a>
+        <picture><source type="image/avif" srcset="assets/opt/camara-600.avif">
+        <img src="assets/camara.webp" alt="Cámara sanitaria con tapa y conexión" width="600" height="620" loading="lazy" decoding="async"></picture></a>
         <figcaption>Cámara y terminación</figcaption></figure></div></section></div></div>
     <section id="articulos" class="section wrap">
         <div class="section-head"><h2>¿Qué le pasa a tu pozo?</h2>
@@ -215,7 +238,7 @@
         <span class="card-image"><img src="assets/guias/cuanto-cuesta-pozo-ciego.webp" srcset="assets/guias/cuanto-cuesta-pozo-ciego-sm.webp 400w, assets/guias/cuanto-cuesta-pozo-ciego.webp 656w" sizes="(max-width: 700px) 90vw, 385px" width="656" height="368" alt="Plano de vivienda, cinta métrica y calculadora sobre la mesa de obra" loading="lazy" decoding="async"></span>
         <span class="tag">Precios y obra</span><h3>Precio de pozo ciego por metro en Buenos Aires</h3>
         <p>¿Cuánto sale hacer un pozo ciego de 4 o 6 metros? Qué cambia el costo de la mano de obra, la cámara, las conexiones y el traslado en CABA y GBA.</p><span class="inline-link">Leer artículo</span></a></div>
-        <div class="actions"><a href="guias/" class="button primary">Ver los 59 artículos</a></div>
+        <div class="actions"><a href="guias/" class="button primary">Ver los 61 artículos</a></div>
     </section>
     <section class="faq section pale">
         <div class="section-head"><h2>Preguntas frecuentes</h2></div>
@@ -242,8 +265,7 @@
       <a href="zonas/">Zonas de atención</a><a href="guias/">Guías</a>
       <a href="piscinas/">Reparación de piscinas</a><a href="albanileria/">Albañilería</a><a href="informacion/">Términos y privacidad</a></nav>
       <p>© 2026 WEC Construcciones. Todos los derechos reservados.</p>
-    </div></footer>
-    <a class="button floating wa-link" data-placement="floating" data-topic="" aria-label="Consultar por WhatsApp" href="https://wa.me/5491126174075?text=Hola%2C%20me%20contacto%20desde%20la%20p%C3%A1gina%20web%20de%20WEC.%20Me%20gustar%C3%ADa%20consultar%20por%20una%20obra." rel="noopener noreferrer" target="_blank"><svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 11.8a9.5 9.5 0 0 1-14 8.4L2 21.7l1.5-5.2a9.5 9.5 0 1 1 18-4.7Z"/><path d="M7.3 6.9q1-1 1.9.1l1.1 2.5q.2.5-1 1.5.9 2 3.9 3.5l1.1-1.3q.3-.3.8-.1l2.4 1.1c.5.3.2 1.6-.6 2.3q-1.5 1.4-4.7-.1-3.6-1.5-5.5-5.4-.95-2.5.6-4.1Z" fill="currentColor" stroke="none"/></svg></a>
+    </div><a class="button floating wa-link" data-placement="floating" data-topic="" aria-label="Consultar por WhatsApp" href="https://wa.me/5491126174075?text=Hola%2C%20me%20contacto%20desde%20la%20p%C3%A1gina%20web%20de%20WEC.%20Me%20gustar%C3%ADa%20consultar%20por%20una%20obra." rel="noopener noreferrer" target="_blank"><svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 11.8a9.5 9.5 0 0 1-14 8.4L2 21.7l1.5-5.2a9.5 9.5 0 1 1 18-4.7Z"/><path d="M7.3 6.9q1-1 1.9.1l1.1 2.5q.2.5-1 1.5.9 2 3.9 3.5l1.1-1.3q.3-.3.8-.1l2.4 1.1c.5.3.2 1.6-.6 2.3q-1.5 1.4-4.7-.1-3.6-1.5-5.5-5.4-.95-2.5.6-4.1Z" fill="currentColor" stroke="none"/></svg></a></footer>
     <dialog class="lightbox" aria-label="Foto de trabajo realizado">
       <button type="button" class="close" aria-label="Cerrar foto"><svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
       <figure><img alt=""><figcaption></figcaption></figure>

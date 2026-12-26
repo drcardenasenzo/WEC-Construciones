@@ -293,5 +293,15 @@
     "alt": "Aros de hormigón y ladrillos acopiados en el terreno de la obra",
     "keyword": "aros de cemento para pozo ciego",
     "cta": "Cotizar la obra completa"
+  },
+  "pozo-de-bombeo-cloacal": {
+    "alt": "Desagüe previsto en el piso de un subsuelo con una ventana a nivel de la vereda",
+    "keyword": "pozo de bombeo cloacal",
+    "cta": "Consultar por el desagüe"
+  },
+  "trampa-de-grasa-biodigestor": {
+    "alt": "Sifón blanco y descarga de la bacha de acero bajo la mesada de una cocina",
+    "keyword": "trampa de grasa para biodigestor",
+    "cta": "Consultar por la cocina"
   }
 }

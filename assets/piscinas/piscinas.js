@@ -45,7 +45,8 @@
       const item = items[index];
       group.querySelector('.finish').textContent = item.querySelector('span').textContent;
       selected[type] = item.dataset.name;
-      image.setAttribute('href',item.querySelector('img').getAttribute('src'));
+      const sample = item.querySelector('img');
+      image.setAttribute('href',sample.dataset.texture || sample.getAttribute('src'));
     }
     row.addEventListener('keydown',event=>{
       const cols = getComputedStyle(row).gridTemplateColumns.split(' ').length;

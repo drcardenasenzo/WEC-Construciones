@@ -85,7 +85,6 @@
         e.preventDefault(); results.firstElementChild.click();
       }
     });
-    document.querySelector('.area-finder').hidden=false;
     window.addEventListener('pageshow',update);
     update();
   }

@@ -439,7 +439,7 @@
     "servicio": "biodigestores",
     "relacionados": [
       "capacidad-biodigestor-vivienda",
-      "productos-limpieza-biodigestor",
+      "trampa-de-grasa-biodigestor",
       "biodigestor-rebalsa"
     ]
   },
@@ -560,7 +560,7 @@
     "relacionados": [
       "capacidad-biodigestor-vivienda",
       "pozo-ciego-para-bano",
-      "camara-inspeccion-camara-septica"
+      "pozo-de-bombeo-cloacal"
     ]
   },
   {
@@ -705,6 +705,30 @@
       "materiales-pozo-ciego",
       "cuanto-cuesta-pozo-ciego",
       "pozo-ciego-sin-acceso-maquina"
+    ]
+  },
+  {
+    "url": "guias/pozo-de-bombeo-cloacal/",
+    "intencion": "¿Necesito un pozo de bombeo cloacal para un baño en el sótano?",
+    "consulta": "pozo de bombeo cloacal",
+    "grupo": "Sistemas sanitarios",
+    "servicio": "camaras-septicas",
+    "relacionados": [
+      "agregar-bano-pozo-ciego",
+      "llego-cloaca-que-hacer-pozo",
+      "vuelve-agua-inodoro-pozo-ciego"
+    ]
+  },
+  {
+    "url": "guias/trampa-de-grasa-biodigestor/",
+    "intencion": "¿La pileta de la cocina necesita una trampa de grasa antes del biodigestor?",
+    "consulta": "trampa de grasa para biodigestor",
+    "grupo": "Biodigestores",
+    "servicio": "biodigestores",
+    "relacionados": [
+      "capacidad-biodigestor-vivienda",
+      "mantenimiento-biodigestor",
+      "lavarropas-biodigestor"
     ]
   }
 ]
