@@ -62,10 +62,19 @@ BY_GUIDE.update({
     'vuelve-agua-inodoro-pozo-ciego':'cambio-de-canos-cloacales',
     'capacidad-biodigestor-vivienda':'biodigestores',
     'pozo-ciego-rebalsa-cuando-llueve':'evaluacion-de-pozos',
-    'pozo-ciego-para-bano':'pozos-ciegos'
+    'pozo-ciego-para-bano':'pozos-ciegos',
+    'pintar-bordes-atermicos-pileta':'bordes-atermicos-y-solarium',
+    'porcelanato-o-venecitas-pileta':'reformas-de-piletas',
+    'pintar-sobre-venecitas-pileta':'reparacion-venecitas-y-pastina',
+    'pintura-epoxi-pileta-de-cemento':'pintura-de-piletas',
+    'pileta-pierde-agua-hasta-luz':'perdidas-de-agua',
+    'membrana-liquida-para-piletas':'impermeabilizacion-piscinas',
+    'placas-antihumedad-o-revoque':'humedad-en-paredes',
+    'renovar-bano-sin-sacar-azulejos':'reformas-de-banos'
 })
 POOL_ESTIMATE={'precio-pintar-pileta','precio-venecitas-por-metro','litros-pintura-para-pileta','pintura-para-piletas-color-arena',
-               'pintar-pileta-de-material','pintura-o-venecitas','de-pintura-a-venecitas'}
+               'pintar-pileta-de-material','pintura-o-venecitas','de-pintura-a-venecitas',
+               'pintura-epoxi-pileta-de-cemento','porcelanato-o-venecitas-pileta'}
 
 
 def path_for(key):

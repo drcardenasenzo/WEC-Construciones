@@ -14,7 +14,7 @@ from faq import FAQ
 from related import RELATIONS
 from search import SEARCH
 from services import SERVICES
-from components import guide_links, date_label, C, PRICES, price_sources, icon, wa, estimate_link, header, footer, gallery, contact, reading_image
+from components import guide_links, date_label, price_month, pipe_rate, C, PRICES, price_sources, icon, wa, estimate_link, header, footer, gallery, contact, reading_image
 from estudio import carousel, contact_card
 from home import home, service_cards, SERVICE_PHOTOS
 import piscinas, albanileria, zonas, presupuesto_piscina, oficios
@@ -115,18 +115,18 @@ def layout(path, title, description, body, kind='WebPage', article=None, topic='
     if site:
         study_assets += f'''
 <link rel="stylesheet" href="{prefix}assets/especialidad.css?v=3">
-<link rel="stylesheet" href="{prefix}assets/{site.path}/{site.path}.css?v=4">'''
+<link rel="stylesheet" href="{prefix}assets/{site.path}/{site.path}.css?v=5">'''
     if site and path == site.path+'/':
         study_assets += f'''
-<script defer src="{prefix}assets/{site.path}/{site.path}.js?v=6"></script>'''
+<script defer src="{prefix}assets/{site.path}/{site.path}.js?v=7"></script>'''
     if local or directory:
         study_assets += f'\n<link rel="stylesheet" href="{prefix}assets/zonas.css?v=2">'
     if local or (directory and with_ads):
         study_assets += f'\n<script defer src="{prefix}assets/zonas.js?v=3"></script>'
     if path==presupuesto_piscina.PATH:
         study_assets += f'''
-<link rel="stylesheet" href="{prefix}assets/piscinas/calculadora.css?v=1">
-<script defer src="{prefix}assets/piscinas/calculadora.js?v=2"></script>'''
+<link rel="stylesheet" href="{prefix}assets/piscinas/calculadora.css?v=2">
+<script defer src="{prefix}assets/piscinas/calculadora.js?v=3"></script>'''
     schema = json.dumps({'@context':'https://schema.org','@graph':graph},ensure_ascii=False).replace('</','<\\/')
     analytics = f"""<script>
     if(location.hostname===new URL('{BASE}').hostname){{
@@ -177,10 +177,10 @@ def layout(path, title, description, body, kind='WebPage', article=None, topic='
 <link rel="icon" href="{prefix}assets/{site.favicon if site else 'favicon'}.png">
 <link rel="preload" href="{prefix}assets/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{prefix}assets/fonts/poppins-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{prefix}assets/site.css?v=10">{study_assets}
+<link rel="stylesheet" href="{prefix}assets/site.css?v=11">{study_assets}
 <script type="application/ld+json">{schema}</script>
 {analytics}
-<script defer src="{prefix}assets/site.js?v=12"></script>
+<script defer src="{prefix}assets/site.js?v=13"></script>
 </head><body data-phone="{C['phone']}">
 {site.header(prefix, topic) if site else header(prefix)}
 <main id="contenido">{body}</main>
@@ -243,17 +243,29 @@ for key,s in SERVICES.items():
 
 cats = list(dict.fromkeys(a['category'] for a in ARTICLES))
 filters = ''.join(f"""<button type="button" class="filter-button" data-category="{cat}" aria-pressed="{'true' if cat=='Todas' else 'false'}">{cat} <span>{sum(cat in ('Todas',a['category']) for a in ARTICLES)}</span></button>""" for cat in ['Todas']+cats)
+# Frases coloquiales del buscador interno. No se imprimen como texto editorial.
+ALIASES={
+    'pozo-ciego-sin-camara-septica':'poner cámara séptica a pozo existente|mi baño va directo al pozo',
+    'ventilacion-pozo-ciego':'la cámara séptica lleva ventilación|burbujea la rejilla|caño de ventilación del pozo',
+    'pileta-cerca-pozo-ciego':'pozo abajo de la pileta|pozo debajo de la piscina',
+    'camara-lodos-biodigestor':'caja de lodos para biodigestor|cámara de barros',
+    'biodigestor-levantado':'biodigestor flota|el tanque se levantó',
+    'precio-pozo-ciego-y-camara-septica':'presupuesto pozo y cámara|cuánto sale pozo y cámara juntos',
+}
+
 def library_card(a):
     slug = a['slug']
     headings = [h for h,_ in a['sections']]
     query = COVERS[slug]['keyword']
     terms = ' '.join([a['title'], a['intro'], query, *SEARCH[slug], *headings])
-    return f'<div class="filter-item" data-category="{a["category"]}" data-query="{esc(query)}" data-search="{esc(terms)}">{cards([a],"../","h2")}</div>'
+    extra=f' data-aliases="{esc(ALIASES[slug])}"' if slug in ALIASES else ''
+    return f'<div class="filter-item" data-category="{a["category"]}" data-query="{esc(query)}"{extra} data-search="{esc(terms)}">{cards([a],"../","h2")}</div>'
 
 # Intercalar dudas frecuentes de distintos servicios sin alterar los índices editoriales.
 featured = ['pozo-ciego-se-llena-rapido','pozo-ciego-desmoronado','cuanto-cuesta-pozo-ciego',
             'camara-septica-pvc-o-cemento','capacidad-biodigestor-vivienda','precio-camara-septica',
-            'camara-septica-llena','pozo-ciego-para-bano','anular-pozo-ciego']
+            'camara-septica-llena','pozo-ciego-para-bano','anular-pozo-ciego',
+            'pozo-ciego-sin-camara-septica','biodigestor-aguas-grises','precio-desagote-pozo-ciego']
 library_guides = [BY[slug] for slug in dict.fromkeys([*featured, *BY])]
 allcards = ''.join(library_card(a) for a in library_guides)
 body = f"""<div class="wrap">
@@ -281,26 +293,27 @@ def references(slugs, label, url):
         assert slug in BY, slug
         SOURCES.setdefault(slug, []).append((label, url))
 
-references('pozo-ciego-desmoronado piso-hundido-cerca-pozo tapa-pozo-ciego-rota biodigestor-mal-olor construir-sobre-pozo-ciego pozo-antiguo-durante-obra olor-pozo-ciego-patio',
+references('pozo-ciego-desmoronado piso-hundido-cerca-pozo tapa-pozo-ciego-rota biodigestor-mal-olor construir-sobre-pozo-ciego pozo-antiguo-durante-obra olor-pozo-ciego-patio ventilacion-pozo-ciego',
     'Emergencias 911', 'https://www.argentina.gob.ar/seguridad/911emergencias')
-references('pozo-ciego-desmoronado pozo-antiguo-durante-obra anular-pozo-ciego olor-pozo-ciego-patio localizar-pozo-ciego camara-inspeccion-cloacal-rota',
+references('pozo-ciego-desmoronado pozo-antiguo-durante-obra anular-pozo-ciego olor-pozo-ciego-patio localizar-pozo-ciego camara-inspeccion-cloacal-rota ventilacion-pozo-ciego camara-lodos-biodigestor',
     'Espacios confinados, SRT (PDF)', 'https://www.argentina.gob.ar/sites/default/files/ft_espacios_confinados_ago2021.pdf')
-references('piso-hundido-cerca-pozo tapa-pozo-ciego-rota construir-sobre-pozo-ciego pozo-ciego-sin-acceso-maquina reparar-o-hacer-pozo-nuevo pozo-ciego-aros-o-ladrillos',
+references('piso-hundido-cerca-pozo tapa-pozo-ciego-rota construir-sobre-pozo-ciego pozo-ciego-sin-acceso-maquina reparar-o-hacer-pozo-nuevo pozo-ciego-aros-o-ladrillos pileta-cerca-pozo-ciego',
     'Prevención en obra, SRT', 'https://www.argentina.gob.ar/srt/prevencion/programas/construccion')
 references('productos-limpieza-biodigestor reactivador-pozo-ciego', 'Centro Nacional de Intoxicaciones', 'https://www.argentina.gob.ar/node/145981')
 references('pozo-ciego-rebalsa-cuando-llueve', 'Recomendaciones ante inundaciones', 'https://www.argentina.gob.ar/sinagir/riesgos-frecuentes/inundacion/que-hacer')
-references('pozo-ciego-rebalsa-cuando-llueve cada-cuanto-desagotar-pozo-ciego napa-alta-pozo-biodigestor biodigestor-rebalsa',
+references('pozo-ciego-rebalsa-cuando-llueve cada-cuanto-desagotar-pozo-ciego napa-alta-pozo-biodigestor biodigestor-rebalsa biodigestor-levantado',
     'Sistemas sépticos e inundaciones, EPA (inglés)', 'https://www.epa.gov/ground-water-and-drinking-water/septic-systems-what-do-after-flood')
 references('reactivador-pozo-ciego pozo-ciego-no-absorbe', 'Aditivos para sistemas sépticos, EPA (PDF en inglés)',
     'https://www.epa.gov/system/files/documents/2024-09/septictankadditivesfactsheet.pdf')
 references('pozo-ciego-se-llena-rapido pozo-se-llena-despues-del-desagote pozo-ciego-no-absorbe pozo-ciego-o-caneria-tapada vuelve-agua-inodoro-pozo-ciego olor-pozo-ciego-patio camara-septica-llena raices-canerias-pozo-ciego biodigestor-mal-olor',
     'Fallas en sistemas sépticos, EPA (inglés)', 'https://www.epa.gov/septic/resolving-septic-system-malfunctions')
-references('casa-sin-cloacas llego-cloaca-que-hacer-pozo pozo-ciego-para-bano anular-pozo-ciego comprar-casa-pozo-ciego camara-inspeccion-camara-septica',
+references('pozo-ciego-sin-camara-septica casa-sin-cloacas llego-cloaca-que-hacer-pozo pozo-ciego-para-bano anular-pozo-ciego comprar-casa-pozo-ciego camara-inspeccion-camara-septica',
     'Conexión a la red cloacal, AySA (PDF)', 'https://www.aysa.com.ar/media-library/usuarios/informacion_util/datos_utiles_para_el_usuario/la_red_de_desagues_cloacales.pdf')
 references('llego-cloaca-que-hacer-pozo casa-sin-cloacas', 'Marco regulatorio, art. 10', 'https://www.argentina.gob.ar/normativa/nacional/norma-125875/actualizacion')
-references('biodigestor-debajo-entrada-autos', 'Cuidado de la zona de infiltración, EPA (inglés)', 'https://www.epa.gov/septic/how-care-your-septic-system')
+references('biodigestor-debajo-entrada-autos pileta-cerca-pozo-ciego', 'Cuidado de la zona de infiltración, EPA (inglés)', 'https://www.epa.gov/septic/how-care-your-septic-system')
 references('capacidad-biodigestor-vivienda', 'Tabla de capacidades de Rotoplas Argentina', 'https://rotoplas.com.ar/catalogo/biodigestor-autolimpiable/')
-references('''profundidad-pozo-ciego ubicacion-pozo-ciego-terreno camara-septica-y-pozo-diferencias
+references('''pozo-ciego-sin-camara-septica precio-pozo-ciego-y-camara-septica ventilacion-pozo-ciego pozo-ciego-compartido-dos-casas
+    pileta-cerca-pozo-ciego biodigestor-aguas-grises profundidad-pozo-ciego ubicacion-pozo-ciego-terreno camara-septica-y-pozo-diferencias
     pozo-ciego-pozo-absorbente-pozo-negro terreno-no-absorbe-efluentes napa-alta-pozo-biodigestor
     pozo-ciego-para-bano camara-septica-pvc-o-cemento precio-camara-septica camara-septica-llena
     pozo-ciego-no-absorbe camara-inspeccion-camara-septica casa-sin-cloacas biodigestor-o-camara-septica
@@ -309,7 +322,7 @@ references('''profundidad-pozo-ciego ubicacion-pozo-ciego-terreno camara-septica
     salida-efluente-biodigestor separar-pluviales-pozo-ciego materiales-pozo-ciego como-funciona-biodigestor-domiciliario''',
     'Guía de instalaciones sanitarias domiciliarias (PDF)', 'https://www.argentina.gob.ar/sites/default/files/if-2023-141050544-apn-dnapysmop-guia.pdf')
 
-references('cuanto-cuesta-pozo-ciego precio-camara-septica precio-instalacion-biodigestor', *PRICES['fuentes']['sanitarios'])
+references('cuanto-cuesta-pozo-ciego precio-camara-septica precio-instalacion-biodigestor precio-pozo-ciego-y-camara-septica', *PRICES['fuentes']['sanitarios'])
 
 references('pozo-de-bombeo-cloacal', 'AySA, instalación de pozo de bombeo cloacal (PDF, p. 104)',
     'https://www.aysa.com.ar/media-library/usuarios/tramites_online/Guia_para_ejecucion_de_instalaciones_sanitarias_domiciliarias.pdf#page=104')
@@ -318,16 +331,47 @@ references('pozo-de-bombeo-cloacal', 'Resolución 641/2023, guía de instalacion
 references('trampa-de-grasa-biodigestor', 'Rotoplas Argentina, conexión de la pileta de cocina (PDF, p. 7)',
     'https://rotoplas.com.ar/rtp_resources/fichas-tecnicas/Manual-Biodigestor-A5.pdf#page=7')
 
+references('capacidad-camara-septica', 'Guía de instalaciones sanitarias, dimensionamiento de cámaras sépticas (PDF, p. 170)',
+    'https://www.argentina.gob.ar/sites/default/files/if-2023-141050544-apn-dnapysmop-guia.pdf#page=170')
+references('biodigestor-aguas-grises', 'Rotoplas Argentina, tratamiento de aguas residuales',
+    'https://rotoplas.com.ar/atiende-el-tratamiento-de-aguas-residuales-con-biodigestores/')
+references('camara-lodos-biodigestor', 'Rotoplas Argentina, cámara de extracción (PDF, p. 13)',
+    'https://rotoplas.com.ar/rtp_resources/fichas-tecnicas/Manual-Biodigestor-A5.pdf#page=13')
+references('precio-desagote-pozo-ciego', 'Servidos, relevamiento de desagotes en CABA y GBA',
+    'https://servidos.ar/blog/cuanto-cuesta-desagote-pozo-ciego-buenos-aires')
+references('precio-desagote-pozo-ciego', 'Todo Resuelto, alcance de un viaje',
+    'https://todoresuelto.com/blog/cuanto-cuesta-desagote-pozo-ciego-buenos-aires')
+references('pozo-ciego-compartido-dos-casas ventilacion-pozo-ciego', 'Fallas en sistemas sépticos, EPA (inglés)',
+    'https://www.epa.gov/septic/resolving-septic-system-malfunctions')
+
+def example_prices():
+    # La misma base por volumen que wellReference para 4 m y Ø 1,20 m.
+    from math import floor, pi
+    prices = PRICES['pozo']
+    volume = pi * (1.2 / 2) ** 2 * 4
+    well = floor(prices['base'] * max(1, volume / prices['volumen']) / 1000 + 0.5) * 1000
+    base = well + PRICES['camara']['septica']
+    connected = base + 3 * pipe_rate('tierra') + 2 * pipe_rate('cemento')
+    money = lambda n: f'${n:,}'.replace(',', '.')
+    return dict(mes_precios=price_month(), ejemplo_base=money(base), ejemplo_conexion=money(connected))
+
 def paragraph(body, slug):
+    if slug=='precio-pozo-ciego-y-camara-septica':
+        body=body.format(**example_prices())
     html = guide_links(body, slug, BY)
     return html.replace('al 911', 'al <a href="tel:911">911</a>').replace('0800 333 0160', '<a href="tel:08003330160">0800 333 0160</a>')
 
 def article_actions(a, placement):
     cover = COVERS[a['slug']]
     chat = wa(cover['cta'] if placement == 'intro' else 'Consultar por WhatsApp', a['title'], placement)
-    if a['slug'] in ('precio-instalacion-biodigestor','precio-camara-septica'):
+    if a['slug']=='precio-pozo-ciego-y-camara-septica':
+        return chat + estimate_link('../../','Estimar pozo y cámara','secondary',preset='pozo-y-camara')
+    if a['slug'] in ('precio-instalacion-biodigestor','precio-camara-septica','pozo-ciego-sin-camara-septica','capacidad-camara-septica'):
         return chat + estimate_link('../../','Estimar instalación','secondary',preset='biodigestor' if a['service']=='biodigestores' else 'camara')
-    if a['service']=='biodigestores' or a['slug'] in ('cada-cuanto-desagotar-pozo-ciego','camara-inspeccion-cloacal-rota','pozo-de-bombeo-cloacal'):
+    if a['service']=='biodigestores' or a['slug'] in (
+        'cada-cuanto-desagotar-pozo-ciego','camara-inspeccion-cloacal-rota','pozo-de-bombeo-cloacal',
+        'precio-desagote-pozo-ciego','ventilacion-pozo-ciego','pileta-cerca-pozo-ciego',
+        'pozo-ciego-compartido-dos-casas'):
         return chat
     if a['service']=='evaluacion-de-pozos' or a['slug'] in ('raices-canerias-pozo-ciego','separar-pluviales-pozo-ciego','camara-septica-llena'):
         # Los trabajos a medida requieren consulta. El cotizador sirve si hay obra nueva.
@@ -346,7 +390,7 @@ for i,a in enumerate(ARTICLES):
     toc = ''.join(f'<a href="#parte-{j}">{esc(h)}</a>' for j,(h,p) in enumerate(topics,1))
     checks = ''.join('<li>'+esc(t)+'</li>' for t in a['check'])
     refs = SOURCES.get(slug,[])[:]
-    if service=='biodigestores' and slug!='trampa-de-grasa-biodigestor':
+    if service=='biodigestores' and slug not in ('trampa-de-grasa-biodigestor','camara-lodos-biodigestor'):
         refs.append(('Manual de instalación y mantenimiento de Rotoplas (PDF)','https://rotoplas.com.ar/rtp_resources/fichas-tecnicas/Manual-Biodigestor.pdf'))
     sources = ' · '.join(f'<a href="{url}" target="_blank" rel="noopener noreferrer">{label}</a>' for label,url in refs)
     related = cards([ARTICLES[n] for n in RELATIONS[i]],'../../')

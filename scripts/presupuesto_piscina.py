@@ -1,5 +1,5 @@
 """Cómputo orientativo del interior de una pileta rectangular de material."""
-from components import PRICES, wa
+from components import PRICES, wa, price_month
 from estudio import carousel
 
 PATH = 'piscinas/calculadora/'
@@ -43,27 +43,28 @@ def diagram():
 def build(layout,site):
     minimum,maximum=PRICES['piscinas']['pintura']
     tiles=PRICES['piscinas']['venecitas']
-    fields=''.join(f'''<label>{text} (m)<input name="{field}" type="text" placeholder="Ej. {hint}" maxlength="6" inputmode="decimal" aria-describedby="basin-hint" autocomplete="off"></label>'''
-             for field,text,hint in [('largo','Largo','8'),('ancho','Ancho','4'),('bajo','Profundidad menor','1,2'),('alto','Profundidad mayor','1,8')])
+    fields=''.join(f'''<label><span>{text} (m)</span><input name="{field}" type="text" placeholder="Ej. {hint}" maxlength="18" inputmode="decimal" aria-describedby="basin-hint" autocomplete="off"></label>'''
+             for field,text,hint in [('largo','Largo','8'),('ancho','Ancho','4'),('bajo','Prof. menor','1,2'),('alto','Prof. mayor','1,8')])
     body=f'''<div class="wrap basin">
         <div class="basin-top"><p class="eyebrow">Pileta de hormigón · CABA y Gran Buenos Aires</p>
-          <h1>{TITLE}</h1><p>¿Cuánto puede costar renovar el interior de tu pileta? Con las medidas del fondo y las paredes podés comparar la mano de obra de dos terminaciones.</p>
+          <h1>{TITLE}</h1><p>Compará la mano de obra de pintura y venecitas para renovar tu pileta de material.</p>
         </div>
         <div class="basin-content" id="parte-1">
           {diagram()}
-          <form id="pool-quote" class="needs-js" data-costs="{minimum},{maximum},{tiles}">
+          <form id="pool-quote" class="needs-js" data-date="{price_month()}" data-costs="{minimum},{maximum},{tiles}">
             <fieldset><legend>Medidas interiores</legend>
-              <p>Para una pileta rectangular de fondo plano o con pendiente pareja. Si la profundidad es uniforme, completá solo la menor.</p>
+              <p>Usá las medidas en metros de tu pileta rectangular. Si el fondo es plano, dejá vacía la profundidad mayor.</p>
               <div class="pool-fields">{fields}</div>
               <p class="note" id="basin-hint" role="status"></p>
             </fieldset>
-            <div id="pool-out" aria-live="polite" hidden>
+            <div id="pool-out" aria-live="polite" aria-atomic="true" hidden>
               <p class="basin-total"></p><p class="basin-detail note"></p>
               <dl><div><dt>Pintura, dos manos</dt><dd id="pool-paint"></dd></div>
                 <div><dt>Colocación de venecitas</dt><dd id="pool-tiles"></dd></div></dl>
-              <p class="note">Alternativas de mano de obra en pesos, sin sumar una con otra. Valores de referencia de diciembre de 2026, sujetos a evaluación. Materiales, reparación de la base y traslado aparte. <a href="../../informacion/#precios-piscinas" target="_blank" rel="noopener">Fuentes y alcance</a></p>
+              <p class="note">Son dos alternativas de mano de obra en pesos. Referencia de {price_month()}, sujeta a evaluación. Materiales, reparaciones y traslado aparte. <a href="../../informacion/#precios-piscinas" target="_blank" rel="noopener">Fuentes y alcance</a></p>
             </div>
             {wa('Consultar sin medidas',TITLE,'piscinas-calculo')}
+            <button class="clear-measures" type="button" hidden>Limpiar medidas</button>
           </form>
           <noscript>Para calcular, activá JavaScript o {wa('consultanos por WhatsApp',TITLE,'piscinas-calculo','inline-link')}.</noscript>
         </div>
@@ -79,4 +80,4 @@ def build(layout,site):
           </section>
         </div></div>'''
     layout(PATH,TITLE,'Estimá los metros cuadrados de fondo y paredes. Compará mano de obra de pintura y colocación de venecitas en piscinas de hormigón de CABA y GBA.',body,
-           topic=TITLE,image='piscinas/agua',crumbs=[('Calculadora',PATH)],with_ads=True,modified_on='2026-12-26')
+           topic=TITLE,image='piscinas/agua',crumbs=[('Calculadora',PATH)],with_ads=True,modified_on='2026-12-27')

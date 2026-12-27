@@ -186,9 +186,9 @@ fieldset+fieldset legend{padding-top:24px}
 .pipe+.pipe{margin-top:16px}
 .pipe label{font-size:15px;font-weight:600}
 .stepper{border:1px solid #ddd;display:flex;align-items:center;gap:4px;border-radius:9px;padding:4px;line-height:1.3}
-.stepper input{appearance:textfield;width:53px;padding:5px 0;font-weight:600;text-align:right;border:0}
+.stepper input{appearance:textfield;width:76px;min-height:44px;padding:5px 0;font-weight:600;text-align:right;border:0}
 .stepper input::-webkit-inner-spin-button,.stepper input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
-.stepper button{font-size:23px;background:#fff2e8;border-radius:6px;color:#b14800;width:37px;height:37px}
+.stepper button{font-size:23px;background:#fff2e8;border-radius:6px;color:#983d00;width:44px;height:44px;flex:none;touch-action:manipulation}
 .stepper span{font-size:14px;margin-right:9px}
 .note{font-size:13px;line-height:1.55;color:#606060}
 .quote-items .note{margin-top:24px}
@@ -368,9 +368,7 @@ body:has(dialog[open]){overflow:hidden}
   .choice>span{font-size:13px;padding:13px 2px;line-height:1.35}
   .choice small,.pipe small{font-size:11px}
   .pipe label{font-size:13px}
-  .stepper input{width:49px}
   .stepper span{margin-right:3px}
-  .stepper button{width:34px;height:36px}
   legend{font-size:16px}
   .note{font-size:12px}
   .receipt h3{font-size:21px}
@@ -415,8 +413,6 @@ body:has(dialog[open]){overflow:hidden}
 @media(max-width:375px){
   .announcement-bar{font-size:9.5px}
   .announcement-bar svg{display:none}
-  .stepper button{width:30px}
-  .stepper input{width:42px}
   .choice>span,.pipe label{font-size:12px}
   .hero-sub{font-size:15px}
 }
@@ -509,7 +505,40 @@ body:has(dialog[open]){overflow:hidden}
 .quote-items fieldset>.note{clear:both;margin-top:0;margin-bottom:14px}
 .quote-items .depth>.note{margin-top:8px}
 #compute{width:100%;margin-top:24px}
-#quote-error{color:#a22512;font-size:14px;font-weight:550;margin-top:18px}
+#quote-error{color:#9e2a17;font-size:14px;font-weight:550;margin:10px 0 0;line-height:1.5}
+#quote [aria-invalid=true],#pool-quote [aria-invalid=true]{border-color:#ac3622;box-shadow:0 0 0 1px #ac3622}
+.stepper:focus-within{box-shadow:0 0 0 2px var(--deep)}
+.stepper input:focus{outline:0}
+.receipt-head{display:flex;gap:2px 12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.clear-measures,.edit-measures,#message-detail summary{font-size:14px;color:var(--deep);font-weight:600;background:transparent;min-height:44px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.clear-measures{display:block;margin:7px auto -6px;padding-inline:15px}
+#message-detail summary{line-height:44px}
+#message-detail{font-size:14px;background:var(--pale,#f5f6f7);border-radius:10px;padding-inline:12px}
+#message-detail p{padding:0 0 14px;line-height:1.55}
+#tema{overflow-wrap:anywhere}
+#quote #lines strong{flex-shrink:0}
+:where(#surface,#pool-quote,#quote,#consulta-form) :is(select,input,textarea){font-size:16px}
+#depth-hint .inline-link{display:inline-flex;align-items:center;min-height:44px}
+#quote .omit,.location .river-access{min-height:44px}
+.location .river-access{padding-block:6px}
+#consulta>.close{height:44px;width:44px}
+@media(max-width:465px){
+  .pipe{align-items:stretch;flex-direction:column;gap:5px}
+  .pipe .stepper{align-self:stretch}
+  .pipe .stepper input{flex:1;min-width:70px;text-align:center;padding-left:22px}
+  .stepper span{padding-right:8px}
+  .pipe+.pipe{margin-top:12px}
+  #quote .pipe label{font-size:14px}
+  #quote .receipt-head{display:block}
+  #quote #lines{margin-top:9px}
+  #quote #customer .button{white-space:normal}
+  #quote #lines div{flex-wrap:wrap;row-gap:0}
+  #quote #lines span{flex:1 0 105px}
+  #quote #lines strong{margin-left:auto}
+  #quote #total{font-size:clamp(22px,7vw,28px)}
+  .work-picker select,.location select{padding-left:10px;padding-right:30px;background-position:right 9px center}
+  #customer,.location,#consulta-form,.person{gap:11px}
+}
 .choice>span{padding-block:13px;font-size:14px}
 #quote-intro{margin-top:20px;font-size:15px}
 #quote-intro ul{list-style:none;margin:22px 0;padding:19px 0;border-block:1px solid var(--line);display:grid;gap:13px}
@@ -598,7 +627,7 @@ body:has(dialog[open]){overflow:hidden}
   .well-fields{gap:9px}
   .well-fields label{display:flex;flex-direction:column;justify-content:end}
   .well-fields small{display:block}
-  #lines,.work-picker select{font-size:13px}
+  #lines{font-size:13px}
   #quote #compute{white-space:normal}
 }
 .quote-anchor{display:block;scroll-margin-top:12px}

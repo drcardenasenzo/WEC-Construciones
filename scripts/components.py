@@ -45,6 +45,9 @@ def date_label(value):
     year,month,day = map(int,value.split('-'))
     return f'{day} de {months[month-1]} de {year}'
 
+def price_month():
+    return date_label(PRICES['fecha']).split(' de ',1)[1]
+
 def wa(label='Consultar por WhatsApp', context='', placement='content', style='whatsapp'):
     text = 'Hola, me contacto desde la página web de WEC. ' + ('Mi consulta es sobre «' + context + '».' if context else 'Me gustaría consultar por una obra.')
     return f'<a class="button {style} wa-link" data-placement="{placement}" data-topic="{esc(context)}" aria-label="{esc(label or "Consultar por WhatsApp")}" href="https://wa.me/{C["phone"]}?text={quote(text, safe="")}" rel="noopener noreferrer" target="_blank">{icon("wa")}{esc(label)}</a>'
@@ -122,10 +125,10 @@ def location_fields(key, *, fees=False):
     places = sorted([*TRAVEL, *PRICES['consultar']], key=lambda p:unicodedata.normalize('NFD',p.lower()))
     def option(place, km):
         fee = f' data-fee="{km * PRICES["movilidad_km"]}"' if fees and km is not None else ''
-        label = 'Capital Federal (CABA)' if place == 'Capital Federal' else place
+        label = 'CABA (Capital Federal)' if place == 'Capital Federal' else place
         if km is None:
             fee=' data-check-area'
-            label += ' · Consultar cobertura'
+            label += ' · Consultar'
         if place in {'Tigre','San Fernando','Campana','Zárate','Escobar','Ensenada','Berisso','Quilmes','Avellaneda'}:
             fee += ' data-islands'
         return f'<option value="{esc(place)}"{fee}>{esc(label)}</option>'
@@ -137,7 +140,7 @@ def location_fields(key, *, fees=False):
       <label>¿Dónde es la obra?
         <select name="zona" required>
           <option value="">Elegí una zona</option>{option('Capital Federal', PRICES['capital'])}
-          <option value="Provincia de Buenos Aires">Provincia de Buenos Aires</option>
+          <option value="Provincia de Buenos Aires">Buenos Aires (PBA)</option>
         </select>
       </label>
       <label hidden class="district">Partido
@@ -156,39 +159,43 @@ def price_sources(*keys):
                       for name,url in (PRICES['fuentes'][key] for key in keys))
 
 
+def pipe_rate(key):
+    meter = PRICES['metro']
+    extra = meter['picado_m2'] * meter['franja'] if key=='cemento' else 0
+    return round(meter['primaria'] + meter['zanjeo'] + extra)
+
+
 def calculator():
-    options = [('0','Sin cámara ni equipo'),('septica','Cámara séptica en obra'),
-               ('biodigestor','Instalar biodigestor'), ('cemento','Inspección · cemento'),
-               ('plastica','Inspección · plástica')]
+    options = [('0','Sin cámara ni equipo'),('septica','Cámara séptica'),
+               ('biodigestor','Biodigestor'), ('cemento','Inspección de cemento'),
+               ('plastica','Inspección plástica')]
     prices = {**PRICES['camara'], 'biodigestor': PRICES['biodigestor']}
     chambers = ''.join(f'<option value="{value}" data-price="{prices.get(value,0)}">{label}</option>' for value,label in options)
-    meter = PRICES['metro']
     def pipe(key, title):
-        extra = meter['picado_m2'] * meter['franja'] if key=='cemento' else 0
-        cost = round(meter['primaria'] + meter['zanjeo'] + extra)
+        cost = pipe_rate(key)
         return f"""<div class="pipe"><label for="{key}">{title}</label>
           <div class="stepper"><button type="button" data-delta="-1" aria-label="Restar un metro de {key}">−</button>
-          <input id="{key}" type="text" inputmode="decimal" name="{key}" data-price="{cost}" maxlength="8" placeholder="0" autocomplete="off">
+          <input id="{key}" type="text" enterkeyhint="done" inputmode="decimal" name="{key}" data-price="{cost}" maxlength="18" placeholder="0" autocomplete="off">
           <span>m</span><button type="button" data-delta="1" aria-label="Sumar un metro de {key}">+</button></div></div>"""
     return f"""
     <section id="presupuesto" class="section pale">
       <div class="wrap">
-        {''.join(f'<span class="quote-anchor" id="calcular-{name}"></span>' for name in ('biodigestor','camara','tendido','inspeccion'))}
+        {''.join(f'<span class="quote-anchor" id="calcular-{name}"></span>' for name in ('biodigestor','camara','tendido','inspeccion','pozo-y-camara'))}
         <div class="section-head"><h2>Calculá tu presupuesto</h2>
           <p>Elegí los trabajos y cargá las medidas de tu proyecto. Vas a ver una referencia de mano de obra en efectivo, sin materiales.</p>
         </div>
         <noscript>Activá JavaScript para calcular o {wa('consultanos por WhatsApp')}.</noscript>
         <form id="quote" hidden data-date="{date_label(PRICES['fecha'])}" data-wells="{esc(json.dumps(PRICES['pozo']))}">
-          <div class="quote-items">
+          <div class="quote-items" id="work-items">
             <fieldset class="depth"><legend>Pozo ciego con revestimiento y tapa</legend>
               <label class="omit"><input type="checkbox" name="sinPozo" aria-controls="well-measures">No necesito un pozo nuevo</label>
               <div id="well-measures">
                 <div class="well-fields">
                   <label>Profundidad
-                    <span class="dimension"><input type="text" name="profundidad" id="depth" inputmode="decimal" maxlength="8" aria-describedby="depth-hint" autocomplete="off" placeholder="Ej. 4"><span>m</span></span>
+                    <span class="dimension"><input type="text" enterkeyhint="done" name="profundidad" id="depth" inputmode="decimal" maxlength="18" aria-describedby="depth-hint" autocomplete="off" placeholder="Ej. 4"><span>m</span></span>
                   </label>
                   <label>Diámetro <small>(opcional)</small>
-                    <span class="dimension"><input type="text" name="diametro" inputmode="decimal" maxlength="6" aria-describedby="depth-hint" autocomplete="off" placeholder="{str(PRICES['pozo']['diametro']).replace('.',',')}"><span>m</span></span>
+                    <span class="dimension"><input type="text" enterkeyhint="done" name="diametro" inputmode="decimal" maxlength="18" aria-describedby="depth-hint" autocomplete="off" placeholder="{str(PRICES['pozo']['diametro']).replace('.',',')}"><span>m</span></span>
                   </label>
                 </div>
                 <p class="note" id="depth-hint">Usá el plano, sin abrir ni medir un pozo existente. Si omitís el diámetro usamos {str(PRICES['pozo']['diametro']).replace('.',',')} m solo para estimar. ¿No tenés medidas? {wa('Consultanos','definir la obra sanitaria para mi terreno','depth','inline-link')}.</p>
@@ -201,14 +208,17 @@ def calculator():
               <p class="note" id="chamber-info" aria-live="polite"></p>
             </fieldset>
             <fieldset><legend>Conexión cloacal dentro del lote</legend>
-              <p class="note">Indicá solo los tramos nuevos. Si conservás los caños, dejá los campos vacíos.</p>
+              <p class="note">Sumá solo los tramos nuevos en metros. Podés usar coma o punto. Si conservás los caños, dejá los campos vacíos.</p>
               {pipe('tierra','Sobre tierra')}{pipe('cemento','Bajo piso o cemento')}
             </fieldset>
-            <p role="alert" id="quote-error" hidden></p>
+            <p id="quote-error" role="alert" hidden></p>
             <button class="button primary" type="button" id="compute">{icon('calculator')}Generar presupuesto provisorio</button>
+            <button class="clear-measures" type="button" hidden>Limpiar medidas</button>
           </div>
           <div class="receipt" tabindex="-1" role="region" aria-label="Resumen del presupuesto">
-            <h3>Tu presupuesto provisorio</h3>
+            <div class="receipt-head"><h3>Tu presupuesto provisorio</h3>
+              <button type="button" class="edit-measures" aria-controls="work-items" hidden>Editar medidas</button>
+            </div>
             <div id="quote-intro">
               <p>Primero calculá la mano de obra. Después indicá la zona para sumar el traslado y pedir una cotización por WhatsApp.</p>
               <ul><li>{icon('receipt')}Materiales aparte</li><li>{icon('calculator')}50 % al iniciar y 50 % al terminar</li><li>{icon('tools')}Pozo habitual en hasta 5 días hábiles estimados</li></ul>
@@ -223,7 +233,7 @@ def calculator():
                 {location_fields('budget',fees=True)}
                 <details class="extra-message"><summary>Agregar un comentario (opcional)</summary>
                   <textarea name="detalle" aria-label="Comentario para WEC" rows="2" maxlength="600" placeholder="Ej. Hay que sellar un pozo viejo."></textarea></details>
-                <p class="note" id="estimate-info" role="status"></p>
+                <p class="note" id="estimate-info" role="status" aria-atomic="true"></p>
                 <button type="submit" class="button whatsapp">{icon('wa')}Enviar presupuesto por WhatsApp</button>
                 <p class="note">Revisá el mensaje en WhatsApp y pedinos la cotización definitiva.</p>
               </div>

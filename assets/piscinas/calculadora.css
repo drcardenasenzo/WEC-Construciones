@@ -17,9 +17,16 @@
 .pool-fields input{margin-top:5px;font-weight:450}
 #pool-out{border-top:1px solid var(--line);padding-top:15px;margin-top:18px}
 .basin-total{font-weight:650;color:var(--ink)}
-#pool-out dl{margin:14px 0;font-size:14px}
+#pool-out dl{margin:14px 0;font-size:14px;background:#eef7fa;padding:5px 14px;border-radius:12px}
+#pool-out dt{font-weight:550}
+#basin-hint.has-error{color:#942d11}
+#pool-quote .clear-measures{color:var(--deep)}
+#pool-quote .pool-fields input{font-size:16px}
+#pool-quote fieldset{min-inline-size:0}
+#pool-quote{min-width:0}
 #pool-out dl div{display:flex;justify-content:space-between;gap:0 15px;flex-wrap:wrap;padding:7px 0}
-#pool-out dd{font-weight:700;font-size:16px;color:var(--deep)}
+#pool-out dl div+div{border-top:1px solid #c3dfed}
+#pool-out dd{margin:0;line-height:1.45;font-variant-numeric:tabular-nums;font-weight:700;font-size:clamp(15px,1.5vw,17px);color:var(--deep)}
 #pool-quote .wa-link{width:100%;margin-top:17px;padding-inline:10px;font-size:14px}
 #pool-quote p a,.basin-notes a{color:var(--deep);font-weight:600;text-decoration:underline;text-underline-offset:4px}
 .basin-notes{max-width:790px;margin:auto}
@@ -30,7 +37,7 @@
 @media(max-width:910px){
  .basin-content{grid-template-columns:1fr;gap:24px}
  .basin{max-width:700px}
- .basin-sketch{position:static;display:flex;align-items:center;justify-content:center}
+ .basin-sketch{order:1;position:static;display:flex;align-items:center;justify-content:center}
  .basin-sketch svg{width:63%;flex:none}
  .basin-sketch figcaption{margin:0 6px;text-align:left;font-size:13px}
 }
@@ -43,7 +50,13 @@
  .basin-sketch svg{width:100%;max-height:185px}
  .basin-sketch figcaption{text-align:center;margin:4px auto 0;font-size:12px}
  .pool-fields{gap:12px}
- .pool-fields label{font-size:13px}
+ .pool-fields label{font-size:13px;line-height:1.4}
+ #pool-quote{padding:17px 14px}
+ #pool-quote fieldset>p:first-of-type{font-size:14px}
+ #pool-quote .wa-link{padding-inline:8px;white-space:normal}
+ #pool-out dd{margin-top:3px}
+ #pool-out dl{padding-inline:10px}
+ #pool-out dl div{line-height:1.4}
  .pool-fields input{padding:11px}
  #pool-out dl div{display:block}
 }

@@ -425,5 +425,75 @@
     "cta": "Consultar por la cocina",
     "consult": "Para revisar el recorrido desde la cocina, indicá si el equipo ya recibe esa descarga o si estás evaluando conectarla por primera vez.",
     "example": "Ej. El equipo recibe el baño y quiero conectar la cocina."
+  },
+  "pozo-ciego-sin-camara-septica": {
+    "alt": "Patio de una vivienda con acceso al desagüe junto a la pared del baño",
+    "keyword": "pozo ciego sin cámara séptica",
+    "cta": "Consultar por una cámara nueva",
+    "consult": "Con el plano o una foto general del patio podemos conversar sobre el trazado. La visita permite verificar las alturas y qué partes se podrían conservar.",
+    "example": "Ej. El baño va directo al pozo y quiero sumar una cámara."
+  },
+  "ventilacion-pozo-ciego": {
+    "alt": "Caño exterior de ventilación que sube junto a una pared de la vivienda",
+    "keyword": "ventilación del pozo ciego",
+    "cta": "Consultar por la ventilación",
+    "consult": "Para orientar la visita, contanos si el problema se repite al usar otro artefacto. No hace falta subir al techo para identificar una salida.",
+    "example": "Ej. La ducha burbujea desde que cerramos la galería."
+  },
+  "pozo-ciego-compartido-dos-casas": {
+    "alt": "Dos viviendas en un mismo terreno conectadas por un pasillo lateral",
+    "keyword": "pozo ciego compartido por dos casas",
+    "cta": "Evaluar los desagües de las dos casas",
+    "consult": "Si tienen un croquis del lote, puede servirnos para diferenciar el trabajo dentro de cada vivienda del tramo que comparten.",
+    "example": "Ej. Al usar el baño de adelante vuelve agua al fondo."
+  },
+  "pileta-cerca-pozo-ciego": {
+    "alt": "Pileta de material y patio con una tapa de registro junto al solárium",
+    "keyword": "pozo ciego cerca de la pileta",
+    "cta": "Revisar el patio antes de la reforma",
+    "consult": "Podés describir el sector sin acercarte a la tapa. Contanos si hay una obra en marcha para coordinar primero la evaluación del terreno.",
+    "example": "Ej. Hay una tapa antigua al lado del borde de mi pileta."
+  },
+  "biodigestor-aguas-grises": {
+    "alt": "Ducha, lavatorio y salida al patio de una vivienda con lavadero",
+    "keyword": "biodigestor para aguas grises",
+    "cta": "Consultar por las aguas grises",
+    "consult": "Contanos si querés eliminar un segundo pozo o si estás reformando el baño. Así podemos evaluar juntos qué conexiones conviene revisar.",
+    "example": "Ej. La ducha va a otro pozo que se llena seguido."
+  },
+  "camara-lodos-biodigestor": {
+    "alt": "Cámara de hormigón y tanque domiciliario antes de su colocación",
+    "keyword": "cámara de lodos del biodigestor",
+    "cta": "Consultar por la cámara de barros",
+    "consult": "Una foto de la obra antes de cerrar el patio suele decir más que una foto actual de la tapa. Usá la que tengas guardada.",
+    "example": "Ej. Hicimos el patio y quedó tapado el acceso a los lodos."
+  },
+  "biodigestor-levantado": {
+    "alt": "Sector del jardín con el registro del biodigestor elevado sobre el terreno",
+    "keyword": "biodigestor levantado por la napa",
+    "cta": "Pedir una revisión del biodigestor",
+    "consult": "Indicá si todavía hay agua acumulada o si quedó un paso comprometido. No hace falta acercarse al tanque para enviar una foto.",
+    "example": "Ej. Después de la tormenta sobresale el tanque en el patio."
+  },
+  "precio-desagote-pozo-ciego": {
+    "alt": "Camión atmosférico estacionado junto al acceso de una casa de barrio",
+    "keyword": "precio de desagote de pozo ciego",
+    "cta": "Evaluar por qué se llena seguido el pozo",
+    "consult": "Si buscás resolver una falla recurrente, contanos qué cambió entre los últimos dos retiros. Esa información ayuda a orientar la evaluación de la obra.",
+    "example": "Ej. Antes venía cada tres meses y ahora viene cada semana."
+  },
+  "capacidad-camara-septica": {
+    "alt": "Dos cámaras premoldeadas de hormigón de diferentes dimensiones con tapas de acceso",
+    "keyword": "capacidad de cámara séptica para 4 personas",
+    "cta": "Consultar qué cámara necesita mi casa",
+    "consult": "Pasá la cantidad de habitantes y si se trata de una instalación nueva o un reemplazo. Si la pieza ya está comprada, comentanos dónde se encuentra.",
+    "example": "Ej. Somos cinco y me ofrecieron una cámara de 1.000 litros."
+  },
+  "precio-pozo-ciego-y-camara-septica": {
+    "alt": "Caño y accesorio sanitario junto a un patio con dos registros en el jardín",
+    "keyword": "precio de pozo ciego y cámara séptica",
+    "cta": "Consultar por pozo y cámara juntos",
+    "consult": "Si ya recibiste una cotización, contanos si incluye los dos tramos de conexión, desde la vivienda a la cámara y desde la cámara al pozo.",
+    "example": "Ej. Quiero pozo y cámara. Hay tierra y un patio de cemento."
   }
 }

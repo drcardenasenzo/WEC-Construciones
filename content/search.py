@@ -282,8 +282,8 @@ SEARCH = {
     # Pozos existentes
     'cada-cuanto-desagotar-pozo-ciego': (
         '¿Cada cuánto se desagota un pozo ciego?',
-        'Cuándo pedir el camión atmosférico, qué incluye el precio de desagote y qué señales justifican revisar la instalación en lugar de repetir el vaciado.',
-        'cada cuánto se vacía un pozo ciego frecuencia desagote precio desagotar camión atmosférico viajes vaciar limpieza cuánto cuesta sale valor',
+        'Cuándo pedir el camión atmosférico y cómo cambia la frecuencia del vaciado según el uso, el tipo de instalación y los últimos retiros.',
+        'cada cuánto se vacía un pozo ciego frecuencia desagote desagotar camión atmosférico periodicidad vaciar mantenimiento limpieza',
     ),
     # Problemas
     'reactivador-pozo-ciego': (
@@ -315,5 +315,55 @@ SEARCH = {
         'Trampa de grasa para biodigestor y desagüe de cocina',
         'Cómo saber si la cocina necesita una cámara desengrasadora antes del biodigestor y qué revisar si la bacha desagota lento pero el baño funciona.',
         'trampa de grasa para biodigestor desagüe pileta cocina bacha cámara desengrasadora grasera interceptor de grasas instalar cañería pileta tapada aguas grises',
+    ),
+    'pozo-ciego-sin-camara-septica': (
+        '¿Se puede agregar una cámara séptica a un pozo ciego?',
+        '¿El inodoro descarga directo al pozo? Qué revisar para intercalar una cámara séptica y cómo saber si se puede conservar el pozo en el GBA.',
+        'inodoro directo al pozo negro sin cámara séptica colocar intercalar agregar cámara a pozo existente instalación sanitaria antigua costo conexiones',
+    ),
+    'ventilacion-pozo-ciego': (
+        'Ventilación del pozo ciego y de la cámara séptica',
+        'La rejilla hace ruido al tirar la cadena o aparece olor después de cerrar una galería. Cuándo revisar la ventilación cloacal en CABA y GBA.',
+        'caño de ventilación de pozo ciego respira cámara séptica venteo cloacal sale olor baño gorgoteo hace ruido rejilla inodoro sifón galería',
+    ),
+    'pozo-ciego-compartido-dos-casas': (
+        'Pozo ciego compartido por dos casas en un mismo lote',
+        '¿Por qué vuelve agua en la casa del fondo cuando usan el baño de adelante? Cómo evaluar ramales, capacidad y obras para separar desagües en el GBA.',
+        'pozo negro para dos casas mismo terreno dividir desagües dos viviendas PH frente fondo independiente ramal compartido cámara cloacal',
+    ),
+    'pileta-cerca-pozo-ciego': (
+        'Pozo ciego cerca de la pileta y bajo el solárium',
+        'Apareció una tapa junto a la pileta o cedieron los bordes. Qué revisar antes de rehacer el solárium sobre un pozo antiguo en el Gran Buenos Aires.',
+        'distancia entre pileta y pozo ciego piscina al lado de pozo negro pozo antiguo debajo solarium piso hundido borde patio cámara séptica tapada',
+    ),
+    'biodigestor-aguas-grises': (
+        'Biodigestor y aguas grises de la ducha y el lavatorio',
+        'Si la ducha y el lavatorio tienen una salida separada, qué cambia al conectarlos al biodigestor y cómo evaluar el caudal en una casa del GBA.',
+        'biodigestor aguas grises aguas jabonosas descarga del baño lavamanos lavatorio ducha aguas negras juntar desagües segundo pozo',
+    ),
+    'camara-lodos-biodigestor': (
+        'Qué hacer si falta la cámara de lodos del biodigestor',
+        '¿Tu biodigestor vino sin cámara de barros o quedó tapada al hacer el patio? Qué revisar para recuperar el acceso y cotizar la obra en el GBA.',
+        'cámara de lodos Rotoplas registro extracción de barros biodigestor autolimpiable válvula tapa perdida hacer cámara costo colocación',
+    ),
+    'biodigestor-levantado': (
+        'Biodigestor levantado tras una lluvia o inundación',
+        '¿La tapa sobresale del suelo o el tanque se inclinó después de llover? Riesgos de vaciarlo y qué revisar antes de reutilizar el biodigestor.',
+        'se levantó el biodigestor flotó con la lluvia napa alta tanque enterrado salió del suelo caños rotos hundimiento inundación reinstalar',
+    ),
+    'precio-desagote-pozo-ciego': (
+        'Precio del desagote de pozo ciego en CABA y GBA',
+        'Cuánto sale un camión atmosférico en Buenos Aires. Cómo comparar litros por viaje y adicionales, y cuándo conviene evaluar el pozo.',
+        'cuánto cuesta desagotar pozo ciego precio camión atmosférico vaciado pozo negro zona oeste sur norte litros por viaje cámara séptica vaciar',
+    ),
+    'capacidad-camara-septica': (
+        'Cámara séptica para 4, 5 u 8 personas y capacidad útil',
+        '¿Una cámara séptica de 1.000 litros sirve para tu casa? Qué datos revisar antes de comprar y cómo cambia el cálculo si se suma otra vivienda.',
+        'cuántos litros tiene que tener cámara séptica para 4 personas 5 6 8 habitantes 500 600 1000 1100 litros plástico cemento volumen familia casa',
+    ),
+    'precio-pozo-ciego-y-camara-septica': (
+        'Precio de pozo ciego y cámara séptica con conexión',
+        'Ejemplo con pozo, cámara, caños y traslado en el Gran Buenos Aires. Estimá la mano de obra con las medidas del proyecto.',
+        'pozo ciego y cámara séptica precio instalación completa hacer pozo negro con cámara y caños cuánto cuesta los dos juntos mano de obra terminada presupuesto',
     ),
 }

@@ -1,5 +1,11 @@
 """Consultas de reparación. Cada clave corta es estable para los enlaces relacionados."""
 SOURCES = {
+    'techo': ('Sika Argentina, limitaciones de Sikalastic TEC (PDF, p. 3)', 'https://arg.sika.com/content/dam/dms/ar01/5/sikalastic_tec.pdf#page=3'),
+    'nicho': ('Anderson, pérdidas por la canalización del foco (en inglés)', 'https://www.leaktools.com/light-tester.html'),
+    'esmalte': ('Rust-Oleum, pintura epoxi para piscinas (PDF en inglés)', 'https://www.rustoleum.com/-/media/DigitalEncyclopedia/Documents/RustoleumUSA/TDS/English/IBG/High%20Performance/High_Performance_Pool_Paint_RO108_GDH872_0517.ashx'),
+    'sobrevidrio': ('Plavicon, consulta sobre pintura de venecitas', 'https://www.plavicon.com/web/bo/respuestas-preguntas-frecuentes?highlight=558&page=284'),
+    'antideslizante': ('Rosa Gres, terminaciones antideslizantes', 'https://rosagres.com/suelos-exterior-antideslizantes/'),
+    'porcelanico': ('Rosa Gres, reformas de piscinas con porcelanato', 'https://rosagres.com/rehabilitacion-piscinas/'),
     'sarro': ('Cerámica San Lorenzo, eflorescencias en las juntas', 'https://assistant.ceramicasanlorenzo.com.ar/recursos/eflorescencias-por-que-aparecen-depositos-blancos-sobre-los-revestimientos'),
     'cal': ('Salud Pública de Illinois, dureza del agua (PDF en inglés, p. 14)', 'https://idph.illinois.gov/envhealth/pdf/course.pdf#page=14'),
     'solarium': ('Tersuave, pisos atérmicos', 'https://tersuave.com.ar/productos/piscinas-pisos-atermicos/'),
@@ -270,7 +276,7 @@ guide('skimmer','pierde-agua-hasta-skimmer','Grietas y pérdidas','skimmer',
 ('El detalle que cambia el costo',
 'Una boca debajo de una pieza especial de borde tiene un acceso distinto al de otra con una zona libre detrás. Antes de decidir el reemplazo conviene incluir en el alcance la recuperación de la pared y del borde que pudiera afectar el trabajo.')],
 'Consultar por el skimmer','¿A qué altura queda el agua?','Si tenés una foto de la pared completa, mandala junto con otra donde se vea la línea de agua. Mencioná si se cambió el marco, la bomba o el revestimiento hace poco.',
-'filtros fuga','filtro agua rejilla','contacto')
+'filtros fuga','filtro reflector rejilla','contacto')
 
 guide('imper','impermeabilizar-piscina-de-material','Grietas y pérdidas','esquina',
 'Impermeabilizar una pileta de material antes de revestir',
@@ -287,7 +293,7 @@ guide('imper','impermeabilizar-piscina-de-material','Grietas y pérdidas','esqui
 ('Qué acordar antes de cubrir la base',
 'Pedí que se indique qué sectores se van a tratar y en qué momento se verificará el resultado antes de ocultarlos con el acabado. Si hay que intervenir también una conexión, es importante establecer la secuencia entre ese trabajo y el revestimiento.')],
 'Consultar por impermeabilización','¿Qué se intentó hasta ahora?','Si la pileta se impermeabilizó antes, contanos en qué zona, con qué terminación y cuánto tiempo pasó hasta que apareció el problema actual.',
-'imper ven napa','grieta agua paso','obra')
+'imper ven napa','grieta agua membrana','obra')
 
 guide('revoque','revoque-pileta-desprendido','Grietas y pérdidas','pared',
 'El revoque de la pileta se desgrana o se desprende',
@@ -338,7 +344,7 @@ guide('elegir','pintura-o-venecitas','Venecitas','venecitas',
 ('Cómo comparar los plazos',
 'Si pensás usar la pileta en una fecha concreta, pedí el calendario de cada alternativa hasta el llenado. Un trabajo de dos días puede exigir más espera que uno de cuatro si los materiales tardan más en curar. Si el plazo es ajustado, conviene definir prioridades antes de empezar a retirar el acabado.')],
 'Comparar terminaciones','¿Qué te gustaría cambiar?','Decinos si buscás corregir un problema repetido, cambiar el color o reducir los repintados. Con la terminación actual y las medidas aproximadas podemos orientar las alternativas.',
-'ven pint','paso pintar metro','areas')
+'ven pint','paso porcelanico metro','areas')
 
 guide('sarro','manchas-blancas-venecitas','Venecitas','sarro',
 'Manchas blancas y sarro en las venecitas de la pileta',
@@ -372,7 +378,7 @@ guide('guarda','guarda-venecitas-pileta-pintada','Venecitas','venecitas',
 ('Cómo pedir una cotización comparable',
 'En 20 metros de perímetro, una guarda de 15 cm ocupa 3 m². Si pasa a 30 cm, se necesitan 6 m² antes de considerar recortes. Pedí que se indique el alto de la banda, la [superficie de venecitas](precio-venecitas-por-metro), la preparación de la base y si habrá que retocar la pintura que se conserva.')],
 'Consultar por una guarda','¿Qué parte querés revestir?','Indicá el largo y el ancho aproximados, si hay escalones en la zona y qué pintura tiene la pileta. Podés elegir un color en el muestrario.',
-'ven juntas','metro paso sarro','institucional')
+'ven juntas','metro paso pintarVidrio','institucional')
 
 guide('calor','borde-atermico-calienta','Bordes','solarium',
 'El borde atérmico de la pileta quema, ¿se puede recuperar?',
@@ -389,7 +395,7 @@ guide('calor','borde-atermico-calienta','Bordes','solarium',
 ('Recuperar un tramo o renovar todo',
 'Si el desgaste se concentra en el acceso, se puede comparar la intervención de esa zona con la del perímetro completo. Pedí que se distinga la preparación, la terminación y el tiempo de espera para volver a transitar el borde.')],
 'Consultar por el borde','¿Se aplicó algo sobre las baldosas?','Si tenés el nombre de la pintura anterior o una foto de una pieza guardada, podés adjuntarla. Contanos qué parte recibe más sol.',
-'solarium borde','borde junta charco','areas')
+'solarium borde','borde pintarBorde charco','areas')
 
 guide('junta','junta-abierta-borde-pileta','Bordes','solarium',
 'Se abrió la junta entre el borde de la pileta y el piso',
@@ -593,7 +599,7 @@ guide('repintado','pasar-caucho-a-pintura-al-agua','Pintura','cambio-pintura',
 ('Cómo comparar las alternativas de repintado',
 'Pedí que te indiquen cuánto costaría conservar el sistema actual, si todavía es viable, y qué trabajos adicionales requeriría pasar al agua. En el [presupuesto del pintor](precio-pintar-pileta) deberían quedar separados el retiro de capas, la reparación de la base y el pintado. Preguntá también cuánto tiempo habría que dejar la pileta sin uso en cada caso.')],
 'Evaluar el cambio de pintura','¿Conservás la lata o la factura?','Contanos en qué localidad está la pileta, cuándo se pintó y por qué querés cambiar el producto. En WhatsApp podés sumar una foto de la etiqueta o del sector que se levanta. No hace falta vaciar la pileta para consultar.',
-'compatibilidad acrilico','arena descascara precio-pintura','contacto',published='2026-12-26')
+'compatibilidad acrilico','arena descascara pinturaEpoxi','contacto',published='2026-12-26')
 
 guide('tipoPastina','pastina-para-pileta-epoxi-o-cementicia','Venecitas','pastina-piscina',
 'Pastina para pileta con venecitas, ¿epoxi o cementicia?',
@@ -628,6 +634,102 @@ guide('arena','pintura-para-piletas-color-arena','Pintura','pileta-arena',
 'Pedí una muestra seca del producto real junto a una pieza del borde o una foto de tu solárium. Así podés comparar el tono que quedará visible por encima del agua. Para la parte sumergida, buscá una referencia de profundidad y luz parecidas. La decisión de vaciar la pileta para trabajar requiere revisar antes las condiciones del terreno.')],
 'Consultar por un cambio de color','¿Qué color y qué pintura tiene hoy?','Mandanos localidad, largo y ancho aproximados, una vista general y, si la tenés, una foto del envase anterior. Aclará si querés cambiar solo el color o también reparar sectores descascarados.',
 'arena luz compatibilidad','repintado precio-pintura tonos','contacto',published='2026-12-26')
+
+guide('pintarBorde','pintar-bordes-atermicos-pileta','Bordes','pintar-borde-atermico',
+'¿Se pueden pintar los bordes atérmicos de la pileta?',
+'Se descascara el borde atérmico de mi pileta, ¿lo puedo pintar?',
+'pintura para pisos atérmicos',
+'pintar bordes atérmicos de piscina baldosas porosas loseta descascarada solarium manchado antideslizante pintura que se pela',
+'Cómo distinguir una capa de pintura levantada de una baldosa que se desgrana junto al agua.',
+'En el borde de la pileta se levantan cascaritas y abajo aparece un color distinto. Si lo que se pela es una pintura anterior, puede evaluarse una renovación del acabado. Si se desprenden granos de la propia loseta o se mueve al pisarla, el trabajo empieza por la pieza y su apoyo.',
+[
+('Qué se ve en el sector gastado', 'En una esquina descascarada a veces queda una película fina sobre una base que conserva su forma. En cambio, si la pieza perdió espesor, tiene un canto roto o está partida, cubrirla de color deja ese daño debajo. Con una foto de cerca de un desprendimiento ya visible y otra del borde completo se puede orientar la consulta.'),
+('¿Sirve la pintura que sobró del interior de la pileta?', 'Los bordes reciben sol, tránsito descalzo y salpicaduras. Existen recubrimientos que indican expresamente su uso en pisos atérmicos. Para elegir uno hay que verificar la superficie admitida y si es compatible con la capa anterior. También interesa cómo se comporta mojado. Un acabado liso puede alterar el agarre de la baldosa.'),
+('Cuando el deterioro se concentra en una esquina', 'Si coincide con un sector donde [quedan charcos después de usar la pileta](charcos-solarium-pileta), conviene revisar la pendiente y las juntas. Si hay [baldosas que se mueven](bordes-atermicos-flojos), el colocador debe comprobar la base. En ambos casos, el origen del daño puede quedar fuera del trabajo de pintura.'),
+('Cómo pedir precio por borde y solárium', 'Para una guarda angosta sirve informar los metros de perímetro y el ancho de las piezas. Si también querés renovar el solárium, indicá su superficie aparte. Pedí que la propuesta distinga preparación del acabado existente, reposición de piezas y pintura. Si solo se trata una franja, conviene acordar cómo se resolverá la diferencia de tono.')],
+'Consultar por mis bordes','¿Se levanta la pintura o se rompe la baldosa?',
+'Decinos si el borde ya se pintó, en qué sector empezó el desgaste y si también querés renovar el solárium. Podés usar las medidas del plano.',
+'solarium borde','borde calor solarium','contacto',published='2026-12-27')
+
+guide('porcelanico','porcelanato-o-venecitas-pileta','Reformas','porcelanato-piscina',
+'Porcelanato o venecitas para revestir una pileta',
+'¿Conviene revestir mi pileta de material con porcelanato o con venecitas?',
+'porcelanato para piscinas',
+'revestimiento para piletas de material cerámica para piscinas porcelánico piscina de hormigón baldosas grandes mosaico vítreo venecitas placas escalones',
+'Qué cambia con las curvas, los escalones y las juntas al elegir el revestimiento de una pileta existente.',
+'Te gustó una pileta con placas grandes de aspecto piedra y querés ese efecto en la tuya. Antes de decidir por el color, mirá cómo se unen las paredes con el fondo. En una pileta con curvas cerradas y escalones redondeados, la forma puede pesar tanto como el precio por metro cuadrado.',
+[
+('Una misma superficie, dos trabajos distintos', 'Pensá en dos piletas de ocho por cuatro. Una tiene paredes rectas y suelo plano. La otra tiene una escalera romana y una media caña amplia en todo el perímetro. En la segunda, las placas grandes pueden exigir cortes o piezas especiales. El mosaico de formato chico suele adaptarse mejor a los cambios de plano, aunque deja más juntas a la vista.'),
+('Qué significa que un porcelanato sea apto para piscina', 'La ficha del fabricante debe contemplar el uso previsto bajo el agua. Una pieza para el exterior del patio puede tener otras condiciones de uso. Para escalones y accesos también hay que evaluar el agarre con el pie descalzo y mojado, la visibilidad del canto y la manera de rematar cada borde.'),
+('¿Se puede conservar la base actual?', 'Al pasar de una pileta pintada a una revestida, el colocador revisa la firmeza, la planeidad y la impermeabilización del soporte. El espesor final modifica el encuentro con luces, retornos y skimmer. Si hay pérdidas, primero corresponde [ubicar por dónde se va el agua](pileta-pierde-agua), porque cambiar la terminación puede ocultar la señal.'),
+('Qué comparar en dos presupuestos', 'Pedí que ambos contemplen la misma preparación y separen cortes, remates, adhesivo, juntas y piezas de reposición. La [referencia de colocación de venecitas por metro](precio-venecitas-por-metro) sirve para esa alternativa. Para estimar porcelanato hace falta conocer el formato elegido y cómo se distribuye en la pileta real.')],
+'Comparar revestimientos','¿Tu pileta tiene curvas o escalones?',
+'Contanos qué revestimiento tiene hoy. Si ya elegiste una pieza, mandanos la medida y el modelo junto con una foto general para evaluar los encuentros.',
+'porcelanico antideslizante ven','paso metro elegir','obra',published='2026-12-27')
+
+guide('pintarVidrio','pintar-sobre-venecitas-pileta','Venecitas','pintar-venecitas',
+'¿Se pueden pintar las venecitas de una pileta?',
+'Quiero cambiar el color de las venecitas, ¿se pueden pintar sin sacarlas?',
+'pintar sobre venecitas de pileta',
+'pintura para venecitas piletas pintar mosaico vítreo cambiar color guarda piscina con venecitas pintadas vidrio pastina',
+'Por qué importa distinguir vidrio, pastina y depósitos blancos antes de cubrir los mosaicos de una piscina.',
+'La pileta quedó oscura y querés aclararla sin levantar todas las venecitas. Antes de comprar pintura, buscá dos indicaciones en la ficha. El sistema tiene que admitir mosaico vítreo como base y estar previsto para inmersión en piscinas. Muchas pinturas para piletas de cemento no cubren esa combinación.',
+[
+('Una muestra seca puede engañar', 'En una misma plancha hay dos superficies muy diferentes. El vidrio es liso y poco absorbente. La junta cementicia puede absorber agua y tener sectores gastados. Una capa que se ve pareja el primer día puede adherirse de manera distinta a cada una. La denominación “epoxi” por sí sola tampoco confirma que el producto sirva para ese conjunto.'),
+('Si el cambio de tono apareció con el tiempo', 'Cuando la franja de la línea de agua se ve blanquecina, puede haber depósitos sobre la cara del mosaico. Si se dibuja una cuadrícula oscura, puede estar cambiando la junta. Distinguir [manchas y sarro](manchas-blancas-venecitas) de una [pastina deteriorada](renovar-pastina-venecitas) evita pedir un cambio de color de toda la pileta por un problema localizado.'),
+('Qué alternativas hay si el color nunca te gustó', 'Con el revestimiento bien adherido puede evaluarse cambiar una guarda o renovar las juntas cuando su estado lo justifica. Cambiar el tono de la junta modifica el contraste, pero el vidrio conserva su color. Para un cambio completo se compara el retiro con un sistema de revestimiento compatible que un colocador pueda respaldar.'),
+('Si alguien ya pintó y ahora se despega', 'La visita debe determinar hasta dónde llega la capa floja y si al retirarla se comprometen las juntas o las piezas. Si además hay [venecitas que se caen](venecitas-despegadas), el presupuesto debería distinguir la recuperación del soporte de la terminación que se elija después.')],
+'Consultar por mis venecitas','¿Buscás otro color o ya se está pelando la pintura?',
+'Mandanos una foto del conjunto y otra del detalle que ya se ve desde el borde. Si tenés el nombre del producto usado, incluilo en la consulta.',
+'sobrevidrio ven epoxi','sueltas sarro pastina','areas',published='2026-12-27')
+
+guide('pinturaEpoxi','pintura-epoxi-pileta-de-cemento','Pintura','epoxi-pileta',
+'Pintura epoxi para piletas de cemento ya pintadas',
+'¿Puedo pasar a pintura epoxi si mi pileta de cemento ya está pintada?',
+'pintura epoxi para piletas de cemento',
+'pintura epóxica para piscinas de hormigón dos componentes esmalte epoxi sobre caucho acrílico repintado pintura vieja mano de obra',
+'Qué hay que verificar en la pintura vieja y en el cemento antes de presupuestar un sistema de dos componentes.',
+'Si ya pintaste la pileta varias veces y cada verano aparece una ampolla nueva, cambiar a epoxi puede parecer una salida. Antes de elegir el producto, el pintor necesita saber qué capa está fallando. Si la que se suelta es la primera, el acabado nuevo se iría con todo lo que tiene debajo.',
+[
+('Qué quiere decir “dos componentes”', 'En estos revestimientos, la base y el endurecedor reaccionan al mezclarse. El tiempo útil para aplicarlos y el curado dependen de la ficha y de las condiciones de obra. Hay formulaciones para usos muy distintos. Que un esmalte epoxi resista el tránsito en un garaje no dice si se puede usar en una piscina de cemento bajo el agua.'),
+('Qué pasa si antes había caucho o acrílico', 'Importa la compatibilidad entre el esquema elegido y lo que ya está adherido. Si guardaste una foto de la lata o la factura del último trabajo, sirve para identificar la familia de pintura. Cuando hay capas de origen incierto, el profesional evalúa adherencia y puede tener que cotizar la remoción antes de repintar.'),
+('El cemento quedó a la vista en algunas manchas', '¿Se ve una base lisa o se desarma el revoque junto con la pintura? En el segundo caso hay que revisar el [estado del revoque](revoque-pileta-desprendido). Si las ampollas vuelven siempre en el mismo punto, también interesa descartar humedad que llegue desde atrás del revestimiento. Son trabajos diferentes a dar otra mano.'),
+('Cómo leer la propuesta de pintura', 'Pedí el nombre del sistema, preparación, reparaciones incluidas y plazo de curado antes de [volver a llenar la pileta](cuando-llenar-piscina-reparada). El valor de pintura por superficie de la calculadora es una referencia general. Un cambio de sistema con retiro de capas necesita su propia cotización.')],
+'Consultar por un cambio de pintura','¿Sabés con qué pintaron la pileta la última vez?',
+'Si conocés las medidas y el producto anterior, pasanos esos datos. Contanos también si las ampollas aparecen en las paredes o en el fondo.',
+'esmalte amp compatibilidad','repintado descascara llenar','institucional',published='2026-12-27')
+
+guide('reflector','pileta-pierde-agua-hasta-luz','Grietas y pérdidas','luz-pileta',
+'La pileta pierde agua hasta la altura del foco',
+'La pileta pierde agua hasta la luz, ¿la fuga puede estar en el reflector?',
+'pileta pierde agua hasta la luz',
+'pérdida de agua por el foco de la piscina reflector luz led nicho caño cable lámpara sumergida filtración pared de pileta baja nivel',
+'Qué puede perder alrededor del reflector y por qué conviene revisar también los otros accesorios a esa altura.',
+'Si el agua baja y parece detenerse a la altura del reflector, ese nivel orienta la búsqueda. Puede haber una pérdida alrededor del alojamiento, en el conducto del cable o en otra pieza a la misma altura. Por el riesgo eléctrico, mantené la pileta fuera de uso y pedí una revisión profesional sin tocar la luz ni entrar al agua.',
+[
+('Tres lugares distintos alrededor de una luz', 'En algunos modelos hay un hueco empotrado en el hormigón que aloja la luminaria. El encuentro entre esa pieza y la pared, el interior del alojamiento y el paso del cable son puntos diferentes. Según el diseño, puede ser normal que haya agua detrás del frente del reflector. Es distinto que entre agua a una parte que debería estar sellada.'),
+('La mancha de la pared no coincide con el foco', 'Una filtración puede viajar por detrás del revestimiento antes de aparecer en otro sector. Si cerca hay una boquilla o [la boca del skimmer](pierde-agua-hasta-skimmer), también entran en la revisión. Sirve contar si la pérdida cambió después de sustituir la luz o de renovar la guarda de venecitas.'),
+('Quién verifica la instalación', 'Un electricista habilitado debe ocuparse de la seguridad eléctrica y de cualquier intervención que afecte cables, conexiones o luminarias. El especialista en pérdidas puede localizar el paso de agua y distinguir un problema en el conducto de una fisura de la pared. Evitá hacer pruebas con la bomba o la iluminación y no desmontes el frente.'),
+('Qué incluir en el presupuesto', 'Si la pérdida se limita al encuentro con la pared, el trabajo de pileta puede concentrarse alrededor del nicho. Si afecta el conducto, puede hacer falta acceso desde el solárium. Preguntá si la propuesta contempla el diagnóstico, la intervención eléctrica, la reposición de la terminación y el control posterior.')],
+'Consultar por una posible pérdida','¿A qué altura notaste que dejó de bajar el agua?',
+'Mandanos una foto que ya tengas y comentanos si se cambió el reflector o se reparó la pared hace poco. No hace falta repetir la prueba.',
+'nicho electrica fuga','skimmer filtro agua','contacto',published='2026-12-27')
+
+guide('membrana','membrana-liquida-para-piletas','Grietas y pérdidas','membrana-piscina',
+'¿Sirve la membrana líquida de techos para piletas?',
+'Me sobró membrana líquida del techo, ¿sirve para una pileta que pierde agua?',
+'membrana líquida para piletas',
+'membrana líquida para piletas de natación pintar pileta con membrana impermeabilizante para piscinas inmersión permanente bajo venecitas',
+'Qué significa que una membrana admita inmersión permanente y cuándo hace falta otro sistema bajo las venecitas.',
+'Que una membrana impermeabilice el techo de la casa no garantiza que pueda quedar bajo el agua de la pileta. Para evaluar ese uso, la ficha debe indicar si admite inmersión permanente, sobre qué base se aplica y si puede quedar expuesta o necesita un revestimiento encima.',
+[
+('La diferencia entre lluvia e inmersión', 'En una terraza, el agua debería escurrir hacia el desagüe. En una pileta, el fondo y buena parte de las paredes quedan sumergidos durante meses. Por ejemplo, la ficha de Sikalastic TEC excluye expresamente la inmersión permanente. Esa restricción corresponde a ese producto. Otras formulaciones tienen usos distintos, incluso dentro de la misma marca.'),
+('Cuando el presupuesto dice “membrana y venecitas”', 'En ese caso la impermeabilización va debajo de la terminación. Conviene pedir el nombre del sistema y confirmar que el adhesivo sea compatible con la capa que va a recibirlo. Si una membrana se despega de la pintura anterior, también se puede desprender el mosaico que se colocó arriba.'),
+('Qué pasa si la pileta pierde solo al filtrar', 'Un recubrimiento interior difícilmente resuelva una pérdida en una conexión o en el circuito de filtrado. Si ya observaste que [baja más el agua con la bomba en marcha](pierde-agua-al-filtrar), comentáselo al técnico. Puede ser más útil empezar por revisar ese circuito que cotizar todos los metros del fondo y las paredes.'),
+('Si ya aplicaron una membrana y se ampolló', 'Guardá el dato del producto y la fecha de llenado. La revisión tiene que distinguir una falla de adherencia, humedad desde el exterior o una [grieta que sigue moviéndose](grietas-pileta-de-material). Para comparar propuestas, fijate si incluyen retirar la capa dañada, reparar la base y resolver las uniones con caños y accesorios.')],
+'Revisar la impermeabilización','¿La membrana ya está puesta o te la ofrecieron?',
+'Pasá el nombre del producto si lo tenés. Contanos dónde aparece el daño, si la pileta pierde agua y qué terminación querés conservar.',
+'techo imper','imper filtro grieta','obra',published='2026-12-27')
 
 SLUGS = {g['key']:g['slug'] for g in GUIDES}
 for guide_data in GUIDES:

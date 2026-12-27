@@ -35,10 +35,14 @@ input:focus,textarea:focus,select:focus{border-color:#357c6b;box-shadow:0 0 0 3p
 .measure{display:grid;grid-template-columns:1fr 1fr;background:white;overflow:hidden;box-shadow:var(--shadow);border-radius:20px;max-width:1030px;margin:auto}
 .measure-photo{position:relative;min-height:280px}
 .measure-photo img{position:absolute;width:100%;height:100%;inset:0;object-fit:cover}
-#surface{display:grid;gap:20px;padding:clamp(24px,3vw,45px);min-width:0}
+#surface{display:grid;gap:17px;padding:clamp(24px,3vw,45px);min-width:0}
 #surface label{display:block;font-size:14px;font-weight:650;min-width:0}
 #surface :is(select,input){display:block;width:100%;min-width:0;font-weight:450;margin-top:5px}
-#surface [aria-invalid=true]{border-color:#a32513}
+#surface [aria-invalid=true]{border-color:#a32513;box-shadow:0 0 0 1px #a32513}
+#surface .clear-measures{margin-block:-12px -9px;color:var(--petroleo)}
+#surface #selected-work{margin-top:-9px}
+#surface .dimensions input,#surface select{font-size:16px}
+#surface select{padding-left:10px;padding-right:30px;background-position:right 8px center}
 .dimensions{display:grid;gap:16px;grid-template-columns:1fr 1fr}
 .surface-result{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;color:var(--petroleo);background:#edf6f1;padding:18px;gap:6px 14px;border-radius:11px;font-weight:600;font-size:14px}
 .surface-result output{font:700 clamp(22px,2vw,26px)/1.1 var(--heading);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
@@ -49,7 +53,7 @@ input:focus,textarea:focus,select:focus{border-color:#357c6b;box-shadow:0 0 0 3p
 @media(min-width:961px) and (max-width:1200px){.brand{font-size:21px;gap:7px}.brand small{font-size:10px;padding-left:7px}}
 @media(max-width:850px){
   .measure{grid-template-columns:1fr;max-width:530px}
-  .measure-photo{min-height:0;aspect-ratio:2.5}
+  .measure-photo{min-height:0;aspect-ratio:2.5;order:1}
   #surface{gap:15px}
 }
 @media(max-width:700px){
@@ -63,6 +67,6 @@ input:focus,textarea:focus,select:focus{border-color:#357c6b;box-shadow:0 0 0 3p
 }
 @media(max-width:360px){.brand{font-size:16.5px}.brand small{font-size:8.5px;letter-spacing:.05em}}
 .surface-cost{display:grid;gap:4px;color:var(--petroleo);font-size:14px;font-weight:600}
-.surface-cost strong{font:600 clamp(19px,2vw,24px)/1.25 var(--heading);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.surface-cost strong{font:650 clamp(17px,2vw,23px)/1.25 var(--heading);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .surface-cost small{font-size:12px;line-height:1.55;color:#47605b;font-weight:500}
 .surface-cost a{text-decoration:underline;text-underline-offset:2px}

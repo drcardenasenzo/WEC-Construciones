@@ -13,7 +13,9 @@ function surface(width, height) {
 function laborRange(area, range) {
   if (!Number.isFinite(area) || area<1 || area>500 || !Array.isArray(range) || range.length!==2 ||
       !range.every(x=>Number.isSafeInteger(x) && x>0) || range[0]>range[1]) return null;
-  return range.map(rate=>Math.round(area*rate));
+  // Trabajar en cm² evita que un importe terminado en medio peso se redondee hacia abajo.
+  const cm2 = Math.round(area * 10000);
+  return range.map(rate=>Math.round(cm2*rate/10000));
 }
 if (typeof module !== 'undefined') {
   module.exports = surface;
@@ -27,6 +29,10 @@ if (typeof document !== 'undefined') (() => {
   const hint = form.querySelector('.measure-hint');
   const result = form.querySelector('output');
   const contact = form.querySelector('.wa-link');
+  const buttons = [...document.querySelectorAll('.wa-link')].filter(el =>
+    el === contact || el.matches('.floating, .header-cta, [data-placement="albanileria-contacto"]'));
+  const original = new Map(buttons.map(el=>[el,el.dataset.topic]));
+  const clear = form.querySelector('.clear-measures');
   const num = value => value.toLocaleString('es-AR', {maximumFractionDigits:4});
   const examples = [
     ['revoque','Revoque de una pared de ladrillo'],
@@ -36,6 +42,8 @@ if (typeof document !== 'undefined') (() => {
   ];
   function render() {
     const isWall = trabajo.selectedIndex < 2;
+    clear.hidden = !ancho.value && !segunda.value;
+    form.querySelector('#selected-work').textContent=trabajo.value+'. Medí una sola '+(isWall?'cara de la pared.':'superficie rectangular.');
     label.textContent = isWall ? 'Alto (m)' : 'Largo (m)';
     const [img,alt] = examples[trabajo.selectedIndex];
     const path = '../assets/albanileria/'+img;
@@ -55,22 +63,31 @@ if (typeof document !== 'undefined') (() => {
     result.value = calc ? num(calc.area)+' m²' : '— m²';
     const dims = calc ? ' · '+num(calc.width)+' m × '+num(calc.height)+' m · '+num(calc.area)+' m² aproximados' : '';
     const cost = form.querySelector('.surface-cost');
-    const limits = calc && laborRange(calc.area,trabajo.selectedOptions[0].dataset.range.split(',').map(Number));
+    const limits = calc && calc.width<=500 && calc.height<=500 && laborRange(calc.area,trabajo.selectedOptions[0].dataset.range.split(',').map(Number));
     const values = limits ? '$'+num(limits[0])+' a $'+num(limits[1]) : '';
     cost.hidden=!limits;
     cost.querySelector('strong').textContent=values;
-    if (calc && !limits) hint.textContent='Para esta superficie, consultanos por el alcance y la mano de obra.';
-    const topic = 'Albañilería · '+trabajo.value+dims+(values?' · Mano de obra estimada de '+values+' sin materiales ni traslado (dic. 2026)':'');
-    contact.dataset.topic = topic;
+    if (calc && !limits) hint.textContent='Para estas medidas cotizamos en forma personalizada. Podés enviarlas por WhatsApp.';
+    const headline = 'Albañilería · '+trabajo.value+dims;
+    const topic = headline+(values?' · Mano de obra provisoria de '+values+' en pesos, sin materiales, traslado, retiro ni preparación ('+form.dataset.date+')':'');
     contact.lastChild.textContent = calc ? 'Consultar por esta superficie' : 'Consultar sin medidas';
     contact.removeAttribute('aria-label');
-    const url = new URL(contact.href);
-    url.searchParams.set('text','Hola, me contacto desde WEC Construcciones. Quisiera un presupuesto para '+topic+'.');
-    contact.href = url.href;
+    for (const el of buttons) {
+      el.dataset.topic = calc || el===contact ? topic : original.get(el);
+      el.dataset.summary = values ? headline : '';
+      const url = new URL(el.href);
+      url.searchParams.set('text','Hola, me contacto desde WEC Construcciones. Quisiera un presupuesto para '+el.dataset.topic+'.');
+      el.href = url.href;
+    }
   }
+  clear.addEventListener('click',()=>{
+    ancho.value=segunda.value='';
+    render();
+    ancho.focus();
+  });
   form.addEventListener('input',render);
-  trabajo.addEventListener('change',render);
-  form.addEventListener('submit',event=>{event.preventDefault();render();contact.focus()});
+  form.addEventListener('change',render);
+  form.addEventListener('submit',event=>{event.preventDefault();render();(form.querySelector('[aria-invalid=true]') || (!ancho.value.trim() && ancho) || (!segunda.value.trim() && segunda) || contact).focus()});
   function preset() {
     const option=[...trabajo.options].find(o=>location.hash==='#medir-'+o.dataset.trade);
     if(option) trabajo.selectedIndex=option.index;

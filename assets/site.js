@@ -4,25 +4,30 @@
 // por volumen, no una tarifa por metro de profundidad. Ver informacion/#precios.
 function wellReference(depth, diameter, {base, volumen, diametro}) {
   if (depth === 0) return {price:0};
+  if (!Number.isFinite(depth) || !Number.isSafeInteger(base) || base<=0 || !(volumen>0) || !Number.isFinite(volumen)) return null;
   const width = diameter ?? diametro;
   const volume = Math.PI * (width / 2) ** 2 * depth;
   // Alcance que modela la web. Estos límites no son criterios constructivos.
-  if (!Number.isFinite(volume) || width < 1 || width > 1.5 || depth < 3 || depth > 6 || volume > 10) return null;
+  if (!Number.isFinite(width) || !Number.isFinite(volume) || width < 1 || width > 1.5 || depth < 3 || depth > 6 || volume > 10) return null;
   const price = Math.round(base * Math.max(1, volume / volumen) / 1000) * 1000;
   const label = 'Pozo de ' + number(depth) + ' m, Ø ' + number(width) + ' m' + (diameter == null ? ' estimado' : '');
   return {price, volume, label, floor: volume <= volumen};
 }
 
 function calculate({well, chamber, pipes, travel}) {
-  if (!well || !chamber) return null;
+  if (!well || !chamber || !Array.isArray(pipes)) return null;
   const valid = n=>Number.isSafeInteger(n) && n >= 0;
   if (![well.price,chamber.price,...pipes.map(p=>p.price)].every(valid) || (travel !== null && !valid(travel))) return null;
   const lines = [];
   if (well.price) lines.push([well.label,well.price]);
   if (chamber.price) lines.push([chamber.label,chamber.price]);
+  let lengthCm = 0;
   for (const {meters, label, price} of pipes) {
-    if (!Number.isFinite(meters) || meters < 0 || Math.abs(10 * meters - Math.round(10 * meters)) > 1e-7) return null;
-    if (meters) lines.push([number(meters) + ' m ' + label,Math.round(10 * meters) * price / 10]);
+    if (!Number.isFinite(meters) || meters < 0) return null;
+    const cm = Math.round(meters * 100);
+    lengthCm += cm;
+    if (Math.abs(meters * 100 - cm) > 1e-7 || lengthCm > 10000) return null;
+    if (cm) lines.push([number(meters) + ' m ' + label, Math.round(cm * price / 100)]);
   }
   const labor = lines.reduce((sum, [,price]) => sum + price, 0);
   if (!valid(labor) || !valid(labor + (travel || 0))) return null;
@@ -31,11 +36,10 @@ function calculate({well, chamber, pipes, travel}) {
   return {lines, total, labor, travel, advance: total / 2, includesWell:Boolean(well.price)};
 }
 
-function meters(raw,blankAllowed=false,precision=1) {
+function meters(raw, blankAllowed=false) {
   const text=raw.trim().replace(',','.');
   if (!text && blankAllowed) return 0;
-  const pattern=precision===2 ? /^(?:\d{1,5}(?:\.\d{1,2})?|\.\d{1,2})$/ : /^(?:\d{1,6}(?:\.\d)?|\.\d)$/;
-  return pattern.test(text) ? Number(text) : NaN;
+  return /^(?:\d{1,5}(?:\.\d{1,2})?|\.\d{1,2})$/.test(text) ? Number(text) : NaN;
 }
 
 function number(value) {
@@ -43,7 +47,7 @@ function number(value) {
 }
 
 function money(value) {
-  return '$' + number(value);
+  return '$' + (Number.isInteger(value) ? number(value) : value.toLocaleString('es-AR',{minimumFractionDigits:2,maximumFractionDigits:2}));
 }
 
 function message({name, place, description, topic, estimate, date, coverage, water, guide}) {
@@ -55,12 +59,13 @@ function message({name, place, description, topic, estimate, date, coverage, wat
     parts.push('', 'Mi presupuesto provisorio es de ' + money(estimate.total) + ' de referencia en efectivo' + (subtotal ? ', sin traslado' : '') + '.',
       ...estimate.lines.map(([label, price]) => '• ' + label + ' — ' + (price ? money(price) : 'sin adicional estimado')),
       'Materiales y equipos aparte. 50 % al iniciar y 50 % al finalizar' + (subtotal ? '.' : ' (' + money(estimate.advance) + ' cada pago estimado).'));
-    if (estimate.includesWell) parts.push('Para un pozo habitual, hasta 5 días hábiles estimados según la evaluación.');
+    if (estimate.network) parts.push('Quisiera confirmar la conexión a la red cloacal y la viabilidad de la obra en CABA.');
+    else if (estimate.includesWell) parts.push('Para un pozo habitual, hasta 5 días hábiles estimados según la evaluación.');
     parts.push('Referencia del ' + date + '. Sujeta a revisión del lugar y factibilidad.');
   } else if (topic) {
     parts.push('Consulto por «' + topic + '».');
   }
-  if (guide && !topic?.includes(guide)) parts.push('Llegué desde la guía «' + guide + '».');
+  if (guide && (estimate || !topic?.includes(guide))) parts.push('Llegué desde la guía «' + guide + '».');
   if (description) parts.push(description);
   parts.push('', 'Me gustaría conversar sobre mi caso, obtener más información y pedirles un presupuesto definitivo.');
   return parts.join('\n');
@@ -123,8 +128,8 @@ if (typeof document !== 'undefined') (() => {
   }
   function quantities() {
     const elements = quote.elements;
-    const depth = elements.sinPozo.checked ? 0 : meters(elements.profundidad.value,false,2);
-    const diameter = !depth || !elements.diametro.value.trim() ? null : meters(elements.diametro.value,false,2);
+    const depth = elements.sinPozo.checked ? 0 : meters(elements.profundidad.value);
+    const diameter = !depth || !elements.diametro.value.trim() ? null : meters(elements.diametro.value);
     const pipes = $$('.pipe input',quote).map(input => ({
       meters: meters(input.value,true), price: Number(input.dataset.price), input,
       label: input.name === 'tierra' ? 'sobre tierra' : 'bajo piso o cemento'
@@ -138,8 +143,20 @@ if (typeof document !== 'undefined') (() => {
   function offer() {
     const {depth,diameter,pipes,chamber} = quantities();
     const well = wellReference(depth,diameter,wellData);
-    if (!well || pipes.reduce((m,p)=>m+p.meters,0)>100) return null;
-    return calculate({well,chamber,pipes,travel:locationInfo(quote).travel});
+    if (!well || (!depth && !quote.elements.sinPozo.checked)) return null;
+    const estimate=calculate({well,chamber,pipes,travel:locationInfo(quote).travel});
+    if (estimate) estimate.network=quote.elements.zona.value==='Capital Federal' &&
+      (well.price>0 || ['biodigestor','septica'].includes(quote.elements.camara.value));
+    return estimate;
+  }
+
+  function clearError() {
+    const previous=$('.quote-items [aria-invalid=true]');
+    if (previous) {
+      previous.removeAttribute('aria-invalid');
+      previous.removeAttribute('aria-errormessage');
+    }
+    $('#quote-error').hidden=true;
   }
 
   function state(step) {
@@ -147,7 +164,9 @@ if (typeof document !== 'undefined') (() => {
     $('#quote-output').hidden = !calculated;
     $('#quote-intro').hidden = step !== 'editing';
     $('#custom-result').hidden = step !== 'custom';
-    $('#quote-error').hidden = true;
+    clearError();
+    $('.edit-measures',quote).hidden=step==='editing';
+    $('.clear-measures',quote).hidden=!$$('.quote-items input[type=text]').some(el=>el.value);
     $('#quote button[type=submit]').disabled = !calculated;
     $$('#customer input, #customer select, #customer textarea').forEach(field => field.disabled = !calculated);
     if (calculated) syncLocation(quote);
@@ -190,7 +209,7 @@ if (typeof document !== 'undefined') (() => {
     const summary = water ? 'Para las islas primero confirmamos la cobertura y el acceso. Este valor no incluye traslado.' :
       coverage ? 'Cobertura y traslado a confirmar. Podés enviarnos estas medidas.' :
       travel === null ? 'Elegí tu zona para sumar el traslado.' : 'Con traslado estimado según la zona, desde ' + money(result.total) + '.';
-    const network = quote.elements.zona.value==='Capital Federal' && (well.price || ['biodigestor','septica'].includes(quote.elements.camara.value));
+    const network = result.network;
     $('#estimate-info').textContent = summary + ' Materiales y equipos aparte. ' +
       (network ? 'En CABA verificamos primero la conexión a la red cloacal y la viabilidad de la obra.' :
        well.price ? 'Hasta 5 días hábiles para un pozo habitual, sujeto a evaluación.' : 'Precio y plazo sujetos a evaluación.');
@@ -200,16 +219,21 @@ if (typeof document !== 'undefined') (() => {
     const {depth,diameter,pipes,chamber} = quantities();
     const error = (input, text) => {
       state('editing');
-      $('#quote-error').hidden=false;
-      $('#quote-error').textContent=text;
-      input.focus();
+      const alert=$('#quote-error');
+      input.setAttribute('aria-invalid','true');
+      input.setAttribute('aria-errormessage',alert.id);
+      input.closest('.pipe,.well-fields,.work-picker').after(alert);
+      alert.hidden=false;
+      alert.textContent=text;
+      input.focus({preventScroll:true});
+      input.scrollIntoView({block:'center'});
     };
     if (!quote.elements.sinPozo.checked && !(depth>0)) {
       return error($('#depth'),'Ingresá la profundidad de tu proyecto en metros o marcá que no necesitás pozo nuevo.');
     }
     if (diameter!==null && !(diameter>0)) return error(quote.elements.diametro,'Revisá el diámetro o dejalo vacío para usar la medida de referencia.');
     const invalid = pipes.find(p => !Number.isFinite(p.meters));
-    if (invalid) return error(invalid.input,'Usá una longitud positiva o cero. Podés ingresar un decimal con coma o punto.');
+    if (invalid) return error(invalid.input,'Ingresá metros con hasta dos decimales, por ejemplo 2,55. Si no hay caños nuevos, dejalo vacío.');
     if (!depth && !pipes.some(p=>p.meters) && !chamber.price) {
       return error(quote.elements.camara,'Elegí una cámara, un biodigestor o los metros de conexión que necesitás.');
     }
@@ -242,14 +266,30 @@ if (typeof document !== 'undefined') (() => {
     if (!form.reportValidity()) return;
     const {place,travel,coverage,water} = locationInfo(form);
     const estimate = form === quote ? offer() : null;
-    if (form === quote && ((travel === null && !coverage) || !estimate?.labor)) return;
+    if (form === quote) {
+      if (!estimate?.labor) {generate();return;}
+      if (travel === null && !coverage) return;
+      // Volver a mostrar el importe antes de enviar si el navegador autocompletó datos.
+      if ($('#total').textContent!==money(estimate.total)) {renderQuote();return;}
+    }
     const text = message({name:form.elements.nombre.value.trim(),place,
-      description:form.elements.detalle?.value.trim(), topic,estimate,date:form.dataset.date,coverage,water,
+      description:form.elements.detalle?.value.trim(), topic:estimate?'':topic,estimate,date:form.dataset.date,coverage,water,
       guide:context.guide});
     track(estimate ? 'calculator' : placement);
     window.open('https://wa.me/' + document.body.dataset.phone + '?text=' + encodeURIComponent(text), '_blank', 'noopener,noreferrer');
   }
 
+  // En la portada, el formulario de contacto y el presupuesto comparten la zona.
+  // Los comentarios y el nombre se conservan únicamente en su propio formulario.
+  function copyArea(from, to) {
+    for (const name of ['zona','partido','localidad']) {
+      const field=to.elements[name], value=from.elements[name].value;
+      field.value=value;
+      if (field.value!==value) field.value='';
+    }
+    to.elements.isla.checked=from.elements.isla.checked;
+    if (to===direct || calculated) syncLocation(to);
+  }
   for (const form of [direct,quote].filter(Boolean)) {
     const refresh = event => {
       if (form === quote && event.target.closest('.quote-items')) {
@@ -266,8 +306,10 @@ if (typeof document !== 'undefined') (() => {
         form.elements.isla.checked=false;
       }
       syncLocation(form);
-      if (form === quote && calculated && (['zona','partido','isla'].includes(event.target.name) ||
-          (event.target.name==='localidad' && !form.elements.isla.disabled))) renderQuote();
+      if (quote && ['zona','partido','isla','localidad'].includes(event.target.name)) {
+        copyArea(form,form===quote?direct:quote);
+        if (calculated && (event.target.name!=='localidad' || !quote.elements.isla.disabled)) renderQuote();
+      }
     };
     form.addEventListener('input',refresh);
     form.addEventListener('change',refresh);
@@ -329,7 +371,7 @@ if (typeof document !== 'undefined') (() => {
     const url=new URL(anchor.getAttribute('href'),document.baseURI);
     if (url.origin!==location.origin || url.pathname===location.pathname) return;
     if (!/\/servicios\/[a-z0-9-]+\/$|\/piscinas\/calculadora\/$/.test(url.pathname) &&
-        !/^#(?:presupuesto|calcular-(?:camara|biodigestor|inspeccion|tendido)|medidas|medir-(?:revoque|ceramico|porcelanato|patio))$/.test(url.hash)) return;
+        !/^#(?:presupuesto|calcular-(?:camara|biodigestor|inspeccion|tendido|pozo-y-camara)|medidas|medir-(?:revoque|ceramico|porcelanato|patio))$/.test(url.hash)) return;
     const district=anchor.dataset.district || areaPage?.dataset.district || context.district;
     const guide=article?.textContent.trim() || context.guide;
     if (!district && !guide) return;
@@ -356,10 +398,10 @@ if (typeof document !== 'undefined') (() => {
   if (quote) {
     function preset() {
       const choice={'#calcular-biodigestor':'biodigestor','#calcular-camara':'septica',
-        '#calcular-inspeccion':'cemento','#calcular-tendido':'0'}[location.hash];
+        '#calcular-inspeccion':'cemento','#calcular-tendido':'0','#calcular-pozo-y-camara':'septica'}[location.hash];
       if (!choice) return;
       quote.elements.camara.value=choice;
-      quote.elements.sinPozo.checked=true;
+      quote.elements.sinPozo.checked=location.hash!=='#calcular-pozo-y-camara';
       syncItems();
       state('editing');
     }
@@ -374,16 +416,27 @@ if (typeof document !== 'undefined') (() => {
       },{rootMargin:'-90px 0px -30px'}).observe(quote);
     }
     $('#compute').addEventListener('click',generate);
+    const returnToWork=()=>{
+      const input=quote.elements.sinPozo.checked ? quote.elements.camara : $('#depth');
+      input.focus({preventScroll:true});
+      $('.quote-items').scrollIntoView({block:'start'});
+    };
+    $('.edit-measures',quote).addEventListener('click',returnToWork);
+    $('.clear-measures',quote).addEventListener('click',()=>{
+      for (const input of $$('.quote-items input[type=text]')) input.value='';
+      state('editing');
+      returnToWork();
+    });
     $('.quote-items').addEventListener('keydown',event=>{
       if (event.key==='Enter' && event.target.tagName==='INPUT') {event.preventDefault();generate();}
     });
     $$('.stepper button').forEach(button => button.addEventListener('click', () => {
       const input = $('input',button.parentElement);
       const current = meters(input.value,true);
-      if (!Number.isFinite(current)) { input.focus(); return; }
+      if (!Number.isFinite(current)) { generate(); return; }
       const next = current + Number(button.dataset.delta);
-      if(next>999999.9) return;
-      input.value = Math.max(0, Math.round(next*10)/10).toString().replace('.',',');
+      if(next>99999.99) return;
+      input.value = Math.max(0, Math.round(next*100)/100).toString().replace('.',',');
       state('editing');
     }));
   }
@@ -404,17 +457,32 @@ if (typeof document !== 'undefined') (() => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       placement = link.dataset.placement;
-      if (placement === 'floating' && calculated && offer()?.labor) {
-        $('#customer').scrollIntoView({block:'center'});
-        const missing = $(':invalid', $('#customer'));
-        (missing || $('#quote [type=submit]')).focus({preventScroll:true});
+      if ((placement==='floating' || placement==='contact') && calculated && offer()?.labor) {
+        const target = $(':invalid', $('#customer')) || $('#quote [type=submit]');
+        target.focus({preventScroll:true});
+        target.scrollIntoView({block:'center'});
         return;
       }
-      topic = link.dataset.topic;
-      $('#tema').textContent = topic ? 'Tu consulta sobre «' + topic + '»' : 'Dejanos la zona del trabajo y prepará tu mensaje.';
+      const custom=(placement==='floating' || placement==='contact') && quote && !$('#custom-result').hidden;
+      topic = (custom ? $('#custom-result a') : link).dataset.topic;
+      const summary=link.dataset.summary;
+      const subject=$('#tema');
+      subject.textContent = summary || (topic ? 'Tu consulta sobre «' + topic + '»' : 'Dejanos la zona del trabajo y prepará tu mensaje.');
+      $('#message-detail')?.remove();
+      if (summary && topic.startsWith(summary)) {
+        const details=document.createElement('details');
+        details.id='message-detail';
+        const label=document.createElement('summary');
+        label.textContent='Ver detalle del cálculo';
+        const amount=document.createElement('p');
+        amount.textContent=topic.slice(summary.length).replace(/^[. ·]+/,'')+'.';
+        details.append(label,amount);
+        subject.after(details);
+      }
       modal.showModal();
+      modal.scrollTop=0;
       const firstEmpty=$(':required:invalid',direct);
-      (firstEmpty || direct.elements.detalle || direct.elements.zona).focus();
+      (firstEmpty || direct.elements.detalle || direct.elements.zona).focus({preventScroll:true});
     }));
     alternate?.addEventListener('click',() => modal.close());
   }
@@ -451,6 +519,7 @@ if (typeof document !== 'undefined') (() => {
     const grid = $('.library-grid');
     const items = $$('.filter-item').map((el,index) => ({
       el, index, terms:normalize(el.dataset.search), query:normalize(el.dataset.query),
+      aliases:(el.dataset.aliases || '').split('|').map(normalize).filter(Boolean),
       title:normalize($('h2,h3', el).textContent)
     }));
     const filters = $$('.filter-button');
@@ -460,13 +529,17 @@ if (typeof document !== 'undefined') (() => {
       let count = 0;
       // Ordenar primero la consulta principal, luego las coincidencias del título.
       for (const item of items) {
-        const {el,terms,query,title} = item;
-        el.hidden = !((category==='Todas' || el.dataset.category===category) && words.every(word => terms.includes(word)));
+        const {el,terms,query,title,aliases} = item;
+        const alias=aliases.some(a=>a===phrase);
+        el.hidden = !((category==='Todas' || el.dataset.category===category) &&
+          (alias || words.every(word => terms.includes(word) || aliases.some(a=>a.includes(word)))));
         item.score = 0;
         if (el.hidden) continue;
         count++;
         if (words.length) {
           if (query === phrase) item.score += 50;
+          if (alias) item.score += 40;
+          else if (aliases.some(a=>a.includes(phrase))) item.score += 10;
           if (title.includes(phrase)) item.score += 12;
           if (terms.includes(phrase)) item.score += 5;
           for (const word of words) {
@@ -521,7 +594,7 @@ if (typeof document !== 'undefined') (() => {
     .local-hero .actions, .local-brief > .wa-link, .other-local, .other-work, .local-brief input,
     .brief-controls fieldset, .local-reads, .local-end, .works-menu a, .works-extra .actions,
     .basin-notes nav, .region-map, .area-finder, .area-shortcuts, .map-source a, .work-sources,
-    .local-office a, .area-neighbors nav, #pool-quote, .local-story .button, .area-coverage .button,
+    .local-office a, .area-neighbors nav, #quote, #pool-quote, .local-story .button, .area-coverage .button,
     .section-head, .page-intro h1, .local-hero h1, .service-intro h1, .local-intro,
     .reading .summary h1, .article-lead, .toc a, .work-choices, .custom-quote,
     .card-copy :is(h2,h3), .guide-card :is(h2,h3), .guide-card .inline-link, .footer nav`);

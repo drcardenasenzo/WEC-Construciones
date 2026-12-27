@@ -1,5 +1,5 @@
 """Portada de albañilería y calculadora de superficies."""
-from components import PRICES
+from components import PRICES, price_month
 from especialidad import Especialidad, head
 from guias_albanileria import GUIDES, SOURCES
 
@@ -22,6 +22,8 @@ PHOTOS = {
     'pintura-humedad': (960,538,'Pintura verde con ampollas y desprendimientos sobre un zócalo de madera'),
     'bano-cuatro': (960,538,'Muestras de cerámicos y cinta métrica en un baño con azulejos celestes'),
     'moho-esquina': (612,408,'Manchas oscuras en el encuentro de dos paredes con el techo de un dormitorio'),
+    'placas-antihumedad': (960,538,'Placas decorativas blancas junto a una pared con manchas y revoque dañado sobre el zócalo'),
+    'bano-sin-romper': (960,538,'Baño con azulejos antiguos y dos muestras de revestimiento sobre la mesada'),
 }
 
 
@@ -35,7 +37,7 @@ class Albanileria(Especialidad):
     labels = 'Paredes, pisos y reformas'
     tool, tool_name, tool_link = '#medidas', 'Medidas', 'Calcular superficie'
     guide_tools = {
-        **dict.fromkeys(('reformar-bano','precio-reforma-bano-4-m2','azulejos-flojos-bano'),
+        **dict.fromkeys(('reformar-bano','precio-reforma-bano-4-m2','azulejos-flojos-bano','renovar-bano-sin-sacar-azulejos'),
                         ('#medir-ceramico','Estimar cerámicos de pared')),
         **dict.fromkeys(('precio-revoque-por-metro-cuadrado','revoque-se-desprende','tapar-canaleta-plomeria'),
                         ('#medir-revoque','Estimar revoque')),
@@ -73,7 +75,8 @@ site = Albanileria(GUIDES,SOURCES,PHOTOS,set(PHOTOS))
 
 def measure():
     kinds = [('revoque','Revoque grueso y fino a la cal'),('ceramico','Cerámicos de pared'),('porcelanato','Porcelanato en piso interior'),('patio','Piso exterior de hormigón')]
-    items = ''.join(f'<option data-trade="{key}" data-range="{low},{high}">{label}</option>'
+    short = {'revoque':'Revoque a la cal', 'ceramico':'Cerámicos de pared', 'porcelanato':'Porcelanato interior', 'patio':'Hormigón exterior'}
+    items = ''.join(f'<option value="{label}" data-trade="{key}" data-range="{low},{high}">{short[key]}</option>'
                     for key,label in kinds for low,high in [PRICES['albanileria'][key]])
     return f'''<section class="section pale" id="medidas"><div class="wrap">
     {''.join(f'<span class="quote-anchor" id="medir-{key}"></span>' for key,label in kinds)}
@@ -83,25 +86,27 @@ def measure():
         {site.photo('revoque','../')}
         <small class="photo-note">{site.credit('revoque')}</small>
       </div>
-      <form id="surface" hidden>
+      <form id="surface" data-date="{price_month()}" hidden>
         <label>Trabajo a consultar
-          <select name="trabajo">{items}</select>
+          <select name="trabajo" aria-describedby="selected-work">{items}</select>
         </label>
+        <p class="note" id="selected-work"></p>
         <div class="dimensions">
-          <label>Ancho (m)<input name="ancho" id="ancho" inputmode="decimal" aria-describedby="measure-hint" placeholder="Ej. 3,5" maxlength="8" autocomplete="off"></label>
-          <label><span id="second-label">Alto (m)</span><input name="segunda" id="segunda" inputmode="decimal" aria-describedby="measure-hint" placeholder="Ej. 2,6" maxlength="8" autocomplete="off"></label>
+          <label>Ancho (m)<input name="ancho" id="ancho" inputmode="decimal" aria-describedby="measure-hint" placeholder="Ej. 3,5" maxlength="18" autocomplete="off"></label>
+          <label><span id="second-label">Alto (m)</span><input name="segunda" id="segunda" inputmode="decimal" aria-describedby="measure-hint" placeholder="Ej. 2,6" maxlength="18" autocomplete="off"></label>
         </div>
+        <p id="measure-hint" class="measure-hint" role="status"></p>
         <div class="surface-result">
           <span>Superficie aproximada</span>
           <output for="ancho segunda" aria-live="polite">— m²</output>
         </div>
         <div class="surface-cost" hidden aria-live="polite">
           <span>Mano de obra estimada</span><strong></strong>
-          <small>Referencia de diciembre de 2026. Materiales, traslado, retiro y preparación aparte. Los trabajos chicos pueden tener un mínimo. <a href="../informacion/#precios-albanileria" target="_blank" rel="noopener">Ver fuentes</a></small>
+          <small>Referencia de {price_month()}. Materiales, traslado, retiro y preparación aparte. Los trabajos chicos pueden tener un mínimo. <a href="../informacion/#precios-albanileria" target="_blank" rel="noopener">Ver fuentes</a></small>
         </div>
-        <p id="measure-hint" class="measure-hint" aria-live="polite"></p>
         <p class="note">Se toma una cara rectangular, sin descontar aberturas ni sumar recortes. Confirmamos el precio al evaluar la obra.</p>
         {site.chat('Consultar sin medidas',site.topic,'medidas')}
+        <button type="button" class="clear-measures" hidden>Limpiar medidas</button>
       </form>
       <noscript>Si tenés medidas aproximadas, podés incluirlas en tu consulta. {site.chat('Consultar por WhatsApp',site.topic,'medidas')}</noscript>
     </div></div></section>'''

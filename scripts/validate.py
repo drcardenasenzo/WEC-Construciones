@@ -32,7 +32,7 @@ for key in ('consult','example'):
 hints=[c['example'] for c in covers.values()]
 hints.extend(a['ask'] for site in sites.values() for a in site.guides)
 assert len({hint.strip().casefold() for hint in hints if hint.strip()})==len(hints),'Ayuda del formulario vacía o repetida'
-assert len(ARTICLES)>=61 and len(pools.guides)>=35 and len(masonry.guides)>=29
+assert len(ARTICLES)>=71 and len(pools.guides)>=41 and len(masonry.guides)>=31
 prices=json.loads((ROOT/'content/prices.json').read_text())
 districts=[name for area in prices['provincia'] for name in area['partidos']]+prices['consultar']
 assert len(districts)==len(set(districts)) and 'Bahía Blanca' not in districts
@@ -137,6 +137,9 @@ article_files=list(ROOT.glob('guias/*/index.html'))
 assert len(article_files)==len(ARTICLES)
 assert {p.parent.name for p in article_files}==set(SEARCH)
 assert 'id="quote"' in home
+assert 'id="calcular-pozo-y-camara"' in home
+example=(ROOT/'guias/precio-pozo-ciego-y-camara-septica/index.html').read_text()
+assert '#calcular-pozo-y-camara' in example and '{ejemplo_' not in example and '{mes_precios}' not in example
 from html import escape, unescape
 assert json.loads(unescape(home.split('data-wells="')[1].split('"')[0]))==prices['pozo']
 assert '$' not in home.split('<form id="quote"')[1].split('</form>')[0]

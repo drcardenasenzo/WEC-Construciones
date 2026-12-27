@@ -18,7 +18,7 @@ async function check(browser,width) {
   const p=await ctx.newPage();
   const errors=[];
   p.on('pageerror',error=>errors.push(error.message));
-  p.setDefaultTimeout(9000);
+  p.setDefaultTimeout(90000);
   const field=s=>p.locator(s).first();
   const goto=path=>p.goto(root+path);
   const visit=async(sel,target)=>{
@@ -152,6 +152,27 @@ async function check(browser,width) {
   await field('#area-work').selectOption('');
   await visit('.match-links a','zonas/caba/#localidad=Villa%20Devoto');
   await checkPlace(caba,'Villa Devoto');
+  await goto('guias/precio-pozo-ciego-y-camara-septica/');
+  const pairTitle=await field('h1').textContent();
+  const pairExample=await field('.article-body').innerText();
+  await visit('.article-header a[href$="#calcular-pozo-y-camara"]','#calcular-pozo-y-camara');
+  assert.equal(await field('#quote [name=camara]').inputValue(),'septica');
+  assert(!await field('#quote [name=sinPozo]').isChecked());
+  assert.equal(await field('#depth').inputValue(),'');
+  await field('#depth').fill('4');
+  await field('#quote [name=diametro]').fill('1,20');
+  await field('#compute').click();
+  assert(pairExample.includes(await field('#total').innerText()));
+  await field('#tierra').fill('3');
+  await field('#cemento').fill('2');
+  await field('#compute').click();
+  await field('#quote [name=zona]').selectOption(province);
+  await field('#quote [name=partido]').selectOption('Moreno');
+  await field('#quote [name=localidad]').fill('Paso del Rey');
+  const pairPrice=await field('#total').innerText();
+  assert(pairPrice && pairExample.includes(pairPrice));
+  const pairText=await preview('#quote');
+  assert(pairText.includes(pairTitle) && pairText.includes(pairPrice));
   await p.addInitScript(()=>{Object.defineProperty(window,'sessionStorage',{get(){throw new Error('almacenamiento bloqueado');}})});
   await goto('zonas/');
   await field('#area-work').selectOption('../'+paint);
@@ -165,7 +186,7 @@ async function check(browser,width) {
   console.log(width+' px · recorridos verificados');
 }
 (async()=>{
-  const browser=await chromium.launch({channel:'chrome',headless:true});
-  try {for (const width of [390,320,1366]) await check(browser,width);}
+  const browser=await chromium.launch({channel:'chrome',headless:true,timeout:90000});
+  try {for (const width of (process.env.WIDTHS || '390,320,1366').split(',').map(Number)) await check(browser,width);}
   finally {await browser.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;});

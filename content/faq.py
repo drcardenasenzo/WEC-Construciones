@@ -255,4 +255,44 @@ FAQ = {
         '¿Cada cuánto hay que limpiar la trampa de grasa?',
         'La frecuencia depende del tamaño del interceptor y del uso real de la cocina. Una casa de fin de semana y una vivienda donde se cocina para varias personas todos los días pueden requerir intervalos distintos. Pedí al instalador la pauta de mantenimiento del modelo y qué servicio se ocupará del retiro. El calendario de purga del biodigestor se define por separado.',
     ),
+    'pozo-ciego-sin-camara-septica': (
+        '¿Y si ya pasó la cloaca por casa?',
+        'Primero se consulta al prestador si el frente tiene servicio habilitado y qué conexión corresponde. En CABA y en barrios del conurbano con red disponible, esa respuesta puede llevar a presupuestar una conexión domiciliaria y la [anulación del pozo](llego-cloaca-que-hacer-pozo).',
+    ),
+    'ventilacion-pozo-ciego': (
+        '¿Puedo tapar la salida para sacar el olor?',
+        'Dejá libre la ventilación y no abras cámaras ni tapas para buscar de dónde viene. Si hay olor intenso en un ambiente cerrado, salí del lugar. Si alguien se descompone o hay riesgo inmediato, llamá al 911 desde un sitio seguro.',
+    ),
+    'pozo-ciego-compartido-dos-casas': (
+        '¿Alcanza con una segunda cámara séptica?',
+        'Una cámara puede separar sólidos de una descarga. Si las dos desembocan en un único pozo con problemas de absorción, el terreno seguirá recibiendo el caudal de ambas casas. Conviene estudiar primero ese tramo común.',
+    ),
+    'pileta-cerca-pozo-ciego': (
+        '¿A cuántos metros de la pileta puede estar?',
+        'La distancia a una tapa, por sí sola, dice poco. Importan la ubicación real de ambas estructuras, el tipo de suelo, los niveles y las exigencias del municipio. Para evaluar una reforma sirve un plano que muestre el vaso de la pileta y el sistema sanitario.',
+    ),
+    'biodigestor-aguas-grises': (
+        '¿Se puede usar esa agua directamente para regar?',
+        'No conviene asumir que es apta para riego. La reutilización requiere evaluar su calidad, el tratamiento adicional, el destino y las condiciones locales. El agua que sale del biodigestor tampoco se considera segura para el contacto por verse transparente.',
+    ),
+    'camara-lodos-biodigestor': (
+        '¿Sirve la calculadora de instalación para este arreglo?',
+        'La referencia de instalación completa incluye más trabajos que una cámara de lodos aislada. Para cotizar solo ese componente importa cuánto piso hay que intervenir y qué partes se pueden conservar.',
+    ),
+    'biodigestor-levantado': (
+        '¿Lo lleno con agua para que vuelva a bajar?',
+        'No intentes corregir la posición agregando peso, llenando o vaciando el equipo. Hace falta determinar si hay conexiones dañadas y si el entorno es estable para intervenir.',
+    ),
+    'precio-desagote-pozo-ciego': (
+        '¿Puedo calcular el viaje en esta página?',
+        'El precio del camión se pide a un prestador de desagotes. En WEC podés consultar por la evaluación del sistema si el problema se repite. Nuestra calculadora contempla mano de obra de instalaciones, cámaras y conexiones dentro del lote.',
+    ),
+    'capacidad-camara-septica': (
+        '¿La calculadora elige el tamaño de la cámara?',
+        'El cálculo online orienta sobre la mano de obra de una cámara rectangular construida en el lugar. Para confirmar dimensiones y [precio de instalación](precio-camara-septica) hace falta revisar el caso, la disponibilidad de cloacas y la salida del líquido.',
+    ),
+    'precio-pozo-ciego-y-camara-septica': (
+        '¿Qué otros gastos pueden faltar?',
+        'Consultá por materiales, flete, retiro de tierra y eventual anulación de un pozo anterior. La referencia es provisoria y en efectivo. El estado del suelo, el acceso y la disponibilidad de red cloacal se verifican antes de confirmar la obra.',
+    ),
 }

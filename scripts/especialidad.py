@@ -12,6 +12,7 @@ def head(title,desc=''):
 
 class Especialidad:
     guide_tools = {}
+    aliases = {}
 
     def __init__(self, guides, sources, photos, generated):
         self.guides = guides
@@ -140,7 +141,8 @@ class Especialidad:
         grid = ''
         for a in self.guides:
             terms = ' '.join([self.terms, 'capital federal provincia de buenos aires caba gba zona norte oeste sur conurbano',a['title'],a['seo'],a['summary'],a['intro'],a['keyword'],a['terms'],*(k for k,_ in a['sections'])])
-            grid += f'''<div class="filter-item" data-category="{a['category']}" data-query="{esc(self.queries.get(a['key'],a['keyword']))}" data-search="{esc(terms)}">
+            extra=f' data-aliases="{esc(self.aliases[a["key"]])}"' if a['key'] in self.aliases else ''
+            grid += f'''<div class="filter-item" data-category="{a['category']}" data-query="{esc(self.queries.get(a['key'],a['keyword']))}"{extra} data-search="{esc(terms)}">
               {self.cards([a['slug']],'../../','h2')}</div>'''
         return f'''<div class="wrap">
           <header class="page-intro"><h1>{self.library_title}</h1>

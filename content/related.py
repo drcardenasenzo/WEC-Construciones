@@ -5,38 +5,38 @@ RELATIONS={
     2: [1, 4, 54],  # pozo-se-llena-despues-del-desagote
     3: [23, 55, 18],  # pozo-ciego-no-absorbe
     4: [48, 24, 2],  # pozo-ciego-rebalsa-cuando-llueve
-    5: [6, 21, 33],  # olor-pozo-ciego-patio
+    5: [6, 62, 33],  # olor-pozo-ciego-patio
     6: [9, 1, 21],  # vuelve-agua-inodoro-pozo-ciego
     7: [0, 8, 44],  # piso-hundido-cerca-pozo
     8: [7, 44, 0],  # tapa-pozo-ciego-rota
     9: [6, 52, 45],  # pozo-ciego-o-caneria-tapada
-    10: [11, 13, 51],  # cuanto-cuesta-pozo-ciego
+    10: [11, 13, 70],  # cuanto-cuesta-pozo-ciego
     11: [10, 18, 25],  # comparar-presupuestos-pozo-ciego
     12: [13, 14, 15],  # cuanto-tarda-hacer-pozo-ciego
     13: [10, 58, 12],  # materiales-pozo-ciego
     14: [15, 10, 12],  # retiro-tierra-pozo-ciego
     15: [14, 17, 12],  # pozo-ciego-sin-acceso-maquina
     16: [24, 23, 53],  # profundidad-pozo-ciego
-    17: [16, 19, 41],  # ubicacion-pozo-ciego-terreno
+    17: [16, 64, 41],  # ubicacion-pozo-ciego-terreno
     18: [3, 10, 26],  # reparar-o-hacer-pozo-nuevo
     19: [53, 22, 49],  # casa-sin-cloacas
-    20: [21, 52, 51],  # camara-septica-y-pozo-diferencias
+    20: [21, 61, 51],  # camara-septica-y-pozo-diferencias
     21: [20, 56, 48],  # camara-inspeccion-camara-septica
     22: [20, 19, 53],  # pozo-ciego-pozo-absorbente-pozo-negro
     23: [3, 24, 30],  # terreno-no-absorbe-efluentes
-    24: [23, 16, 30],  # napa-alta-pozo-biodigestor
+    24: [23, 16, 67],  # napa-alta-pozo-biodigestor
     25: [38, 30, 28],  # precio-instalacion-biodigestor
     26: [18, 27, 40],  # reemplazar-pozo-por-biodigestor
     27: [50, 28, 25],  # biodigestor-o-camara-septica
     28: [46, 47, 38],  # capacidad-biodigestor-vivienda
     29: [30, 32, 27],  # como-funciona-biodigestor-domiciliario
     30: [57, 24, 34],  # salida-efluente-biodigestor
-    31: [32, 39, 35],  # mantenimiento-biodigestor
+    31: [32, 39, 66],  # mantenimiento-biodigestor
     32: [31, 38, 29],  # biodigestor-autolimpiable
     33: [34, 31, 5],  # biodigestor-mal-olor
     34: [30, 33, 36],  # biodigestor-rebalsa
     35: [31, 33, 36],  # productos-limpieza-biodigestor
-    36: [28, 60, 34],  # lavarropas-biodigestor
+    36: [65, 60, 34],  # lavarropas-biodigestor
     37: [17, 44, 38],  # biodigestor-debajo-entrada-autos
     38: [25, 28, 37],  # comprar-biodigestor-antes-instalar
     39: [31, 32, 29],  # puesta-en-marcha-biodigestor
@@ -46,19 +46,29 @@ RELATIONS={
     43: [41, 18, 49],  # comprar-casa-pozo-ciego
     44: [40, 7, 37],  # construir-sobre-pozo-ciego
     45: [9, 21, 18],  # raices-canerias-pozo-ciego
-    46: [28, 53, 59],  # agregar-bano-pozo-ciego
+    46: [28, 53, 63],  # agregar-bano-pozo-ciego
     47: [28, 31, 19],  # casa-fin-semana-sistema-sanitario
     48: [4, 21, 19],  # separar-pluviales-pozo-ciego
     49: [40, 19, 21],  # llego-cloaca-que-hacer-pozo
     50: [51, 21, 27],  # camara-septica-pvc-o-cemento
-    51: [50, 20, 11],  # precio-camara-septica
+    51: [50, 69, 11],  # precio-camara-septica
     52: [20, 9, 54],  # camara-septica-llena
     53: [19, 20, 46],  # pozo-ciego-para-bano
-    54: [1, 2, 52],  # cada-cuanto-desagotar-pozo-ciego
+    54: [68, 2, 52],  # cada-cuanto-desagotar-pozo-ciego
     55: [3, 1, 9],  # reactivador-pozo-ciego
     56: [21, 5, 9],  # camara-inspeccion-cloacal-rota
     57: [25, 23, 30],  # lecho-nitrificante-o-pozo-absorbente
     58: [13, 10, 15],  # pozo-ciego-aros-o-ladrillos
     59: [46, 49, 6],  # pozo-de-bombeo-cloacal
     60: [28, 31, 36],  # trampa-de-grasa-biodigestor
+    61: [20, 51, 3],  # pozo-ciego-sin-camara-septica
+    62: [5, 6, 9],  # ventilacion-pozo-ciego
+    63: [46, 9, 59],  # pozo-ciego-compartido-dos-casas
+    64: [17, 7, 40],  # pileta-cerca-pozo-ciego
+    65: [28, 30, 36],  # biodigestor-aguas-grises
+    66: [31, 32, 35],  # camara-lodos-biodigestor
+    67: [24, 34, 37],  # biodigestor-levantado
+    68: [54, 2, 1],  # precio-desagote-pozo-ciego
+    69: [50, 51, 20],  # capacidad-camara-septica
+    70: [10, 51, 11],  # precio-pozo-ciego-y-camara-septica
 }

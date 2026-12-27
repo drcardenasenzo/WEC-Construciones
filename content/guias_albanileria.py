@@ -1,5 +1,6 @@
 """Guías sobre albañilería general para viviendas en CABA y el conurbano bonaerense."""
 SOURCES = {
+    'placaVentilada': ('Durlock, revestimiento con cámara de aire', 'https://www.durlock.com/antihumedad/'),
     'emergencias': ('Defensa Civil, teléfono de emergencias', 'https://www.argentina.gob.ar/tema/emergencias'),
     'presupuesto': ('Ley 24.240, arts. 21 y 22 sobre presupuestos', 'https://www.argentina.gob.ar/normativa/nacional/638/actualizacion'),
     'moreno': ('Municipio de Moreno, Obras Particulares', 'https://iduar.moreno.gob.ar/obras-particulares/'),
@@ -510,7 +511,7 @@ guide('pinturaHumedad','pintura-antihumedad-interior','Humedad','pintura-humedad
 ('¿Hace falta picar toda la pared?',
 'En una pared de cuatro metros puede haber una zona suelta de apenas medio metro. Pedí que te detallen por separado la reparación del origen, la parte de revoque que habría que renovar y la superficie que se pintaría para emparejar el color. Si aparecen [sales blancas junto al zócalo](salitre-en-paredes), mencioná también si reaparecen después de cada arreglo.')],
 'Consultar por la pared','¿Qué volvió a aparecer?','Contanos en qué barrio estás, cuánto duró la última pintura y qué hay del otro lado de la pared. Si conservás una foto anterior al arreglo, sirve para comparar la extensión de la mancha.',
-'pintura pared moho','humedad revoque moho','contacto',published='2026-12-26')
+'pintura pared moho','humedad placasHumedad moho','contacto',published='2026-12-26')
 
 guide('costoBano','precio-reforma-bano-4-m2','Presupuestos','bano-cuatro',
 '¿Cuánto cuesta reformar un baño de 4 m² en Buenos Aires?',
@@ -527,7 +528,39 @@ guide('costoBano','precio-reforma-bano-4-m2','Presupuestos','bano-cuatro',
 ('Cuándo pedir dos presupuestos para el mismo baño',
 'Si estás entre conservar la distribución y [cambiar la bañera por una ducha](cambiar-banera-por-ducha), pedí ambas opciones con los mismos materiales. Separá plomería, impermeabilización, albañilería y montaje de sanitarios. En CABA revisá el aviso de obra según la intervención. En el conurbano consultá al municipio y, si es un edificio, coordiná los horarios de retiro con la administración.')],
 'Cotizar la reforma del baño','¿Querés renovar todo o solo los revestimientos?','Para pedir un presupuesto indicá localidad, ancho, largo, hasta dónde querés revestir y si los artefactos van a quedar donde están. Si hay una pérdida, contanos dónde se ve.',
-'presupuesto aviso bano','baño banera precioCeramicos','obra',published='2026-12-26')
+'presupuesto aviso bano','baño banoMinimo precioCeramicos','obra',published='2026-12-26')
+
+guide('placasHumedad','placas-antihumedad-o-revoque','Humedad','placas-antihumedad',
+'Placas antihumedad o revoque para una pared húmeda',
+'¿Sirven las placas antihumedad si se cae el revoque del dormitorio?',
+'placas antihumedad o revoque',
+'revestimientos para pared con humedad placas antihumedad yeso pared dormitorio humedad de cimientos pared con salitre revocar pared húmeda paneles',
+'Cuándo se puede revestir una pared, qué pasa con el salitre y qué pedir si el revoque se deshace.',
+'Te ofrecen cubrir la pared con placas y en otro presupuesto figura picar y volver a revocar. Para comparar hace falta saber qué pasa detrás del zócalo. Una placa puede cambiar la terminación del ambiente mientras el ingreso de agua sigue activo y el material de abajo pierde firmeza.',
+[
+('La marca baja que vuelve después de pintar', 'Una franja cerca del piso con pintura abombada y sales puede ser compatible con humedad que asciende desde la base. Si hay un baño del otro lado, también conviene descartar pérdidas. La altura de la mancha, por sí sola, no alcanza para decidir. Contá si crece después de llover o de usar la ducha.'),
+('Hay placas pegadas y sistemas con cámara de aire', 'Una pieza adherida depende de la resistencia del soporte. Si el [revoque se desprende](revoque-se-desprende), primero hay que establecer cuánto queda firme. En un sistema separado del muro interesan las fijaciones, el espacio para la circulación de aire y el espesor que va a ocupar en el ambiente. Son propuestas distintas aunque ambas digan “placas antihumedad”.'),
+('Qué cambia en la pared detrás del placard', 'Cuando la mancha se concentra detrás de un mueble, se suman otras preguntas. ¿La pared da al exterior? ¿Hay condensación en los vidrios por la mañana? El profesional puede tener que evaluar ventilación, una superficie fría o una filtración antes de cerrar el sector. Si hay moho, conviene determinar su extensión y tratar la causa.'),
+('Qué tendría que incluir cada precio', 'Pedí que detallen qué intervención proponen para la humedad, cuánto [revoque afectado por sales](salitre-en-paredes) se retira y cómo se terminan esquinas y zócalos. En una habitación chica, confirmá también si el espesor nuevo permite abrir la puerta y volver a colocar el placard. Un valor por metro de placa puede dejar todo eso afuera.')],
+'Evaluar una pared con humedad','¿Dónde aparece la mancha y qué hay del otro lado?',
+'Comentanos si da a la calle, al baño o a una medianera y desde cuándo se desprende el material. Si ya recibiste una propuesta, contanos qué incluye.',
+'placaVentilada muros moho','humedad salitre revoque','institucional',published='2026-12-27')
+
+guide('banoMinimo','renovar-bano-sin-sacar-azulejos','Baños','bano-sin-romper',
+'¿Se puede renovar el baño sin sacar los azulejos?',
+'Quiero renovar el baño sin romper todo, ¿se puede revestir sobre los azulejos?',
+'renovar baño sin sacar los azulejos',
+'remodelar baño sin obra reformar baño sin romper azulejos nuevos sobre viejos revestimiento sobre cerámicos baño paredes renovar baño antiguo sin picar',
+'Qué se puede conservar, cuánto espacio ocupan las nuevas piezas y cuándo hay que abrir la pared de la ducha.',
+'Si los azulejos están firmes, la pared es estable y no hay indicios de filtración, se puede estudiar un revestimiento sobre el existente. La decisión cambia de pared en pared. A veces alcanza con abrir el sector de la ducha y conservar la base del resto del baño.',
+[
+('El espesor se nota en los detalles', 'Imaginá la pared del lavatorio. El marco de la puerta apenas sobresale del azulejo actual y la canilla sale de la pared. Al sumar adhesivo y revestimiento, el marco puede quedar hundido y la grifería sin margen para su terminación. La visita permite anticipar cortes, perfiles o ajustes que no aparecen en un cálculo de metros cuadrados.'),
+('Cómo saber si se puede conservar el revestimiento', 'El colocador revisa la adherencia del conjunto, la regularidad de la pared y la compatibilidad del producto elegido con una superficie esmaltada. Una [fila de azulejos flojos](azulejos-flojos-bano) cambia el alcance. Si se desprende la base, el peso y la adherencia de la segunda capa no van a resolver esa falla.'),
+('La ducha merece una evaluación aparte', 'Si hay [humedad en el ambiente contiguo](humedad-detras-ducha), conviene verificar las cañerías, los encuentros y la impermeabilización. Tapar las juntas actuales puede demorar la detección de una pérdida. Si además querés cambiar la bañera por ducha, preguntá qué parte hay que abrir para adecuar el desagüe y las pendientes.'),
+('Qué comparar si es el único baño de la casa', 'Pedí una propuesta por sectores, con retiro, preparación, revestimiento, ajustes de grifería y limpieza. Acordá cuándo se podría volver a usar el inodoro y cuándo la ducha. Pueden tener plazos diferentes. Para una primera referencia de colocación de cerámicos se puede medir una pared y dejar aparte los cambios de instalación.')],
+'Consultar una renovación parcial','¿Qué parte del baño querés conservar?',
+'Indicanos si el cambio es solo de paredes o también incluye piso y sanitarios. Una foto del marco y otra del sector de ducha ayudan a revisar los detalles.',
+'superposicion placas bano','azulejos baño costoBano','obra',published='2026-12-27')
 
 SLUGS = {a['key']:a['slug'] for a in GUIDES}
 for article in GUIDES:

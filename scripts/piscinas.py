@@ -25,9 +25,16 @@ PHOTOS = {
     'pastina-piscina': (960,538,'Juntas claras entre venecitas azules en la curva del fondo de una piscina'),
     'pileta-arena': (960,538,'Escalones pintados de color arena en una pileta con agua turquesa'),
     'cambio-pintura': (864,576,'Pintura azul gastada sobre una capa celeste en una pileta de material'),
+    'pintar-borde-atermico': (960,538,'Película de pintura levantada en el canto de una baldosa atérmica junto al agua'),
+    'porcelanato-piscina': (960,538,'Muestra de porcelanato gris y plancha de venecitas azules junto a una escalera sumergida'),
+    'pintar-venecitas': (960,538,'Detalle de mosaicos de vidrio azules con restos de una capa de pintura que se desprende'),
+    'epoxi-pileta': (960,538,'Dos envases de distinto tamaño y un rodillo sobre una mesa al lado de una pileta pintada'),
+    'luz-pileta': (960,538,'Nivel del agua a la altura de una luminaria empotrada en la pared celeste de una pileta'),
+    'membrana-piscina': (960,538,'Esquina de una pileta vacía con una reparación gris en la base y pintura celeste desgastada'),
 }
 GENERATED = {'solarium','sarro','skimmer','venecitas','venecitas-sueltas','pintura-suelta','fisura',
-             'renovar-solarium','color-venecitas','cambio-pintura','pastina-piscina','pileta-arena'}
+             'renovar-solarium','color-venecitas','cambio-pintura','pastina-piscina','pileta-arena',
+             'pintar-borde-atermico','porcelanato-piscina','pintar-venecitas','epoxi-pileta','luz-pileta','membrana-piscina'}
 TILES = ['Nature Bali','Aqua','Blanco','Arena','Gris','Verde tornasol','Celeste claro','Niebla celeste',
          'Mix blanco, celeste y azul','Mix celeste y azul','Verde aguamarina','Niebla azul','Piedra Bali']
 EDGES = ['Blanco','Marfil','París','Gris','Perla']
@@ -57,6 +64,11 @@ class Piscinas(Especialidad):
     library_intro = 'Buscá por el problema que ves en tu pileta o por el trabajo que querés hacer.'
     search_hint = 'se caen las venecitas'
     terms = 'pileta piletas piscina piscinas reparación arreglo'
+    aliases = {
+        'pintarBorde':'cómo pintar bordes de pileta|pintar baldosas atérmicas',
+        'pintarVidrio':'pintura para venecitas piletas|pintar venecitas piscina|pintar venecitas pileta',
+        'membrana':'poner membrana líquida en pileta|membrana para piscina de cemento',
+    }
     queries = {'agua':'pierde agua', 'pintar':'pintar', 'costo':'cuánto cuesta'}
     nav = [('Inicio','#inicio'),('Reparaciones','#reparaciones'),('Revestimientos','#muestras'),
            ('Artículos','guias/'),('Contacto','#contacto')]

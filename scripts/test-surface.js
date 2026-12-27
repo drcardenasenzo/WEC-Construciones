@@ -21,4 +21,7 @@ for (const range of Object.values(require('../content/prices.json').albanileria)
 }
 for (const values of [[10,1],[0,5],[1,NaN],[],undefined]) assert.equal(laborRange(40,values),null);
 assert.deepEqual(laborRange(9.1,[29600,39900]),[269360,363090]);
+// 1,005 × 39.900 termina en medio peso y debe redondearse a 40.100.
+assert.deepEqual(laborRange(surface('1,50','0,67').area,[29600,39900]),[29748,40100]);
+assert.deepEqual(laborRange(1.001,[21500,28000]),[21522,28028]);
 console.log('OK: rangos de mano de obra de albañilería.');

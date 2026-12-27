@@ -227,8 +227,8 @@ DECISIONS = {
     ),
     # Pozos existentes
     'cada-cuanto-desagotar-pozo-ciego': (
-        '¿Cuánto cuesta el desagote del pozo ciego?',
-        'El precio del viaje lo confirma el prestador habilitado. Consultá qué volumen incluye, si llega con la manguera hasta el acceso y cómo cotiza un segundo viaje. La calculadora de WEC estima trabajos de construcción y conexiones. No calcula el servicio del camión atmosférico.',
+        '¿Por qué dos visitas tan seguidas?',
+        'Antes de pensar que cambió el funcionamiento del pozo, compará los litros retirados. Si el primer viaje cubrió solo una parte, el segundo pudo completar el mismo vaciado. Pedí al prestador que aclare [qué volumen incluye el desagote](precio-desagote-pozo-ciego) y cuándo terminó el servicio.',
     ),
     # Problemas
     'reactivador-pozo-ciego': (
@@ -254,5 +254,45 @@ DECISIONS = {
     'trampa-de-grasa-biodigestor': (
         'El presupuesto incluye una cámara, ¿qué cámara es?',
         'En un plano podés encontrar una cámara de inspección para acceder a la cañería y otra destinada a los lodos del biodigestor. Cumplen funciones diferentes de la desengrasadora. Pedí que te señalen cuál recibiría el agua de la cocina y cómo se accedería a ella si más adelante se construye una galería.',
+    ),
+    'pozo-ciego-sin-camara-septica': (
+        'Qué pedir por separado en el presupuesto',
+        'Conviene distinguir la cámara, las conexiones de entrada y salida y la reposición del piso. Si hay dudas sobre el pozo, pedí que conste qué evaluación falta y cuánto del proyecto depende de ella. La [estimación de una cámara nueva](precio-camara-septica) cubre solo una parte de una adaptación.',
+    ),
+    'ventilacion-pozo-ciego': (
+        'Qué trabajo puede hacer falta',
+        'Según el hallazgo, el presupuesto puede incluir reparar una unión, restituir un ramal de ventilación cortado o cambiar el recorrido hasta el exterior. Pedí que aclare por dónde pasará el caño y cómo se resolverá el encuentro con la pared o el techo para evitar otra filtración.',
+    ),
+    'pozo-ciego-compartido-dos-casas': (
+        'Cómo comparar dos propuestas de obra',
+        'Pedí que cada propuesta marque en un croquis qué caños conserva, qué patios hay que abrir, dónde quedarán los accesos y cómo se repone el piso. Si se plantea un sistema independiente, hace falta revisar además el espacio, el suelo, la disponibilidad de cloacas y las autorizaciones que correspondan.',
+    ),
+    'pileta-cerca-pozo-ciego': (
+        'Si la casa ya se conectó a la red',
+        'Dejar de usar el pozo y haberlo anulado son situaciones distintas. El comprobante de la conexión a cloaca no describe en qué condiciones quedó la cavidad. Si falta esa información, conviene separar en el presupuesto la verificación, la posible [anulación del pozo](anular-pozo-ciego) y la reconstrucción del piso.',
+    ),
+    'biodigestor-aguas-grises': (
+        'Qué se cotiza cuando los desagües están separados',
+        'A veces el punto de unión está en un pasillo de tierra. Otras veces la cañería de la ducha pasa bajo el baño y queda demasiado baja para la entrada del equipo. En ese caso, cambiar el recorrido puede implicar abrir pisos y reponer impermeabilización y revestimientos. Pedí que esos trabajos figuren en la propuesta.',
+    ),
+    'camara-lodos-biodigestor': (
+        'Recuperar el acceso o hacer una cámara',
+        'Si la cámara existe, la propuesta puede limitarse a recuperar la abertura y adecuar la tapa al uso del sector. Si falta, habrá que definir ubicación, dimensiones y conexión compatibles con el modelo. Preguntá quién se ocupa del [mantenimiento del biodigestor](mantenimiento-biodigestor) y de la gestión sanitaria de los barros.',
+    ),
+    'biodigestor-levantado': (
+        'Cómo se decide entre reubicar y reemplazar',
+        'Si solo se afectó el acceso, la reparación puede ser localizada. Si se desplazó el cuerpo, la cotización debe distinguir la revisión del tanque, la base, la protección indicada por el fabricante y la reconstrucción del tendido. Una deformación o una fisura puede exigir consultar al fabricante antes de decidir si se reutiliza.',
+    ),
+    'precio-desagote-pozo-ciego': (
+        'Cuándo revisar la instalación antes de seguir gastando',
+        'Si el camión retira un volumen parecido cada vez pero ahora vuelve todas las semanas, compará si cambió el uso de la casa o si coincide con lluvias. Puede haber un aporte continuo de agua, un problema en la cámara o [poca absorción del terreno](pozo-ciego-no-absorbe). La revisión permite acotar qué obra tendría sentido cotizar.',
+    ),
+    'capacidad-camara-septica': (
+        'Qué conviene definir antes de comprar',
+        'Además de la capacidad, el instalador verifica si se puede ingresar la pieza, las alturas de conexión y el acceso para retirar los barros. Si la única entrada es un pasillo angosto, puede valer la pena comparar [una cámara premoldeada con una hecha en obra](camara-septica-pvc-o-cemento).',
+    ),
+    'precio-pozo-ciego-y-camara-septica': (
+        'Cómo adaptar el ejemplo a tu casa',
+        'El botón de esta guía deja seleccionados pozo y cámara. Ingresá los datos del proyecto y solo los tramos que haya que hacer de nuevo. Después elegí la zona para incorporar el traslado. Si no tenés plano, podés pedir una evaluación sin abrir ni medir un pozo existente.',
     ),
 }

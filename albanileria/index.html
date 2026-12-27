@@ -15,11 +15,11 @@
 <link rel="icon" href="../assets/favicon.png">
 <link rel="preload" href="../assets/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/poppins-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=10">
+<link rel="stylesheet" href="../assets/site.css?v=11">
 <link rel="stylesheet" href="../assets/especialidad.css?v=3">
-<link rel="stylesheet" href="../assets/albanileria/albanileria.css?v=4">
-<script defer src="../assets/albanileria/albanileria.js?v=6"></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://www.wecconstrucciones.com.ar/#business", "name": "WEC Construcciones", "url": "https://www.wecconstrucciones.com.ar/", "telephone": "+5491126174075", "image": "https://www.wecconstrucciones.com.ar/assets/albanileria/ladrillos.webp", "logo": "https://www.wecconstrucciones.com.ar/assets/wec.webp", "areaServed": ["Ciudad Autónoma de Buenos Aires", "Gran Buenos Aires", "La Plata", "Exaltación de la Cruz"]}, {"@type": "WebPage", "@id": "https://www.wecconstrucciones.com.ar/albanileria/#page", "url": "https://www.wecconstrucciones.com.ar/albanileria/", "name": "Albañil en Zona Oeste, CABA y Gran Buenos Aires", "description": "Albañilería en Moreno, Zona Oeste, Capital Federal y Gran Buenos Aires. Revoques, pisos, humedad y reformas de baños. Pedí presupuesto por WhatsApp.", "inLanguage": "es-AR", "publisher": {"@id": "https://www.wecconstrucciones.com.ar/#business"}, "image": "https://www.wecconstrucciones.com.ar/assets/albanileria/ladrillos.webp", "dateModified": "2026-12-26", "isPartOf": {"@id": "https://www.wecconstrucciones.com.ar/#website"}}, {"@type": "Service", "@id": "https://www.wecconstrucciones.com.ar/albanileria/#servicio", "name": "Albañil en Zona Oeste, CABA y Gran Buenos Aires", "url": "https://www.wecconstrucciones.com.ar/albanileria/", "serviceType": "Albañilería general", "provider": {"@id": "https://www.wecconstrucciones.com.ar/#business"}, "areaServed": ["Ciudad Autónoma de Buenos Aires", "Gran Buenos Aires", "La Plata", "Exaltación de la Cruz"]}]}</script>
+<link rel="stylesheet" href="../assets/albanileria/albanileria.css?v=5">
+<script defer src="../assets/albanileria/albanileria.js?v=7"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://www.wecconstrucciones.com.ar/#business", "name": "WEC Construcciones", "url": "https://www.wecconstrucciones.com.ar/", "telephone": "+5491126174075", "image": "https://www.wecconstrucciones.com.ar/assets/albanileria/ladrillos.webp", "logo": "https://www.wecconstrucciones.com.ar/assets/wec.webp", "areaServed": ["Ciudad Autónoma de Buenos Aires", "Gran Buenos Aires", "La Plata", "Exaltación de la Cruz"]}, {"@type": "WebPage", "@id": "https://www.wecconstrucciones.com.ar/albanileria/#page", "url": "https://www.wecconstrucciones.com.ar/albanileria/", "name": "Albañil en Zona Oeste, CABA y Gran Buenos Aires", "description": "Albañilería en Moreno, Zona Oeste, Capital Federal y Gran Buenos Aires. Revoques, pisos, humedad y reformas de baños. Pedí presupuesto por WhatsApp.", "inLanguage": "es-AR", "publisher": {"@id": "https://www.wecconstrucciones.com.ar/#business"}, "image": "https://www.wecconstrucciones.com.ar/assets/albanileria/ladrillos.webp", "dateModified": "2026-12-27", "isPartOf": {"@id": "https://www.wecconstrucciones.com.ar/#website"}}, {"@type": "Service", "@id": "https://www.wecconstrucciones.com.ar/albanileria/#servicio", "name": "Albañil en Zona Oeste, CABA y Gran Buenos Aires", "url": "https://www.wecconstrucciones.com.ar/albanileria/", "serviceType": "Albañilería general", "provider": {"@id": "https://www.wecconstrucciones.com.ar/#business"}, "areaServed": ["Ciudad Autónoma de Buenos Aires", "Gran Buenos Aires", "La Plata", "Exaltación de la Cruz"]}]}</script>
 <script>
     if(location.hostname===new URL('https://www.wecconstrucciones.com.ar/').hostname){
       window.dataLayer=window.dataLayer||[];
@@ -48,7 +48,7 @@
       setTimeout(loadTag,2500);
     }
     </script>
-<script defer src="../assets/site.js?v=12"></script>
+<script defer src="../assets/site.js?v=13"></script>
 </head><body data-phone="5491126174075">
 <a class="skip-link" href="#contenido">Saltar al contenido</a>
         <div class="announcement-bar" role="region" aria-label="Avisos y teléfono">
@@ -126,14 +126,16 @@
         <picture><source type="image/avif" srcset="../assets/opt/albanileria/revoque-600.avif 600w, ../assets/opt/albanileria/revoque-960.avif 960w" sizes="(max-width: 700px) 90vw, 385px"><img src="../assets/albanileria/revoque.webp" srcset="../assets/albanileria/revoque-sm.webp 600w, ../assets/albanileria/revoque.webp 1536w" sizes="(max-width: 700px) 90vw, 385px" width="1536" height="1024" alt="Terminación del revoque con llana junto a una pared de ladrillos" loading="lazy" decoding="async"></picture>
         <small class="photo-note">Imagen ilustrativa · IA</small>
       </div>
-      <form id="surface" hidden>
+      <form id="surface" data-date="diciembre de 2026" hidden>
         <label>Trabajo a consultar
-          <select name="trabajo"><option data-trade="revoque" data-range="29600,39900">Revoque grueso y fino a la cal</option><option data-trade="ceramico" data-range="14000,21000">Cerámicos de pared</option><option data-trade="porcelanato" data-range="18000,28000">Porcelanato en piso interior</option><option data-trade="patio" data-range="21500,28000">Piso exterior de hormigón</option></select>
+          <select name="trabajo" aria-describedby="selected-work"><option value="Revoque grueso y fino a la cal" data-trade="revoque" data-range="29600,39900">Revoque a la cal</option><option value="Cerámicos de pared" data-trade="ceramico" data-range="14000,21000">Cerámicos de pared</option><option value="Porcelanato en piso interior" data-trade="porcelanato" data-range="18000,28000">Porcelanato interior</option><option value="Piso exterior de hormigón" data-trade="patio" data-range="21500,28000">Hormigón exterior</option></select>
         </label>
+        <p class="note" id="selected-work"></p>
         <div class="dimensions">
-          <label>Ancho (m)<input name="ancho" id="ancho" inputmode="decimal" aria-describedby="measure-hint" placeholder="Ej. 3,5" maxlength="8" autocomplete="off"></label>
-          <label><span id="second-label">Alto (m)</span><input name="segunda" id="segunda" inputmode="decimal" aria-describedby="measure-hint" placeholder="Ej. 2,6" maxlength="8" autocomplete="off"></label>
+          <label>Ancho (m)<input name="ancho" id="ancho" inputmode="decimal" aria-describedby="measure-hint" placeholder="Ej. 3,5" maxlength="18" autocomplete="off"></label>
+          <label><span id="second-label">Alto (m)</span><input name="segunda" id="segunda" inputmode="decimal" aria-describedby="measure-hint" placeholder="Ej. 2,6" maxlength="18" autocomplete="off"></label>
         </div>
+        <p id="measure-hint" class="measure-hint" role="status"></p>
         <div class="surface-result">
           <span>Superficie aproximada</span>
           <output for="ancho segunda" aria-live="polite">— m²</output>
@@ -142,9 +144,9 @@
           <span>Mano de obra estimada</span><strong></strong>
           <small>Referencia de diciembre de 2026. Materiales, traslado, retiro y preparación aparte. Los trabajos chicos pueden tener un mínimo. <a href="../informacion/#precios-albanileria" target="_blank" rel="noopener">Ver fuentes</a></small>
         </div>
-        <p id="measure-hint" class="measure-hint" aria-live="polite"></p>
         <p class="note">Se toma una cara rectangular, sin descontar aberturas ni sumar recortes. Confirmamos el precio al evaluar la obra.</p>
         <a class="button whatsapp wa-link" data-placement="albanileria-medidas" data-topic="Albañilería general" aria-label="Consultar sin medidas" href="https://wa.me/5491126174075?text=Hola%2C%20me%20contacto%20desde%20la%20p%C3%A1gina%20web%20de%20WEC.%20Mi%20consulta%20es%20sobre%20%C2%ABAlba%C3%B1iler%C3%ADa%20general%C2%BB." rel="noopener noreferrer" target="_blank"><svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 11.8a9.5 9.5 0 0 1-14 8.4L2 21.7l1.5-5.2a9.5 9.5 0 1 1 18-4.7Z"/><path d="M7.3 6.9q1-1 1.9.1l1.1 2.5q.2.5-1 1.5.9 2 3.9 3.5l1.1-1.3q.3-.3.8-.1l2.4 1.1c.5.3.2 1.6-.6 2.3q-1.5 1.4-4.7-.1-3.6-1.5-5.5-5.4-.95-2.5.6-4.1Z" fill="currentColor" stroke="none"/></svg>Consultar sin medidas</a>
+        <button type="button" class="clear-measures" hidden>Limpiar medidas</button>
       </form>
       <noscript>Si tenés medidas aproximadas, podés incluirlas en tu consulta. <a class="button whatsapp wa-link" data-placement="albanileria-medidas" data-topic="Albañilería general" aria-label="Consultar por WhatsApp" href="https://wa.me/5491126174075?text=Hola%2C%20me%20contacto%20desde%20la%20p%C3%A1gina%20web%20de%20WEC.%20Mi%20consulta%20es%20sobre%20%C2%ABAlba%C3%B1iler%C3%ADa%20general%C2%BB." rel="noopener noreferrer" target="_blank"><svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 11.8a9.5 9.5 0 0 1-14 8.4L2 21.7l1.5-5.2a9.5 9.5 0 1 1 18-4.7Z"/><path d="M7.3 6.9q1-1 1.9.1l1.1 2.5q.2.5-1 1.5.9 2 3.9 3.5l1.1-1.3q.3-.3.8-.1l2.4 1.1c.5.3.2 1.6-.6 2.3q-1.5 1.4-4.7-.1-3.6-1.5-5.5-5.4-.95-2.5.6-4.1Z" fill="currentColor" stroke="none"/></svg>Consultar por WhatsApp</a></noscript>
     </div></div></section>
@@ -160,7 +162,7 @@
               <span class="card-image"><picture><source type="image/avif" srcset="../assets/opt/albanileria/contrapiso-patio-600.avif 600w" sizes="(max-width: 700px) 90vw, 385px"><img src="../assets/albanileria/contrapiso-patio-sm.webp" width="612" height="408" alt="Carpeta de cemento en un patio con rejilla y regla de albañil" loading="lazy" decoding="async"></picture><small class="photo-note">Imagen ilustrativa · IA</small></span>
               <span class="tag">Presupuestos</span><h3>¿Cuánto sale hacer contrapiso y carpeta en un patio por m²?</h3>
               <p>Cómo influyen el espesor, el nivel de la puerta y la distancia hasta la rejilla en el costo de un patio.</p><span class="inline-link">Leer artículo</span></a></div>
-      <div class="actions"><a class="button secondary" href="guias/">Ver los 29 artículos de albañilería</a></div>
+      <div class="actions"><a class="button secondary" href="guias/">Ver los 31 artículos de albañilería</a></div>
     </section>
     <section class="section pale" id="terminaciones"><div class="wrap">
       <div class="section-head"><h2>Ideas de terminación</h2><p>Imágenes ilustrativas generadas con IA. Tocá una para ampliarla.</p></div>
@@ -209,12 +211,12 @@
     <div class="location">
       <label>¿Dónde es la obra?
         <select name="zona" required>
-          <option value="">Elegí una zona</option><option value="Capital Federal">Capital Federal (CABA)</option>
-          <option value="Provincia de Buenos Aires">Provincia de Buenos Aires</option>
+          <option value="">Elegí una zona</option><option value="Capital Federal">CABA (Capital Federal)</option>
+          <option value="Provincia de Buenos Aires">Buenos Aires (PBA)</option>
         </select>
       </label>
       <label hidden class="district">Partido
-        <select name="partido" disabled required><option value="">Elegí el partido</option><option value="Almirante Brown">Almirante Brown</option><option value="Avellaneda" data-islands>Avellaneda</option><option value="Berazategui">Berazategui</option><option value="Berisso" data-islands>Berisso</option><option value="Brandsen" data-check-area>Brandsen · Consultar cobertura</option><option value="Campana" data-islands>Campana</option><option value="Cañuelas">Cañuelas</option><option value="Ensenada" data-islands>Ensenada</option><option value="Escobar" data-islands>Escobar</option><option value="Esteban Echeverría">Esteban Echeverría</option><option value="Exaltación de la Cruz">Exaltación de la Cruz</option><option value="Ezeiza">Ezeiza</option><option value="Florencio Varela">Florencio Varela</option><option value="General Las Heras">General Las Heras</option><option value="General Rodríguez">General Rodríguez</option><option value="General San Martín">General San Martín</option><option value="Hurlingham">Hurlingham</option><option value="Ituzaingó">Ituzaingó</option><option value="José C. Paz">José C. Paz</option><option value="La Matanza">La Matanza</option><option value="La Plata">La Plata</option><option value="Lanús">Lanús</option><option value="Lomas de Zamora">Lomas de Zamora</option><option value="Luján">Luján</option><option value="Malvinas Argentinas">Malvinas Argentinas</option><option value="Marcos Paz">Marcos Paz</option><option value="Merlo">Merlo</option><option value="Moreno">Moreno</option><option value="Morón">Morón</option><option value="Pilar">Pilar</option><option value="Presidente Perón">Presidente Perón</option><option value="Quilmes" data-islands>Quilmes</option><option value="San Fernando" data-islands>San Fernando</option><option value="San Isidro">San Isidro</option><option value="San Miguel">San Miguel</option><option value="San Vicente">San Vicente</option><option value="Tigre" data-islands>Tigre</option><option value="Tres de Febrero">Tres de Febrero</option><option value="Vicente López">Vicente López</option><option value="Zárate" data-islands>Zárate</option><option value="Otro partido" data-check-area>Otro partido · Consultar cobertura</option></select>
+        <select name="partido" disabled required><option value="">Elegí el partido</option><option value="Almirante Brown">Almirante Brown</option><option value="Avellaneda" data-islands>Avellaneda</option><option value="Berazategui">Berazategui</option><option value="Berisso" data-islands>Berisso</option><option value="Brandsen" data-check-area>Brandsen · Consultar</option><option value="Campana" data-islands>Campana</option><option value="Cañuelas">Cañuelas</option><option value="Ensenada" data-islands>Ensenada</option><option value="Escobar" data-islands>Escobar</option><option value="Esteban Echeverría">Esteban Echeverría</option><option value="Exaltación de la Cruz">Exaltación de la Cruz</option><option value="Ezeiza">Ezeiza</option><option value="Florencio Varela">Florencio Varela</option><option value="General Las Heras">General Las Heras</option><option value="General Rodríguez">General Rodríguez</option><option value="General San Martín">General San Martín</option><option value="Hurlingham">Hurlingham</option><option value="Ituzaingó">Ituzaingó</option><option value="José C. Paz">José C. Paz</option><option value="La Matanza">La Matanza</option><option value="La Plata">La Plata</option><option value="Lanús">Lanús</option><option value="Lomas de Zamora">Lomas de Zamora</option><option value="Luján">Luján</option><option value="Malvinas Argentinas">Malvinas Argentinas</option><option value="Marcos Paz">Marcos Paz</option><option value="Merlo">Merlo</option><option value="Moreno">Moreno</option><option value="Morón">Morón</option><option value="Pilar">Pilar</option><option value="Presidente Perón">Presidente Perón</option><option value="Quilmes" data-islands>Quilmes</option><option value="San Fernando" data-islands>San Fernando</option><option value="San Isidro">San Isidro</option><option value="San Miguel">San Miguel</option><option value="San Vicente">San Vicente</option><option value="Tigre" data-islands>Tigre</option><option value="Tres de Febrero">Tres de Febrero</option><option value="Vicente López">Vicente López</option><option value="Zárate" data-islands>Zárate</option><option value="Otro partido" data-check-area>Otro partido · Consultar</option></select>
       </label>
       <label hidden class="river-access"><input type="checkbox" name="isla" disabled>Es en una isla o hay que llegar por agua</label>
       <div class="person" hidden>

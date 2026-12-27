@@ -22,7 +22,7 @@ assert.equal(calculate(fixed).total,2033800);
 assert.equal(calculate({...fixed,travel:160000}).total,2193800);
 assert.equal(calculate({...fixed,travel:0}).lines.at(-1)[1],0);
 assert.equal(calculate({...fixed,well:well(0),chamber:{price:0},pipes:[],travel:1000}).total,0);
-for (const meters of [NaN,Infinity,-3,2.55,1e25]) {
+for (const meters of [NaN,Infinity,-3,2.555,1e25]) {
   assert.equal(calculate({...fixed,pipes:[{meters,price:earth}]}), null);
 }
 for (const invalid of [NaN,Infinity,-1,2.55,1e25,undefined]) {
@@ -56,7 +56,22 @@ assert.match(pending,/confirmar si llegan/);
 assert.doesNotMatch(message({place:'CABA',topic:'un biodigestor'}),/provisorio/);
 assert.doesNotMatch(message({place:'CABA',estimate:calculate({...fixed,well:well(0)}),date:prices.fecha}),/5 días/);
 for (const input of ['2,5','2.5']) assert.equal(meters(input),2.5);
-for (const input of ['', '-1','1,35','abc','0x4']) assert(Number.isNaN(meters(input)));
+for (const input of ['', '-1','1,355','abc','0x4']) assert(Number.isNaN(meters(input)));
 assert.equal(meters('',true),0);
-assert.equal(meters('1,25',false,2),1.25);
+assert.equal(meters('1,25'),1.25);
+assert.equal(meters('2.55'),2.55);
+assert.equal(well('4'),null);
+assert.equal(well(4,'1.2'),null);
+const pipes=(meters,extra=0)=>calculate({...fixed,pipes:[{meters,price:earth},{meters:extra,price:hard}],travel:0});
+assert.equal(pipes(2.55,0.01).total,well(4).price+prices.camara.septica+219300+899);
+assert.equal(pipes(99.95,0.05).total,well(4).price+prices.camara.septica+9995*860+5*899);
+assert.equal(pipes(100,0.01),null);
+const odd=pipes(2.55,0.01);
+assert.equal(odd.advance,886599.5);
+assert.match(message({place:'Moreno',estimate:odd,date:prices.fecha}),/\$886\.599,50 cada pago/);
+assert.equal(pipes(3,2).total,1990800);
+const cabaText=message({place:'Flores, Capital Federal',estimate:{...pipes(3,2),network:true},date:prices.fecha,guide:'Pozo y cámara'});
+assert.match(cabaText,/red cloacal/);
+assert.match(cabaText,/Pozo y cámara/);
+assert.doesNotMatch(cabaText,/5 días/);
 console.log(tests + ' combinaciones verificadas, más casos de validación y mensajes.');
