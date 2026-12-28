@@ -2,14 +2,17 @@
 
 // Mano de obra en pesos. La planilla de AAPSyA publica un pozo de referencia
 // por volumen, no una tarifa por metro de profundidad. Ver informacion/#precios.
-function wellReference(depth, diameter, {base, volumen, diametro}) {
+function wellReference(depth, diameter, {base, volumen, diametro, paso=1000}) {
   if (depth === 0) return {price:0};
   if (!Number.isFinite(depth) || !Number.isSafeInteger(base) || base<=0 || !(volumen>0) || !Number.isFinite(volumen)) return null;
   const width = diameter ?? diametro;
   const volume = Math.PI * (width / 2) ** 2 * depth;
   // Alcance que modela la web. Estos límites no son criterios constructivos.
   if (!Number.isFinite(width) || !Number.isFinite(volume) || width < 1 || width > 1.5 || depth < 3 || depth > 6 || volume > 10) return null;
-  const price = Math.round(base * Math.max(1, volume / volumen) / 1000) * 1000;
+  // El mínimo es exacto. Solo la proyección adicional se redondea en pasos de la tarifa.
+  if (!Number.isSafeInteger(paso) || paso<=0) return null;
+  const extra = base * Math.max(0, volume / volumen - 1);
+  const price = base + Math.round(extra / paso) * paso;
   const label = 'Pozo de ' + number(depth) + ' m, Ø ' + number(width) + ' m' + (diameter == null ? ' estimado' : '');
   return {price, volume, label, floor: volume <= volumen};
 }

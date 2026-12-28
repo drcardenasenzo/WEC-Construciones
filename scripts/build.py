@@ -181,7 +181,7 @@ def layout(path, title, description, body, kind='WebPage', article=None, topic='
 <link rel="stylesheet" href="{prefix}assets/site.css?v=12">{study_assets}
 <script type="application/ld+json">{schema}</script>
 {analytics}
-<script defer src="{prefix}assets/site.js?v=14"></script>
+<script defer src="{prefix}assets/site.js?v=15"></script>
 </head><body>
 {site.header(prefix, topic) if site else header(prefix, topic)}
 <main id="contenido">{body}</main>
@@ -355,15 +355,18 @@ references('precio-desagote-pozo-ciego', 'Todo Resuelto, alcance de un viaje',
 references('pozo-ciego-compartido-dos-casas ventilacion-pozo-ciego', 'Fallas en sistemas sépticos, EPA (inglés)',
     'https://www.epa.gov/septic/resolving-septic-system-malfunctions')
 
+def money(n):
+    return f'${n:,}'.replace(',', '.')
+
 def example_prices():
     # La misma base por volumen que wellReference para 4 m y Ø 1,20 m.
     from math import floor, pi
     prices = PRICES['pozo']
     volume = pi * (1.2 / 2) ** 2 * 4
-    well = floor(prices['base'] * max(1, volume / prices['volumen']) / 1000 + 0.5) * 1000
+    extra = prices['base'] * max(0, volume / prices['volumen'] - 1)
+    well = prices['base'] + floor(extra / prices['paso'] + 0.5) * prices['paso']
     base = well + PRICES['camara']['septica']
     connected = base + 3 * pipe_rate('tierra') + 2 * pipe_rate('cemento')
-    money = lambda n: f'${n:,}'.replace(',', '.')
     return dict(mes_precios=price_month(), ejemplo_base=money(base), ejemplo_conexion=money(connected))
 
 def paragraph(body, slug):
@@ -471,21 +474,21 @@ info = f"""<div class="wrap">{intro('Servicio y privacidad','Términos y condici
     <h2>Alcance del servicio</h2>
     <p>WEC Construcciones es una empresa familiar de Enzo Javier Cárdenas, CUIT 20-44055102-6. Trabajamos en Capital Federal, el conurbano y alrededores. La disponibilidad depende de la ubicación y del trabajo. La coordinación de un contrato puede llevar hasta 10 días hábiles.</p>
     <h2 id="precios">Cómo se calcula la estimación</h2>
-    <p>Revisamos las referencias el 26 de diciembre de 2026. Son importes orientativos en pesos argentinos por mano de obra. El cálculo sirve para preparar una consulta. El precio final depende de la evaluación del trabajo y del presupuesto escrito.</p>
+    <p>Las calculadoras usan tarifas de mano de obra de WEC en pesos argentinos, actualizadas el {date_label(PRICES['fecha'])}. Las fuentes que citamos sirven de referencia para fijar esos valores. El precio final depende de la evaluación del trabajo y del presupuesto escrito.</p>
     <h3>Pozo, cámaras y biodigestor</h3>
-    <p>La planilla de Plomeros ARG del {date_label(PRICES['fecha'])} da un valor inicial para un pozo calzado con tapa de {PRICES['pozo']['volumen']} m³. Para estimar el volumen de un pozo cilíndrico usamos el diámetro y la profundidad de proyecto. Si falta el diámetro, simulamos {str(PRICES['pozo']['diametro']).replace('.',',')} m. Hasta el volumen de referencia conservamos ese importe inicial. Por encima, lo proyectamos de manera proporcional y redondeamos a miles de pesos. Esta aproximación de WEC sirve para comparar presupuestos. La profundidad y el diámetro los define el profesional según el terreno.</p>
+    <p>Tomamos como referencia el pozo calzado con tapa de {PRICES['pozo']['volumen']} m³ de la planilla de Plomeros ARG del {date_label(PRICES['fecha_fuente_sanitaria'])}. Para estimar el volumen de un pozo cilíndrico usamos el diámetro y la profundidad de proyecto. Si falta el diámetro, simulamos {str(PRICES['pozo']['diametro']).replace('.',',')} m. Hasta {PRICES['pozo']['volumen']} m³ se aplica la tarifa mínima de WEC. Si el pozo supera ese volumen, el adicional se estima en proporción al excedente y se redondea al múltiplo de {money(PRICES['pozo']['paso'])} más cercano. La profundidad y el diámetro los define el profesional según el terreno.</p>
     <p>La herramienta admite, solo para estimar, profundidades de 3 a 6 m, diámetros de 1 a 1,5 m y un máximo de 10 m³. Una excavación con agua, suelo inestable o acceso difícil necesita evaluación particular. Para un lote con red cloacal hay que verificar primero la conexión con la prestadora.</p>
     <p>Para la cámara séptica usamos la construcción rectangular en obra. Las cámaras de inspección cotizan por separado según el material. La instalación del biodigestor toma como referencia la cámara de lodos, la base y los muros de contención. Se evalúan el equipo, las conexiones y la disposición del efluente según el proyecto.</p>
     <h3>Caños y traslado</h3>
-    <p>Sumamos instalación de cañería primaria y zanjeo simple. Para un piso duro usamos el valor inferior de picado de solado por una franja estimada de medio metro de ancho. El ancho real, las interferencias y la reposición se revisan en obra. Para tendidos de más de 100 m pedimos evaluar el recorrido.</p>
-    <p>La movilidad se estima una sola vez por obra sanitaria. Se usa como referencia el importe por kilómetro de Minifletes y una distancia en línea recta desde Moreno o José C. Paz al punto de referencia del partido o de Capital, redondeada a 5 km. En Moreno, José C. Paz y San Miguel no sumamos adicional en el cálculo. Es una proyección para comparar zonas. No calcula la ruta de un vehículo ni aplica los mínimos comerciales de una mudanza. El domicilio, el acceso y los peajes pueden cambiar el valor. Para Brandsen, islas y accesos por agua primero confirmamos la cobertura y el traslado.</p>
+    <p>Sumamos instalación de cañería primaria y zanjeo simple. Para un piso duro sumamos el picado del solado en una franja estimada de medio metro de ancho. El ancho real, las interferencias y la reposición se revisan en obra. Para tendidos de más de 100 m pedimos evaluar el recorrido.</p>
+    <p>La movilidad se estima una sola vez por obra sanitaria. La tarifa por kilómetro de WEC toma como referencia los valores de Minifletes. Usamos una distancia en línea recta desde Moreno o José C. Paz al punto de referencia del partido o de Capital, redondeada a 5 km. En Moreno, José C. Paz y San Miguel no sumamos adicional en el cálculo. Es una proyección para comparar zonas. No calcula la ruta de un vehículo ni aplica los mínimos comerciales de una mudanza. El domicilio, el acceso y los peajes pueden cambiar el valor. Para Brandsen, islas y accesos por agua primero confirmamos la cobertura y el traslado.</p>
     <p class="note">Fuentes de consulta · {price_sources('sanitarios','diametro','picado','km','georef','red')}</p>
     <h3 id="precios-albanileria">Superficies de albañilería</h3>
-    <p>La <a href="../albanileria/#medidas">calculadora de albañilería</a> multiplica la superficie bruta por los extremos del rango publicado para cada tarea en diciembre de 2026. Considera un paño rectangular y una base apta. No descuenta aberturas ni suma recortes, retiros, reparación de la base, materiales, viáticos ni mínimos por visita. Si la obra es pequeña, el costo de una jornada puede pesar más que los metros.</p>
+    <p>La <a href="../albanileria/#medidas">calculadora de albañilería</a> multiplica la superficie bruta por las tarifas mínima y máxima de WEC para cada tarea. Considera un paño rectangular y una base apta. No descuenta aberturas ni suma recortes, retiros, reparación de la base, materiales, viáticos ni mínimos por visita. Si la obra es pequeña, el costo de una jornada puede pesar más que los metros.</p>
     <p class="note">Fuentes de consulta · {price_sources('revoque','ceramico','porcelanato','picado')}</p>
     <h3 id="precios-piscinas">Pintura y venecitas</h3>
     <p>La <a href="../piscinas/calculadora/">calculadora de piletas</a> usa las caras interiores de una piscina rectangular de hormigón, con fondo plano o con una sola pendiente en el sentido del largo. Las medidas no incluyen escalones ni playas. Para otros diseños hace falta un relevamiento.</p>
-    <p>Para estimar la pintura usamos la referencia de mano de obra de Servidos para CABA y GBA, de diciembre de 2026, con preparación habitual y dos manos. La colocación de venecitas sobre base apta toma un valor publicado por Agui, consultado el 26 de diciembre. Cada alternativa se calcula sobre la superficie interior sin redondear y se expresa al peso más cercano. No incluye materiales, traslado, vaciado, retiro de pintura dañada, reparaciones ni llenado.</p>
+    <p>La pintura incluye la preparación habitual y dos manos. Para colocar venecitas se requiere una base apta. WEC tomó como referencias los valores de Servidos para pintura en CABA y GBA y de Agui para la colocación de venecitas. Cada alternativa se calcula sobre la superficie interior sin redondear y se expresa al peso más cercano. No incluye materiales, traslado, vaciado, retiro de pintura dañada, reparaciones ni llenado.</p>
     <p class="note">Fuentes de consulta · {price_sources('pintura','venecitas')}</p>
     <h2>Presupuesto y pago</h2>
     <p>La estimación es provisoria y está sujeta a evaluación de la obra. Incluye la mano de obra seleccionada y el traslado indicado en pesos argentinos. Los materiales se abonan aparte. El cliente coordina la compra para el inicio de la obra. Volquetes, retiro de tierra y reposición de pisos se acuerdan expresamente.</p>

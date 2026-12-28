@@ -80,4 +80,4 @@ def build(layout,site):
           </section>
         </div></div>'''
     layout(PATH,TITLE,'Estimá los metros cuadrados de fondo y paredes. Compará mano de obra de pintura y colocación de venecitas en piscinas de hormigón de CABA y GBA.',body,
-           topic=TITLE,image='piscinas/agua',crumbs=[('Calculadora',PATH)],with_ads=True,modified_on='2026-12-27')
+           topic=TITLE,image='piscinas/agua',crumbs=[('Calculadora',PATH)],with_ads=True,modified_on=PRICES['fecha'])

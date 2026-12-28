@@ -8,18 +8,22 @@ const earth=prices.metro.primaria+prices.metro.zanjeo;
 const hard=earth+prices.metro.picado_m2*prices.metro.franja;
 const fixed = {well:well(4),chamber:{price:prices.camara.septica,label:'Cámara séptica'},
   pipes:[{meters:3.5,price:earth,label:'sobre tierra'},{meters:2,price:hard,label:'bajo piso o cemento'}],travel:null};
-assert.equal(well(4).price,988000);
+assert.equal(well(4).price,1333800);
 assert.equal(well(4).price, well(4,1.2).price);
-assert.equal(well(6).price,1341000);
-assert.equal(well(4,1.5).price,1397000);
-assert(well(5).price>well(4).price);
+assert.equal(well(6).price,1810350);
+assert.equal(well(4,1.5).price,1885950);
+assert.equal(well(5).price,1507950);
+assert.equal(well(3).price,prices.pozo.base);
+assert.equal(earth,116100);
+assert.equal(hard,121365);
+for (const paso of [0,NaN,Infinity,-1,1.23]) assert.equal(wellReference(4,1.2,{...prices.pozo,paso}),null);
 assert(well(6,1.3).price>well(6).price);
 assert.equal(well(0).price,0);
 for(const [depth,width] of [[Infinity,null],[NaN,null],[1,null],[4,0],[4,1.75],[4,NaN],[6,1.5],[12,1.2],[-4,1.2]]) {
   assert.equal(well(depth,width),null);
 }
-assert.equal(calculate(fixed).total,2033800);
-assert.equal(calculate({...fixed,travel:160000}).total,2193800);
+assert.equal(calculate(fixed).total,2745630);
+assert.equal(calculate({...fixed,travel:216000}).total,2961630);
 assert.equal(calculate({...fixed,travel:0}).lines.at(-1)[1],0);
 assert.equal(calculate({...fixed,well:well(0),chamber:{price:0},pipes:[],travel:1000}).total,0);
 for (const meters of [NaN,Infinity,-3,2.555,1e25]) {
@@ -36,7 +40,7 @@ for (const km of areas) {
   for (const depth of [0,3,4,4.5,5,5.8,6]) {
     for (const chamber of [0,prices.biodigestor,...Object.values(prices.camara)]) {
       for (const meters of [0,0.1,3,10.5]) {
-        const labor = well(depth).price + chamber + meters*earth + 2*hard;
+        const labor = well(depth).price + chamber + Math.round(meters*earth) + 2*hard;
         const result = calculate({well:well(depth),chamber:{price:chamber},travel,
           pipes:[{meters,price:earth},{meters:2,price:hard}]});
         assert.equal(result.labor,labor);
@@ -48,7 +52,7 @@ for (const km of areas) {
   }
 }
 const msg = message({place:'Moreno',estimate:calculate({...fixed,travel:0}),date:prices.fecha});
-for (const term of ['provisorio','2.033.800','1.016.900','Materiales y equipos aparte','Moreno','sin adicional','1,2 m estimado',prices.fecha]) assert(msg.includes(term),term);
+for (const term of ['provisorio','2.745.630','1.372.815','Materiales y equipos aparte','Moreno','sin adicional','1,2 m estimado',prices.fecha]) assert(msg.includes(term),term);
 assert.doesNotMatch(msg,/prueba|undefined/);
 const pending=message({place:'Brandsen',estimate:calculate(fixed),date:prices.fecha,coverage:true});
 assert.match(pending,/sin traslado/);
@@ -63,13 +67,13 @@ assert.equal(meters('2.55'),2.55);
 assert.equal(well('4'),null);
 assert.equal(well(4,'1.2'),null);
 const pipes=(meters,extra=0)=>calculate({...fixed,pipes:[{meters,price:earth},{meters:extra,price:hard}],travel:0});
-assert.equal(pipes(2.55,0.01).total,well(4).price+prices.camara.septica+219300+899);
-assert.equal(pipes(99.95,0.05).total,well(4).price+prices.camara.septica+9995*860+5*899);
+assert.equal(pipes(2.55,0.01).total,well(4).price+prices.camara.septica+296055+1214);
+assert.equal(pipes(99.95,0.05).total,well(4).price+prices.camara.septica+11604195+6068);
 assert.equal(pipes(100,0.01),null);
 const odd=pipes(2.55,0.01);
-assert.equal(odd.advance,886599.5);
-assert.match(message({place:'Moreno',estimate:odd,date:prices.fecha}),/\$886\.599,50 cada pago/);
-assert.equal(pipes(3,2).total,1990800);
+assert.equal(odd.advance,1196909.5);
+assert.match(message({place:'Moreno',estimate:odd,date:prices.fecha}),/\$1\.196\.909,50 cada pago/);
+assert.equal(pipes(3,2).total,2687580);
 const cabaText=message({place:'Flores, Capital Federal',estimate:{...pipes(3,2),network:true},date:prices.fecha,guide:'Pozo y cámara'});
 assert.match(cabaText,/red cloacal/);
 assert.match(cabaText,/Pozo y cámara/);

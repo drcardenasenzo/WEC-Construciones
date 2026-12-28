@@ -169,7 +169,12 @@ for source,link in prices['fuentes'].values():
 for price in [*prices['camara'].values(),prices['biodigestor'],earth,round(earth+meter['picado_m2']*meter['franja'])]:
  assert f'data-price="{price}"' in home
 for place in districts:assert f'value="{place}"' in home
-assert home.count('data-fee=')==len(districts)-len(prices['consultar'])+1
+# Cotejar la zona asociada a cada valor, incluso las que no suman traslado.
+distances={place:g['km'] for g in prices['provincia'] for place in g['partidos']}
+distances['Capital Federal']=prices['capital']
+fees={unescape(name):int(fee) for name,fee in re.findall(r'<option value="([^"]+)" data-fee="(\d+)"',home)}
+assert home.count('data-fee=')==len(fees)==len(distances)
+assert fees=={name:km*prices['movilidad_km'] for name,km in distances.items()}
 for item in prices['consultar']:
  assert f'value="{item}" data-fee=' not in home
 for low,high in prices['albanileria'].values():

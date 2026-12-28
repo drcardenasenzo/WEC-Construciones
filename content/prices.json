@@ -1,23 +1,25 @@
 {
-  "fecha": "2026-12-13",
+  "fecha": "2026-12-28",
+  "fecha_fuente_sanitaria": "2026-12-13",
   "pozo": {
-    "base": 988000,
+    "base": 1333800,
     "volumen": 5,
-    "diametro": 1.2
+    "diametro": 1.2,
+    "paso": 1350
   },
-  "biodigestor": 900000,
+  "biodigestor": 1215000,
   "camara": {
-    "septica": 565000,
-    "cemento": 340000,
-    "plastica": 212000
+    "septica": 762750,
+    "cemento": 459000,
+    "plastica": 286200
   },
   "metro": {
-    "primaria": 69000,
-    "zanjeo": 17000,
-    "picado_m2": 7800,
+    "primaria": 93150,
+    "zanjeo": 22950,
+    "picado_m2": 10530,
     "franja": 0.5
   },
-  "movilidad_km": 2000,
+  "movilidad_km": 2700,
   "capital": 35,
   "provincia": [
     {
@@ -135,28 +137,28 @@
   ],
   "albanileria": {
     "revoque": [
-      29600,
-      39900
+      39960,
+      53865
     ],
     "ceramico": [
-      14000,
-      21000
+      18900,
+      28350
     ],
     "porcelanato": [
-      18000,
-      28000
+      24300,
+      37800
     ],
     "patio": [
-      21500,
-      28000
+      29025,
+      37800
     ]
   },
   "piscinas": {
     "pintura": [
-      11000,
-      20000
+      14850,
+      27000
     ],
-    "venecitas": 30000
+    "venecitas": 40500
   },
   "fuentes": {
     "sanitarios": [

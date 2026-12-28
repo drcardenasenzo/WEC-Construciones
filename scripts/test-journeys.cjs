@@ -3,6 +3,9 @@
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 const areas=require('../content/zonas.json');
+const prices=require('../content/prices.json');
+const laPlata=prices.provincia.find(area=>area.partidos.includes('La Plata'));
+const priceInLaPlata='$'+(prices.pozo.base+laPlata.km*prices.movilidad_km).toLocaleString('es-AR');
 const root=process.env.SITE || 'http://127.0.0.1:8381/';
 const origin=new URL(root).origin;
 const province='Provincia de Buenos Aires';
@@ -105,9 +108,9 @@ async function check(browser,width) {
   assert.equal(await field('#total').textContent(),'');
   await field('#depth').fill('4');
   await field('#compute').click();
-  assert.equal(await field('#total').innerText(),'$1.148.000');
+  assert.equal(await field('#total').innerText(),priceInLaPlata);
   const sanitary=await preview('#quote');
-  assert(sanitary.includes('City Bell, La Plata') && sanitary.includes('$1.148.000'));
+  assert(sanitary.includes('City Bell, La Plata') && sanitary.includes(priceInLaPlata));
   await field('#quote .zone-option[data-value="'+caba+'"]').click();
   assert.equal(await field('#quote [name=localidad]').inputValue(),'');
   assert.equal(await p.locator('.chosen-location').count(),0);
