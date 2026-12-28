@@ -1,7 +1,7 @@
 """Componentes de las especialidades de WEC con presupuestos a consultar."""
 from html import escape as esc
 
-from components import banner_source, guide_links, date_label, C, icon, wa, location_fields, reading_image
+from components import banner_source, guide_links, date_label, icon, wa, location_fields, reading_image
 from estudio import carousel as ads
 from oficios import reference
 
@@ -32,17 +32,17 @@ class Especialidad:
         links = ''.join(f'<a href="{prefix}{self.path}/{url}">{label}</a>' for label,url in self.nav)
         links += self.chat('Presupuesto',topic,'menu','primary header-cta')
         return f'''<a class="skip-link" href="#contenido">Saltar al contenido</a>
-        <div class="announcement-bar" role="region" aria-label="Avisos y teléfono">
+        <div class="announcement-bar" role="region" aria-label="Avisos">
           <a class="offers" href="{prefix}{self.path}/#contacto">
             <span class="ticker"><span>{line}{line.replace('<span>', '<span aria-hidden="true">')}</span><span aria-hidden="true">{line}{line}</span></span>
           </a>
           <button class="pause-strip" type="button" aria-label="Pausar avisos">Pausar</button>
-          <a class="bar-phone" href="tel:+{C['phone']}">{icon('phone')}{C['display_phone']}</a>
         </div>
         <header id="header" class="header">
           <div class="wrap header-inner">
             <a class="brand" href="{prefix}{self.path}/#inicio">WEC Construcciones<small>{self.label}</small></a>
             <nav class="desktop-nav" aria-label="Principal">{links}</nav>
+            <span class="wa-rest" aria-hidden="true"></span>{self.chat('',topic,'flotante','floating')}
             <details class="mobile-nav"><summary aria-label="Menú principal"><i></i><i></i><i></i></summary>
               <nav aria-label="Principal móvil">{links}</nav></details>
           </div>
@@ -58,7 +58,7 @@ class Especialidad:
             <a href="{prefix}zonas/">Zonas de atención</a><a href="{prefix}{self.path}/#contacto">Contacto</a><a href="{prefix}">Pozos y biodigestores</a>
             <a href="{prefix}{self.other[0]}/">{self.other[1]}</a>
           </nav><p>© 2026 WEC Construcciones · Capital Federal y Provincia de Buenos Aires</p>
-        </div>{self.chat('', topic, 'flotante', 'floating')}</footer>
+        </div></footer>
         <dialog class="lightbox" aria-label="Vista ampliada"><button type="button" class="close" aria-label="Cerrar foto">{icon('close')}</button>
           <figure><img alt=""><figcaption></figcaption></figure>
         </dialog>
@@ -129,8 +129,7 @@ class Especialidad:
           <div><h2>{self.contact_title}</h2>
           <p>Trabajamos en Capital Federal y en la Provincia de Buenos Aires, principalmente en el conurbano y alrededores. {self.contact_copy}</p>
           <p class="note">El alcance y el precio dependen de la evaluación del lugar. <a class="inline-link" href="{prefix}zonas/">Buscá tu barrio o localidad</a>.</p></div>
-          <div class="actions">{self.chat('Consultar por WhatsApp',topic,'contacto')}
-          <a class="phone" href="tel:+{C['phone']}">{icon('phone')}{C['display_phone']}</a></div>
+          <div class="actions">{self.chat('Consultar por WhatsApp',topic,'contacto')}</div>
         </section>'''
 
 

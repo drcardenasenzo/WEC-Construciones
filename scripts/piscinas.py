@@ -163,14 +163,14 @@ def home():
     </div></section>
     <section class="section faq"><div class="wrap">
       {head('Consultas sobre la reparación')}
-      <details><summary>¿Cómo pido presupuesto si mi pileta pierde agua?</summary>
+      <details name="faq"><summary>¿Cómo pido presupuesto si mi pileta pierde agua?</summary>
         <p>Contanos desde cuándo baja el nivel y si notaste algún cambio cuando funciona el filtro. Si la pérdida coincide con el filtrado, conviene <a href="guias/pierde-agua-al-filtrar/">evaluar el circuito de agua</a> antes de presupuestar un arreglo del revestimiento.</p></details>
-      <details><summary>¿Se puede renovar una pileta pintada con venecitas?</summary>
+      <details name="faq"><summary>¿Se puede renovar una pileta pintada con venecitas?</summary>
         <p>Depende del estado de la base. Para comparar las opciones, podés consultar <a href="guias/precio-pintar-pileta/">qué incluye el precio del pintado</a> y <a href="guias/de-pintura-a-venecitas/">qué cambia al pasar a venecitas</a>. Con el muestrario podés elegir una combinación y enviarla junto con tu consulta.</p></details>
-      <details><summary>¿Tengo que vaciar la pileta para pedir un presupuesto?</summary>
+      <details name="faq"><summary>¿Tengo que vaciar la pileta para pedir un presupuesto?</summary>
         <p>Podés consultar con la pileta como está. Si hace falta bajar el nivel o vaciarla, el profesional debe evaluar el terreno, el estado de la estructura y la presencia de agua en el suelo antes de decidirlo.</p></details>
-      <details><summary>¿Se puede reparar una parte del revestimiento?</summary>
+      <details name="faq"><summary>¿Se puede reparar una parte del revestimiento?</summary>
         <p>Depende de la firmeza de las piezas vecinas y de la base. Si la falla es localizada, se puede estudiar una reposición parcial. También hay que comparar el formato y el color con el material disponible.</p></details>
-      <details><summary>¿Cuándo se puede volver a usar la piscina?</summary>
+      <details name="faq"><summary>¿Cuándo se puede volver a usar la piscina?</summary>
         <p>El plazo para llenar depende del sistema elegido y de las condiciones durante el trabajo. Antes de fijar una fecha conviene distinguir el fin de la reparación, el curado y la puesta en servicio.</p></details>
     </div></section>{site.contact()}'''

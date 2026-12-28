@@ -42,7 +42,7 @@ def layout(path, title, description, body, kind='WebPage', article=None, topic='
         topic = article['title']
     photo = BASE + 'assets/' + image + '.webp'
     business = {'@type':'Organization','@id':BASE+'#business','name':C['brand'],
-        'url':BASE,'telephone':'+'+C['phone'],'image':BASE+'assets/pozo-interior.webp',
+        'url':BASE,'image':BASE+'assets/pozo-interior.webp',
         'logo':BASE+'assets/wec.webp','areaServed':['Ciudad Autónoma de Buenos Aires','Gran Buenos Aires','La Plata','Exaltación de la Cruz']}
     page = {'@type':kind,'@id':url+'#page','url':url,'name':title,'description':description,
         'inLanguage':'es-AR','publisher':{'@id':BASE+'#business'},'image':photo,'dateModified':modified}
@@ -80,8 +80,8 @@ def layout(path, title, description, body, kind='WebPage', article=None, topic='
                                 'url':url+a['slug']+'/'} for n,a in enumerate(guides,1)]}
     if article or with_ads:
         study_assets = f'''
-<link rel="stylesheet" href="{prefix}assets/estudio/avisos.css?v=1">
-<script defer src="{prefix}assets/estudio/avisos.js?v=2"></script>'''
+<link rel="stylesheet" href="{prefix}assets/estudio/avisos.css?v=2">
+<script defer src="{prefix}assets/estudio/avisos.js?v=3"></script>'''
     if article:
         cover = article if site else COVERS[article['slug']]
         published = article['published'] or C['publication_date']
@@ -166,6 +166,7 @@ def layout(path, title, description, body, kind='WebPage', article=None, topic='
 {'<meta name="robots" content="noindex">' if is404 else ''}
 <title>{esc(search_title or title)} | {'WEC' if article or with_ads or service or len(title)>40 else C['brand']}</title>
 <meta name="description" content="{esc(description)}"><link rel="canonical" href="{url}">
+<meta name="format-detection" content="telephone=no">
 <meta name="theme-color" content="{site.color if site else '#ff6600'}">
 <meta property="og:type" content="{'article' if article else 'website'}">
 <meta property="og:locale" content="es_AR"><meta property="og:site_name" content="{C['brand']}">
@@ -177,14 +178,24 @@ def layout(path, title, description, body, kind='WebPage', article=None, topic='
 <link rel="icon" href="{prefix}assets/{site.favicon if site else 'favicon'}.png">
 <link rel="preload" href="{prefix}assets/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{prefix}assets/fonts/poppins-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{prefix}assets/site.css?v=11">{study_assets}
+<link rel="stylesheet" href="{prefix}assets/site.css?v=12">{study_assets}
 <script type="application/ld+json">{schema}</script>
 {analytics}
-<script defer src="{prefix}assets/site.js?v=13"></script>
-</head><body data-phone="{C['phone']}">
-{site.header(prefix, topic) if site else header(prefix)}
+<script defer src="{prefix}assets/site.js?v=14"></script>
+</head><body>
+{site.header(prefix, topic) if site else header(prefix, topic)}
 <main id="contenido">{body}</main>
 {page_footer}
+<dialog id="wec-picker" aria-labelledby="picker-title">
+  <header><h2 id="picker-title">Elegí una opción</h2>
+    <button type="button" class="close" aria-label="Volver sin cambiar">{icon('close')}</button>
+  </header>
+  <input type="search" class="picker-search" role="combobox" aria-expanded="true" aria-autocomplete="list" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go" aria-label="Buscar" aria-controls="picker-list">
+  <div id="picker-list" role="listbox" aria-labelledby="picker-title" tabindex="0"></div>
+  <div class="picker-empty" hidden><p role="status">No encontramos coincidencias. Probá con otra palabra.</p>
+    <button type="button" class="picker-other" hidden>Consultar por otro partido</button>
+  </div>
+</dialog>
 </body></html>"""
     target = ROOT/path/'index.html'
     target.parent.mkdir(parents=True,exist_ok=True)
@@ -489,7 +500,7 @@ info = f"""<div class="wrap">{intro('Servicio y privacidad','Términos y condici
     <h2>Contenido de las guías</h2>
     <p>El sistema, el terreno, las instrucciones del fabricante y los requisitos de cada lugar deben verificarse antes de ejecutar una obra.</p>
     <h2>Ley aplicable y jurisdicción</h2>{original_clause(7)}
-    <h2>Contacto</h2><p>Para cualquier consulta sobre el servicio o tus datos, comunicate al <a href="tel:+{C['phone']}">{C['display_phone']}</a>.</p></div></div>"""
+    <h2>Contacto</h2><p>Para cualquier consulta sobre el servicio o tus datos, {wa('escribinos por WhatsApp','los servicios o la privacidad de mis datos','informacion','inline-link')}.</p></div></div>"""
 layout('informacion/','Términos de servicio y privacidad','Alcance de las estimaciones, materiales, garantía, condiciones de pago y privacidad de WEC Construcciones.',info,crumbs=[('Información','informacion/')])
 layout('404/','Página no encontrada','Buscá la guía que necesitás.',f'<section class="page-intro wrap"><h1>Página no encontrada</h1><a class="button primary" href="{BASE}guias/">Explorar las guías</a></section>')
 

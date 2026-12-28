@@ -55,6 +55,8 @@ class Doc(HTMLParser):
   self.anchors=[];self.divs=[];self.notices=[];self.study_links=[];self.feed(text)
  def handle_starttag(self,tag,attrs):
   a=dict(attrs)
+  for key in ('aria-label','title','alt','data-phone','content'):
+   if phone[-10:] in re.sub(r'\D','',a.get(key) or ''):raise ValueError('Número de WEC en '+key)
   if tag=='div':
    self.divs.append(a)
    if 'data-notice' in a:self.notices.append(a)
@@ -84,9 +86,24 @@ class Doc(HTMLParser):
   if tag=='div':self.divs.pop()
  def handle_data(self,data):
   if self.in_schema:self.schema.append(json.loads(data))
+  if phone[-10:] in re.sub(r'\D','',data):raise ValueError('Número de WEC fuera del enlace de WhatsApp')
 @lru_cache(None)
 def read_doc(f):
  return Doc(f.read_text())
+def validate_contact(f):
+ d=read_doc(f)
+ rel=f.relative_to(ROOT).as_posix()
+ text=f.read_text()
+ if not d.wa:errors.append(f'{rel}: WhatsApp missing')
+ if text.count('class="button floating wa-link"')!=1:errors.append(f'{rel}: WhatsApp flotante')
+ if not {'consulta','consulta-form','wec-picker','picker-list','picker-title'}<=d.ids:errors.append(f'{rel}: formulario de contacto')
+ if '"telephone"' in text or 'data-phone=' in text or 'class="bar-phone"' in text:errors.append(f'{rel}: teléfono de WEC')
+ if '<meta name="format-detection" content="telephone=no">' not in text:errors.append(f'{rel}: detección de teléfono')
+ for link in d.links:
+  u=urlparse(link)
+  if u.scheme=='tel' and u.path not in ('911','103','08003330160'):errors.append(f'{rel}: teléfono')
+for f in (ROOT/'404.html',ROOT/'404/index.html'):
+ validate_contact(f)
 trade_paths={path_for(key):key for key in TRABAJOS}
 site_files=[f for name in sites for f in ROOT.glob(name+'/**/index.html')]
 files=[*site_files,ROOT/'index.html',*ROOT.glob('guias/**/index.html'),*ROOT.glob('servicios/**/index.html'),ROOT/'trabajos/index.html',*ROOT.glob('zonas/**/index.html'),ROOT/'informacion/index.html']
@@ -97,7 +114,7 @@ for f in files:
  if d.headings!=1:errors.append(f'{rel}: H1 count {d.headings}')
  if d.canonical!=[BASE+'/'+rel]:errors.append(f'{rel}: canonical {d.canonical}')
  if not d.schema:errors.append(f'{rel}: schema')
- if not {'consulta','consulta-form'}<=d.ids:errors.append(f'{rel}: form')
+ validate_contact(f)
  section=rel.split('/')[0]
  text=f.read_text()
  if section in sites:
@@ -110,7 +127,8 @@ for f in files:
   field=OBRAS[f.parent.name]['links'][0][0]
   assert any(link.endswith({'a':'#medidas','p':'#muestras','s':'#presupuesto'}[field]) for link in d.links),rel
  elif not any('presupuesto' in link for link in d.links):errors.append(f'{rel}: calculator')
- if not d.wa:errors.append(f'{rel}: WhatsApp missing')
+ if rel in ('','piscinas/','albanileria/'):
+  assert text.count('<details name="faq">')==text.count('<details name="faq"><summary>')>=5,rel
  if re.fullmatch(r'(?:(?:albanileria|piscinas)/)?guias/[^/]+/',rel):
   figure=text.split('<figure class="article-image">',1)[1].split('</figure>')[0]
   assert 'type="image/avif"' in figure and '.webp' in figure and 'fetchpriority="high"' in figure,rel
@@ -119,7 +137,6 @@ for f in files:
  if d.image_alts:errors.append(f'{rel}: alt missing')
  for link in d.links:
   u=urlparse(link)
-  if u.scheme=='tel' and u.path not in ('+'+phone,'911','103','08003330160'):errors.append(f'{rel}: phone')
   if u.scheme or u.netloc:continue
   if not u.path:
    if u.fragment and unquote(u.fragment) not in d.ids:errors.append(f'{rel}: missing anchor {link}')

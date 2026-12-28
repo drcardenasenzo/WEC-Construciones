@@ -5,7 +5,6 @@
   const slides = [...panel.querySelectorAll('[data-notice]')];
   const dots = [...panel.querySelectorAll('.cya-dots button')];
   const pause = panel.querySelector('.cya-pause');
-  const bubble = document.querySelector('.floating');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const delay = 6000;
   let index = slides.findIndex(slide => slide.getAttribute('aria-hidden') === 'false');
@@ -64,27 +63,7 @@
   window.addEventListener('pointercancel', release);
   document.addEventListener('visibilitychange', schedule);
 
-  let frame = 0;
-  function measure() {
-    frame = 0;
-    const box = panel.getBoundingClientRect();
-    // No dejar que el teléfono flotante de WEC tape un enlace del estudio.
-    const b = bubble.getBoundingClientRect();
-    bubble.classList.toggle('cya-clear', box.right > b.left - 5 && box.left < b.right + 5 &&
-      box.bottom > b.top - 5 && box.top < b.bottom + 5);
-  }
-  function refresh() {
-    if (!frame) frame = requestAnimationFrame(measure);
-  }
-  window.addEventListener('scroll', () => {
-    hover = false;
-    refresh();
-  }, {passive:true});
-  window.addEventListener('resize', refresh);
-  window.addEventListener('pageshow', refresh);
-  if ('ResizeObserver' in window) new ResizeObserver(refresh).observe(panel);
-
+  window.addEventListener('scroll', () => {hover=false;}, {passive:true});
   setPaused(paused);
   panel.classList.add('ready');
-  measure();
 })();

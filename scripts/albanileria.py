@@ -87,9 +87,9 @@ def measure():
         <small class="photo-note">{site.credit('revoque')}</small>
       </div>
       <form id="surface" data-date="{price_month()}" hidden>
-        <label>Trabajo a consultar
-          <select name="trabajo" aria-describedby="selected-work">{items}</select>
-        </label>
+        <div class="trade-select"><span class="choice-label" id="work-label">Trabajo a consultar</span>
+          <select name="trabajo" aria-labelledby="work-label" aria-describedby="selected-work">{items}</select>
+        </div>
         <p class="note" id="selected-work"></p>
         <div class="dimensions">
           <label>Ancho (m)<input name="ancho" id="ancho" inputmode="decimal" aria-describedby="measure-hint" placeholder="Ej. 3,5" maxlength="18" autocomplete="off"></label>
@@ -147,14 +147,14 @@ def home():
     </div></section>
     <section class="section faq"><div class="wrap">
       {head('Consultas sobre la obra')}
-      <details><summary>¿Puedo consultar por un arreglo chico?</summary>
+      <details name="faq"><summary>¿Puedo consultar por un arreglo chico?</summary>
         <p>Sí. Contanos qué parte está afectada y en qué barrio o localidad está la obra. Una foto general ayuda a distinguir un arreglo puntual de un trabajo que requiere revisar el resto del ambiente.</p></details>
-      <details><summary>¿Necesito saber los metros exactos?</summary>
+      <details name="faq"><summary>¿Necesito saber los metros exactos?</summary>
         <p>Podés consultar sin medidas. Si ya conocés el ancho y el alto de una pared o el largo y el ancho del piso, la <a href="#medidas">calculadora de superficie</a> te permite incluirlos en el mensaje.</p></details>
-      <details><summary>¿Qué debería incluir el presupuesto?</summary>
+      <details name="faq"><summary>¿Qué debería incluir el presupuesto?</summary>
         <p>Conviene distinguir la mano de obra, los materiales, la protección de los ambientes y el retiro de escombros. Si hay que coordinar con otros oficios, acordá qué parte toma cada uno y en qué estado se entrega el sector.</p></details>
-      <details><summary>¿Cómo pido una visita de un albañil en Zona Oeste?</summary>
+      <details name="faq"><summary>¿Cómo pido una visita de un albañil en Zona Oeste?</summary>
         <p>Si la obra está en Moreno, Merlo, Ituzaingó o Morón, elegí Provincia de Buenos Aires y tu partido. En el mensaje, agregá la localidad y contanos si hay que pasar materiales por una escalera, un pasillo o un ambiente habitado. Con esos datos podemos evaluar el acceso y coordinar la visita según disponibilidad.</p></details>
-      <details><summary>¿Puedo consultar desde Capital Federal u otra zona del conurbano?</summary>
+      <details name="faq"><summary>¿Puedo consultar desde Capital Federal u otra zona del conurbano?</summary>
         <p>Sí. En CABA indicá el barrio y, si es un edificio, los horarios de obra y las condiciones de ingreso. Para otras localidades bonaerenses, elegí el partido y consultá por la cobertura antes de coordinar.</p></details>
     </div></section>{site.contact()}'''

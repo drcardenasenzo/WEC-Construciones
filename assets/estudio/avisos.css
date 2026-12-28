@@ -142,4 +142,3 @@
 @media print {
   .cya {display:none}
 }
-.floating.cya-clear:not(:focus) {visibility:hidden;pointer-events:none}

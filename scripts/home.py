@@ -73,7 +73,7 @@ def home(cards, guide_count):
         ('¿Se puede reparar un pozo viejo?', 'Depende del estado de las paredes, el cierre y el suelo. Podemos evaluar si conviene repararlo, reconstruirlo o <a href="guias/anular-pozo-ciego/">anular el pozo en desuso</a>.'),
         ('¿Atienden en toda la provincia de Buenos Aires?', 'Trabajamos en Capital Federal, el conurbano y localidades cercanas. Para La Plata y Exaltación de la Cruz, por ejemplo, se estima un adicional por traslado. Consultá las <a href="zonas/">zonas de atención</a>.')
     ]
-    faq = ''.join(f'<details><summary>{q}</summary><div><p>{a}</p></div></details>' for q,a in questions)
+    faq = ''.join(f'<details name="faq"><summary>{q}</summary><div><p>{a}</p></div></details>' for q,a in questions)
     map_frame=re.search(r'<iframe src="https://www.google.com/maps/.*?</iframe>',(ROOT/'templates/home-original.txt').read_text())[0]
     return f"""
     {carousel()}

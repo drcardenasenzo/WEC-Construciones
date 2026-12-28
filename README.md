@@ -17,6 +17,8 @@ Para probar los recorridos por barrio, servicio y presupuesto con Chrome y Playw
 
 El comando `node scripts/test-calculators.cjs` prueba los presupuestos de las tres especialidades de principio a fin. Requiere el mismo servidor y Chrome. Con `ENGINE=webkit` se ejecuta en WebKit si está instalado. `SITE` selecciona la URL de prueba, `WIDTHS=320,390,768,1024,1366` define los anchos y `SHOTS` puede apuntar a una carpeta existente para guardar capturas. Verifica medidas y redondeos, traslado, mensajes sin importes antiguos, navegación, espacio de los controles táctiles y superposición del acceso flotante con el botón de envío.
 
+Con el mismo servidor, `node scripts/test-contact.cjs` recorre las tres portadas y un artículo. Controla el botón de WhatsApp durante el desplazamiento, el menú, la preferencia de movimiento reducido, las preguntas frecuentes, la búsqueda de partidos y la vista previa del mensaje. También admite `SITE`, `WIDTHS` y `ENGINE=webkit`. El número de contacto de WEC se configura en `site_config.json` y se utiliza como destino de WhatsApp. Los únicos enlaces telefónicos de las guías corresponden a servicios de emergencia y asistencia.
+
 Al agregar o reemplazar fotos de portada, guías, muestras o servicios, ejecutar `node scripts/optimize-images.cjs` con `sharp` disponible en Node. Para actualizar solo imágenes de lectura y miniaturas de artículos, usar `node scripts/optimize-images.cjs --guides`. El comando genera versiones livianas en `assets/opt/` a partir de los archivos originales. Conservar ambos juegos de archivos en Git. La galería sigue abriendo los originales.
 
 ## Portadas y guías por especialidad

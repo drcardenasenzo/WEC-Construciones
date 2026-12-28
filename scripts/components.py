@@ -15,7 +15,6 @@ TRAVEL = {place: area['km'] for area in PRICES['provincia'] for place in area['p
 PATHS = {
     'calculator':'M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2ZM8 6h8v3H8zM8 13h.1M12 13h.1M16 13h.1M8 16h.1M12 16h.1M16 16v3M8 19h.1M12 19h.1',
     'wa':'M21.5 11.8a9.5 9.5 0 0 1-14 8.4L2 21.7l1.5-5.2a9.5 9.5 0 1 1 18-4.7Z',
-    'phone':'M6.7 2.8 9 7.4q.45 1-.35 1.65L7 10.5q2.15 4.5 6.55 6.55l1.5-1.65q.7-.8 1.65-.35l4.5 2.15q.85.4.7 1.35c-.45 2.1-2.6 3.55-5 3.15C9.4 20.5 3.55 14.8 2.2 7.4c-.48-2.8 1.2-4.95 3.3-5.3q.85-.15 1.2.7Z',
     'pin':'M20 10c0 5.8-8 12-8 12S4 15.8 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z',
     'shield':'M12 2 3.5 5v6q0 7.5 8.5 11 8.5-3.5 8.5-11V5L12 2ZM8 12l2.7 2.7 5.3-5.4',
     'receipt':'M9 5H5a1 1 0 0 0-1 1v15a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-4M9 3h6v4H9zM8 11h8M8 15h8M8 18h4',
@@ -71,24 +70,24 @@ def estimate_link(prefix, label='Calcular presupuesto', style='primary', *, pres
     target='calcular-'+preset if preset else 'presupuesto'
     return f'<a class="button {style}" href="{prefix}#{target}">{icon("calculator")}{label}</a>'
 
-def header(prefix):
+def header(prefix, context=''):
     messages = [('receipt','Presupuestos sin cargo'),('pin','Capital Federal y Gran Buenos Aires'),('tools','Pozos ciegos y biodigestores'),('shield','Más de 10 años en construcción')]
     strip = ''.join(f'<span>{icon(symbol)}{label}</span> ' for symbol,label in messages)
     links = [('Inicio','#inicio'), ('Servicios','#proyectos'), ('Cómo trabajamos','#como-trabajamos'), ('Artículos','guias/'), ('Contacto','#contacto')]
     nav = ''.join(f'<a href="{prefix}{path}">{label}</a>' for label,path in links) + estimate_link(prefix,'Presupuesto','primary header-cta')
     return f"""
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
-    <div class="announcement-bar" role="region" aria-label="Avisos y teléfono">
+    <div class="announcement-bar" role="region" aria-label="Avisos">
       <a href="{prefix}#presupuesto" class="offers">
         <span class="ticker"><span>{strip}{strip.replace('<span>', '<span aria-hidden="true">')}</span><span aria-hidden="true">{strip}{strip}</span></span>
       </a>
       <button type="button" class="pause-strip" aria-label="Pausar avisos">Pausar</button>
-      <a class="bar-phone" href="tel:+{C['phone']}">{icon('phone')}{C['display_phone']}</a>
     </div>
     <header id="header" class="header">
       <div class="wrap header-inner">
         <a href="{prefix}#inicio" class="brand" aria-label="WEC Construcciones, inicio">WEC Construcciones</a>
         <nav class="desktop-nav" aria-label="Principal">{nav}</nav>
+        <span class="wa-rest" aria-hidden="true"></span>{wa('',context,'floating','floating')}
         <details class="mobile-nav"><summary aria-label="Menú principal"><i></i><i></i><i></i></summary>
           <nav aria-label="Principal móvil">{nav}</nav>
         </details>
@@ -104,7 +103,7 @@ def footer(prefix, context, example=None):
       <a href="{prefix}zonas/">Zonas de atención</a><a href="{prefix}guias/">Guías</a>
       <a href="{prefix}piscinas/">Reparación de piscinas</a><a href="{prefix}albanileria/">Albañilería</a><a href="{prefix}informacion/">Términos y privacidad</a></nav>
       <p>© 2026 WEC Construcciones. Todos los derechos reservados.</p>
-    </div>{wa('', context,'floating','floating')}</footer>
+    </div></footer>
     <dialog class="lightbox" aria-label="Foto de trabajo realizado">
       <button type="button" class="close" aria-label="Cerrar foto">{icon('close')}</button>
       <figure><img alt=""><figcaption></figcaption></figure>
@@ -137,16 +136,19 @@ def location_fields(key, *, fees=False):
         options += option('Otro partido', None)
     return f"""
     <div class="location">
-      <label>¿Dónde es la obra?
-        <select name="zona" required>
+      <div class="zone-field">
+        <span class="choice-label" id="{key}-zone">¿Dónde es la obra?</span>
+        <select name="zona" aria-labelledby="{key}-zone" required>
           <option value="">Elegí una zona</option>{option('Capital Federal', PRICES['capital'])}
           <option value="Provincia de Buenos Aires">Buenos Aires (PBA)</option>
         </select>
-      </label>
-      <label hidden class="district">Partido
-        <select name="partido" disabled required><option value="">Elegí el partido</option>{options}</select>
-      </label>
+      </div>
+      <div hidden class="district">
+        <span class="choice-label" id="{key}-district">Partido</span>
+        <select name="partido" aria-labelledby="{key}-district" disabled required><option value="">Elegí el partido</option>{options}</select>
+      </div>
       <label hidden class="river-access"><input type="checkbox" name="isla" disabled>Es en una isla o hay que llegar por agua</label>
+      <p class="place-error" role="alert" hidden></p>
       <div class="person" hidden>
         <label><span class="town-title">Localidad o barrio</span><input name="localidad" autocomplete="section-{key} address-level2" required disabled maxlength="70" pattern=".*\\S.*" placeholder="Tu localidad"></label>
         <label>Tu nombre <small>(opcional)</small><input name="nombre" autocomplete="section-{key} given-name" maxlength="50" placeholder="Nombre"></label>
@@ -202,9 +204,9 @@ def calculator():
               </div>
             </fieldset>
             <fieldset><legend>Cámara o biodigestor</legend>
-              <label class="work-picker">Trabajo a incluir
-                <select name="camara" aria-describedby="chamber-info">{chambers}</select>
-              </label>
+              <div class="work-picker"><span class="choice-label" id="chamber-label">Trabajo a incluir</span>
+                <select name="camara" aria-labelledby="chamber-label" aria-describedby="chamber-info">{chambers}</select>
+              </div>
               <p class="note" id="chamber-info" aria-live="polite"></p>
             </fieldset>
             <fieldset><legend>Conexión cloacal dentro del lote</legend>
@@ -261,7 +263,6 @@ def contact(prefix, context='', *, preset=None, estimate=True):
     budget=estimate_link(prefix,'Estimar instalación' if preset else 'Calcular presupuesto','secondary',preset=preset) if estimate else ''
     return f"""<section id="contacto" class="contact-section">
       <div><h2>Contanos tu caso</h2>
-      <p>Atendemos en Capital Federal, el conurbano bonaerense y alrededores. Indicá dónde es la obra y qué necesitás resolver.</p>
-      <a href="tel:+{C['phone']}" class="phone">{icon('phone')}{C['display_phone']}</a></div>
+      <p>Atendemos en Capital Federal, el conurbano bonaerense y alrededores. Indicá dónde es la obra y qué necesitás resolver.</p></div>
       <div class="actions">{wa('Escribinos por WhatsApp',context,'contact')}{budget}</div>
     </section>"""

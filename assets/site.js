@@ -89,6 +89,281 @@ if (typeof document !== 'undefined') (() => {
     if (window.wecConversion) window.gtag('event', 'conversion', {send_to:window.wecConversion, value:1, currency:'ARS'});
   }
 
+  // Usar las mismas opciones, valores y tarifas del HTML para los controles de WEC.
+  // Los select quedan como alternativa si el navegador no admite los diálogos.
+  const choices = new Map();
+  function focusTarget(field) {
+    return choices.get(field)?.target() || field;
+  }
+  function syncChoices(container=document) {
+    for (const [select,control] of choices) {
+      if (container.contains(select)) control.sync();
+    }
+  }
+  function chooseValue(select, value) {
+    if (select.value!==value) {
+      select.value=value;
+      for (const type of ['input','change']) select.dispatchEvent(new Event(type,{bubbles:true}));
+    }
+    syncChoices();
+  }
+  function setupChoices() {
+    const popup=$('#wec-picker');
+    if (!popup || typeof popup.showModal!=='function') return;
+    const title=$('#picker-title',popup);
+    const list=$('#picker-list',popup);
+    const search=$('.picker-search',popup);
+    const empty=$('.picker-empty',popup);
+    const other=$('.picker-other',popup);
+    const viewport=window.visualViewport;
+    let selected,opener,current,alternative,items=[];
+    // Los teclados de iOS y Android reducen la parte visible de la ventana.
+    function fitKeyboard() {
+      if (!viewport || !popup.open || search.hidden) return;
+      const room=Math.round(viewport.height);
+      const keyboard=viewport.scale===1 && innerHeight-room>80;
+      popup.classList.toggle('keyboard',keyboard);
+      popup.classList.toggle('compact',keyboard && room<275);
+      if (keyboard) {
+        popup.style.setProperty('--picker-room',Math.max(1,room-8)+'px');
+        popup.style.setProperty('--picker-bottom',Math.max(0,innerHeight-room-viewport.offsetTop)+'px');
+      }
+      if (current) highlight(current);
+    }
+    const plain=s=>s.toLocaleLowerCase('es').normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+      .replace(/[^a-z0-9]+/g,' ').replace(/\bgral\b/g,'general').trim();
+    const button=cls=>{
+      const el=document.createElement('button');
+      el.type='button';
+      el.className=cls;
+      return el;
+    };
+    function highlight(node) {
+      current?.classList.remove('active');
+      current=node;
+      list.removeAttribute('aria-activedescendant');
+      search.removeAttribute('aria-activedescendant');
+      if (!node) return;
+      node.classList.add('active');
+      list.setAttribute('aria-activedescendant',node.id);
+      if (!search.hidden) search.setAttribute('aria-activedescendant',node.id);
+      // Desplazar solo la lista. El formulario y el artículo deben conservar su lugar.
+      const box=list.getBoundingClientRect(),r=node.getBoundingClientRect();
+      if (r.top<box.top) list.scrollTop+=r.top-box.top;
+      else if (r.bottom>box.bottom) list.scrollTop+=r.bottom-box.bottom;
+    }
+    function filter() {
+      const keys=plain(search.value).split(' ');
+      items=[];
+      for (const el of list.children) {
+        const words=el.dataset.search.split(' ');
+        el.hidden=!keys.every(k=>words.some(word=>word.startsWith(k)));
+        if (!el.hidden) items.push(el);
+      }
+      // Cuando hay un prefijo, priorizarlo y mantener el orden original entre iguales.
+      const priority=item=>item.dataset.search.startsWith(keys[0]) ? 0 : 1;
+      items.sort((a,b)=>priority(a)-priority(b) || Number(a.dataset.index)-Number(b.dataset.index));
+      list.append(...items);
+      empty.hidden=items.length>0;
+      list.scrollTop=0;
+      highlight(items.find(el=>el.getAttribute('aria-selected')==='true')||items[0]);
+    }
+    function pick(el) {
+      if (!el || !selected || !popup.open) return;
+      const option=selected.options[Number(el.dataset.index)];
+      if (!option || option.disabled) return;
+      popup.close();
+      chooseValue(selected,option.value);
+      focusTarget(selected).focus({preventScroll:true});
+    }
+    function open(select,trigger) {
+      if (select.disabled || popup.open) return;
+      selected=select;
+      opener=trigger;
+      const district=select.name==='partido';
+      const many=select.options.length>8;
+      title.textContent=district?'Elegí el partido':select.name==='camara'?'Cámara o biodigestor':'Elegí el trabajo';
+      search.value='';
+      search.hidden=!many;
+      search.placeholder=district?'Buscar partido':'Buscar trabajo';
+      search.setAttribute('aria-label',search.placeholder);
+      list.tabIndex=many ? -1 : 0;
+      popup.classList.toggle('searchable',many);
+      alternative=null;
+      list.replaceChildren();
+      for (const option of select.options) {
+        if (option.disabled || (!option.value && select.required)) continue;
+        const item=document.createElement('div');
+        item.id='wec-option-'+option.index;
+        item.setAttribute('role','option');
+        item.setAttribute('aria-selected',String(option.selected));
+        item.dataset.index=option.index;
+        if (district && option.value==='Otro partido') alternative=item;
+        const group=option.closest('optgroup')?.label;
+        if (group) {
+          const name=document.createElement('small');
+          name.textContent=group;
+          item.append(name);
+        }
+        item.append(document.createTextNode(option.label));
+        item.dataset.search=plain(option.label+' '+(group||'')+' '+option.value);
+        list.append(item);
+      }
+      other.hidden=!alternative;
+      trigger.setAttribute('aria-expanded','true');
+      popup.showModal();
+      filter();
+      if (many) {
+        fitKeyboard();
+        viewport?.addEventListener('resize',fitKeyboard);
+        viewport?.addEventListener('scroll',fitKeyboard);
+      }
+      // El teclado móvil se abre solo al tocar el buscador.
+      const useSearch=many && !matchMedia('(pointer:coarse)').matches;
+      (useSearch?search:list).focus({preventScroll:true});
+    }
+    other.addEventListener('click',()=>pick(alternative));
+    search.addEventListener('input',filter);
+    list.addEventListener('click',event=>pick(event.target.closest('[role=option]')));
+    popup.addEventListener('close',()=>{
+      if (popup.open) return;
+      viewport?.removeEventListener('resize',fitKeyboard);
+      viewport?.removeEventListener('scroll',fitKeyboard);
+      popup.classList.remove('keyboard','compact');
+      opener?.setAttribute('aria-expanded','false');
+    });
+    popup.addEventListener('keydown',event=>{
+      if (event.isComposing || event.target.matches('button')) return;
+      if (event.key==='Escape') {
+        event.preventDefault();
+        popup.close();
+        return;
+      }
+      const key=event.key, index=items.indexOf(current);
+      if (key==='Enter' || (key===' ' && event.target===list)) {
+        event.preventDefault();pick(current);return;
+      }
+      if (!items.length) return;
+      let next;
+      if (key==='ArrowDown') next=Math.min(items.length-1,index+1);
+      else if (key==='ArrowUp') next=Math.max(0,index-1);
+      else if (event.target===list && key==='Home') next=0;
+      else if (event.target===list && key==='End') next=items.length-1;
+      else if (event.target===list && key.length===1 && !event.altKey && !event.metaKey && !event.ctrlKey) {
+        if (!search.hidden) {
+          search.focus();
+          search.value+=key;
+          filter();
+          event.preventDefault();
+          return;
+        }
+        next=items.findIndex(el=>el.dataset.search.startsWith(plain(key)));
+        if (next<0) return;
+      } else return;
+      event.preventDefault();
+      highlight(items[next]);
+    });
+    for (const select of $$('.location select, .work-picker select, #surface select, #area-work')) {
+      const label=select.getAttribute('aria-labelledby');
+      if (select.name==='zona') {
+        const group=document.createElement('div');
+        group.setAttribute('role','radiogroup');
+        group.setAttribute('aria-labelledby',label);
+        group.setAttribute('aria-required','true');
+        group.className='zone-options';
+        const radios=[...select.options].filter(o=>o.value).map(option=>{
+          const radio=button('zone-option');
+          radio.setAttribute('role','radio');
+          radio.dataset.value=option.value;
+          const capital=option.value==='Capital Federal';
+          radio.textContent=capital?'Capital Federal':'Provincia';
+          const sub=document.createElement('small');
+          sub.textContent=capital?'CABA':'Buenos Aires';
+          radio.append(sub);
+          radio.addEventListener('click',()=>chooseValue(select,option.value));
+          radio.addEventListener('keydown',event=>{
+            if(!['ArrowLeft','ArrowUp','ArrowRight','ArrowDown'].includes(event.key))return;
+            event.preventDefault();
+            const step=['ArrowLeft','ArrowUp'].includes(event.key)?-1:1;
+            const next=radios[(radios.indexOf(radio)+step+radios.length)%radios.length];
+            next.click();
+            next.focus({preventScroll:true});
+          });
+          group.append(radio);
+          return radio;
+        });
+        const target=()=>radios.find(el=>el.dataset.value===select.value) || radios[0];
+        choices.set(select,{target,sync:()=>{
+          const active=target();
+          for (const el of radios) {
+            el.setAttribute('aria-checked',String(el.dataset.value===select.value));
+            el.tabIndex=el===active?0:-1;
+            el.disabled=select.disabled;
+          }
+        }});
+        select.after(group);
+      } else {
+        const trigger=button('choice-trigger');
+        trigger.id=(select.id||label)+'-picker';
+        trigger.setAttribute('aria-haspopup','dialog');
+        trigger.setAttribute('aria-controls',popup.id);
+        trigger.setAttribute('aria-expanded','false');
+        if (label) trigger.setAttribute('aria-labelledby',label+' '+trigger.id);
+        else if (select.labels[0]) select.labels[0].htmlFor=trigger.id;
+        if (select.hasAttribute('aria-describedby')) trigger.setAttribute('aria-describedby',select.getAttribute('aria-describedby'));
+        trigger.addEventListener('click',()=>open(select,trigger));
+        trigger.addEventListener('keydown',event=>{
+          if(event.key==='ArrowDown'||event.key==='ArrowUp'){
+            event.preventDefault();
+            open(select,trigger);
+          }
+        });
+        choices.set(select,{target:()=>trigger,sync:()=>{
+          const text=select.selectedOptions[0]?.label || select.options[0].label;
+          if(trigger.textContent!==text)trigger.textContent=text;
+          trigger.disabled=select.disabled;
+          trigger.classList.toggle('empty',select.required && !select.value);
+        }});
+        select.after(trigger);
+      }
+      select.hidden=true;
+      select.addEventListener('change',()=>choices.get(select).sync());
+    }
+    syncChoices();
+    window.addEventListener('hashchange',()=>syncChoices());
+    window.addEventListener('pageshow',()=>syncChoices());
+  }
+
+  function clearLocationError(form) {
+    const message=$('.place-error',form);
+    if (!message || message.hidden) return;
+    message.hidden=true;
+    for (const node of $$('.location [aria-invalid=true]',form)) {
+      node.removeAttribute('aria-invalid');
+      node.removeAttribute('aria-errormessage');
+    }
+  }
+  function validateLocation(form) {
+    clearLocationError(form);
+    const field=$('.location :required:invalid',form);
+    if (!field) return true;
+    const message=$('.place-error',form);
+    const target=focusTarget(field);
+    const capital=form.elements.zona.value==='Capital Federal';
+    message.id=form.id+'-place-error';
+    message.textContent=field.name==='zona'?'Elegí dónde es la obra.':
+      field.name==='partido'?'Elegí el partido donde se hace la obra.':
+      capital?'Ingresá el barrio de la obra.':form.elements.partido.value==='Otro partido'?
+      'Ingresá la localidad y el partido.':'Ingresá la localidad de la obra.';
+    const holder=field.closest('.zone-field,.district,.person');
+    holder.after(message);
+    message.hidden=false;
+    target.setAttribute('aria-invalid','true');
+    target.setAttribute('aria-errormessage',message.id);
+    target.focus({preventScroll:true});
+    target.scrollIntoView({block:'center'});
+    return false;
+  }
   function syncLocation(form) {
     const {zona, partido, localidad, isla} = form.elements;
     const provincial = zona.value === 'Provincia de Buenos Aires';
@@ -99,6 +374,7 @@ if (typeof document !== 'undefined') (() => {
     const river = provincial && partido.selectedOptions[0]?.hasAttribute('data-islands');
     $('.river-access',form).hidden = isla.disabled = !river;
     if (!river) isla.checked=false;
+    syncChoices(form);
   }
 
   function locationInfo(form) {
@@ -125,6 +401,7 @@ if (typeof document !== 'undefined') (() => {
     const {sinPozo,profundidad,diametro,camara}=quote.elements;
     $('#well-measures').hidden=profundidad.disabled=diametro.disabled=sinPozo.checked;
     $('#chamber-info').textContent=chamberInfo[camara.value];
+    syncChoices(quote);
   }
   function quantities() {
     const elements = quote.elements;
@@ -165,6 +442,7 @@ if (typeof document !== 'undefined') (() => {
     $('#quote-intro').hidden = step !== 'editing';
     $('#custom-result').hidden = step !== 'custom';
     clearError();
+    clearLocationError(quote);
     $('.edit-measures',quote).hidden=step==='editing';
     $('.clear-measures',quote).hidden=!$$('.quote-items input[type=text]').some(el=>el.value);
     $('#quote button[type=submit]').disabled = !calculated;
@@ -220,6 +498,7 @@ if (typeof document !== 'undefined') (() => {
     const error = (input, text) => {
       state('editing');
       const alert=$('#quote-error');
+      input=focusTarget(input);
       input.setAttribute('aria-invalid','true');
       input.setAttribute('aria-errormessage',alert.id);
       input.closest('.pipe,.well-fields,.work-picker').after(alert);
@@ -263,7 +542,7 @@ if (typeof document !== 'undefined') (() => {
     const form = event.currentTarget;
     if (form === quote && !calculated) {generate();return;}
     syncLocation(form);
-    if (!form.reportValidity()) return;
+    if (!validateLocation(form) || !form.reportValidity()) return;
     const {place,travel,coverage,water} = locationInfo(form);
     const estimate = form === quote ? offer() : null;
     if (form === quote) {
@@ -276,7 +555,9 @@ if (typeof document !== 'undefined') (() => {
       description:form.elements.detalle?.value.trim(), topic:estimate?'':topic,estimate,date:form.dataset.date,coverage,water,
       guide:context.guide});
     track(estimate ? 'calculator' : placement);
-    window.open('https://wa.me/' + document.body.dataset.phone + '?text=' + encodeURIComponent(text), '_blank', 'noopener,noreferrer');
+    const whatsapp=new URL($('.floating').href);
+    whatsapp.searchParams.set('text',text);
+    window.open(whatsapp.href, '_blank', 'noopener,noreferrer');
   }
 
   // En la portada, el formulario de contacto y el presupuesto comparten la zona.
@@ -288,10 +569,14 @@ if (typeof document !== 'undefined') (() => {
       if (field.value!==value) field.value='';
     }
     to.elements.isla.checked=from.elements.isla.checked;
+    clearLocationError(to);
     if (to===direct || calculated) syncLocation(to);
   }
+  setupChoices();
   for (const form of [direct,quote].filter(Boolean)) {
+    form.noValidate=true;
     const refresh = event => {
+      if (['zona','partido','localidad'].includes(event.target.name)) clearLocationError(form);
       if (form === quote && event.target.closest('.quote-items')) {
         syncItems();
         state('editing');
@@ -362,6 +647,7 @@ if (typeof document !== 'undefined') (() => {
       localidad.value=context.town;
       isla.checked=false;
     }
+    syncChoices();
     showArea();
   }
   document.addEventListener('click',event=>{
@@ -410,14 +696,9 @@ if (typeof document !== 'undefined') (() => {
     syncItems();
     state('editing');
     quote.hidden=false;
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(entries => {
-        document.body.classList.toggle('quoting',entries[0].isIntersecting);
-      },{rootMargin:'-90px 0px -30px'}).observe(quote);
-    }
     $('#compute').addEventListener('click',generate);
     const returnToWork=()=>{
-      const input=quote.elements.sinPozo.checked ? quote.elements.camara : $('#depth');
+      const input=quote.elements.sinPozo.checked ? focusTarget(quote.elements.camara) : $('#depth');
       input.focus({preventScroll:true});
       $('.quote-items').scrollIntoView({block:'start'});
     };
@@ -458,7 +739,7 @@ if (typeof document !== 'undefined') (() => {
       event.preventDefault();
       placement = link.dataset.placement;
       if ((placement==='floating' || placement==='contact') && calculated && offer()?.labor) {
-        const target = $(':invalid', $('#customer')) || $('#quote [type=submit]');
+        const target = focusTarget($(':invalid', $('#customer')) || $('#quote [type=submit]'));
         target.focus({preventScroll:true});
         target.scrollIntoView({block:'center'});
         return;
@@ -479,10 +760,19 @@ if (typeof document !== 'undefined') (() => {
         details.append(label,amount);
         subject.after(details);
       }
+      clearLocationError(direct);
+      syncLocation(direct);
       modal.showModal();
-      modal.scrollTop=0;
+      const note=direct.elements.detalle;
+      if (!note.value) {
+        note.style.removeProperty('min-height');
+        if (note.scrollHeight>note.clientHeight+1) note.style.minHeight=(note.scrollHeight+3)+'px';
+      }
       const firstEmpty=$(':required:invalid',direct);
-      (firstEmpty || direct.elements.detalle || direct.elements.zona).focus({preventScroll:true});
+      const initial=focusTarget(firstEmpty || direct.elements.detalle || direct.elements.zona);
+      // Evitar que el teclado tape los datos de la consulta al abrirla en el celular.
+      (initial.matches('input,textarea') && matchMedia('(pointer:coarse)').matches ? $('.close',modal) : initial).focus({preventScroll:true});
+      modal.scrollTop=0;
     }));
     alternate?.addEventListener('click',() => modal.close());
   }
@@ -578,6 +868,13 @@ if (typeof document !== 'undefined') (() => {
     syncToc();
     narrow.addEventListener('change',syncToc);
   }
+  // En navegadores sin grupos nativos de <details> mantenemos una sola respuesta.
+  for (const block of $$('.faq')) {
+    const questions=$$('details',block);
+    for (const item of questions) item.addEventListener('toggle',()=>{
+      if (item.open) for (const other of questions) if (other!==item && other.open) other.open=false;
+    });
+  }
   const strip = $('.announcement-bar');
   const pauseStrip = $('.pause-strip');
   pauseStrip.addEventListener('click',()=>{
@@ -586,52 +883,68 @@ if (typeof document !== 'undefined') (() => {
     pauseStrip.setAttribute('aria-label', paused?'Reanudar avisos':'Pausar avisos');
   });
 
-  // Dejar libres los botones y las muestras cuando pasan bajo el acceso a WhatsApp.
+  // La referencia queda fija aunque el mismo enlace se acomode en el encabezado.
+  // Medirla en lugar del botón evita un bucle de cambios de posición.
   const bubble = $('.floating');
-  const controls = $$(`.slide-control.next, .swiper-slide .actions, .studio, .measure,
-    .contact-section .actions, .summary .actions, .article-checklist .actions, .article-aside .button,
-    .faq summary, .actions .primary, .filters, .article-image figcaption, .local-photo figcaption,
-    .local-hero .actions, .local-brief > .wa-link, .other-local, .other-work, .local-brief input,
-    .brief-controls fieldset, .local-reads, .local-end, .works-menu a, .works-extra .actions,
-    .basin-notes nav, .region-map, .area-finder, .area-shortcuts, .map-source a, .work-sources,
-    .local-office a, .area-neighbors nav, #quote, #pool-quote, .local-story .button, .area-coverage .button,
-    .section-head, .page-intro h1, .local-hero h1, .service-intro h1, .local-intro,
-    .reading .summary h1, .article-lead, .toc a, .work-choices, .custom-quote,
-    .card-copy :is(h2,h3), .guide-card :is(h2,h3), .guide-card .inline-link, .footer nav`);
-  if (bubble && controls.length) {
-    let frame;
-    let nearby=controls;
-    function clearControls() {
-      frame = null;
-      const b = bubble.getBoundingClientRect();
-      const overlap = nearby.some(el => {
+  const home = $('.wa-rest');
+  const controls = $$(
+    'main .actions, main .button, .slide-control.next, .slide-nav, .studio, .measure,' +
+    '.faq .wrap, .filters, .cya, .article-image figcaption, .local-photo figcaption, .toc,' +
+    '.local-brief, .other-local, .other-work, .local-reads, .local-end, .works-menu,' +
+    '.basin-notes nav, .region-map, .area-finder, .area-shortcuts, .map-source a, .work-sources,' +
+    '.local-office a, .area-neighbors nav, #quote, #pool-quote, .custom-quote, .search-box,' +
+    '.work-choices, .footer nav, main a:not(.button), .reading .article-body, .section-head, main p, main h2, main h3,' +
+    '.article-header h1, .article-lead, main h1, .local-intro, .contact-section, .info-body');
+  if (bubble && home) {
+    let frame, nearby=controls, pressed=false, scrolling;
+    const mouse=matchMedia('(hover:hover)');
+    function positionChat() {
+      frame=0;
+      if (pressed) return;
+      const docked=bubble.classList.contains('docked');
+      // Una vez arriba, esperar a que termine el gesto y no mover un botón por tocar.
+      if (docked && (scrolling || (mouse.matches && bubble.matches(':hover')) || bubble.matches(':focus-visible'))) return;
+      const spot=home.getBoundingClientRect();
+      const margin=docked ? 48 : 5;
+      const obstructed = menu.open || nearby.some(el => {
         if (el.closest('[inert]')) return false;
-        const r = el.getBoundingClientRect();
-        return r.width && r.right > b.left - 4 && r.left < b.right + 4 && r.bottom > b.top - 4 && r.top < b.bottom + 4;
+        const rect=el.getBoundingClientRect();
+        return rect.width && rect.height && rect.right>spot.left-5 && rect.left<spot.right+5 &&
+          rect.bottom>spot.top-margin && rect.top<spot.bottom+margin;
       });
-      bubble.classList.toggle('controls-clear',overlap);
+      bubble.classList.toggle('docked',obstructed);
     }
     function refresh() {
-      if (!frame) frame = requestAnimationFrame(clearControls);
+      if (!frame) frame=requestAnimationFrame(positionChat);
     }
-    // En listados largos, revisar solo los controles cercanos al área visible.
     if ('IntersectionObserver' in window && controls.length>24) {
       const visible=new Set();
-      const proximity=new IntersectionObserver(entries=>{
-        for (const item of entries) {
-          if (item.isIntersecting) visible.add(item.target);
-          else visible.delete(item.target);
+      const observer=new IntersectionObserver(entries=>{
+        for (const entry of entries) {
+          if (entry.isIntersecting) visible.add(entry.target);
+          else visible.delete(entry.target);
         }
         nearby=[...visible];
         refresh();
-      },{rootMargin:'160px 0px'});
-      controls.forEach(control=>proximity.observe(control));
+      },{rootMargin:'180px 0px'});
+      controls.forEach(control=>observer.observe(control));
     }
-    window.addEventListener('scroll',refresh,{passive:true});
+    bubble.addEventListener('pointerdown',()=>{pressed=true});
+    for(const event of ['pointerup','pointercancel','blur']) {
+      window.addEventListener(event,()=>{if(pressed){pressed=false;refresh();}});
+    }
+    bubble.addEventListener('pointerleave',refresh);
+    bubble.addEventListener('blur',refresh);
+    menu.addEventListener('toggle',refresh);
+    window.addEventListener('scroll',()=>{
+      clearTimeout(scrolling);
+      scrolling=setTimeout(()=>{scrolling=0;refresh();},300);
+      refresh();
+    },{passive:true});
     window.addEventListener('resize',refresh);
     window.addEventListener('pageshow',refresh);
     if ('ResizeObserver' in window) new ResizeObserver(refresh).observe(document.body);
-    refresh();
+    positionChat();
   }
 
   const hero = $('#inicio');

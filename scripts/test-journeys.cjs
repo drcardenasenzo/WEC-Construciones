@@ -40,9 +40,15 @@ async function check(browser,width) {
     assert.equal(wa.origin+wa.pathname,'https://wa.me/5491126174075');
     return wa.searchParams.get('text');
   };
+  const selectWork=async value=>{
+    const which=await field('#area-work').evaluate((select,v)=>[...select.options].find(o=>o.value===v).index,value);
+    await field('#area-work-picker').click();
+    await field('#picker-list [data-index="'+which+'"]').click();
+    assert.equal(await field('#area-work').inputValue(),value);
+  };
   const pick=async(path,city)=>{
     await goto('zonas/');
-    await field('#area-work').selectOption('../'+path);
+    await selectWork('../'+path);
     await field('#area-query').fill(city);
     await visit('.match-links a',path);
   };
@@ -58,7 +64,7 @@ async function check(browser,width) {
       assert.match(await preview(),/Villa Devoto, Capital Federal/);
     }
     await goto('zonas/');
-    await field('#area-work').selectOption('../'+well);
+    await selectWork('../'+well);
     const failed=await p.evaluate(areas=>{
       const bad=[],q=document.querySelector('#area-query');
       for(const area of Object.values(areas)){
@@ -74,7 +80,7 @@ async function check(browser,width) {
   }
   await goto('zonas/');
   await field('#area-query').fill('Villa Adelina');
-  await field('#area-work').selectOption('../'+paint);
+  await selectWork('../'+paint);
   assert.equal(await p.locator('.match-links a').count(),2);
   await visit('.match-links [data-district="San Isidro"]',paint);
   await checkPlace('San Isidro','Villa Adelina');
@@ -102,15 +108,15 @@ async function check(browser,width) {
   assert.equal(await field('#total').innerText(),'$1.148.000');
   const sanitary=await preview('#quote');
   assert(sanitary.includes('City Bell, La Plata') && sanitary.includes('$1.148.000'));
-  await field('#quote [name=zona]').selectOption(caba);
+  await field('#quote .zone-option[data-value="'+caba+'"]').click();
   assert.equal(await field('#quote [name=localidad]').inputValue(),'');
   assert.equal(await p.locator('.chosen-location').count(),0);
   await goto('zonas/');
-  await field('#area-work').selectOption('../'+well);
+  await selectWork('../'+well);
   await visit('[data-area="tigre"]',well);
   await checkPlace('Tigre','');
   await goto('zonas/');
-  await field('#area-work').selectOption('../'+paint);
+  await selectWork('../'+paint);
   await field('#area-query').fill('Paso del Rey');
   await visit('[data-map="moreno"] path',paint);
   await checkPlace('Moreno','Paso del Rey');
@@ -130,7 +136,7 @@ async function check(browser,width) {
   const example=await description.getAttribute('placeholder');
   assert(example && await description.inputValue()==='');
   assert(await description.evaluate(t=>t.scrollHeight<=t.clientHeight+2));
-  await field('#consulta-form [name=zona]').selectOption(caba);
+  await field('#consulta-form .zone-option[data-value="'+caba+'"]').click();
   await field('#consulta-form [name=localidad]').fill('Caballito');
   const message=await preview();
   assert(message.includes(await field('h1').textContent()) && !message.includes(example));
@@ -143,13 +149,13 @@ async function check(browser,width) {
   const title=await field('h1').textContent();
   await visit('.article-header a[href$="#presupuesto"]','#presupuesto');
   await field('#depth').fill('4');await field('#compute').click();
-  await field('#quote [name=zona]').selectOption(caba);
+  await field('#quote .zone-option[data-value="'+caba+'"]').click();
   await field('#quote [name=localidad]').fill('Belgrano');
   assert((await preview('#quote')).includes(title));
   await goto('zonas/');
-  await field('#area-work').selectOption('../'+paint);
+  await selectWork('../'+paint);
   await field('#area-query').fill('Villa Devoto');
-  await field('#area-work').selectOption('');
+  await selectWork('');
   await visit('.match-links a','zonas/caba/#localidad=Villa%20Devoto');
   await checkPlace(caba,'Villa Devoto');
   await goto('guias/precio-pozo-ciego-y-camara-septica/');
@@ -166,8 +172,10 @@ async function check(browser,width) {
   await field('#tierra').fill('3');
   await field('#cemento').fill('2');
   await field('#compute').click();
-  await field('#quote [name=zona]').selectOption(province);
-  await field('#quote [name=partido]').selectOption('Moreno');
+  await field('#quote .zone-option[data-value="'+province+'"]').click();
+  await field('#quote .district .choice-trigger').click();
+  await field('#wec-picker .picker-search').fill('mor');
+  await p.locator('#picker-list [role=option]:visible').filter({hasText:'Moreno'}).click();
   await field('#quote [name=localidad]').fill('Paso del Rey');
   const pairPrice=await field('#total').innerText();
   assert(pairPrice && pairExample.includes(pairPrice));
@@ -175,7 +183,7 @@ async function check(browser,width) {
   assert(pairText.includes(pairTitle) && pairText.includes(pairPrice));
   await p.addInitScript(()=>{Object.defineProperty(window,'sessionStorage',{get(){throw new Error('almacenamiento bloqueado');}})});
   await goto('zonas/');
-  await field('#area-work').selectOption('../'+paint);
+  await selectWork('../'+paint);
   await field('#area-query').fill('Devoto');
   await field('#area-query').press('Enter');
   await p.waitForURL(root+paint);

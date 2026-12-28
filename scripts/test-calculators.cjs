@@ -26,7 +26,20 @@ async function test(browser,width) {
   const el=sel=>p.locator(sel).first();
   const input=(form,key)=>el(form+' [name="'+key+'"]');
   const fill=(form,key,value)=>input(form,key).fill(value);
-  const choose=(form,key,value)=>input(form,key).selectOption(value);
+  const choose=async(form,key,value)=>{
+    const field=input(form,key);
+    assert(await field.isHidden(),'El menú debe usar el selector propio');
+    if(key==='zona'){
+      await use(form+' .zone-option[data-value="'+value+'"]');
+      assert.equal(await el(form+' .zone-option[aria-checked=true]').getAttribute('data-value'),value);
+    } else {
+      const index=await field.evaluate((e,v)=>[...e.options].find(o=>o.value===v).index,value);
+      await use(form+' [name='+key+'] + .choice-trigger');
+      await use('#picker-list [data-index="'+index+'"]');
+      assert(await el('#wec-picker').isHidden());
+    }
+    assert.equal(await field.inputValue(),value);
+  };
   const content=sel=>el(sel).innerText();
   const use=async sel=>{const item=el(sel); await item.scrollIntoViewIfNeeded();if(mobile)await item.tap();else await item.click()};
   const goto=async path=>{
@@ -67,11 +80,11 @@ async function test(browser,width) {
       const floating=document.querySelector('.floating');
       const middle=el=>el.getBoundingClientRect().top+el.offsetHeight/2;
       const frame=()=>new Promise(done=>requestAnimationFrame(done));
-      const y=innerHeight-parseFloat(getComputedStyle(floating).bottom)-(floating.offsetHeight||54)/2;
+      const y=middle(document.querySelector('.wa-rest'));
       scrollBy(0,middle(button)-y);
       await frame();await frame();await frame();
       const a=button.getBoundingClientRect(),b=floating.getBoundingClientRect();
-      if (!b.width || getComputedStyle(floating).visibility==='hidden') return true;
+      if (b.width<44 || b.height<44 || !document.elementFromPoint(b.x+b.width/2,b.y+b.height/2)?.closest('.floating')) return false;
       return a.right<=b.left || b.right<=a.left || a.bottom<=b.top || b.bottom<=a.top;
     });
     assert(clear,'WhatsApp flotante se superpone con '+selector+' a '+width+' px');
@@ -221,18 +234,7 @@ async function test(browser,width) {
     await layout('albañilería',surface);
     await snap('superficie',surface);
     await unobstructed(surface+' .wa-link');
-    // El acceso flotante se aparta sobre otros enlaces, incluido el menú del pie.
-    await p.evaluate(async()=>{
-      const bubble=document.querySelector('.floating');
-      const frame=()=>new Promise(resolve=>requestAnimationFrame(resolve));
-      for (let top=document.documentElement.scrollHeight-innerHeight;top>=0;top-=118) {
-        scrollTo(0,top);
-        await frame();await frame();await frame();
-        const {top:y,left:x,width:w,height:h}=bubble.getBoundingClientRect();
-        if (document.elementFromPoint(x+w/2,y+h/2)?.closest('.floating')) return;
-      }
-      throw Error('Sin lugar para el botón flotante');
-    });
+    // También se puede continuar desde la burbuja, sin desplazar la página.
     await use('.floating');
     assert.match(await content('#tema'),/9,1 m²/);
     txt=await consult();
