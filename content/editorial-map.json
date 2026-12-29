@@ -115,7 +115,7 @@
     "servicio": "evaluacion-de-pozos",
     "relacionados": [
       "vuelve-agua-inodoro-pozo-ciego",
-      "camara-septica-llena",
+      "cambio-cano-camara-pozo-ciego",
       "raices-canerias-pozo-ciego"
     ]
   },
@@ -127,7 +127,7 @@
     "servicio": "pozos-ciegos",
     "relacionados": [
       "comparar-presupuestos-pozo-ciego",
-      "materiales-pozo-ciego",
+      "pozo-nuevo-y-anulacion-del-anterior",
       "precio-pozo-ciego-y-camara-septica"
     ]
   },
@@ -193,8 +193,8 @@
   },
   {
     "url": "guias/profundidad-pozo-ciego/",
-    "intencion": "¿Cuántos metros de profundidad necesita un pozo ciego?",
-    "consulta": "profundidad de pozo ciego",
+    "intencion": "¿Qué diámetro y profundidad necesita el pozo ciego de mi casa?",
+    "consulta": "medidas de un pozo ciego",
     "grupo": "Precios y obra",
     "servicio": "pozos-ciegos",
     "relacionados": [
@@ -536,7 +536,7 @@
     "relacionados": [
       "anular-pozo-ciego",
       "piso-hundido-cerca-pozo",
-      "biodigestor-debajo-entrada-autos"
+      "pozo-ciego-debajo-de-la-casa"
     ]
   },
   {
@@ -607,7 +607,7 @@
     "servicio": "camaras-septicas",
     "relacionados": [
       "precio-camara-septica",
-      "camara-inspeccion-camara-septica",
+      "tanque-para-pozo-ciego",
       "biodigestor-o-camara-septica"
     ]
   },
@@ -849,6 +849,54 @@
       "cuanto-cuesta-pozo-ciego",
       "precio-camara-septica",
       "comparar-presupuestos-pozo-ciego"
+    ]
+  },
+  {
+    "url": "guias/pozo-nuevo-y-anulacion-del-anterior/",
+    "intencion": "¿Cuánto cuesta hacer un pozo ciego nuevo y anular el viejo?",
+    "consulta": "hacer un pozo nuevo y anular el viejo",
+    "grupo": "Precios y obra",
+    "servicio": "evaluacion-de-pozos",
+    "relacionados": [
+      "anular-pozo-ciego",
+      "precio-pozo-ciego-y-camara-septica",
+      "pozo-ciego-pozo-absorbente-pozo-negro"
+    ]
+  },
+  {
+    "url": "guias/cambio-cano-camara-pozo-ciego/",
+    "intencion": "Se rompió el caño entre la cámara y el pozo ciego, ¿cuánto patio hay que levantar?",
+    "consulta": "caño roto entre la cámara séptica y el pozo ciego",
+    "grupo": "Problemas",
+    "servicio": "evaluacion-de-pozos",
+    "relacionados": [
+      "pozo-ciego-o-caneria-tapada",
+      "raices-canerias-pozo-ciego",
+      "camara-inspeccion-cloacal-rota"
+    ]
+  },
+  {
+    "url": "guias/tanque-para-pozo-ciego/",
+    "intencion": "¿Qué incluye la instalación de un tanque para pozo ciego?",
+    "consulta": "tanque para pozo ciego",
+    "grupo": "Sistemas sanitarios",
+    "servicio": "camaras-septicas",
+    "relacionados": [
+      "camara-septica-pvc-o-cemento",
+      "precio-camara-septica",
+      "salida-efluente-biodigestor"
+    ]
+  },
+  {
+    "url": "guias/pozo-ciego-debajo-de-la-casa/",
+    "intencion": "Tengo un pozo ciego en uso debajo de la casa, ¿se puede cambiar de lugar?",
+    "consulta": "pozo ciego debajo de la casa",
+    "grupo": "Pozos existentes",
+    "servicio": "evaluacion-de-pozos",
+    "relacionados": [
+      "localizar-pozo-ciego",
+      "llego-cloaca-que-hacer-pozo",
+      "construir-sobre-pozo-ciego"
     ]
   }
 ]

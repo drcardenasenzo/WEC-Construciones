@@ -9,8 +9,8 @@ RELATIONS={
     6: [9, 1, 21],  # vuelve-agua-inodoro-pozo-ciego
     7: [0, 8, 44],  # piso-hundido-cerca-pozo
     8: [7, 44, 0],  # tapa-pozo-ciego-rota
-    9: [6, 52, 45],  # pozo-ciego-o-caneria-tapada
-    10: [11, 13, 70],  # cuanto-cuesta-pozo-ciego
+    9: [6, 72, 45],  # pozo-ciego-o-caneria-tapada
+    10: [11, 71, 70],  # cuanto-cuesta-pozo-ciego
     11: [10, 18, 25],  # comparar-presupuestos-pozo-ciego
     12: [13, 14, 15],  # cuanto-tarda-hacer-pozo-ciego
     13: [10, 58, 12],  # materiales-pozo-ciego
@@ -44,13 +44,13 @@ RELATIONS={
     41: [42, 43, 17],  # localizar-pozo-ciego
     42: [40, 41, 44],  # pozo-antiguo-durante-obra
     43: [41, 18, 49],  # comprar-casa-pozo-ciego
-    44: [40, 7, 37],  # construir-sobre-pozo-ciego
+    44: [40, 7, 74],  # construir-sobre-pozo-ciego
     45: [9, 21, 18],  # raices-canerias-pozo-ciego
     46: [28, 53, 63],  # agregar-bano-pozo-ciego
     47: [28, 31, 19],  # casa-fin-semana-sistema-sanitario
     48: [4, 21, 19],  # separar-pluviales-pozo-ciego
     49: [40, 19, 21],  # llego-cloaca-que-hacer-pozo
-    50: [51, 21, 27],  # camara-septica-pvc-o-cemento
+    50: [51, 73, 27],  # camara-septica-pvc-o-cemento
     51: [50, 69, 11],  # precio-camara-septica
     52: [20, 9, 54],  # camara-septica-llena
     53: [19, 20, 46],  # pozo-ciego-para-bano
@@ -71,4 +71,8 @@ RELATIONS={
     68: [54, 2, 1],  # precio-desagote-pozo-ciego
     69: [50, 51, 20],  # capacidad-camara-septica
     70: [10, 51, 11],  # precio-pozo-ciego-y-camara-septica
+    71: [40, 70, 22],  # pozo-nuevo-y-anulacion-del-anterior
+    72: [9, 45, 56],  # cambio-cano-camara-pozo-ciego
+    73: [50, 51, 30],  # tanque-para-pozo-ciego
+    74: [41, 49, 44],  # pozo-ciego-debajo-de-la-casa
 }

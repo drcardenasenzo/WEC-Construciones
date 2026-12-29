@@ -1,6 +1,6 @@
 """Páginas de servicio y enlaces con la biblioteca de WEC."""
 from html import escape as esc
-from components import PRICES, icon, wa
+from components import C, PRICES, icon, wa
 from estudio import carousel
 from trabajos import TRABAJOS
 from zonas import CARPETAS, RAMAS, FECHA, guide_links, photo, OBRAS
@@ -196,4 +196,5 @@ def build(layout,sites,covers,search):
         </div>'''
         layout(path,title,job['desc'],body,topic=title,image=folder+job['photo'],
                crumbs=[('Servicios',folder+'servicios/'),(job['short'],path)],
-               service=job['short'],search_title=BUSQUEDA.get(key),directory=True,with_ads=True,modified_on=FECHA,alt=alt)
+               service=job['short'],search_title=BUSQUEDA.get(key),directory=True,with_ads=True,
+               modified_on=C['page_modified'].get(path,FECHA),alt=alt)

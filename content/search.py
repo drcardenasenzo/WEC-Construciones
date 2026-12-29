@@ -55,8 +55,8 @@ SEARCH = {
     # Precios y obra
     'cuanto-cuesta-pozo-ciego': (
         'Precio de pozo ciego por metro en Buenos Aires',
-        '¿Cuánto sale hacer un pozo ciego de 4 o 6 metros? Qué cambia el costo de la mano de obra, la cámara, las conexiones y el traslado en CABA y GBA.',
-        'cuánto sale hacer un pozo ciego cuesta vale valor precios cotización cotizar cobran pesos presupuesto cotizador calculadora calcular caños pocero poceros pozero pozeros construir excavación metro lineal 4m 6m mts zona oeste norte sur construcción provincia capital federal gba caba buenos aires',
+        '¿Cuánto sale hacer un pozo ciego de 4 o 6 metros? Compará ejemplos de mano de obra, con y sin conexión, y estimá tu obra en CABA o Gran Buenos Aires.',
+        'cuánto sale hacer un pozo ciego cuesta vale valor precios cotización cotizar cobran pesos presupuesto cotizador calculadora calcular caños pocero poceros pozero pozeros construir excavación metro lineal 4m 6m mts zona oeste norte sur construcción provincia capital federal gba caba buenos aires pozo negro baño mano de obra',
     ),
     'comparar-presupuestos-pozo-ciego': (
         'Cómo comparar dos presupuestos de pozo ciego',
@@ -84,9 +84,9 @@ SEARCH = {
         'máquina retroexcavadora entra acceso mano manual pasillo angosto chico estrecho fondo puerta patio interno ph a excavación PH pozo ciego a mano',
     ),
     'profundidad-pozo-ciego': (
-        '¿De cuántos metros tiene que ser el pozo ciego?',
-        '¿Pozo ciego de 4 o 6 metros para una casa? Cómo influyen el diámetro, la altura de la napa, el suelo y la cantidad de personas al elegir la profundidad.',
-        'cuánto profundo hondo hondura medida tamaño altura metros 4 6 cuatro seis mínima ideal 4m 6m mts diámetro personas medidas profundidad',
+        'Diámetro y profundidad de un pozo ciego para una casa',
+        'Qué significan el diámetro y la profundidad en el plano de un pozo ciego. Cómo influyen la napa, el suelo y el uso de la casa. Consultá sin tener las medidas.',
+        'profundo hondo medida tamaño altura metros 4 6 cuatro seis mínima ideal 4m 6m mts diámetro personas medidas profundidad ancho croquis plano',
     ),
     'ubicacion-pozo-ciego-terreno': (
         'Dónde conviene hacer un pozo ciego en el terreno',
@@ -365,5 +365,25 @@ SEARCH = {
         'Precio de pozo ciego y cámara séptica con conexión',
         'Ejemplo con pozo, cámara, caños y traslado en el Gran Buenos Aires. Estimá la mano de obra con las medidas del proyecto.',
         'pozo ciego y cámara séptica precio instalación completa hacer pozo negro con cámara y caños cuánto cuesta los dos juntos mano de obra terminada presupuesto',
+    ),
+    'pozo-nuevo-y-anulacion-del-anterior': (
+        'Cuánto sale hacer un pozo nuevo y cerrar el viejo',
+        'Compará dos ejemplos de mano de obra en Moreno, con y sin cámara nueva. Qué falta sumar por el cegado del pozo ciego y la reposición del patio.',
+        'presupuesto precio reemplazar pozo ciego sellar cerrar viejo clausurar anular anterior tapar existente cegamiento costo mano de obra desviar conexión',
+    ),
+    'cambio-cano-camara-pozo-ciego': (
+        'Caño roto entre la cámara séptica y el pozo ciego',
+        'Cómo se cotiza el cambio del caño que va de la cámara al pozo ciego. Qué pasa si hay que abrir el patio y ya no se consiguen las baldosas.',
+        'arreglo caño cloacal roto fisurado pinchado conexión cámara séptica pierde desagüe hundido reparación cambio entre salida entrada romper piso',
+    ),
+    'tanque-para-pozo-ciego': (
+        'Tanque para pozo ciego y costo de instalación',
+        '¿Te ofrecieron un pozo ciego prefabricado? Cómo distinguir una cámara séptica de un depósito y qué preguntar antes de pagar la instalación en Buenos Aires.',
+        'tanque para pozo ciego plástico prefabricado depósito estanco acumulador aguas negras cámara de plástico precio instalar colocación pozo de baño',
+    ),
+    'pozo-ciego-debajo-de-la-casa': (
+        'Pozo ciego debajo de la casa, ¿se puede reubicar?',
+        'Qué evaluar si la galería se cerró y quedó un pozo ciego en uso bajo el piso. Alternativas de conexión y cierre para una vivienda habitada en el GBA.',
+        'pozo debajo de la casa bajo piso dentro adentro habitación cocina lavadero trasladar reubicar mover mudar cambiar lugar desviar conexión pozo en uso',
     ),
 }

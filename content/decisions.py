@@ -68,8 +68,8 @@ DECISIONS = {
         'Si existe esa posibilidad, contala como una alternativa a confirmar. En una casa de pasillo, poder entrar por un portón lateral puede cambiar el recorrido de la tierra y los materiales. Pedí que se compare el costo de usar tu acceso con el de preparar y devolver en condiciones el otro paso. Antes de contar con esa entrada, acordá el permiso y los horarios con tu vecino.',
     ),
     'profundidad-pozo-ciego': (
-        '¿Qué profundidad cargo en la calculadora?',
-        'Ingresá en metros la profundidad que te indicaron para la obra nueva. Si todavía no la conocés, consultanos por WhatsApp y contanos en qué localidad está la casa, cuántas personas viven ahí y qué problema querés resolver. Para estimar el costo del pozo necesitamos esa medida. Si la calculadora no te da un importe, envianos la propuesta que tengas para revisarla.',
+        '¿Qué medida cargo para calcular el precio?',
+        'Si tu presupuesto dice “Ø 1,20 m y 4 m de profundidad”, cargá 4 en profundidad y 1,20 en diámetro. El símbolo Ø identifica el ancho del círculo de lado a lado, pasando por su centro. Cuando dejás el diámetro vacío, la calculadora usa una referencia de WEC. Si falta la profundidad, podés pedir una evaluación sin elegir una medida al azar.',
     ),
     'ubicacion-pozo-ciego-terreno': (
         '¿Conviene más el frente o el fondo de la casa?',
@@ -294,5 +294,21 @@ DECISIONS = {
     'precio-pozo-ciego-y-camara-septica': (
         'Cómo adaptar el ejemplo a tu casa',
         'El botón de esta guía deja seleccionados pozo y cámara. Ingresá los datos del proyecto y solo los tramos que haya que hacer de nuevo. Después elegí la zona para incorporar el traslado. Si no tenés plano, podés pedir una evaluación sin abrir ni medir un pozo existente.',
+    ),
+    'pozo-nuevo-y-anulacion-del-anterior': (
+        'Cuánto falta para recuperar el patio',
+        'Dos presupuestos de “pozo nuevo y cierre” pueden terminar en lugares distintos. Uno deja el terreno a nivel. Otro incluye retirar el revestimiento roto, rehacer el contrapiso y colocar baldosas. Para cotizar el [cegado del pozo viejo](anular-pozo-ciego) también hay que identificar las conexiones que todavía recibe, el estado de la cubierta y el acceso para el camión. Si va a pasar un auto por ese lugar, avisalo antes de acordar el cierre.',
+    ),
+    'cambio-cano-camara-pozo-ciego': (
+        '¿Reparar la unión o cambiar todo el tramo?',
+        'Si un informe ubica una junta rota y las demás están alineadas, podés pedir el costo de una intervención puntual. Cuando el agua queda retenida en varios sectores, hay que evaluar también el desnivel y el apoyo de la cañería. La calculadora orienta sobre el tendido nuevo. El retiro del caño anterior y la reposición del piso se cotizan aparte.',
+    ),
+    'tanque-para-pozo-ciego': (
+        'La oferta dice “instalación incluida”',
+        'Un presupuesto puede terminar con el tanque colocado y otro incluir el tendido desde la casa y la salida posterior. Para compararlos, marcá en la propuesta dónde empieza y dónde termina cada tramo. Si el equipo resulta ser una cámara, revisá el [precio de una cámara séptica](precio-camara-septica). La calculadora de WEC toma una cámara construida en obra. Para colocar una comprada necesitamos evaluar ese modelo.',
+    ),
+    'pozo-ciego-debajo-de-la-casa': (
+        'Cómo organizar la obra con un solo baño',
+        'Pedí que el presupuesto distinga los trabajos previos, el momento de cambiar la conexión y la intervención sobre el hueco viejo. Si hay dos baños, averiguá si comparten el mismo ramal. Una misma interrupción podría afectar a los dos. Antes de fijar una fecha, acordá con el responsable de la obra qué sectores van a quedar fuera de uso y qué alternativa habrá para la familia.',
     ),
 }

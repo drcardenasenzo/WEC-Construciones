@@ -32,7 +32,7 @@ for key in ('consult','example'):
 hints=[c['example'] for c in covers.values()]
 hints.extend(a['ask'] for site in sites.values() for a in site.guides)
 assert len({hint.strip().casefold() for hint in hints if hint.strip()})==len(hints),'Ayuda del formulario vacía o repetida'
-assert len(ARTICLES)>=71 and len(pools.guides)>=41 and len(masonry.guides)>=31
+assert len(ARTICLES)>=75 and len(pools.guides)>=45 and len(masonry.guides)>=31
 prices=json.loads((ROOT/'content/prices.json').read_text())
 districts=[name for area in prices['provincia'] for name in area['partidos']]+prices['consultar']
 assert len(districts)==len(set(districts)) and 'Bahía Blanca' not in districts
@@ -156,7 +156,11 @@ assert {p.parent.name for p in article_files}==set(SEARCH)
 assert 'id="quote"' in home
 assert 'id="calcular-pozo-y-camara"' in home
 example=(ROOT/'guias/precio-pozo-ciego-y-camara-septica/index.html').read_text()
-assert '#calcular-pozo-y-camara' in example and '{ejemplo_' not in example and '{mes_precios}' not in example
+assert '#calcular-pozo-y-camara' in example
+for f in [*article_files, ROOT/'guias/index.html']:
+ assert not re.search(r'\{(?:ejemplo_\w+|mes_precios)\}',f.read_text()),f
+assert 'assets/guias/medidas-pozo.svg' in (ROOT/'guias/profundidad-pozo-ciego/index.html').read_text()
+assert '#calcular-tendido' in (ROOT/'guias/cambio-cano-camara-pozo-ciego/index.html').read_text()
 from html import escape, unescape
 assert json.loads(unescape(home.split('data-wells="')[1].split('"')[0]))==prices['pozo']
 assert '$' not in home.split('<form id="quote"')[1].split('</form>')[0]

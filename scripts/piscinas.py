@@ -31,10 +31,15 @@ PHOTOS = {
     'epoxi-pileta': (960,538,'Dos envases de distinto tamaño y un rodillo sobre una mesa al lado de una pileta pintada'),
     'luz-pileta': (960,538,'Nivel del agua a la altura de una luminaria empotrada en la pared celeste de una pileta'),
     'membrana-piscina': (960,538,'Esquina de una pileta vacía con una reparación gris en la base y pintura celeste desgastada'),
+    'repastinado-sector': (960,540,'Juntas desgastadas entre las venecitas azules de la pared junto al escalón'),
+    'retorno-pileta': (960,540,'Agua a la altura de la boquilla blanca de retorno en la pared de la pileta'),
+    'costo-impermeabilizacion': (960,540,'Pileta vacía con pintura azul y sectores de la base descubiertos'),
+    'venecitas-agua': (960,540,'Huecos en la guarda de venecitas azules junto a la línea de agua'),
 }
 GENERATED = {'solarium','sarro','skimmer','venecitas','venecitas-sueltas','pintura-suelta','fisura',
              'renovar-solarium','color-venecitas','cambio-pintura','pastina-piscina','pileta-arena',
-             'pintar-borde-atermico','porcelanato-piscina','pintar-venecitas','epoxi-pileta','luz-pileta','membrana-piscina'}
+             'pintar-borde-atermico','porcelanato-piscina','pintar-venecitas','epoxi-pileta','luz-pileta','membrana-piscina',
+             'repastinado-sector','retorno-pileta','costo-impermeabilizacion','venecitas-agua'}
 TILES = ['Nature Bali','Aqua','Blanco','Arena','Gris','Verde tornasol','Celeste claro','Niebla celeste',
          'Mix blanco, celeste y azul','Mix celeste y azul','Verde aguamarina','Niebla azul','Piedra Bali']
 EDGES = ['Blanco','Marfil','París','Gris','Perla']
@@ -50,7 +55,15 @@ class Piscinas(Especialidad):
     topic = 'Reparación de piscinas de material'
     labels = 'Pintura, venecitas y bordes'
     tool, tool_name, tool_link = '#muestras', 'Muestrario', 'Probar venecitas y bordes'
-    guide_tools = dict.fromkeys(POOL_ESTIMATE, ('calculadora/', 'Estimar mano de obra'))
+    guide_tools = {
+        **dict.fromkeys(POOL_ESTIMATE, ('calculadora/', 'Estimar mano de obra')),
+        'pintura-epoxi-pileta-de-cemento': ('calculadora/', 'Estimar pintura estándar'),
+        'cuando-llenar-piscina-reparada': ('guias/pintura-pileta-se-descascara/', 'Se levantó la pintura'),
+        'precio-repastinado-venecitas-pileta': ('servicios/reparacion-venecitas-y-pastina/', 'Ver qué incluye el arreglo'),
+        'pileta-pierde-agua-por-retorno': ('servicios/perdidas-de-agua/', 'Cómo se revisa la pérdida'),
+        'precio-impermeabilizar-pileta': ('servicios/impermeabilizacion-piscinas/', 'Ver qué incluye el trabajo'),
+        'reponer-venecitas-sin-vaciar-pileta': ('guias/venecitas-despegadas/', 'Por qué se despegan'),
+    }
     other = ('albanileria','Albañilería')
     dialog_title = 'Consultá por tu pileta'
     example = 'Por ejemplo, se levantó la pintura de los escalones.'
@@ -65,6 +78,12 @@ class Piscinas(Especialidad):
     search_hint = 'se caen las venecitas'
     terms = 'pileta piletas piscina piscinas reparación arreglo'
     aliases = {
+        'repastinar':'cuánto cuesta repastinar una pileta|precio repastinado pileta|empastinar venecitas',
+        'retorno':'pierde por el retorno|se frena en la boquilla|pierde por el jet',
+        'precioImper':'precio impermeabilizar piscina|cuánto sale impermeabilizar una pileta',
+        'sinVaciar':'pegar venecitas bajo el agua|pegar venecitas sin vaciar la pileta|reparar con la pileta llena',
+        'llenar':'cuánto tiempo después de pintar la pileta se puede llenar|después de pintar la pileta cuándo llenar',
+        'pinturaEpoxi':'epoxi sobre pileta pintada|pintura epoxi sobre caucho|pintura epoxi para piscinas',
         'pintarBorde':'cómo pintar bordes de pileta|pintar baldosas atérmicas',
         'pintarVidrio':'pintura para venecitas piletas|pintar venecitas piscina|pintar venecitas pileta',
         'membrana':'poner membrana líquida en pileta|membrana para piscina de cemento',

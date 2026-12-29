@@ -15,6 +15,8 @@ Para probar los importes y las superficies con Node sin instalar paquetes, ejecu
 
 Para probar los recorridos por barrio, servicio y presupuesto con Chrome y Playwright, iniciar `python3 -m http.server 8381 --bind 127.0.0.1` y ejecutar `node scripts/test-journeys.cjs` en otra terminal. Las pruebas bloquean los dominios externos y capturan la vista previa de WhatsApp en el navegador. No envían consultas.
 
+Con el mismo servidor, `node scripts/test-guides.cjs` prueba doce búsquedas de pozos y piscinas, las imágenes, los avisos del estudio, el contacto con WEC y los enlaces al presupuesto o al servicio. Admite `SITE`, `WIDTHS`, `SHOTS` y `ENGINE=webkit`. El comando `node scripts/test-quote.js` también contrasta los ejemplos en pesos de las guías con la calculadora.
+
 El comando `node scripts/test-calculators.cjs` prueba los presupuestos de las tres especialidades de principio a fin. Requiere el mismo servidor y Chrome. Con `ENGINE=webkit` se ejecuta en WebKit si está instalado. `SITE` selecciona la URL de prueba, `WIDTHS=320,390,768,1024,1366` define los anchos y `SHOTS` puede apuntar a una carpeta existente para guardar capturas. Verifica medidas y redondeos, traslado, mensajes sin importes antiguos, navegación, espacio de los controles táctiles y superposición del acceso flotante con el botón de envío.
 
 Con el mismo servidor, `node scripts/test-contact.cjs` recorre las tres portadas y un artículo. Controla el botón de WhatsApp durante el desplazamiento, el menú, la preferencia de movimiento reducido, las preguntas frecuentes, la búsqueda de partidos y la vista previa del mensaje. También admite `SITE`, `WIDTHS` y `ENGINE=webkit`. El número de contacto de WEC se configura en `site_config.json` y se utiliza como destino de WhatsApp. Los únicos enlaces telefónicos de las guías corresponden a servicios de emergencia y asistencia.
@@ -37,7 +39,7 @@ En `albanileria/#medidas` se calcula el área bruta de una cara rectangular con 
 
 Desde Servicios se puede entrar a `piscinas/`. La portada, el buscador de `piscinas/guias/` y las páginas individuales se generan con los comandos anteriores. Las consultas de piscinas usan el teléfono de WEC y las zonas configuradas. La persona puede indicar el problema o elegir una combinación de materiales. En `/piscinas/calculadora/` se comparan pintura y venecitas sobre el interior de una pileta rectangular. Para pendientes uniformes se calcula el largo inclinado y se promedian las alturas de ambos extremos. El cálculo está en `assets/piscinas/calculadora.js`. Los precios y los traslados de obras sanitarias se mantienen separados.
 
-- En `content/guias_piscinas.py` se mantienen las 41 guías, consultas de búsqueda, textos, palabras clave y fuentes. Cada guía necesita una clave y una ruta únicas. Las referencias en el texto usan `[texto](ruta-de-la-guia)` y las tres guías relacionadas usan claves cortas.
+- En `content/guias_piscinas.py` se mantienen las 45 guías, consultas de búsqueda, textos, palabras clave y fuentes. Cada guía necesita una clave y una ruta únicas. Las referencias en el texto usan `[texto](ruta-de-la-guia)` y las tres guías relacionadas usan claves cortas.
 - En `scripts/piscinas.py` se definen las páginas, las imágenes, los modelos y los nombres de los materiales. Al incorporar imágenes ilustrativas, agregarlas a `GENERATED` para identificarlas también en las tarjetas.
 - En el muestrario se pueden comparar la pileta completa y el detalle del borde con la misma combinación. Ambas vistas aplican las texturas de `assets/piscinas/muestras/` al dibujo de `templates/piscina.svg`. Los revestimientos siguen el orden de `TILES` y las piezas de borde el de `EDGES`. El estilo y la interacción están en `assets/piscinas/`. [Origen de las fotos y de las ilustraciones](content/piscinas-imagenes.md).
 
@@ -53,12 +55,12 @@ En obras sanitarias se estima la mano de obra en pesos, en efectivo. La referenc
 - `content/obras_locales.py` contiene 40 consultas locales con su tema, alcance, fuente local y enlaces. `content/zonas.json` mantiene los 48 barrios porteños y las localidades de 39 partidos. El mapa estático simplificado usa datos del IGN vía Georef en `content/mapa-amba.json`. Las fuentes se enlazan en `/zonas/`. No se pide geolocalización.
 - `scripts/zonas.py` genera las páginas y el buscador. `assets/zonas.js` filtra el listado y prepara la consulta. Localidades homónimas conservan las distintas alternativas. El recorrido por zona preselecciona la localidad mediante un fragmento de URL. Si se elige uno de los 26 servicios, el listado y el mapa enlazan directamente al trabajo.
 - Al navegar a un servicio o calculadora en la misma pestaña, `assets/site.js` pasa la zona del listado y el título de la guía por `sessionStorage`. Se consumen una vez con destino específico y vigencia de cinco minutos. Se excluyen los campos de texto libre y el contacto. Si se bloquea el almacenamiento, se puede completar la zona al consultar.
-- El sitemap reúne 222 páginas, incluidas 143 guías. La validación controla títulos, descripciones y H1 únicos, destinos internos y acceso desde la portada. El registro privado de Search Console queda fuera del repositorio.
+- El sitemap reúne 230 páginas, incluidas 151 guías. La validación controla títulos, descripciones y H1 únicos, destinos internos y acceso desde la portada. El registro privado de Search Console queda fuera del repositorio.
 
 ## Contenido
 
 - En `content/covers.json`, `consult` es el cierre de cada guía sanitaria y `example` es el ejemplo del formulario. En piscinas y albañilería se usa la pregunta `ask` de cada guía. Los textos de ayuda quedan fuera del mensaje de WhatsApp.
-- `content/articles.py`: 71 artículos, cada uno con una intención principal, secciones propias y datos para iniciar una consulta.
+- `content/articles.py`: 75 artículos, cada uno con una intención principal, secciones propias y datos para iniciar una consulta.
 - `content/editorial-map.json`: mapa de URLs e intenciones generado; revisar antes de agregar artículos para evitar solapamientos.
 - `content/gallery.json`: galería compartida por inicio, servicios, artículos y trabajos. Agregar allí nuevas fotos y sus descripciones, poner el archivo optimizado en `assets/` y regenerar. No inventar localidad, fecha, cliente o solución de una obra.
 - `content/search.py`, `content/decisions.py`, `content/faq.py` y `content/related.py` mantienen los títulos y descripciones de búsqueda, ejemplos prácticos, preguntas y relaciones editoriales de las guías.
@@ -66,6 +68,8 @@ En obras sanitarias se estima la mano de obra en pesos, en efectivo. La referenc
 - `content/imagenes.md` documenta los recursos ilustrativos. Las portadas de las guías están en `assets/guias/` y se describen en `content/covers.json`. Las fuentes locales se distribuyen con sus licencias en `assets/fonts`.
 - `assets/site.css` y `assets/site.js`: diseño, filtros, galería ampliable y consultas por WhatsApp.
 - `site_config.json`: teléfono, dominio canónico y etiquetas de medición.
+
+Las [portadas del 29 de diciembre](content/imagenes-29.md) incluyen sus descripciones de generación y las variantes de cada archivo.
 
 ## Publicidad del estudio
 

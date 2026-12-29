@@ -171,7 +171,8 @@ class Especialidad:
                 sections += ads(a, prefix)
         source_links = ' · '.join(f'<a href="{esc(self.sources[key][1])}" target="_blank" rel="noopener noreferrer">{esc(self.sources[key][0])}</a>' for key in a['sources'])
         more = self.cards(a['related'],prefix)
-        calculator = f'<a class="button secondary" href="../../{tool}">{label}</a>' if a['slug'] in self.guide_tools else ''
+        has_calculator = a['slug'] in self.guide_tools and (tool == 'calculadora/' or tool.startswith('#'))
+        calculator = f'<a class="button secondary" href="../../{tool}">{label}</a>' if has_calculator else ''
         return f'''<div class="wrap reading">
         <article>
           <header class="article-header"><div class="summary">

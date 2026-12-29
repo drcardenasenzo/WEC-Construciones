@@ -256,6 +256,12 @@ cats = list(dict.fromkeys(a['category'] for a in ARTICLES))
 filters = ''.join(f"""<button type="button" class="filter-button" data-category="{cat}" aria-pressed="{'true' if cat=='Todas' else 'false'}">{cat} <span>{sum(cat in ('Todas',a['category']) for a in ARTICLES)}</span></button>""" for cat in ['Todas']+cats)
 # Frases coloquiales del buscador interno. No se imprimen como texto editorial.
 ALIASES={
+    'cuanto-cuesta-pozo-ciego':'cuánto sale hacer un pozo ciego|precio mano de obra pozo ciego|cuánto sale el metro de pozo de baño',
+    'profundidad-pozo-ciego':'medidas pozo ciego|qué diámetro tiene un pozo ciego|pozo para cuatro personas',
+    'pozo-nuevo-y-anulacion-del-anterior':'hacer otro pozo y tapar el viejo|cerrar el pozo viejo y hacer uno nuevo|reemplazo de pozo ciego',
+    'cambio-cano-camara-pozo-ciego':'se rompió el caño del pozo|cambiar caño del pozo ciego|caño roto entre cámara y pozo',
+    'tanque-para-pozo-ciego':'tanques para pozo ciego|pozo ciego prefabricado|pozo ciego plástico',
+    'pozo-ciego-debajo-de-la-casa':'pozo bajo la casa|pozo adentro de la casa|mudar pozo ciego',
     'pozo-ciego-sin-camara-septica':'poner cámara séptica a pozo existente|mi baño va directo al pozo',
     'ventilacion-pozo-ciego':'la cámara séptica lleva ventilación|burbujea la rejilla|caño de ventilación del pozo',
     'pileta-cerca-pozo-ciego':'pozo abajo de la pileta|pozo debajo de la piscina',
@@ -268,7 +274,7 @@ def library_card(a):
     slug = a['slug']
     headings = [h for h,_ in a['sections']]
     query = COVERS[slug]['keyword']
-    terms = ' '.join([a['title'], a['intro'], query, *SEARCH[slug], *headings])
+    terms = ' '.join([a['title'], re.sub(r'\{\w+\}', '', a['intro']), query, *SEARCH[slug], *headings])
     extra=f' data-aliases="{esc(ALIASES[slug])}"' if slug in ALIASES else ''
     return f'<div class="filter-item" data-category="{a["category"]}" data-query="{esc(query)}"{extra} data-search="{esc(terms)}">{cards([a],"../","h2")}</div>'
 
@@ -304,9 +310,9 @@ def references(slugs, label, url):
         assert slug in BY, slug
         SOURCES.setdefault(slug, []).append((label, url))
 
-references('pozo-ciego-desmoronado piso-hundido-cerca-pozo tapa-pozo-ciego-rota biodigestor-mal-olor construir-sobre-pozo-ciego pozo-antiguo-durante-obra olor-pozo-ciego-patio ventilacion-pozo-ciego',
+references('pozo-ciego-desmoronado piso-hundido-cerca-pozo tapa-pozo-ciego-rota biodigestor-mal-olor construir-sobre-pozo-ciego pozo-antiguo-durante-obra olor-pozo-ciego-patio ventilacion-pozo-ciego pozo-ciego-debajo-de-la-casa',
     'Emergencias 911', 'https://www.argentina.gob.ar/seguridad/911emergencias')
-references('pozo-ciego-desmoronado pozo-antiguo-durante-obra anular-pozo-ciego olor-pozo-ciego-patio localizar-pozo-ciego camara-inspeccion-cloacal-rota ventilacion-pozo-ciego camara-lodos-biodigestor',
+references('pozo-ciego-desmoronado pozo-antiguo-durante-obra anular-pozo-ciego olor-pozo-ciego-patio localizar-pozo-ciego camara-inspeccion-cloacal-rota ventilacion-pozo-ciego camara-lodos-biodigestor pozo-ciego-debajo-de-la-casa',
     'Espacios confinados, SRT (PDF)', 'https://www.argentina.gob.ar/sites/default/files/ft_espacios_confinados_ago2021.pdf')
 references('piso-hundido-cerca-pozo tapa-pozo-ciego-rota construir-sobre-pozo-ciego pozo-ciego-sin-acceso-maquina reparar-o-hacer-pozo-nuevo pozo-ciego-aros-o-ladrillos pileta-cerca-pozo-ciego',
     'Prevención en obra, SRT', 'https://www.argentina.gob.ar/srt/prevencion/programas/construccion')
@@ -318,9 +324,12 @@ references('reactivador-pozo-ciego pozo-ciego-no-absorbe', 'Aditivos para sistem
     'https://www.epa.gov/system/files/documents/2024-09/septictankadditivesfactsheet.pdf')
 references('pozo-ciego-se-llena-rapido pozo-se-llena-despues-del-desagote pozo-ciego-no-absorbe pozo-ciego-o-caneria-tapada vuelve-agua-inodoro-pozo-ciego olor-pozo-ciego-patio camara-septica-llena raices-canerias-pozo-ciego biodigestor-mal-olor',
     'Fallas en sistemas sépticos, EPA (inglés)', 'https://www.epa.gov/septic/resolving-septic-system-malfunctions')
-references('pozo-ciego-sin-camara-septica casa-sin-cloacas llego-cloaca-que-hacer-pozo pozo-ciego-para-bano anular-pozo-ciego comprar-casa-pozo-ciego camara-inspeccion-camara-septica',
+references('''pozo-ciego-sin-camara-septica casa-sin-cloacas llego-cloaca-que-hacer-pozo pozo-ciego-para-bano anular-pozo-ciego comprar-casa-pozo-ciego camara-inspeccion-camara-septica
+    pozo-nuevo-y-anulacion-del-anterior pozo-ciego-debajo-de-la-casa tanque-para-pozo-ciego''',
     'Conexión a la red cloacal, AySA (PDF)', 'https://www.aysa.com.ar/media-library/usuarios/informacion_util/datos_utiles_para_el_usuario/la_red_de_desagues_cloacales.pdf')
 references('llego-cloaca-que-hacer-pozo casa-sin-cloacas', 'Marco regulatorio, art. 10', 'https://www.argentina.gob.ar/normativa/nacional/norma-125875/actualizacion')
+references('tanque-para-pozo-ciego', 'Depósito estanco y cámara séptica, municipio de Dover (en inglés)',
+    'https://www.dover.gov.uk/Environment/Environmental-Protection/Drainage--Sewers/Septic-Tanks-and-Cesspools.aspx')
 references('biodigestor-debajo-entrada-autos pileta-cerca-pozo-ciego', 'Cuidado de la zona de infiltración, EPA (inglés)', 'https://www.epa.gov/septic/how-care-your-septic-system')
 references('capacidad-biodigestor-vivienda', 'Tabla de capacidades de Rotoplas Argentina', 'https://rotoplas.com.ar/catalogo/biodigestor-autolimpiable/')
 references('''pozo-ciego-sin-camara-septica precio-pozo-ciego-y-camara-septica ventilacion-pozo-ciego pozo-ciego-compartido-dos-casas
@@ -330,10 +339,11 @@ references('''pozo-ciego-sin-camara-septica precio-pozo-ciego-y-camara-septica v
     pozo-ciego-no-absorbe camara-inspeccion-camara-septica casa-sin-cloacas biodigestor-o-camara-septica
     cada-cuanto-desagotar-pozo-ciego agregar-bano-pozo-ciego reemplazar-pozo-por-biodigestor
     camara-inspeccion-cloacal-rota lecho-nitrificante-o-pozo-absorbente pozo-ciego-aros-o-ladrillos cuanto-cuesta-pozo-ciego
-    salida-efluente-biodigestor separar-pluviales-pozo-ciego materiales-pozo-ciego como-funciona-biodigestor-domiciliario''',
+    salida-efluente-biodigestor separar-pluviales-pozo-ciego materiales-pozo-ciego como-funciona-biodigestor-domiciliario
+    cambio-cano-camara-pozo-ciego tanque-para-pozo-ciego pozo-nuevo-y-anulacion-del-anterior pozo-ciego-debajo-de-la-casa''',
     'Guía de instalaciones sanitarias domiciliarias (PDF)', 'https://www.argentina.gob.ar/sites/default/files/if-2023-141050544-apn-dnapysmop-guia.pdf')
 
-references('cuanto-cuesta-pozo-ciego precio-camara-septica precio-instalacion-biodigestor precio-pozo-ciego-y-camara-septica', *PRICES['fuentes']['sanitarios'])
+references('cuanto-cuesta-pozo-ciego precio-camara-septica precio-instalacion-biodigestor precio-pozo-ciego-y-camara-septica pozo-nuevo-y-anulacion-del-anterior', *PRICES['fuentes']['sanitarios'])
 
 references('pozo-de-bombeo-cloacal', 'AySA, instalación de pozo de bombeo cloacal (PDF, p. 104)',
     'https://www.aysa.com.ar/media-library/usuarios/tramites_online/Guia_para_ejecucion_de_instalaciones_sanitarias_domiciliarias.pdf#page=104')
@@ -352,25 +362,29 @@ references('precio-desagote-pozo-ciego', 'Servidos, relevamiento de desagotes en
     'https://servidos.ar/blog/cuanto-cuesta-desagote-pozo-ciego-buenos-aires')
 references('precio-desagote-pozo-ciego', 'Todo Resuelto, alcance de un viaje',
     'https://todoresuelto.com/blog/cuanto-cuesta-desagote-pozo-ciego-buenos-aires')
-references('pozo-ciego-compartido-dos-casas ventilacion-pozo-ciego', 'Fallas en sistemas sépticos, EPA (inglés)',
+references('pozo-ciego-compartido-dos-casas ventilacion-pozo-ciego cambio-cano-camara-pozo-ciego', 'Fallas en sistemas sépticos, EPA (inglés)',
     'https://www.epa.gov/septic/resolving-septic-system-malfunctions')
 
 def money(n):
     return f'${n:,}'.replace(',', '.')
 
 def example_prices():
-    # La misma base por volumen que wellReference para 4 m y Ø 1,20 m.
+    # Estos casos usan un diámetro explícito de 1,20 m y una obra sin traslado en Moreno.
     from math import floor, pi
     prices = PRICES['pozo']
-    volume = pi * (1.2 / 2) ** 2 * 4
-    extra = prices['base'] * max(0, volume / prices['volumen'] - 1)
-    well = prices['base'] + floor(extra / prices['paso'] + 0.5) * prices['paso']
+    def well_at(depth):
+        volume = pi * (1.2 / 2) ** 2 * depth
+        extra = prices['base'] * max(0, volume / prices['volumen'] - 1)
+        return prices['base'] + floor(extra / prices['paso'] + 0.5) * prices['paso']
+    well = well_at(4)
     base = well + PRICES['camara']['septica']
-    connected = base + 3 * pipe_rate('tierra') + 2 * pipe_rate('cemento')
-    return dict(mes_precios=price_month(), ejemplo_base=money(base), ejemplo_conexion=money(connected))
+    pipes = 3 * pipe_rate('tierra') + 2 * pipe_rate('cemento')
+    return dict(mes_precios=price_month(), ejemplo_pozo=money(well), ejemplo_seis=money(well_at(6)),
+                ejemplo_tierra=money(well + 5 * pipe_rate('tierra')), ejemplo_reuso=money(well + pipes),
+                ejemplo_base=money(base), ejemplo_conexion=money(base + pipes))
 
 def paragraph(body, slug):
-    if slug=='precio-pozo-ciego-y-camara-septica':
+    if '{' in body:
         body=body.format(**example_prices())
     html = guide_links(body, slug, BY)
     return html.replace('al 911', 'al <a href="tel:911">911</a>').replace('0800 333 0160', '<a href="tel:08003330160">0800 333 0160</a>')
@@ -378,6 +392,12 @@ def paragraph(body, slug):
 def article_actions(a, placement):
     cover = COVERS[a['slug']]
     chat = wa(cover['cta'] if placement == 'intro' else 'Consultar por WhatsApp', a['title'], placement)
+    if a['slug']=='pozo-nuevo-y-anulacion-del-anterior':
+        return chat + estimate_link('../../','Estimar solo la obra nueva','secondary')
+    if a['slug']=='cambio-cano-camara-pozo-ciego':
+        return chat + estimate_link('../../','Estimar cañería nueva','secondary',preset='tendido')
+    if a['slug'] in ('tanque-para-pozo-ciego','pozo-ciego-debajo-de-la-casa'):
+        return chat
     if a['slug']=='precio-pozo-ciego-y-camara-septica':
         return chat + estimate_link('../../','Estimar pozo y cámara','secondary',preset='pozo-y-camara')
     if a['slug'] in ('precio-instalacion-biodigestor','precio-camara-septica','pozo-ciego-sin-camara-septica','capacidad-camara-septica'):
@@ -400,6 +420,9 @@ for i,a in enumerate(ARTICLES):
     title,desc,_ = SEARCH[slug]
     topics = [*a['sections'],DECISIONS[slug],FAQ[slug]]
     sections = [f'<section id="parte-{j}"><h2>{esc(h)}</h2><p>{paragraph(p, slug)}</p></section>' for j,(h,p) in enumerate(topics,1)]
+    if slug=='profundidad-pozo-ciego':
+        diagram = '<img src="../../assets/guias/medidas-pozo.svg" width="600" height="310" loading="lazy" alt="Ejemplo de plano de un pozo circular. Diámetro en planta de 1,20 m y profundidad en corte de 4 m. Esquema sin escala.">'
+        sections[0] = sections[0].replace('</section>',diagram+'</section>')
     sections.insert(2, carousel(a))
     toc = ''.join(f'<a href="#parte-{j}">{esc(h)}</a>' for j,(h,p) in enumerate(topics,1))
     checks = ''.join('<li>'+esc(t)+'</li>' for t in a['check'])

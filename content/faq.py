@@ -44,8 +44,8 @@ FAQ = {
     ),
     # Precios y obra
     'cuanto-cuesta-pozo-ciego': (
-        '¿Qué pasa si todavía no sé cuánto mide el pozo que necesito?',
-        'Podés consultar por WhatsApp sin inventar medidas. Decinos en qué barrio o localidad está la obra, cuántas personas viven en la casa y si hay una instalación anterior. Si también querés anular el pozo viejo, incluí ese pedido en el mensaje para que podamos evaluar las dos tareas por separado.',
+        '¿Y si todavía no sé las medidas?',
+        'Consultanos por WhatsApp con la localidad, la cantidad de personas y el uso de la vivienda. Si además hay que [hacer un pozo nuevo y anular el viejo](pozo-nuevo-y-anulacion-del-anterior), contanos qué pasa con la instalación actual. Para iniciar el pedido no hace falta abrirla ni medirla.',
     ),
     'comparar-presupuestos-pozo-ciego': (
         'Qué conviene dejar por escrito',
@@ -294,5 +294,21 @@ FAQ = {
     'precio-pozo-ciego-y-camara-septica': (
         '¿Qué otros gastos pueden faltar?',
         'Consultá por materiales, flete, retiro de tierra y eventual anulación de un pozo anterior. La referencia es provisoria y en efectivo. El estado del suelo, el acceso y la disponibilidad de red cloacal se verifican antes de confirmar la obra.',
+    ),
+    'pozo-nuevo-y-anulacion-del-anterior': (
+        '¿El desagote del pozo anterior ya cuenta como cierre?',
+        'El comprobante del camión sirve para saber qué se retiró y cuándo. Todavía hay que verificar que todas las descargas tengan otro destino y que se haya resuelto el hueco. Si el pozo lo usaba también una casa al fondo, pedí que figure el desvío de ese ramal antes de acordar el total.',
+    ),
+    'cambio-cano-camara-pozo-ciego': (
+        '¿Qué conviene pedir antes de volver a colocar las baldosas?',
+        'Que el instalador compruebe el funcionamiento y las uniones del tramo nuevo antes de cubrirlo. Una foto de obra y un croquis con referencias a paredes fijas te pueden servir si más adelante remodelás el patio. Preguntá también cuándo se podrá volver a caminar o estacionar sobre la zona reparada.',
+    ),
+    'tanque-para-pozo-ciego': (
+        '¿Y si ya compré el tanque?',
+        'Guardá el comprobante, la ficha técnica y las instrucciones de instalación. Conviene verificar si el fabricante prevé que ese modelo se entierre, qué condiciones de suelo admite y cómo se resuelve la presencia de agua subterránea. Si la ficha solo habla de almacenar agua potable, pedí una confirmación específica antes de destinarlo a efluentes.',
+    ),
+    'pozo-ciego-debajo-de-la-casa': (
+        '¿Se puede cerrar el pozo y dejar el piso como estaba?',
+        'Depende de qué haya encima y de cómo se sostenga la construcción. Una pared o columna cerca del hueco requiere una evaluación estructural. Si te dijeron que el pozo ya se anuló, reuní los antecedentes del cierre antes de [reformar ese ambiente](construir-sobre-pozo-ciego). Un contrapiso parejo por sí solo no acredita que sea seguro apoyar una pared.',
     ),
 }

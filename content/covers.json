@@ -113,10 +113,10 @@
   },
   "profundidad-pozo-ciego": {
     "alt": "Cinta métrica y plano con un pozo revestido al fondo",
-    "keyword": "profundidad de pozo ciego",
-    "cta": "Consultar las medidas",
-    "consult": "Si te ofrecieron dos profundidades distintas, contanos qué justificación te dieron. No necesitás abrir ni medir un pozo para consultar.",
-    "example": "Ej. Me ofrecieron dos profundidades y no tengo un estudio del suelo."
+    "keyword": "medidas de un pozo ciego",
+    "cta": "Consultar sin medidas",
+    "consult": "Si te ofrecieron dos profundidades distintas, podés pasarnos ambas propuestas. También podemos empezar por el uso de tu casa y los datos que ya conozcas.",
+    "example": "Ej. No tengo las medidas. Somos cuatro y quiero evaluar el terreno."
   },
   "ubicacion-pozo-ciego-terreno": {
     "alt": "Dos técnicos con instrumentos de medición en un jardín",
@@ -495,5 +495,33 @@
     "cta": "Consultar por pozo y cámara juntos",
     "consult": "Si ya recibiste una cotización, contanos si incluye los dos tramos de conexión, desde la vivienda a la cámara y desde la cámara al pozo.",
     "example": "Ej. Quiero pozo y cámara. Hay tierra y un patio de cemento."
+  },
+  "pozo-nuevo-y-anulacion-del-anterior": {
+    "alt": "Tapa de hormigón en el jardín junto a ladrillos y caños para la obra nueva",
+    "keyword": "hacer un pozo nuevo y anular el viejo",
+    "cta": "Cotizar el reemplazo completo",
+    "consult": "Decinos si querés recibir una propuesta por la obra nueva y otra por el cierre del pozo anterior. Si ya tenés una oferta, podemos revisar qué tareas faltan.",
+    "example": "Ej. Tenemos cámara y queremos cerrar el pozo viejo y hacer otro."
+  },
+  "cambio-cano-camara-pozo-ciego": {
+    "alt": "Fisura en la unión de una cañería cloacal bajo las baldosas del patio",
+    "keyword": "caño roto entre la cámara séptica y el pozo ciego",
+    "cta": "Consultar por el caño roto",
+    "consult": "Con el recorrido aproximado y la terminación del patio podemos orientar la consulta. Si todavía no se ubicó la falla, contanos qué problema apareció.",
+    "example": "Ej. Detectaron un caño roto bajo el patio. Tengo el informe."
+  },
+  "tanque-para-pozo-ciego": {
+    "alt": "Tanque plástico con tapa y conexión lateral frente al paso hacia el patio",
+    "keyword": "tanque para pozo ciego",
+    "cta": "Cotizar la instalación del tanque",
+    "consult": "En el chat podés adjuntar la ficha del producto o una foto de la propuesta del proveedor. Aclará si ya compraste el equipo o todavía estás comparando modelos.",
+    "example": "Ej. Me ofrecieron un tanque de 1.000 litros y quiero cotizar la obra."
+  },
+  "pozo-ciego-debajo-de-la-casa": {
+    "alt": "Tapa de acceso al ras de las baldosas de un lavadero que da al jardín",
+    "keyword": "pozo ciego debajo de la casa",
+    "cta": "Consultar por la reubicación",
+    "consult": "Contanos qué cambió en la casa desde que se hizo el pozo y qué ambientes usan esa descarga. Si no tenés planos, alcanza con describir la distribución.",
+    "example": "Ej. El pozo quedó en el lavadero y solo tenemos un baño."
   }
 }

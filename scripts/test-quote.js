@@ -74,6 +74,22 @@ const odd=pipes(2.55,0.01);
 assert.equal(odd.advance,1196909.5);
 assert.match(message({place:'Moreno',estimate:odd,date:prices.fecha}),/\$1\.196\.909,50 cada pago/);
 assert.equal(pipes(3,2).total,2687580);
+// Verificar los ejemplos publicados contra el motor real de la calculadora.
+const {readFileSync}=require('node:fs');
+const {join}=require('node:path');
+const noChamber=(meters,extra=0)=>calculate({...fixed,well:well(4,1.2),chamber:{price:0},
+  pipes:[{meters,price:earth},{meters:extra,price:hard}],travel:0}).total;
+const examples={
+  'cuanto-cuesta-pozo-ciego':[well(4,1.2).price,well(6,1.2).price,noChamber(5),noChamber(3,2)],
+  'pozo-nuevo-y-anulacion-del-anterior':[noChamber(3,2),pipes(3,2).total],
+  'precio-pozo-ciego-y-camara-septica':[pipes(0).total,pipes(3,2).total]
+};
+for (const [slug,expected] of Object.entries(examples)) {
+  const doc=readFileSync(join(__dirname,'../guias',slug,'index.html'),'utf8');
+  const text=doc.split('<article>')[1].split('</article>')[0];
+  const amounts=new Set(text.match(/\$[0-9.]*\d/g));
+  assert.deepEqual(amounts,new Set(expected.map(n=>'$'+n.toLocaleString('es-AR'))),slug);
+}
 const cabaText=message({place:'Flores, Capital Federal',estimate:{...pipes(3,2),network:true},date:prices.fecha,guide:'Pozo y cámara'});
 assert.match(cabaText,/red cloacal/);
 assert.match(cabaText,/Pozo y cámara/);

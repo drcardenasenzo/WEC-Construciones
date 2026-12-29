@@ -55,7 +55,7 @@ trabajo('s','cambio-de-canos-cloacales','Cambio de caños de desagüe',
     'Dos metros bajo baldosas antiguas pueden requerir más terminación que un tramo largo en el jardín. Diferenciá en el pedido el acceso a la cañería, el recambio con sus uniones y la reconstrucción del contrapiso y del revestimiento. La calculadora solo orienta sobre el tendido nuevo y la apertura simple. El retiro y la reposición se evalúan aparte.',
     '¿Qué parte de la obra necesitás?',
     ['Localizar el tramo afectado','Presupuestar el recambio de caños','Incluir la terminación del piso'],
-    'raices-canerias-pozo-ciego pozo-ciego-o-caneria-tapada camara-inspeccion-cloacal-rota','guia fallas','tendido')
+    'raices-canerias-pozo-ciego pozo-ciego-o-caneria-tapada camara-inspeccion-cloacal-rota cambio-cano-camara-pozo-ciego','guia fallas','tendido')
 
 trabajo('s','separar-desagues-pluviales','Separación de desagües',
     'Separación de desagües pluviales y cloacales',
@@ -127,7 +127,7 @@ trabajo('p','reparacion-venecitas-y-pastina','Reposición de venecitas y pastina
     'Indicá si el daño está en la línea de agua, en una esquina o en el fondo. Si hay partes cortantes, evitá el uso hasta la revisión. La propuesta debe aclarar cómo se resolverán los bordes del paño, si se incluye el material de junta y qué espera indica el producto antes de volver a llenar.',
     '¿Qué necesitás recuperar?',
     ['Un sector con piezas faltantes','Juntas gastadas o vacías','Una franja que cambió de color'],
-    'venecitas-despegadas renovar-pastina-venecitas igualar-color-venecitas manchas-blancas-venecitas pastina-para-pileta-epoxi-o-cementicia','ven sarro','muestras')
+    'venecitas-despegadas renovar-pastina-venecitas igualar-color-venecitas manchas-blancas-venecitas pastina-para-pileta-epoxi-o-cementicia precio-repastinado-venecitas-pileta reponer-venecitas-sin-vaciar-pileta','ven sarro','muestras')
 
 trabajo('p','perdidas-de-agua','Pérdidas de agua',
     'Revisión de pérdidas de agua en piscinas de material',
@@ -141,7 +141,7 @@ trabajo('p','perdidas-de-agua','Pérdidas de agua',
     'La revisión inicial, las pruebas especializadas que pudieran requerirse y la obra posterior son instancias distintas. Si se confirma una falla bajo el borde, pedí que se incluya la apertura, el acceso al caño y la reposición de las piezas. Si ya tenés un informe de detección, adjuntalo al mensaje.',
     '¿Cuándo notás la pérdida?',
     ['Baja más cuando funciona el filtro','Se detiene a una altura parecida','Veo humedad fuera de la pileta'],
-    'pileta-pierde-agua pierde-agua-al-filtrar pierde-agua-hasta-skimmer rejilla-fondo-pileta-rota','agua filtros')
+    'pileta-pierde-agua pierde-agua-al-filtrar pierde-agua-hasta-skimmer rejilla-fondo-pileta-rota pileta-pierde-agua-por-retorno','agua filtros')
 
 trabajo('p','impermeabilizacion-piscinas','Impermeabilización de piscinas',
     'Impermeabilización de piletas de material',
@@ -155,7 +155,7 @@ trabajo('p','impermeabilizacion-piscinas','Impermeabilización de piscinas',
     'Al comparar propuestas, pedí que indiquen el soporte previsto, el tratamiento de encuentros y el acabado que se va a ver. Aclarar quién evalúa un eventual vaciado, cómo se controlará el trabajo y qué plazos requiere cada capa ayuda a organizar la obra. No vacíes la pileta para pedir la visita.',
     '¿Sobre qué superficie sería?',
     ['Pileta pintada','Pileta revestida con mosaicos','Revoque dañado o reparación anterior'],
-    'impermeabilizar-piscina-de-material grietas-pileta-de-material revoque-pileta-desprendido vaciar-pileta-para-reparar','imper horm')
+    'impermeabilizar-piscina-de-material grietas-pileta-de-material revoque-pileta-desprendido vaciar-pileta-para-reparar precio-impermeabilizar-pileta','imper horm')
 
 trabajo('p','bordes-atermicos-y-solarium','Bordes atérmicos y solárium',
     'Reparación de bordes atérmicos y solárium de piscinas',

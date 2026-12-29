@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="310" viewBox="0 0 600 310" role="img" aria-labelledby="title description">
+  <title id="title">Diámetro y profundidad en el plano de un pozo</title>
+  <desc id="description">Ejemplo sin escala. La vista desde arriba muestra un diámetro de 1,20 metros. El corte vertical indica una profundidad de 4 metros.</desc>
+  <rect width="600" height="290" y="18" rx="16" fill="#f8f8f8"/>
+  <path d="M300 40v218" stroke="#dedede" stroke-width="2"/>
+  <g fill="#fff" stroke="#525252" stroke-width="4">
+    <circle cx="150" cy="147" r="65"/>
+    <path d="M375 82v130h93V82"/>
+    <path d="M342 82h159"/>
+  </g>
+  <g stroke="#b64900" stroke-width="3" fill="none">
+    <path d="M85 147h130M85 137v20m130-20v20"/>
+    <path d="M512 82v130m-11-130h22m-22 130h22"/>
+  </g>
+  <circle cx="150" cy="147" r="5" fill="#b64900"/>
+  <g font-family="Arial,sans-serif" fill="#262626" text-anchor="middle" font-size="24" font-weight="bold">
+    <text x="150" y="58">Vista superior</text>
+    <text x="450" y="58">Corte vertical</text>
+    <g fill="#a54200"><text x="150" y="247">Diámetro 1,20 m</text><text x="450" y="247">Profundidad 4 m</text></g>
+    <text x="300" y="285" font-size="21" font-weight="normal" fill="#505050">Ejemplo de lectura de plano · Sin escala</text>
+  </g>
+</svg>
