@@ -38,8 +38,16 @@ def layout(path, title, description, body, kind='WebPage', article=None, topic='
     site = SITES.get(theme or path.partition('/')[0])
     is404 = path == '404/'
     modified = review_date(article) if article else modified_on or C['page_modified'].get(path, C['modified_date'])
+    section_attr = ''
     if article:
         topic = article['title']
+        subject = site.label if site else {
+            'Biodigestores': 'Biodigestor', 'Cámaras sépticas': 'Cámara séptica',
+            'Sistemas sanitarios': 'Obra sanitaria',
+        }.get(article['category'], 'Pozo ciego')
+        if article['slug'] == 'camara-inspeccion-cloacal-rota':
+            subject = 'Cámara de inspección'
+        section_attr = f' data-section="{esc(subject)}"'
     photo = BASE + 'assets/' + image + '.webp'
     business = {'@type':'Organization','@id':BASE+'#business','name':C['brand'],
         'url':BASE,'image':BASE+'assets/pozo-interior.webp',
@@ -118,15 +126,15 @@ def layout(path, title, description, body, kind='WebPage', article=None, topic='
 <link rel="stylesheet" href="{prefix}assets/{site.path}/{site.path}.css?v=5">'''
     if site and path == site.path+'/':
         study_assets += f'''
-<script defer src="{prefix}assets/{site.path}/{site.path}.js?v=7"></script>'''
+<script defer src="{prefix}assets/{site.path}/{site.path}.js?v=8"></script>'''
     if local or directory:
         study_assets += f'\n<link rel="stylesheet" href="{prefix}assets/zonas.css?v=2">'
     if local or (directory and with_ads):
-        study_assets += f'\n<script defer src="{prefix}assets/zonas.js?v=3"></script>'
+        study_assets += f'\n<script defer src="{prefix}assets/zonas.js?v=4"></script>'
     if path==presupuesto_piscina.PATH:
         study_assets += f'''
 <link rel="stylesheet" href="{prefix}assets/piscinas/calculadora.css?v=2">
-<script defer src="{prefix}assets/piscinas/calculadora.js?v=3"></script>'''
+<script defer src="{prefix}assets/piscinas/calculadora.js?v=4"></script>'''
     schema = json.dumps({'@context':'https://schema.org','@graph':graph},ensure_ascii=False).replace('</','<\\/')
     analytics = f"""<script>
     if(location.hostname===new URL('{BASE}').hostname){{
@@ -178,11 +186,12 @@ def layout(path, title, description, body, kind='WebPage', article=None, topic='
 <link rel="icon" href="{prefix}assets/{site.favicon if site else 'favicon'}.png">
 <link rel="preload" href="{prefix}assets/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{prefix}assets/fonts/poppins-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{prefix}assets/site.css?v=12">{study_assets}
+<link rel="stylesheet" href="{prefix}assets/site.css?v=12">
+<script defer src="{prefix}assets/ticket.js?v=1"></script>{study_assets}
 <script type="application/ld+json">{schema}</script>
 {analytics}
-<script defer src="{prefix}assets/site.js?v=15"></script>
-</head><body>
+<script defer src="{prefix}assets/site.js?v=16"></script>
+</head><body{section_attr}>
 {site.header(prefix, topic) if site else header(prefix, topic)}
 <main id="contenido">{body}</main>
 {page_footer}
@@ -225,7 +234,7 @@ def intro(title, desc):
 
 layout('', 'Pozos ciegos y biodigestores en Capital Federal y GBA',
     'Construcción, reparación y sellado de pozos ciegos, cámaras e instalación de biodigestores. Calculá la mano de obra y consultá por WhatsApp en CABA y provincia.',
-    home(cards([ARTICLES[i] for i in (0,1,10)]), COUNT))
+    home(cards([ARTICLES[i] for i in (0,1,10)]), COUNT), topic='Pozos ciegos y biodigestores')
 
 layout('servicios/','Pozos, biodigestores y cámaras en CABA y GBA',
     'Obra nueva, reparación, sellado de pozos ciegos y conexiones sanitarias en Capital Federal y el Gran Buenos Aires. Consultá el alcance de cada trabajo.',

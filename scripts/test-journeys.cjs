@@ -64,7 +64,7 @@ async function check(browser,width) {
       await checkPlace(caba,'Villa Devoto');
       assert.match(await field('.local-hero .eyebrow, .service-intro .eyebrow').innerText(),/villa devoto/i);
       await field('main .wa-link').click();
-      assert.match(await preview(),/Villa Devoto, Capital Federal/);
+      assert.match(await preview(),/Villa Devoto \(CABA\)/);
     }
     await goto('zonas/');
     await selectWork('../'+well);
@@ -93,6 +93,16 @@ async function check(browser,width) {
   await field('#pool-quote .wa-link').click();
   const pool=await preview();
   assert(pool.includes('Villa Adelina, San Isidro') && pool.includes('68 m²'));
+  await goto('piscinas/guias/pileta-pierde-agua-hasta-luz/');
+  const guide=await field('h1').textContent();
+  await visit('.article-header a[href$="#muestras"]','piscinas/#muestras');
+  await field('.samples[data-choice=revestimiento] [data-name="Venecitas Arena"]').click();
+  await field('.samples[data-choice=borde] [data-name="Gris"]').click();
+  await field('.studio .wa-link').click();
+  await field('#consulta-form .zone-option[data-value="'+caba+'"]').click();
+  await field('#consulta-form [name=localidad]').fill('Flores');
+  const sample=await preview();
+  assert(sample.includes('Venecitas Arena · Borde gris') && sample.includes(guide) && !sample.includes('$'),sample);
   await pick(finish,'Paso del Rey');
   await visit('main a[href$="#medir-porcelanato"]','albanileria/#medir-porcelanato');
   await checkPlace('Moreno','Paso del Rey');

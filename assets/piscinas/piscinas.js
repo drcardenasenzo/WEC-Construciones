@@ -16,10 +16,8 @@
   function update() {
     const label = selected.revestimiento + ' · Borde ' + selected.borde.toLocaleLowerCase('es');
     studio.querySelector('#selection').textContent = label;
-    link.dataset.topic = 'Muestrario de WEC Piscinas · ' + label;
-    const url = new URL(link.href);
-    url.searchParams.set('text','Hola, me contacto desde WEC Construcciones. Quiero consultar por la renovación de mi piscina. Me interesa esta combinación del muestrario. ' + label + '.');
-    link.href = url.href;
+    wecTicket.prepare(link,{topic:'Muestrario de WEC Piscinas · ' + label,section:'Piscinas',
+      details:'Muestrario de venecitas y bordes\n'+label});
   }
   // En la columna móvil, mantener a la vista tanto el dibujo como la muestra elegida.
   function showCombination(item) {

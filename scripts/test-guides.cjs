@@ -125,7 +125,9 @@ async function check(browser,width){
         const out=new URL(await p.evaluate(()=>window.preview));
         assert.equal(out.origin+out.pathname,'https://wa.me/'+phone);
         const text=out.searchParams.get('text');
-        for(const term of [title,'Capital Federal','Caballito'])assert(text.includes(term),slug);
+        for(const term of ['*WEC · ','*Artículo de WEC*','«'+title+'»','Caballito (CABA)'])assert(text.includes(term),slug);
+        assert.equal(text.split(title).length,2,slug);
+        assert(!text.includes('$'),slug);
         await press('#consulta .close');
         if(next==='/#calcular-tendido'){
           await press('.article-header a.secondary');

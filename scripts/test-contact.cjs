@@ -142,7 +142,8 @@ async function check(browser,width){
       return link.searchParams.get('text');
     };
     const text=await msg();
-    for(const word of [province,'Centro','José C. Paz','Consulta de prueba']) assert(text.includes(word));
+    assert.match(text,/^\*WEC · /);
+    for(const word of ['Centro, José C. Paz (PBA)','*Consulta*','Consulta de prueba']) assert(text.includes(word),text);
     if(route.includes('guias/'))assert(text.includes(await one('h1').textContent()));
     await one(pba).press('ArrowLeft');
     assert.equal(await one('#consulta [aria-checked=true]').getAttribute('data-value'),capital);
@@ -151,7 +152,7 @@ async function check(browser,width){
     await town.fill('Flores');
     await activate(send);
     const second=await msg();
-    assert(second.includes(capital)&&second.includes('Flores')&&!second.includes('José C. Paz'));
+    assert(second.includes('Flores (CABA)')&&!second.includes('José C. Paz'));
     assert.equal(await p.evaluate(()=>window.captured.length),2);
     await activate('#consulta .close');
     assert(!await modal.isVisible());

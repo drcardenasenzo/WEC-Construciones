@@ -6,8 +6,9 @@ const prices = require('../content/prices.json');
 const well = (depth,diameter=null)=>wellReference(depth,diameter,prices.pozo);
 const earth=prices.metro.primaria+prices.metro.zanjeo;
 const hard=earth+prices.metro.picado_m2*prices.metro.franja;
-const fixed = {well:well(4),chamber:{price:prices.camara.septica,label:'Cámara séptica'},
-  pipes:[{meters:3.5,price:earth,label:'sobre tierra'},{meters:2,price:hard,label:'bajo piso o cemento'}],travel:null};
+const fixed = {well:well(4),chamber:{type:'septica',price:prices.camara.septica,label:'Cámara séptica'},
+  pipes:[{meters:3.5,price:earth,label:'sobre tierra',surface:'en tierra'},
+    {meters:2,price:hard,label:'bajo piso o cemento',surface:'cemento'}],travel:null};
 assert.equal(well(4).price,1333800);
 assert.equal(well(4).price, well(4,1.2).price);
 assert.equal(well(6).price,1810350);
@@ -52,11 +53,14 @@ for (const km of areas) {
   }
 }
 const msg = message({place:'Moreno',estimate:calculate({...fixed,travel:0}),date:prices.fecha});
-for (const term of ['provisorio','2.745.630','1.372.815','Materiales y equipos aparte','Moreno','sin adicional','1,2 m estimado',prices.fecha]) assert(msg.includes(term),term);
+for (const term of ['*WEC · Presupuesto provisorio*','*TOTAL ESTIMADO  $2.745.630*','1.372.815','Materiales y equipos aparte','Moreno','1,2 m estimado',prices.fecha]) assert(msg.includes(term),term);
+assert.match(msg,/Traslado \.+ \$0/);
 assert.doesNotMatch(msg,/prueba|undefined/);
 const pending=message({place:'Brandsen',estimate:calculate(fixed),date:prices.fecha,coverage:true});
 assert.match(pending,/sin traslado/);
 assert.match(pending,/confirmar si llegan/);
+assert.match(pending,/\*SUBTOTAL  \$2\.745\.630\*/);
+assert.doesNotMatch(pending,/TOTAL ESTIMADO|1\.372\.815|Traslado \.+ \$0/);
 assert.doesNotMatch(message({place:'CABA',topic:'un biodigestor'}),/provisorio/);
 assert.doesNotMatch(message({place:'CABA',estimate:calculate({...fixed,well:well(0)}),date:prices.fecha}),/5 días/);
 for (const input of ['2,5','2.5']) assert.equal(meters(input),2.5);
@@ -72,7 +76,29 @@ assert.equal(pipes(99.95,0.05).total,well(4).price+prices.camara.septica+1160419
 assert.equal(pipes(100,0.01),null);
 const odd=pipes(2.55,0.01);
 assert.equal(odd.advance,1196909.5);
-assert.match(message({place:'Moreno',estimate:odd,date:prices.fecha}),/\$1\.196\.909,50 cada pago/);
+const split=message({place:'Moreno',estimate:odd,date:prices.fecha});
+assert.match(split,/Al iniciar [ .]*\$1\.196\.909,50/);
+assert.match(split,/Al terminar [ .]*\$1\.196\.909,50/);
+assert.doesNotMatch(split,/undefined|NaN/);
+const ticket=require('../assets/ticket.js');
+const approved=message({name:'Lucía',place:'Del Viso, Pilar, Provincia de Buenos Aires',
+  estimate:calculate({...fixed,well:well(4,1.2),pipes:[{...fixed.pipes[0],meters:3},fixed.pipes[1]],travel:40500}),
+  date:'28/12/26',description:'¿También pueden anular el pozo viejo?'});
+assert(approved.startsWith('*WEC · Presupuesto provisorio*\n*Lucía* · Del Viso, Pilar (PBA)'));
+for (const line of ['Pozo ......... $1.333.800','Cám. séptica ... $762.750','3 m en tierra .. $348.300',
+  '2 m cemento .... $242.730','Mano de obra . $2.687.580','Traslado ........ $40.500',
+  '*TOTAL ESTIMADO  $2.728.080*','Al iniciar ... $1.364.040','Al terminar .. $1.364.040',
+  '*Consulta*\n¿También pueden anular el pozo viejo?','_Ref. 28/12/26 · A confirmar en obra._']) assert(approved.includes(line),line);
+for (const text of [approved,split,pending,message({estimate:pipes(99.95,0.05),date:prices.fecha})]) {
+  const chunks=text.split('```');
+  assert(chunks.length>1 && chunks.length%2===1);
+  for(let i=1;i<chunks.length;i+=2) for(const line of chunks[i].split('\n')) {
+    assert(line.length<=25 && (!line.includes('$') || line.length===25),line);
+  }
+}
+const literal=approved+'\nFrente + fondo & patio #1. Avance 50 %.';
+const encoded=ticket.url('https://wa.me/123?text=anterior',literal);
+assert.deepEqual(new URL(encoded).searchParams.getAll('text'),[literal]);
 assert.equal(pipes(3,2).total,2687580);
 // Verificar los ejemplos publicados contra el motor real de la calculadora.
 const {readFileSync}=require('node:fs');

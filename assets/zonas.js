@@ -35,7 +35,7 @@
     const general=coverageLink.dataset.topic;
     function chooseWork() {
       const label=work.value ? work.selectedOptions[0].textContent : '';
-      coverageLink.dataset.topic=label ? label+' · consultar cobertura' : general;
+      wecTicket.prepare(coverageLink,{topic:label ? label+' · consultar cobertura' : general,section:'Cobertura'});
       for(const {link,region,href,subject} of entries) {
         link.querySelector('span').textContent=label||subject;
         for(const anchor of [link,region]) {
@@ -123,7 +123,6 @@
   const localLink=page.querySelector('.local-brief .wa-link');
   const topic=localLink.dataset.topic;
   const related=[...document.querySelectorAll('.wa-link')].filter(a=>a.dataset.topic===topic);
-  const baseHref=localLink.href;
   const activities=[...control.querySelectorAll('[type=checkbox]')];
   const selectedTown=new URLSearchParams(location.hash.slice(1)).get('localidad');
   const capital=district==='Capital Federal';
@@ -144,11 +143,8 @@
   function updateBrief() {
     const steps=activities.filter(o=>o.checked).map(o=>o.value);
     const detail=topic+(steps.length?' · '+steps.join(' · '):'');
-    const url=new URL(baseHref);
-    url.searchParams.set('text','Hola, me contacto desde WEC Construcciones. Me interesa '+detail+'.');
     for(const link of related) {
-      link.dataset.topic=detail;
-      link.href=url.href;
+      wecTicket.prepare(link,{topic:detail,details:[topic,...steps.map(step=>'• '+step)].join('\n')});
     }
   }
   control.hidden=false;

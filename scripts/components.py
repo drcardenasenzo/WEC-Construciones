@@ -3,6 +3,7 @@ import json
 import re
 import unicodedata
 from html import escape as esc
+from datetime import date
 from pathlib import Path
 from urllib.parse import quote
 
@@ -48,7 +49,11 @@ def price_month():
     return date_label(PRICES['fecha']).split(' de ',1)[1]
 
 def wa(label='Consultar por WhatsApp', context='', placement='content', style='whatsapp'):
-    text = 'Hola, me contacto desde la página web de WEC. ' + ('Mi consulta es sobre «' + context + '».' if context else 'Me gustaría consultar por una obra.')
+    # También al abrir el enlace directamente, sin ejecutar el formulario.
+    text = '*WEC · Consulta*\n'
+    if context:
+        text += '\n*Motivo*\n' + context + '\n'
+    text += '```' + '·' * 25 + '```\n\nQuisiera más información y un presupuesto.'
     return f'<a class="button {style} wa-link" data-placement="{placement}" data-topic="{esc(context)}" aria-label="{esc(label or "Consultar por WhatsApp")}" href="https://wa.me/{C["phone"]}?text={quote(text, safe="")}" rel="noopener noreferrer" target="_blank">{icon("wa")}{esc(label)}</a>'
 
 def banner_source(prefix, image):
@@ -187,7 +192,7 @@ def calculator():
           <p>Elegí los trabajos y cargá las medidas de tu proyecto. Vas a ver una referencia de mano de obra en efectivo, sin materiales.</p>
         </div>
         <noscript>Activá JavaScript para calcular o {wa('consultanos por WhatsApp')}.</noscript>
-        <form id="quote" hidden data-date="{date_label(PRICES['fecha'])}" data-wells="{esc(json.dumps(PRICES['pozo']))}">
+        <form id="quote" hidden data-date="{date.fromisoformat(PRICES['fecha']).strftime('%d/%m/%y')}" data-wells="{esc(json.dumps(PRICES['pozo']))}">
           <div class="quote-items" id="work-items">
             <fieldset class="depth"><legend>Pozo ciego con revestimiento y tapa</legend>
               <label class="omit"><input type="checkbox" name="sinPozo" aria-controls="well-measures">No necesito un pozo nuevo</label>

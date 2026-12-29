@@ -79,6 +79,9 @@ class Doc(HTMLParser):
     self.study_links.append((notice,a))
    elif urlparse(a.get('href','')).netloc=='wa.me':
     assert urlparse(a['href']).path=='/'+phone and 'wa-link' in a['class'].split(),a['href']
+    draft=parse_qs(urlparse(a['href']).query)['text'][0]
+    assert draft.startswith('*WEC · ') and '```'+'·'*25+'```' in draft, draft
+    assert a.get('data-topic','') in draft and '$' not in draft, draft
     self.wa+=1
   if tag=='script' and a.get('type')=='application/ld+json':self.in_schema=True
  def handle_endtag(self,tag):
@@ -95,6 +98,8 @@ def validate_contact(f):
  rel=f.relative_to(ROOT).as_posix()
  text=f.read_text()
  if not d.wa:errors.append(f'{rel}: WhatsApp missing')
+ scripts=[urlparse(url).path.split('assets/')[-1] for url in d.links if 'assets/' in url and urlparse(url).path.endswith('.js')]
+ assert scripts[0]=='ticket.js' and scripts[-1]=='site.js',rel
  if text.count('class="button floating wa-link"')!=1:errors.append(f'{rel}: WhatsApp flotante')
  if not {'consulta','consulta-form','wec-picker','picker-list','picker-title'}<=d.ids:errors.append(f'{rel}: formulario de contacto')
  if '"telephone"' in text or 'data-phone=' in text or 'class="bar-phone"' in text:errors.append(f'{rel}: teléfono de WEC')

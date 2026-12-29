@@ -58,7 +58,7 @@ if (typeof document!=='undefined') (() => {
     for(const [id,n,tag] of [['length',l,'Largo'],['width',w,'Ancho'],['depth',a,'Profundidad'],['face',max,'Pared lateral']]){
       document.getElementById('basin-'+id).textContent=valid?(id==='face'?'Hasta '+dim(n):dim(n)):tag;
     }
-    let topic=title, summary='';
+    let topic=title, summary='', surface;
     if(valid) {
       const {area,bottom,sides,costs:[low,high,tiles]}=valid;
       const painting='$'+amount(low)+' a $'+amount(high);
@@ -66,7 +66,10 @@ if (typeof document!=='undefined') (() => {
       out.querySelector('.basin-detail').textContent=amount(bottom)+' m² de fondo y '+amount(sides)+' m² de paredes, aprox.';
       document.getElementById('pool-paint').textContent=painting;
       document.getElementById('pool-tiles').textContent='$'+amount(tiles);
-      summary='Pileta de hormigón de '+dim(l)+' × '+dim(w)+', profundidad '+(a===max?dim(a):dim(a)+' a '+dim(max))+
+      const depth=a===max?dim(a):dim(a)+' a '+dim(max);
+      surface={kind:'pool',dimensions:dim(l)+' × '+dim(w)+' · Profundidad de '+depth,
+        area:'Superficie interior aprox. de '+amount(area)+' m²',costs:valid.costs,date:form.dataset.date};
+      summary='Pileta de hormigón de '+dim(l)+' × '+dim(w)+', profundidad '+depth+
         '. Superficie estimada de '+amount(area)+' m²';
       topic=summary+'. Mano de obra provisoria en pesos ('+form.dataset.date+'). Pintura '+painting+
         ' o colocación de venecitas $'+amount(tiles)+'. Materiales, reparaciones previas y traslado aparte';
@@ -76,11 +79,7 @@ if (typeof document!=='undefined') (() => {
     link.lastChild.textContent=topic!==title?'Consultar por estas medidas':'Consultar sin medidas';
     link.removeAttribute('aria-label');
     for (const anchor of same) {
-      anchor.dataset.topic=topic;
-      anchor.dataset.summary=summary;
-      const url=new URL(anchor.href);
-      url.searchParams.set('text','Hola, me contacto desde WEC Construcciones. Mi consulta es sobre '+topic+'.');
-      anchor.href=url.href;
+      wecTicket.prepare(anchor,{topic,summary,surface,section:'Piscinas'});
     }
   }
   clear.addEventListener('click',()=>{

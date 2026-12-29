@@ -13,30 +13,34 @@ function wellReference(depth, diameter, {base, volumen, diametro, paso=1000}) {
   if (!Number.isSafeInteger(paso) || paso<=0) return null;
   const extra = base * Math.max(0, volume / volumen - 1);
   const price = base + Math.round(extra / paso) * paso;
-  const label = 'Pozo de ' + number(depth) + ' m, Ø ' + number(width) + ' m' + (diameter == null ? ' estimado' : '');
-  return {price, volume, label, floor: volume <= volumen};
+  const diameterText = 'Ø ' + number(width) + ' m' + (diameter == null ? ' estimado' : '');
+  const label = 'Pozo de ' + number(depth) + ' m, ' + diameterText;
+  const heading = 'Pozo ciego de ' + number(depth) + ' m · ' + diameterText;
+  return {price, volume, label, heading, floor: volume <= volumen};
 }
 
 function calculate({well, chamber, pipes, travel}) {
   if (!well || !chamber || !Array.isArray(pipes)) return null;
   const valid = n=>Number.isSafeInteger(n) && n >= 0;
   if (![well.price,chamber.price,...pipes.map(p=>p.price)].every(valid) || (travel !== null && !valid(travel))) return null;
-  const lines = [];
-  if (well.price) lines.push([well.label,well.price]);
-  if (chamber.price) lines.push([chamber.label,chamber.price]);
+  const items = [];
+  if (well.price) items.push({kind:'well',label:well.label || 'Pozo ciego',heading:well.heading,price:well.price});
+  if (chamber.price) items.push({kind:'chamber',label:chamber.label || 'Cámara',type:chamber.type,price:chamber.price});
   let lengthCm = 0;
-  for (const {meters, label, price} of pipes) {
+  for (const {meters, label='de cañería', surface, price} of pipes) {
     if (!Number.isFinite(meters) || meters < 0) return null;
     const cm = Math.round(meters * 100);
     lengthCm += cm;
     if (Math.abs(meters * 100 - cm) > 1e-7 || lengthCm > 10000) return null;
-    if (cm) lines.push([number(meters) + ' m ' + label, Math.round(cm * price / 100)]);
+    if (cm) items.push({kind:'pipe',label:number(meters) + ' m ' + label,measure:number(meters),
+      surface:surface || label,price:Math.round(cm * price / 100)});
   }
+  const lines = items.map(item=>[item.label,item.price]);
   const labor = lines.reduce((sum, [,price]) => sum + price, 0);
   if (!valid(labor) || !valid(labor + (travel || 0))) return null;
   if (labor && travel !== null) lines.push(['Traslado estimado',travel]);
   const total = labor ? labor + (travel || 0) : 0;
-  return {lines, total, labor, travel, advance: total / 2, includesWell:Boolean(well.price)};
+  return {items, lines, total, labor, travel, advance: total / 2, includesWell:Boolean(well.price)};
 }
 
 function meters(raw, blankAllowed=false) {
@@ -49,30 +53,7 @@ function number(value) {
   return value.toLocaleString('es-AR',{maximumFractionDigits:2});
 }
 
-function money(value) {
-  return '$' + (Number.isInteger(value) ? number(value) : value.toLocaleString('es-AR',{minimumFractionDigits:2,maximumFractionDigits:2}));
-}
-
-function message({name, place, description, topic, estimate, date, coverage, water, guide}) {
-  const parts = ['Hola, me contacto desde la página web de WEC Construcciones.' + (name ? ' Soy ' + name + '.' : ''), 'La obra es en ' + place + '.'];
-  if (water) parts.push('La obra es en una isla o requiere traslado por agua.');
-  if (coverage) parts.push('Quisiera confirmar si llegan a mi localidad.');
-  if (estimate) {
-    const subtotal = estimate.travel === null;
-    parts.push('', 'Mi presupuesto provisorio es de ' + money(estimate.total) + ' de referencia en efectivo' + (subtotal ? ', sin traslado' : '') + '.',
-      ...estimate.lines.map(([label, price]) => '• ' + label + ' — ' + (price ? money(price) : 'sin adicional estimado')),
-      'Materiales y equipos aparte. 50 % al iniciar y 50 % al finalizar' + (subtotal ? '.' : ' (' + money(estimate.advance) + ' cada pago estimado).'));
-    if (estimate.network) parts.push('Quisiera confirmar la conexión a la red cloacal y la viabilidad de la obra en CABA.');
-    else if (estimate.includesWell) parts.push('Para un pozo habitual, hasta 5 días hábiles estimados según la evaluación.');
-    parts.push('Referencia del ' + date + '. Sujeta a revisión del lugar y factibilidad.');
-  } else if (topic) {
-    parts.push('Consulto por «' + topic + '».');
-  }
-  if (guide && (estimate || !topic?.includes(guide))) parts.push('Llegué desde la guía «' + guide + '».');
-  if (description) parts.push(description);
-  parts.push('', 'Me gustaría conversar sobre mi caso, obtener más información y pedirles un presupuesto definitivo.');
-  return parts.join('\n');
-}
+const {money,message} = typeof module === 'undefined' ? wecTicket : require('./ticket.js');
 
 if (typeof module !== 'undefined') module.exports = {calculate, message, meters, wellReference};
 if (typeof document !== 'undefined') (() => {
@@ -84,7 +65,7 @@ if (typeof document !== 'undefined') (() => {
   const direct = $('#consulta-form');
   const menu = $('.mobile-nav');
   const links = $$('.wa-link');
-  let topic = '', placement = 'form';
+  let inquiry = {}, placement = 'form';
 
   function track(source) {
     if (typeof window.gtag !== 'function') return;
@@ -412,11 +393,12 @@ if (typeof document !== 'undefined') (() => {
     const diameter = !depth || !elements.diametro.value.trim() ? null : meters(elements.diametro.value);
     const pipes = $$('.pipe input',quote).map(input => ({
       meters: meters(input.value,true), price: Number(input.dataset.price), input,
-      label: input.name === 'tierra' ? 'sobre tierra' : 'bajo piso o cemento'
+      label: input.name === 'tierra' ? 'sobre tierra' : 'bajo piso o cemento',
+      surface: input.name === 'tierra' ? 'en tierra' : 'cemento'
     }));
     const camera = elements.camara.selectedOptions[0];
     const captions={plastica:'Cámara de inspección plástica',cemento:'Cámara de inspección de cemento',septica:'Cámara séptica rectangular en obra',biodigestor:'Instalación de biodigestor'};
-    const chamber = {price:Number(camera.dataset.price),label:captions[camera.value] || camera.textContent};
+    const chamber = {type:camera.value,price:Number(camera.dataset.price),label:captions[camera.value] || camera.textContent};
     return {depth,diameter,pipes,chamber};
   }
 
@@ -525,10 +507,7 @@ if (typeof document !== 'undefined') (() => {
       for (const p of pipes) if (p.meters) detail.push(number(p.meters) + ' m ' + p.label);
       $('#custom-result p').textContent = 'Para estimar esta obra (' + detail.join(', ') + ') necesitamos revisar el proyecto. Podés enviar estas medidas por WhatsApp.';
       const link=$('#custom-result a');
-      link.dataset.topic = detail.join(', ');
-      const fallback=new URL(link.href);
-      fallback.searchParams.set('text','Hola, me contacto desde WEC Construcciones. Quería consultar por '+link.dataset.topic+'.');
-      link.href=fallback.href;
+      wecTicket.prepare(link,{topic:detail.join(', '),section:'Obra a medida',details:detail.join('\n')});
       state('custom');
     } else {
       state('ready');
@@ -554,13 +533,11 @@ if (typeof document !== 'undefined') (() => {
       // Volver a mostrar el importe antes de enviar si el navegador autocompletó datos.
       if ($('#total').textContent!==money(estimate.total)) {renderQuote();return;}
     }
-    const text = message({name:form.elements.nombre.value.trim(),place,
-      description:form.elements.detalle?.value.trim(), topic:estimate?'':topic,estimate,date:form.dataset.date,coverage,water,
-      guide:context.guide});
+    const text = message({guide:context.guide,...(estimate ? {} : inquiry),
+      name:form.elements.nombre.value.trim(),place,description:form.elements.detalle?.value.trim(),
+      estimate,date:form.dataset.date,coverage,water});
     track(estimate ? 'calculator' : placement);
-    const whatsapp=new URL($('.floating').href);
-    whatsapp.searchParams.set('text',text);
-    window.open(whatsapp.href, '_blank', 'noopener,noreferrer');
+    window.open(wecTicket.url($('.floating').href,text), '_blank', 'noopener,noreferrer');
   }
 
   // En la portada, el formulario de contacto y el presupuesto comparten la zona.
@@ -610,6 +587,12 @@ if (typeof document !== 'undefined') (() => {
   const areaPage=$('.local-page[data-district]');
   const areaPicker=$('.town-picker input');
   const article=$('.article-header h1');
+  if (article) {
+    const guide=article.textContent.trim();
+    for (const link of links) {
+      if (link.dataset.topic===guide) wecTicket.prepare(link,{topic:guide,guide,section:document.body.dataset.section});
+    }
+  }
   const contextLine=$('.trade-page .local-hero .eyebrow,.service-intro .eyebrow,.basin-top .eyebrow');
   const initialLine=contextLine?.cloneNode(true);
   const estimateHead=$('#presupuesto .section-head,#medidas .section-head');
@@ -660,7 +643,7 @@ if (typeof document !== 'undefined') (() => {
     const url=new URL(anchor.getAttribute('href'),document.baseURI);
     if (url.origin!==location.origin || url.pathname===location.pathname) return;
     if (!/\/servicios\/[a-z0-9-]+\/$|\/piscinas\/calculadora\/$/.test(url.pathname) &&
-        !/^#(?:presupuesto|calcular-(?:camara|biodigestor|inspeccion|tendido|pozo-y-camara)|medidas|medir-(?:revoque|ceramico|porcelanato|patio))$/.test(url.hash)) return;
+        !/^#(?:presupuesto|calcular-(?:camara|biodigestor|inspeccion|tendido|pozo-y-camara)|muestras|medidas|medir-(?:revoque|ceramico|porcelanato|patio))$/.test(url.hash)) return;
     const district=anchor.dataset.district || areaPage?.dataset.district || context.district;
     const guide=article?.textContent.trim() || context.guide;
     if (!district && !guide) return;
@@ -748,8 +731,8 @@ if (typeof document !== 'undefined') (() => {
         return;
       }
       const custom=(placement==='floating' || placement==='contact') && quote && !$('#custom-result').hidden;
-      topic = (custom ? $('#custom-result a') : link).dataset.topic;
-      const summary=link.dataset.summary;
+      inquiry = wecTicket.read(custom ? $('#custom-result a') : link);
+      const {topic,summary}=inquiry;
       const subject=$('#tema');
       subject.textContent = summary || (topic ? 'Tu consulta sobre «' + topic + '»' : 'Dejanos la zona del trabajo y prepará tu mensaje.');
       $('#message-detail')?.remove();

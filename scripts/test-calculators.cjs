@@ -136,7 +136,9 @@ async function test(browser,width) {
     await snap('pozo','.receipt');
     await unobstructed('#quote [type=submit]');
     let txt=await preview(q);
-    for(const part of [money(labor+travel('La Plata')),money((labor+travel('La Plata'))/2),'City Bell, La Plata','3,5 m sobre tierra','2 m bajo piso','Materiales']) assert(txt.includes(part),part);
+    for(const part of ['*TOTAL ESTIMADO  '+money(labor+travel('La Plata'))+'*',money(labor),money(travel('La Plata')),
+      'City Bell, La Plata (PBA)','3,5 m en tierra','2 m cemento','Materiales','*Cañerías*']) assert(txt.includes(part),part);
+    assert.equal(txt.split(money((labor+travel('La Plata'))/2)).length,3,txt);
     await choose(q,'partido','Brandsen');
     assert.equal(await input(q,'localidad').inputValue(),'');
     await fill(q,'localidad','Brandsen');
@@ -170,6 +172,9 @@ async function test(browser,width) {
     await use('#compute');
     await total(prices.biodigestor+prices.capital*prices.movilidad_km);
     assert.equal(await input(q,'localidad').inputValue(),'Flores');
+    txt=await preview(q);
+    assert(txt.includes('*Biodigestor*') && txt.includes('disposición del efluente') && txt.includes('red cloacal'));
+    assert(!/5 días|Pozo ciego|Cañerías/.test(txt));
     await fill(q,'tierra','2.555');
     await use('#compute');
     assert.equal(await input(q,'tierra').getAttribute('aria-invalid'),'true');
@@ -207,6 +212,9 @@ async function test(browser,width) {
     assert((await content('#message-detail')).includes(money(Math.round(area*prices.piscinas.venecitas))));
     txt=await consult();
     assert(txt.includes('Caballito') && txt.includes('1,2 m a 1,8 m') && txt.includes(money(Math.round(area*prices.piscinas.venecitas))));
+    assert.match(txt,/^\*WEC · Piscina de hormigón\*/);
+    assert.match(txt,/Pintura\nDesde .*\nHasta .*\n·+\nO bien\nVenecitas /);
+    assert(!/TOTAL|50 %/.test(txt));
     await layout('consulta','#consulta');
     await close();
     await fill(pool,'largo','35');
@@ -239,6 +247,9 @@ async function test(browser,width) {
     assert.match(await content('#tema'),/9,1 m²/);
     txt=await consult();
     assert(txt.includes('9,1 m²') && txt.includes('hormigón') && txt.includes('Caballito'));
+    assert.match(txt,/^\*WEC · Albañilería\*/);
+    for (const rate of prices.albanileria.patio) assert(txt.includes(money(Math.round(91*rate/10))),txt);
+    assert(!/TOTAL|50 %/.test(txt));
     await close();
     for(const bad of ['-1','0','1.2.3','2,314','2e6','']){
       await fill(surface,'ancho',bad);

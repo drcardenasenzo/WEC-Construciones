@@ -67,6 +67,7 @@ En obras sanitarias se estima la mano de obra en pesos, en efectivo. La referenc
 - `scripts/home.py` y `scripts/components.py` arman la portada, la calculadora y los elementos compartidos. `templates/home-original.txt` conserva la referencia histórica del diseño, el mapa y las cláusulas originales de garantía y jurisdicción.
 - `content/imagenes.md` documenta los recursos ilustrativos. Las portadas de las guías están en `assets/guias/` y se describen en `content/covers.json`. Las fuentes locales se distribuyen con sus licencias en `assets/fonts`.
 - `assets/site.css` y `assets/site.js`: diseño, filtros, galería ampliable y consultas por WhatsApp.
+- `assets/ticket.js` prepara los mensajes de WhatsApp con los resultados de cada calculadora. Alinea los importes en 25 columnas, deja el traslado pendiente como subtotal y separa pintura de venecitas. Las consultas sin cálculo incluyen el motivo y, cuando corresponde, la guía de origen. El enlace básico para navegadores sin JavaScript se genera en `scripts/components.py`. Los avisos del estudio usan su propio mensaje.
 - `site_config.json`: teléfono, dominio canónico y etiquetas de medición.
 
 Las [portadas del 29 de diciembre](content/imagenes-29.md) incluyen sus descripciones de generación y las variantes de cada archivo.

@@ -61,23 +61,22 @@ if (typeof document !== 'undefined') (() => {
     hint.textContent = invalid.length ? 'Ingresá medidas positivas en metros, con hasta dos decimales. Por ejemplo, 2,45 m.' :
       !calc && (ancho.value.trim() || segunda.value.trim()) ? 'Completá las dos medidas o consultá sin calcular.' : '';
     result.value = calc ? num(calc.area)+' m²' : '— m²';
-    const dims = calc ? ' · '+num(calc.width)+' m × '+num(calc.height)+' m · '+num(calc.area)+' m² aproximados' : '';
+    const dims = calc ? num(calc.width)+' m × '+num(calc.height)+' m · '+num(calc.area)+' m²' : '';
     const cost = form.querySelector('.surface-cost');
     const limits = calc && calc.width<=500 && calc.height<=500 && laborRange(calc.area,trabajo.selectedOptions[0].dataset.range.split(',').map(Number));
     const values = limits ? '$'+num(limits[0])+' a $'+num(limits[1]) : '';
     cost.hidden=!limits;
     cost.querySelector('strong').textContent=values;
     if (calc && !limits) hint.textContent='Para estas medidas cotizamos en forma personalizada. Podés enviarlas por WhatsApp.';
-    const headline = 'Albañilería · '+trabajo.value+dims;
+    const headline = 'Albañilería · '+trabajo.value+(dims ? ' · '+dims+' aproximados' : '');
     const topic = headline+(values?' · Mano de obra provisoria de '+values+' en pesos, sin materiales, traslado, retiro ni preparación ('+form.dataset.date+')':'');
+    const surfaceQuote = limits && {kind:'masonry',work:trabajo.value,dimensions:dims+' aprox.',
+      costs:limits,date:form.dataset.date};
     contact.lastChild.textContent = calc ? 'Consultar por esta superficie' : 'Consultar sin medidas';
     contact.removeAttribute('aria-label');
     for (const el of buttons) {
-      el.dataset.topic = calc || el===contact ? topic : original.get(el);
-      el.dataset.summary = values ? headline : '';
-      const url = new URL(el.href);
-      url.searchParams.set('text','Hola, me contacto desde WEC Construcciones. Quisiera un presupuesto para '+el.dataset.topic+'.');
-      el.href = url.href;
+      wecTicket.prepare(el,{topic:calc || el===contact ? topic : original.get(el),
+        summary:values ? headline : '',surface:surfaceQuote,section:'Albañilería'});
     }
   }
   clear.addEventListener('click',()=>{

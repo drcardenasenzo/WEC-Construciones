@@ -106,5 +106,5 @@ def home(cards, guide_count):
           <p>Antes de iniciar la obra acordamos con vos qué incluye el trabajo, qué materiales vas a necesitar y cuánto tiempo va a llevar.</p></div>
           <div class="map">{map_frame}</div>
         </section>
-        {contact('')}
+        {contact('', 'Pozos ciegos y biodigestores')}
     </div>"""
