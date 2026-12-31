@@ -67,10 +67,61 @@ if (typeof document !== 'undefined') (() => {
   const links = $$('.wa-link');
   let inquiry = {}, placement = 'form';
 
-  function track(source) {
-    if (typeof window.gtag !== 'function') return;
-    window.gtag('event', 'whatsapp_click', {link_placement: source, page_path: location.pathname});
-    if (window.wecConversion) window.gtag('event', 'conversion', {send_to:window.wecConversion, value:1, currency:'ARS'});
+  // La medición de WEC no lee las respuestas ni la URL del mensaje. El formulario
+  // y el presupuesto pueden estar abiertos a la vez y llevan recorridos separados.
+  const flows = new WeakMap();
+  const uuid = /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/;
+  const guidePath = /^\/(?:piscinas\/|albanileria\/)?guias\/[a-z0-9-]+\/$/;
+  const canonicalPath = () => new URL($('link[rel=canonical]').href).pathname;
+  let visitorRecord;
+  function visitorId(opening) {
+    const key = 'wec-visitante';
+    const now = Date.now();
+    const lifetime = 90 * 86400000;
+    try {
+      const saved = JSON.parse(localStorage.getItem(key));
+      if (typeof saved?.id==='string' && uuid.test(saved.id) && Number.isSafeInteger(saved.until) &&
+          saved.until > now && saved.until <= now + lifetime) return saved.id;
+      if (saved) localStorage.removeItem(key);
+    } catch { /* Si se bloquea el almacenamiento, el ID queda en esta página. */ }
+    if (!visitorRecord || visitorRecord.until <= now) {
+      visitorRecord = {id:crypto.randomUUID(), until:now + lifetime};
+    }
+    if (opening) {
+      try {
+        localStorage.setItem(key, JSON.stringify(visitorRecord));
+        const id = visitorRecord.id;
+        visitorRecord = null;
+        return id;
+      } catch {}
+    }
+    return visitorRecord.id;
+  }
+  function measure(kind, source, form) {
+    try {
+      if (!['https://www.wecconstrucciones.com.ar','https://wecconstrucciones.com.ar'].includes(location.origin)) return;
+      const path = canonicalPath();
+      if (path === '/404/' || !/^\/(?:[a-z0-9-]+\/)*$/.test(path)) return;
+      if (typeof source!=='string' || !/^[a-z0-9_-]{1,48}$/.test(source)) source = 'form';
+      const opening = kind === 'open';
+      const visitor = visitorId(opening);
+      const flow = (!opening && flows.get(form)) || crypto.randomUUID();
+      if (opening) flows.set(form,flow);
+      const via = context.via || '';
+      const body = JSON.stringify({id:crypto.randomUUID(),visitor,flow,kind,path,source,via});
+      fetch('https://panel.wecconstrucciones.com.ar/evento',{
+        method:'POST', body, keepalive:true, credentials:'omit', referrerPolicy:'no-referrer',
+        headers:{'Content-Type':'text/plain'}, redirect:'error'
+      }).catch(()=>{});
+    } catch { /* La medición nunca debe impedir una consulta. */ }
+  }
+  function track(source, form) {
+    measure('click',source,form);
+    try {
+      if (typeof window.gtag !== 'function') return;
+      window.gtag('event', 'whatsapp_click', {link_placement: source, page_path: location.pathname});
+      if (window.wecConversion) window.gtag('event', 'conversion', {send_to:window.wecConversion, value:1, currency:'ARS'});
+    } catch { /* WhatsApp también funciona si se bloquean las etiquetas. */ }
   }
 
   // Usar las mismas opciones, valores y tarifas del HTML para los controles de WEC.
@@ -422,6 +473,7 @@ if (typeof document !== 'undefined') (() => {
   }
 
   function state(step) {
+    if (!calculated && step === 'ready') measure('open','calculator',quote);
     calculated = step === 'ready';
     $('#quote-output').hidden = !calculated;
     $('#quote-intro').hidden = step !== 'editing';
@@ -536,7 +588,7 @@ if (typeof document !== 'undefined') (() => {
     const text = message({guide:context.guide,...(estimate ? {} : inquiry),
       name:form.elements.nombre.value.trim(),place,description:form.elements.detalle?.value.trim(),
       estimate,date:form.dataset.date,coverage,water});
-    track(estimate ? 'calculator' : placement);
+    track(estimate ? 'calculator' : placement,form);
     window.open(wecTicket.url($('.floating').href,text), '_blank', 'noopener,noreferrer');
   }
 
@@ -622,6 +674,7 @@ if (typeof document !== 'undefined') (() => {
     } catch {return;}
     if (data?.target!==location.pathname+location.hash || !(data.until>Date.now())) return;
     if (typeof data.guide==='string') context.guide=data.guide.slice(0,180);
+    if (context.guide && typeof data.via==='string' && guidePath.test(data.via)) context.via=data.via;
     const capital=data.district==='Capital Federal';
     if (!capital && (!data.district || ![...direct.elements.partido.options].some(o=>o.value===data.district))) return;
     context.district=data.district;
@@ -650,7 +703,8 @@ if (typeof document !== 'undefined') (() => {
     const town=areaPicker ? [...areaPicker.list.options].find(o=>o.value===areaPicker.value.trim())?.value :
       anchor.dataset.town || context.town;
     try {
-      sessionStorage.setItem(handoff,JSON.stringify({target:url.pathname+url.hash,until:Date.now()+300000,district,town,guide}));
+      const via=article ? canonicalPath() : context.via;
+      sessionStorage.setItem(handoff,JSON.stringify({target:url.pathname+url.hash,until:Date.now()+300000,district,town,guide,via}));
     } catch { /* La navegación también funciona si se bloquea el almacenamiento. */ }
   });
   document.addEventListener('input',event=>{
@@ -749,6 +803,7 @@ if (typeof document !== 'undefined') (() => {
       clearLocationError(direct);
       syncLocation(direct);
       modal.showModal();
+      measure('open',placement,direct);
       const note=direct.elements.detalle;
       if (!note.value) {
         note.style.removeProperty('min-height');
@@ -762,6 +817,16 @@ if (typeof document !== 'undefined') (() => {
     }));
     alternate?.addEventListener('click',() => modal.close());
   }
+
+  // Con modificadores, botón central o sin soporte de diálogo, el enlace
+  // puede salir directamente. El clic normal ya se canceló para abrir el formulario.
+  function directClick(event) {
+    if (event.defaultPrevented || event.button !== (event.type==='auxclick' ? 1 : 0)) return;
+    const link=event.target.closest('a.wa-link');
+    if (link?.origin==='https://wa.me' && link.pathname===$('.floating').pathname) measure('click','directo');
+  }
+  document.addEventListener('click',directClick);
+  document.addEventListener('auxclick',directClick);
 
   $$('dialog').forEach(dialog => {
     $('.close',dialog).addEventListener('click', () => dialog.close());

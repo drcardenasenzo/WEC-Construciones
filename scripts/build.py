@@ -190,7 +190,7 @@ def layout(path, title, description, body, kind='WebPage', article=None, topic='
 <script defer src="{prefix}assets/ticket.js?v=1"></script>{study_assets}
 <script type="application/ld+json">{schema}</script>
 {analytics}
-<script defer src="{prefix}assets/site.js?v=16"></script>
+<script defer src="{prefix}assets/site.js?v=17"></script>
 </head><body{section_attr}>
 {site.header(prefix, topic) if site else header(prefix, topic)}
 <main id="contenido">{body}</main>
@@ -528,9 +528,11 @@ info = f"""<div class="wrap">{intro('Servicio y privacidad','Términos y condici
     <h2 id="garantia">Garantía y responsabilidad</h2>{original_clause(4)}
     <h2>Imágenes</h2><p>Las portadas, los servicios y las guías combinan fotos de referencia e imágenes ilustrativas generadas con inteligencia artificial. El muestrario de piscinas simula los revestimientos y bordes a partir de fotografías del catálogo. La galería de trabajos realizados muestra fotos reales de WEC. Su reproducción requiere autorización.</p>
     <h2>Consultas por WhatsApp</h2>
-    <p>Cuando pasás de una guía o del buscador a un servicio o una calculadora, la pestaña puede conservar el título de la guía y la zona elegida del listado. La página de destino los toma una sola vez para preparar tu consulta. Si pasaron más de cinco minutos, los descarta. El nombre y el texto que escribas quedan fuera de ese traspaso.</p>
+    <p>Cuando pasás de una guía o del buscador a un servicio o una calculadora, la pestaña puede conservar el título y la ruta de la guía y la zona elegida del listado. La página de destino los toma una sola vez. Si pasaron más de cinco minutos, los descarta. El nombre y el texto que escribas quedan fuera de ese traspaso.</p>
     <p>Los datos del formulario se usan en tu navegador para preparar la consulta. Al continuar, se abre WhatsApp con el texto que podés revisar antes de enviar. El sitio no guarda tus respuestas en una base de datos propia. WhatsApp aplica sus condiciones y su política de privacidad.</p>
     <h2>Medición del sitio</h2>
+    <p>WEC registra en un panel privado cuándo se abre el formulario de contacto y cuándo se hace clic para ir a WhatsApp. Anotamos la página, el botón y, si corresponde, la guía de origen. También contamos los clics directos al enlace que el navegador permite detectar.</p>
+    <p>Al abrir el formulario, guardamos en el navegador un identificador aleatorio con vigencia de 90 días para estimar cuántos visitantes distintos hacen clic. Podés borrarlo al eliminar los datos del sitio. Si el navegador bloquea el almacenamiento, el identificador solo se mantiene en la página abierta. El registro de WEC no incluye tus respuestas ni el mensaje de WhatsApp.</p>
     <p>Usamos Google Analytics y Google Ads para medir visitas y clics. Nuestros eventos de contacto no incluyen el texto, el nombre ni la ubicación indicada. Un clic no acredita el envío de un mensaje ni la contratación del servicio.</p>
     <h2>Contenido de las guías</h2>
     <p>El sistema, el terreno, las instrucciones del fabricante y los requisitos de cada lugar deben verificarse antes de ejecutar una obra.</p>

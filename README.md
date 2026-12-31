@@ -88,6 +88,10 @@ NIC Argentina delega en Cloudflare. En Cloudflare, `www` apunta mediante CNAME a
 
 ## Medición
 
+El sitio registra la apertura del formulario y la salida a WhatsApp por separado. La medición de WEC usa la ruta canónica de la página, el botón, la guía previa si se conoce e identificadores aleatorios de evento, recorrido y navegador. El identificador del navegador vence a los 90 días. Los avisos del estudio quedan excluidos. El registro no recibe respuestas, mensajes, parámetros de URL ni fragmentos.
+
+Ejecutá `node scripts/test-medicion.cjs` con Playwright y Chrome o `ENGINE=webkit node scripts/test-medicion.cjs` con WebKit. Las pruebas interceptan la red. Cuando agregues páginas o nuevos valores de `data-placement`, actualizá también el catálogo del panel privado, que se mantiene fuera del sitio público.
+
 Al continuar a WhatsApp, los formularios emiten `whatsapp_click` con ubicación del botón y ruta de página; conservan el ID de Analytics y la acción de conversión de Ads del sitio anterior. No se envían campos del formulario a Analytics. El clic es una intención de contacto, no prueba de mensaje enviado, consulta calificada ni venta. GTM no se carga además de las etiquetas directas para evitar duplicación desconocida.
 
 ## Criterio editorial
