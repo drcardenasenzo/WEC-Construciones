@@ -2,6 +2,7 @@
 'use strict';
 const {chromium,webkit}=require('playwright');
 const assert=require('node:assert/strict');
+const {phone}=require('../site_config.json');
 const prices=require('../content/prices.json');
 const base=new URL(process.env.SITE || 'http://127.0.0.1:8381/');
 const widths=(process.env.WIDTHS || '320,390,768,1024,1366').split(',').map(Number);
@@ -95,7 +96,7 @@ async function test(browser,width) {
     const url=await p.evaluate(()=>window.preview);
     assert(url,form+' no generó WhatsApp');
     const target=new URL(url);
-    assert.equal(target.origin+target.pathname,'https://wa.me/5491126174075');
+    assert.equal(target.origin+target.pathname,'https://wa.me/'+phone);
     return target.searchParams.get('text');
   };
   const close=async()=>use('#consulta .close');

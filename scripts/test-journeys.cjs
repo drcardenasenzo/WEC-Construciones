@@ -2,6 +2,7 @@
 'use strict';
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
+const {phone}=require('../site_config.json');
 const areas=require('../content/zonas.json');
 const prices=require('../content/prices.json');
 const laPlata=prices.provincia.find(area=>area.partidos.includes('La Plata'));
@@ -40,7 +41,7 @@ async function check(browser,width) {
     assert.equal(await p.evaluate(()=>window.preview),undefined);
     await field(form+' [type=submit]').click();
     const wa=new URL(await p.evaluate(()=>window.preview));
-    assert.equal(wa.origin+wa.pathname,'https://wa.me/5491126174075');
+    assert.equal(wa.origin+wa.pathname,'https://wa.me/'+phone);
     return wa.searchParams.get('text');
   };
   const selectWork=async value=>{
